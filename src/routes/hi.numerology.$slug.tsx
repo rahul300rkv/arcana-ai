@@ -1,9 +1,11 @@
 import type { ComponentType } from "react";
 import { createFileRoute, notFound } from "@tanstack/react-router";
+import { t } from "@/lib/i18n";
 import { LocaleProvider } from "@/lib/language";
 import { buildContentJsonLd, buildContentMeta } from "@/lib/content-seo";
 import { SITE_URL } from "@/lib/site";
 import { getAllHreflangLinks } from "@/locales";
+import { BREADCRUMB_LABELS, getLocalizedNumerologySeo } from "@/locales/pages-seo";
 
 let cachedHindiMulankScreen: ComponentType | null = null;
 let cachedNumerologyNumberScreen: ComponentType | null = null;
@@ -96,15 +98,16 @@ export const Route = createFileRoute("/hi/numerology/$slug")({
     }
     const path = `/hi/numerology/${params.slug}`;
     const enPath = `/numerology/${params.slug}`;
-    const label = pair
-      ? `Mulank ${pair.mulank} × Bhagyank ${pair.bhagyank}`
-      : (numPage?.label ?? params.slug);
+    const nseo = pair
+      ? getLocalizedNumerologySeo("pair", pair, "hi")
+      : getLocalizedNumerologySeo("numerology", numPage!, "hi");
     return {
       meta: buildContentMeta({
         path,
-        title: fallback.title,
-        description: fallback.description,
-        keywords: fallback.keywords,
+        title: nseo.title,
+        description: nseo.description,
+        keywords: [...fallback.keywords, "Hindi"],
+        exactTitle: true,
         locale: "hi_IN",
       }),
       links: [
@@ -117,20 +120,22 @@ export const Route = createFileRoute("/hi/numerology/$slug")({
           children: JSON.stringify(
             buildContentJsonLd({
               path,
-              title: fallback.title,
-              description: fallback.description,
+              title: nseo.title,
+              description: nseo.description,
               updated: fallback.updated,
-              inLanguage: "hi",
-              homeLabel: "मुख्य पृष्ठ",
-              section: pair ? "Vedic Numerology Compatibility" : "Life Path Numerology",
+              inLanguage: "hi-IN",
+              homeLabel: t("nav.home", "hi"),
+              section: nseo.section,
               keywords: fallback.keywords,
-              about: pair
-                ? [`Mulank ${pair.mulank}`, `Bhagyank ${pair.bhagyank}`, "Vedic Numerology"]
-                : [label, "Numerology", "Life Path Number"],
+              about: [
+                nseo.crumbName,
+                nseo.section ?? BREADCRUMB_LABELS.numerology.hi,
+                BREADCRUMB_LABELS.mulank.hi,
+                BREADCRUMB_LABELS.bhagyank.hi,
+              ],
               crumbs: [
-                { name: "हिंदी केंद्र", path: "/hi" },
-                { name: "अंक शास्त्र", path: "/hi/numerology" },
-                { name: label, path },
+                { name: t("numerology.navLabel", "hi"), path: "/hi/numerology" },
+                { name: nseo.crumbName, path },
               ],
               faqs: fallback.faqs,
             }),

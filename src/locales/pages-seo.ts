@@ -5,6 +5,7 @@ import {
   getLocalizedElement,
   getLocalizedPlanet,
 } from "./card-terms";
+import { getNumerologyNumUi } from "./guides-num-i18n";
 
 type LocaleMap<T = string> = Record<LocaleCode, T>;
 
@@ -946,11 +947,13 @@ export function getLocalizedNumerologySeo(
       crumbName,
     };
   }
-  const nWord = BREADCRUMB_LABELS.numerology[lang];
+  const numUi = getNumerologyNumUi(lang);
   const crumbName =
     lang === "en"
       ? (item.label ?? `Number ${item.number ?? ""}`)
-      : `${item.isMaster ? "" : `${nWord} `}${item.number ?? item.label ?? ""}`.trim();
+      : item.isMaster
+        ? `${numUi.masterWord} ${item.number ?? ""}`.trim()
+        : `${numUi.lifePathWord} ${item.number ?? item.label ?? ""}`.trim();
   if (lang === "en") {
     return { title: item.title, description: item.description, section, crumbName };
   }

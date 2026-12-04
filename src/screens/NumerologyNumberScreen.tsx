@@ -44,12 +44,14 @@ export function NumerologyNumberScreen() {
   const ui = getNumerologyNumUi(language);
   const data = useLoaderData({ strict: false }) as {
     page?: NumerologyPage;
+    numPage?: NumerologyPage;
     mulank?: MulankPage;
     pair?: MulankBhagyankProfile;
   };
   if (data.pair) return <MulankBhagyankPairScreen pair={data.pair} />;
   if (data.mulank) return <MulankArticle page={data.mulank} />;
-  const page = data.page as NumerologyPage;
+  const page = data.page ?? data.numPage;
+  if (!page) return null;
   const path = `/numerology/${page.slug}`;
   const index = NUMEROLOGY_PAGES.findIndex((p) => p.slug === page.slug);
   const prev = index > 0 ? NUMEROLOGY_PAGES[index - 1] : undefined;
