@@ -26,7 +26,7 @@ export function ReadingShuffleScreen() {
       const cards = drawCards(spread.count);
       readingStore.setCards(cards);
       navigate({ to: "/reading/reveal" });
-    }, 1800);
+    }, 850);
   }
 
   return (

@@ -16,6 +16,7 @@ import {
 import type { DrawnCard } from "@/lib/tarot/types";
 import { getLocalizedCardNameBySlug } from "@/locales/card-terms";
 import { getLocalizedYesNoExplanation, getYesNoUi } from "@/locales/spreads-i18n";
+import { getBofuUi } from "@/locales/bofu-i18n";
 
 const BADGE_CLASSES: Record<YesNo, string> = {
   yes: "border-emerald-400/60 bg-emerald-500/20 text-emerald-200",
@@ -34,6 +35,7 @@ function InteractiveYesNoOracle() {
   const [language] = useLanguage();
   const t = useTranslate();
   const ui = getYesNoUi(language);
+  const bofu = getBofuUi(language);
   const [question, setQuestion] = useState("");
   const [drawn, setDrawn] = useState<DrawnCard | null>(null);
   const [revealed, setRevealed] = useState(false);
@@ -160,7 +162,19 @@ function InteractiveYesNoOracle() {
               </p>
             )}
 
-            <div className="flex flex-wrap items-center gap-5 pt-1 text-xs">
+            <div className="flex flex-wrap items-center gap-4 pt-2 text-xs">
+              <Link
+                to="/reading/question"
+                search={{
+                  spread: "single",
+                  q: question.trim() || undefined,
+                }}
+              >
+                <GoldButton size="md">
+                  <Sparkles className="h-4 w-4" aria-hidden />
+                  {bofu.getDeepAiReading}
+                </GoldButton>
+              </Link>
               <Link
                 to="/tarot/$slug"
                 params={{ slug }}

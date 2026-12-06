@@ -11,6 +11,7 @@ import { ContentSection } from "@/components/content/ContentSection";
 import { FAQAccordion, type FaqItem } from "@/components/content/FAQAccordion";
 import { RelatedCards, type RelatedItem } from "@/components/content/RelatedCards";
 import { KeepExploring, type HubLink } from "@/components/content/KeepExploring";
+import { CTASection } from "@/components/content/CTASection";
 import { AuthorCard } from "@/components/AuthorCard";
 import { InArticleAd } from "@/components/ads/InArticleAd";
 import type { TarotLandingKey } from "@/data/tarot-landings";
@@ -257,6 +258,13 @@ export function ReadingLanding({
           />
 
           <RelatedCards title={t("tarotUi.relatedTarotCards")} items={localized.relatedCards} />
+          <CTASection
+            title={localized.h1}
+            body={localized.intro}
+            ctaLabel={localized.ctaLabel}
+            to="/reading/question"
+            search={{ spread: localized.spreadId }}
+          />
           <KeepExploring links={localized.relatedLinks} />
         </article>
 

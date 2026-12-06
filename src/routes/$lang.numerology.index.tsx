@@ -59,6 +59,7 @@ export const Route = createFileRoute("/$lang/numerology/" as any)({
               inLanguage: locale.meta.bcp47,
               homeLabel: t("nav.home", code),
               crumbs: [{ name: t("numerology.navLabel", code), path }],
+              webApp: { name: title.replace(/\s*\|.*$/, "") },
             }),
           ),
         },

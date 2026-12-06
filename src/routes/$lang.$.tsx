@@ -34,6 +34,22 @@ const VALID_SPREADS = new Set<string>([
   "year-ahead",
 ]);
 
+const WEB_APP_STATIC_SUBS = new Set<string>([
+  "bhagyank-calculator",
+  "namank-calculator",
+  "yes-no-tarot",
+  "tarot/yes-no",
+  "career-tarot-reading",
+  "tarot/career",
+  "tarot/one-card",
+  "tarot/three-card",
+  "tarot/love",
+  "tarot/celtic-cross",
+  "tarot/combinations",
+  "numerology/compatibility",
+  "reading/question",
+]);
+
 const STATIC_SCREEN_SEO: Record<
   string,
   { title: string; description: string; keywords: string[]; section?: string }
@@ -478,6 +494,7 @@ export const Route = createFileRoute("/$lang/$" as any)({
       typeof s.spread === "string" && VALID_SPREADS.has(s.spread)
         ? (s.spread as SpreadId)
         : undefined,
+    q: typeof s.q === "string" ? s.q.slice(0, 300) : undefined,
     id: typeof s.id === "string" ? s.id : undefined,
     dob:
       typeof s.dob === "string" && /^\d{4}-\d{2}-\d{2}$/.test(s.dob) ? s.dob : undefined,
@@ -754,6 +771,9 @@ export const Route = createFileRoute("/$lang/$" as any)({
         crumbs: [{ name: loaderData?.crumbTitle ?? title.replace(/\s*\|.*$/, ""), path }],
         article: loaderData?.section
           ? { updated: "2026-11-24", section: loaderData.section }
+          : undefined,
+        webApp: WEB_APP_STATIC_SUBS.has(sub)
+          ? { name: title.replace(/\s*\|.*$/, "") }
           : undefined,
       });
     }

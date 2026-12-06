@@ -1,4 +1,5 @@
 import { SITE_URL, SITE_NAME } from "@/lib/site";
+import { PRIMARY_SOURCE_URLS } from "@/data/sources";
 
 interface JsonLdArgs {
   path: string;
@@ -75,6 +76,9 @@ export function buildContentJsonLd({
       ...(section ? { articleSection: section } : {}),
       ...(keywords && keywords.length > 0 ? { keywords: keywords.slice(0, 12).join(", ") } : {}),
       ...(aboutNodes.length > 0 ? { about: aboutNodes } : {}),
+      genre: "Reference",
+      educationalUse: "Cultural study and personal reflection",
+      citation: PRIMARY_SOURCE_URLS,
       author: {
         "@type": "Organization",
         "@id": `${SITE_URL}/#organization`,
@@ -190,9 +194,10 @@ interface PageJsonLdArgs {
   faqs?: { question: string; answer: string }[];
   /** Adds an Article node for editorial pages (guides, policies). */
   article?: { published?: string; updated: string; section?: string };
+  webApp?: { name: string; category?: string };
 }
 
-/** WebPage (+ Breadcrumb, optional FAQPage / Article) graph for a static page. */
+/** WebPage (+ Breadcrumb, optional FAQPage / Article / WebApplication) graph for a static page. */
 export function buildPageJsonLd({
   path,
   title,
@@ -204,6 +209,7 @@ export function buildPageJsonLd({
   crumbs,
   faqs,
   article,
+  webApp,
 }: PageJsonLdArgs) {
   const url = `${SITE_URL}${path}`;
   const publishedDate = article?.published ?? article?.updated;
@@ -251,6 +257,9 @@ export function buildPageJsonLd({
       ...(article.section ? { articleSection: article.section } : {}),
       ...(keywords && keywords.length > 0 ? { keywords: keywords.slice(0, 12).join(", ") } : {}),
       ...(aboutNodes.length > 0 ? { about: aboutNodes } : {}),
+      genre: "Reference",
+      educationalUse: "Cultural study and personal reflection",
+      citation: PRIMARY_SOURCE_URLS,
       author: {
         "@type": "Organization",
         "@id": `${SITE_URL}/#organization`,
@@ -277,6 +286,21 @@ export function buildPageJsonLd({
         name: f.question,
         acceptedAnswer: { "@type": "Answer", text: f.answer },
       })),
+    });
+  }
+
+  if (webApp) {
+    graph.push({
+      "@type": "WebApplication",
+      name: webApp.name,
+      url,
+      inLanguage,
+      ...(article ? { datePublished: publishedDate, dateModified: article.updated } : {}),
+      applicationCategory: webApp.category ?? "LifestyleApplication",
+      operatingSystem: "Any",
+      description,
+      publisher: { "@id": `${SITE_URL}/#organization` },
+      offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
     });
   }
 

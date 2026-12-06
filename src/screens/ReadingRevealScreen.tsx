@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { Link } from "@/components/LocalizedLink";
-import { RefreshCw } from "@/components/icons";
+import { Eye, RefreshCw } from "@/components/icons";
 import { AppShell } from "@/components/app/AppShell";
 import { TarotCard } from "@/components/tarot/TarotCard";
 import { RevealAnimation } from "@/components/tarot/RevealAnimation";
@@ -12,6 +12,7 @@ import { getLocalizedSpread, getSpread } from "@/lib/tarot/spreads";
 import { useReading } from "@/lib/tarot/store";
 import { useLanguage, useTranslate } from "@/lib/i18n";
 import { localizePath } from "@/locales";
+import { getBofuUi } from "@/locales/bofu-i18n";
 import { cn } from "@/lib/utils";
 
 export function ReadingRevealScreen() {
@@ -19,6 +20,7 @@ export function ReadingRevealScreen() {
   const navigate = useNavigate();
   const t = useTranslate();
   const [language] = useLanguage();
+  const bofu = getBofuUi(language);
   const [revealed, setRevealed] = useState<Set<number>>(new Set());
 
   const spread = useMemo(
@@ -44,6 +46,10 @@ export function ReadingRevealScreen() {
     });
   }
 
+  function revealAll() {
+    setRevealed(new Set(reading.cards.map((_, idx) => idx)));
+  }
+
   return (
     <AppShell>
       <header className="mb-6 max-w-2xl">
@@ -58,8 +64,20 @@ export function ReadingRevealScreen() {
         )}
       </header>
 
-      <div className="mb-6">
-        <ReadingProgress total={reading.cards.length} revealed={revealed.size} />
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+        <div className="min-w-[200px] flex-1">
+          <ReadingProgress total={reading.cards.length} revealed={revealed.size} />
+        </div>
+        {!allRevealed && reading.cards.length > 1 && (
+          <button
+            type="button"
+            onClick={revealAll}
+            className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-[color-mix(in_oklab,var(--gold)_40%,transparent)] bg-[color-mix(in_oklab,var(--gold)_10%,transparent)] px-4 py-1.5 text-xs font-semibold text-[color:var(--gold)] transition-colors hover:bg-[color-mix(in_oklab,var(--gold)_20%,transparent)]"
+          >
+            <Eye className="h-3.5 w-3.5" aria-hidden />
+            {bofu.revealAllCards}
+          </button>
+        )}
       </div>
 
       <div

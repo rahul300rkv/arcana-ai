@@ -48,6 +48,7 @@ export const Route = createFileRoute("/tarot/one-card")({
               { name: "One Card Reading", path: PATH },
             ],
             faqs: loaderData?.faqs ?? [],
+            webApp: { name: "One Card Tarot Reading" },
           }),
         ),
       },

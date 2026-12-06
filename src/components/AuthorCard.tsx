@@ -4,6 +4,7 @@ import { cn } from "@/lib/utils";
 import { useLanguage, useTranslate } from "@/lib/i18n";
 import { getBcp47 } from "@/lib/language";
 import { localizePath } from "@/locales";
+import { HISTORICAL_SOURCES, getSourcesUi } from "@/data/sources";
 
 interface AuthorCardProps {
   published?: string;
@@ -90,6 +91,26 @@ export function AuthorCard({
         >
           {t("author.methodology")}
         </Link>
+      </div>
+
+      <div className="mt-4 border-t border-[#f5e7d0]/15 pt-3 text-xs text-[#d6bfa3]/90">
+        <p className="font-semibold text-[#faf2e4]">{getSourcesUi(language).compactLabel}</p>
+        <div className="mt-1.5 flex flex-wrap gap-x-4 gap-y-1.5">
+          {HISTORICAL_SOURCES.slice(0, 4).map((src) => (
+            <a
+              key={src.id}
+              href={src.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline underline-offset-4 hover:text-[#fffaf0] transition-colors"
+            >
+              {src.citation}
+            </a>
+          ))}
+        </div>
+        <p className="mt-2 text-[11px] leading-relaxed text-[#d6bfa3]/80">
+          {getSourcesUi(language).epistemicNote}
+        </p>
       </div>
     </div>
   );

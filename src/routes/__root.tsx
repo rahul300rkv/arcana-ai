@@ -153,7 +153,6 @@ export const Route = createRootRoute({
             "@type": "Place",
             name: "India",
           },
-          sameAs: ["https://github.com/rahul300rkv/arcana-ai"],
         },
       },
     ],

@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate, useSearch } from "@tanstack/react-router";
 import { Link } from "@/components/LocalizedLink";
 import { motion } from "framer-motion";
-import { BookHeart, RefreshCw, RotateCcw, Sparkles, Wand2 } from "@/components/icons";
+import { ArrowRight, BookHeart, Check, Compass, RefreshCw, RotateCcw, Share2, Sparkles, Wand2 } from "@/components/icons";
 import { AppShell } from "@/components/app/AppShell";
 import { GlassCard } from "@/components/arcana/GlassCard";
 import { GoldButton } from "@/components/arcana/GoldButton";
@@ -14,8 +14,17 @@ import { generateAiInterpretation } from "@/lib/tarot/ai.server";
 import { interpretReading } from "@/lib/tarot/interpret";
 import { useLanguage, useTranslate } from "@/lib/i18n";
 import { localizePath } from "@/locales";
+import { getBofuUi } from "@/locales/bofu-i18n";
+import { getLocalizedCardNameBySlug } from "@/locales/card-terms";
 import type { SavedReading } from "@/lib/tarot/types";
 import { cn } from "@/lib/utils";
+
+function cardSlug(name: string): string {
+  return name
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/(^-|-$)/g, "");
+}
 
 export function ReadingResultScreen() {
   const { id } = useSearch({ strict: false }) as { id?: string };
@@ -23,8 +32,10 @@ export function ReadingResultScreen() {
   const navigate = useNavigate();
   const [language] = useLanguage();
   const t = useTranslate();
+  const bofu = getBofuUi(language);
   const [note, setNote] = useState("");
   const [saved, setSaved] = useState(false);
+  const [copied, setCopied] = useState(false);
   const [result, setResult] = useState<SavedReading | undefined>(() =>
     id ? getReadingById(id) : undefined,
   );
@@ -119,6 +130,24 @@ export function ReadingResultScreen() {
     navigate({ to: localizePath("/reading", language) as any });
   }
 
+  function onCopySummary() {
+    if (!result || typeof navigator === "undefined" || !navigator.clipboard) return;
+    const lines = [
+      `${spread.name}${result.question ? ` — "${result.question}"` : ""}`,
+      "",
+      result.interpretation.summary,
+      "",
+      ...result.interpretation.perCard.map((pc, idx) => {
+        const c = getCardById(pc.cardId);
+        return `${spread.positions[idx]?.name ?? pc.positionName}: ${c?.name ?? ""}${pc.reversed ? " (Reversed)" : ""} — ${pc.text}`;
+      }),
+    ].join("\n");
+    void navigator.clipboard.writeText(lines).then(() => {
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2200);
+    });
+  }
+
   return (
     <AppShell>
       <header className="mb-8 max-w-2xl">
@@ -151,6 +180,8 @@ export function ReadingResultScreen() {
           <div className="space-y-3">
             {result.interpretation.perCard.map((pc, i) => {
               const card = getCardById(pc.cardId);
+              const slug = card ? cardSlug(card.name) : "";
+              const locName = card ? getLocalizedCardNameBySlug(slug, card.name, language) : "";
               return (
                 <motion.div
                   key={i}
@@ -173,24 +204,33 @@ export function ReadingResultScreen() {
                       <div className="flex flex-wrap items-baseline gap-2">
                         <h3 className="font-display text-lg">{spread.positions[i]?.name ?? pc.positionName}</h3>
                         <span className="text-xs uppercase tracking-widest text-muted-foreground">
-                          {card?.name}
+                          {locName}
                           {pc.reversed ? ` · ${t("reading.reversed")}` : ""}
                         </span>
                       </div>
                       <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
                         {pc.text}
                       </p>
-                      {pc.reversed && (
-                        <p className="mt-2 inline-flex items-center gap-1.5 text-xs text-[color:var(--gold)]">
-                          <RefreshCw className="h-3 w-3 shrink-0" aria-hidden />
+                      <div className="mt-2 flex flex-wrap items-center gap-4 text-xs">
+                        {slug && (
+                          <Link
+                            to="/tarot/$slug"
+                            params={{ slug }}
+                            className="font-semibold text-[color:var(--gold)] underline underline-offset-4 hover:opacity-85"
+                          >
+                            {bofu.viewCardMeaning}
+                          </Link>
+                        )}
+                        {pc.reversed && (
                           <Link
                             to="/what-do-reversed-tarot-cards-mean"
-                            className="underline underline-offset-4 hover:opacity-85"
+                            className="inline-flex items-center gap-1 text-muted-foreground underline underline-offset-4 hover:text-foreground"
                           >
+                            <RefreshCw className="h-3 w-3 shrink-0" aria-hidden />
                             {t("reading.howToReadReversed")}
                           </Link>
-                        </p>
-                      )}
+                        )}
+                      </div>
                     </div>
                   </GlassCard>
                 </motion.div>
@@ -226,12 +266,31 @@ export function ReadingResultScreen() {
           </GlassCard>
 
           <GlassCard className="space-y-3">
+            <GoldButton variant="secondary" className="w-full" onClick={onCopySummary}>
+              {copied ? <Check className="h-4 w-4" /> : <Share2 className="h-4 w-4" />}
+              {copied ? bofu.copiedSummary : bofu.copySummary}
+            </GoldButton>
             <GoldButton variant="secondary" className="w-full" onClick={onNewReading}>
               <RotateCcw className="h-4 w-4" /> {t("reading.newReading")}
             </GoldButton>
             <Link to="/dashboard" className="block">
               <GoldButton variant="ghost" className="w-full">
                 {t("reading.backDashboard")}
+              </GoldButton>
+            </Link>
+          </GlassCard>
+
+          <GlassCard className="space-y-3 border-[color-mix(in_oklab,var(--gold)_30%,transparent)]">
+            <div className="flex items-center gap-2 text-[color:var(--gold)]">
+              <Compass className="h-4 w-4" aria-hidden />
+              <h2 className="font-display text-lg text-foreground">{bofu.exploreNumerologyTitle}</h2>
+            </div>
+            <p className="text-xs leading-relaxed text-muted-foreground">
+              {bofu.exploreNumerologyBody}
+            </p>
+            <Link to="/numerology" className="block pt-1">
+              <GoldButton size="sm" variant="secondary" className="w-full">
+                {bofu.exploreNumerologyCta} <ArrowRight className="h-4 w-4" />
               </GoldButton>
             </Link>
           </GlassCard>

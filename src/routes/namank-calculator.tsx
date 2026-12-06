@@ -47,6 +47,7 @@ export const Route = createFileRoute("/namank-calculator")({
               updated: loaderData?.updated ?? "2026-08-04",
               section: "Numerology",
             },
+            webApp: { name: "Namank (Chaldean Name Number) Calculator" },
           }),
         ),
       },

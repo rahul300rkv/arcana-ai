@@ -1,14 +1,30 @@
+import { useState, type FormEvent } from "react";
+import { useNavigate } from "@tanstack/react-router";
 import { Link } from "@/components/LocalizedLink";
 import { ArrowRight, Sparkles, Compass, Moon, Sun, Shield, Globe } from "@/components/icons";
 import { FloatingCards } from "@/components/arcana/FloatingCards";
 import { useLanguage, useTranslate } from "@/lib/i18n";
 import { localizePath } from "@/locales";
+import { getBofuUi } from "@/locales/bofu-i18n";
 
 export function Hero() {
   const t = useTranslate();
   const [language, setLanguage] = useLanguage();
+  const navigate = useNavigate();
+  const bofu = getBofuUi(language);
+  const [quickQuestion, setQuickQuestion] = useState("");
   const readingTo = localizePath("/reading", language);
   const numerologyTo = localizePath("/numerology", language);
+
+  function handleQuickAsk(e: FormEvent) {
+    e.preventDefault();
+    const target = localizePath("/reading/question", language);
+    const trimmed = quickQuestion.trim();
+    navigate({
+      to: target as any,
+      search: trimmed ? ({ q: trimmed } as any) : undefined,
+    });
+  }
 
   return (
     <section
@@ -67,8 +83,33 @@ export function Hero() {
             </Link>
           </div>
 
+          {/* Above-the-Fold Quick-Start Question Input */}
+          <form
+            onSubmit={handleQuickAsk}
+            className="mx-auto mt-6 flex max-w-xl flex-col gap-2.5 rounded-3xl sm:rounded-full border border-[#f5e7d0]/20 bg-[#24060e]/70 p-2 backdrop-blur-md sm:flex-row"
+          >
+            <label htmlFor="hero-quick-question" className="sr-only">
+              {bofu.heroQuickQuestionPlaceholder}
+            </label>
+            <input
+              id="hero-quick-question"
+              type="text"
+              value={quickQuestion}
+              onChange={(e) => setQuickQuestion(e.target.value)}
+              placeholder={bofu.heroQuickQuestionPlaceholder}
+              className="min-h-11 flex-1 rounded-full bg-transparent px-4 text-sm text-[#faf2e4] placeholder:text-[#d6bfa3]/75 focus:outline-none"
+            />
+            <button
+              type="submit"
+              className="inline-flex min-h-11 shrink-0 items-center justify-center gap-1.5 rounded-full bg-[linear-gradient(135deg,var(--gold-soft),var(--gold)_55%,#cbb38b)] px-5 py-2 text-xs font-bold uppercase tracking-wider text-[#24060e] transition hover:brightness-110"
+            >
+              <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>{bofu.heroQuickAskBtn}</span>
+            </button>
+          </form>
+
           {/* Crawlable Quick-Entry Strip */}
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs text-[#d6bfa3]">
+          <div className="mt-7 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs text-[#d6bfa3]">
             <Link
               to={localizePath("/tarot/one-card", language) as any}
               className="inline-flex min-h-10 sm:min-h-0 items-center gap-1.5 hover:text-[#faf2e4] hover:underline underline-offset-4"

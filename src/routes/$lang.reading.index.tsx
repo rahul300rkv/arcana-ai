@@ -46,6 +46,7 @@ export const Route = createFileRoute("/$lang/reading/" as any)({
               inLanguage: locale.meta.bcp47,
               homeLabel: t("nav.home", code),
               crumbs: [{ name: t("nav.readings", code), path }],
+              webApp: { name: title.replace(/\s*\|.*$/, "") },
             }),
           ),
         },

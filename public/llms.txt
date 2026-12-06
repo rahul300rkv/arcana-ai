@@ -46,9 +46,18 @@ All guides, card meanings, spreads, and calculators are available across 13 lang
 
 ## Editorial Standards, About & Trust
 
-- [Editorial Policy & Methodology](https://astrofree.vercel.app/editorial-policy)
-- [About AstroFree](https://astrofree.vercel.app/about)
+- [Editorial Policy & Methodology](https://astrofree.vercel.app/editorial-policy): Full transparency on Rider-Waite-Smith and Ank Shastra sources, deterministic TypeScript calculators, AI-assisted prose boundaries, and privacy-first local storage.
+- [About AstroFree](https://astrofree.vercel.app/about): Mission, non-predictive reflective framing, and multilingual accessibility.
 - [Contact](https://astrofree.vercel.app/contact)
 - [Privacy Policy](https://astrofree.vercel.app/privacy)
 - [Terms of Service](https://astrofree.vercel.app/terms)
 - [Disclaimer](https://astrofree.vercel.app/disclaimer)
+
+## Historical Reference Baseline (Cited Traditions)
+
+- Arthur Edward Waite, *The Pictorial Key to the Tarot* (1910) & Pamela Colman Smith Rider-Waite-Smith deck iconography (1909)
+- C. G. Jung, *Synchronicity: An Acausal Connecting Principle* (1952) — reflective archetype framework
+- Harish Johari, *Numerology: With Tantra, Ayurveda, and Astrology* (1990) — Mulank, Bhagyank, and Navagraha correspondences (1–9)
+- Cheiro, *Book of Numbers* (1926) — Chaldean 1–8 phonetic alphabet values for Namank
+- All arithmetic reductions (Mulank, Bhagyank, Master Numbers 11/22/33, Personal Year/Month, Chaldean Namank) run deterministically in unit-checked code; AI is used only to synthesize reflective prose. All tarot and numerology readings are presented strictly for education, cultural study, and self-reflection.
+

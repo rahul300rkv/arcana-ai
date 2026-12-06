@@ -7,7 +7,7 @@ import { useTranslate } from "@/lib/i18n";
 import type { SpreadId } from "@/lib/tarot/types";
 
 export function ReadingQuestionScreen() {
-  const { spread } = useSearch({ strict: false }) as { spread?: SpreadId };
+  const { spread, q } = useSearch({ strict: false }) as { spread?: SpreadId; q?: string };
   const reading = useReading();
   const navigate = useNavigate();
   const t = useTranslate();
@@ -28,10 +28,10 @@ export function ReadingQuestionScreen() {
         </p>
       </header>
       <QuestionForm
-        initial={reading.question}
-        onSubmit={(q) => {
+        initial={q ?? reading.question}
+        onSubmit={(questionText) => {
           readingStore.setSpread(spreadId);
-          readingStore.setQuestion(q);
+          readingStore.setQuestion(questionText);
           navigate({ to: "/reading/shuffle" });
         }}
       />

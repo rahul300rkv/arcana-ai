@@ -10,6 +10,7 @@ interface Props {
   ctaLabel: string;
   to:
     | "/reading"
+    | "/reading/question"
     | "/numerology"
     | "/numerology/mulank"
     | "/numerology/bhagyank"
@@ -23,10 +24,11 @@ interface Props {
     | "/tarot/celtic-cross"
     | "/career-tarot-reading"
     | "/yes-no-tarot";
+  search?: Record<string, string | undefined>;
 }
 
 /** Shared conversion block at the end of every content page. */
-export function CTASection({ title, body, ctaLabel, to }: Props) {
+export function CTASection({ title, body, ctaLabel, to, search }: Props) {
   const t = useTranslate();
   const [language] = useLanguage();
   const resolvedTo = isMirroredLocalizedPath(to) ? localizePath(to, language) : to;
@@ -48,6 +50,7 @@ export function CTASection({ title, body, ctaLabel, to }: Props) {
         </p>
         <Link
           to={resolvedTo as any}
+          search={search}
           className="mt-6 inline-flex min-h-12 items-center gap-2 rounded-full bg-[linear-gradient(135deg,var(--gold-soft),var(--gold)_55%,#cbb38b)] px-6 py-3 text-base sm:text-sm font-medium text-primary-foreground shadow-glow-gold transition hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           {ctaLabel}

@@ -14,6 +14,7 @@ import {
   buildLocalizedCareerNote,
   getCareerUi,
 } from "@/locales/spreads-i18n";
+import { getBofuUi } from "@/locales/bofu-i18n";
 
 const LIFE_PATH_CAREERS = [
   {
@@ -92,6 +93,7 @@ function InteractiveCareerSpread() {
   const [language] = useLanguage();
   const t = useTranslate();
   const ui = getCareerUi(language);
+  const bofu = getBofuUi(language);
   const [question, setQuestion] = useState("");
   const [drawn, setDrawn] = useState<DrawnCard[] | null>(null);
   const [revealed, setRevealed] = useState<boolean[]>([false, false, false]);
@@ -257,7 +259,23 @@ function InteractiveCareerSpread() {
             </div>
           )}
 
-          <div className="flex justify-end">
+          <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-4">
+            {revealed.some(Boolean) ? (
+              <Link
+                to="/reading/question"
+                search={{
+                  spread: "career",
+                  q: question.trim() || undefined,
+                }}
+              >
+                <GoldButton size="md">
+                  <Sparkles className="h-4 w-4" aria-hidden />
+                  {bofu.getDeepAiReading}
+                </GoldButton>
+              </Link>
+            ) : (
+              <span />
+            )}
             <button
               type="button"
               onClick={handleReset}

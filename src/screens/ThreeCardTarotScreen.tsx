@@ -18,6 +18,7 @@ import {
   buildLocalizedThreeCardNote,
   getThreeCardUi,
 } from "@/locales/spreads-i18n";
+import { getBofuUi } from "@/locales/bofu-i18n";
 
 type SpreadFramingId = "timeline" | "troubleshoot" | "wellness";
 
@@ -34,6 +35,7 @@ function InteractiveThreeCardSpread() {
   const [language] = useLanguage();
   const t = useTranslate();
   const ui = getThreeCardUi(language);
+  const bofu = getBofuUi(language);
   const [framingId, setFramingId] = useState<SpreadFramingId>("timeline");
   const [question, setQuestion] = useState("");
   const [drawn, setDrawn] = useState<DrawnCard[] | null>(null);
@@ -230,13 +232,29 @@ function InteractiveThreeCardSpread() {
             </div>
           )}
 
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <Link
-              to="/numerology"
-              className="text-xs font-medium text-muted-foreground underline underline-offset-4 hover:text-foreground"
-            >
-              {ui.pairNumerologyLink}
-            </Link>
+          <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-4">
+            <div className="flex flex-wrap items-center gap-4">
+              {revealed.some(Boolean) && (
+                <Link
+                  to="/reading/question"
+                  search={{
+                    spread: "three-card",
+                    q: question.trim() || undefined,
+                  }}
+                >
+                  <GoldButton size="md">
+                    <Sparkles className="h-4 w-4" aria-hidden />
+                    {bofu.getDeepAiReading}
+                  </GoldButton>
+                </Link>
+              )}
+              <Link
+                to="/numerology"
+                className="text-xs font-medium text-muted-foreground underline underline-offset-4 hover:text-foreground"
+              >
+                {ui.pairNumerologyLink}
+              </Link>
+            </div>
             <button
               type="button"
               onClick={handleReset}

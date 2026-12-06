@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { GoldButton } from "@/components/arcana/GoldButton";
-import { useTranslate, type TranslationKey } from "@/lib/i18n";
+import { useLanguage, useTranslate, type TranslationKey } from "@/lib/i18n";
+import { getBofuUi } from "@/locales/bofu-i18n";
 import { cn } from "@/lib/utils";
 
 const CHIP_KEYS: TranslationKey[] = [
@@ -23,7 +24,9 @@ export function QuestionForm({
   onSubmit: (question: string) => void;
 }) {
   const [q, setQ] = useState(initial);
+  const [language] = useLanguage();
   const t = useTranslate();
+  const bofu = getBofuUi(language);
 
   return (
     <div className="mx-auto max-w-2xl space-y-6">
@@ -64,7 +67,14 @@ export function QuestionForm({
           })}
         </div>
       </div>
-      <div className="flex justify-end pt-2">
+      <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
+        <button
+          type="button"
+          onClick={() => onSubmit("")}
+          className="inline-flex min-h-11 items-center text-sm text-muted-foreground underline underline-offset-4 hover:text-foreground"
+        >
+          {bofu.skipQuestionBtn}
+        </button>
         <GoldButton onClick={() => onSubmit(q.trim())} disabled={q.trim().length < 3}>
           {t("reading.continue")}
         </GoldButton>

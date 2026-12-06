@@ -17,6 +17,7 @@ export const Route = createFileRoute("/reading/question")({
     spread: typeof s.spread === "string" && VALID_SPREADS.has(s.spread)
       ? (s.spread as SpreadId)
       : undefined,
+    q: typeof s.q === "string" ? s.q.slice(0, 300) : undefined,
   }),
   head: () => ({
     meta: [

@@ -5,12 +5,17 @@ import {
   ONE_CARD_CONFIG,
   THREE_CARD_CONFIG,
 } from "@/data/tarot-landings";
+import {
+  InteractiveCelticPreviewSpread,
+  InteractiveLoveSpread,
+  InteractiveOneCardSpread,
+} from "@/components/tarot/InlineSpreadWidgets";
 import { CareerTarotReadingScreen } from "./CareerTarotReadingScreen";
 import { ThreeCardTarotScreen } from "./ThreeCardTarotScreen";
 import { YesNoTarotScreen } from "./YesNoTarotScreen";
 
 export function OneCardReadingScreen() {
-  return <ReadingLanding config={ONE_CARD_CONFIG} />;
+  return <ReadingLanding config={ONE_CARD_CONFIG} interactiveSlot={<InteractiveOneCardSpread />} />;
 }
 
 export function ThreeCardReadingScreen() {
@@ -18,7 +23,7 @@ export function ThreeCardReadingScreen() {
 }
 
 export function LoveReadingScreen() {
-  return <ReadingLanding config={LOVE_CONFIG} />;
+  return <ReadingLanding config={LOVE_CONFIG} interactiveSlot={<InteractiveLoveSpread />} />;
 }
 
 export function YesNoReadingScreen() {
@@ -30,5 +35,10 @@ export function CareerReadingScreen() {
 }
 
 export function CelticCrossReadingScreen() {
-  return <ReadingLanding config={CELTIC_CROSS_CONFIG} />;
+  return (
+    <ReadingLanding
+      config={CELTIC_CROSS_CONFIG}
+      interactiveSlot={<InteractiveCelticPreviewSpread />}
+    />
+  );
 }

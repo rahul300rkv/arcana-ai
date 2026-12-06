@@ -48,6 +48,7 @@ export const Route = createFileRoute("/tarot/love")({
               { name: "Love Reading", path: PATH },
             ],
             faqs: loaderData?.faqs ?? [],
+            webApp: { name: "Free Love Tarot Reading" },
           }),
         ),
       },

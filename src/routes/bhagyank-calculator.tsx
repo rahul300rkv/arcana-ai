@@ -47,6 +47,7 @@ export const Route = createFileRoute("/bhagyank-calculator")({
               updated: loaderData?.updated ?? "2026-08-04",
               section: "Numerology",
             },
+            webApp: { name: "Bhagyank (Destiny Number) Calculator" },
           }),
         ),
       },
