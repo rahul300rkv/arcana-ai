@@ -21,6 +21,10 @@ import {
   getLocalizedPlanet,
   getLocalizedSuit,
 } from "@/locales/card-terms";
+import {
+  getLocalizedCompatHubContent,
+  getLocalizedMulankBhagyankPair,
+} from "@/locales/mulank-pairs-i18n";
 import type { SpreadId } from "@/lib/tarot/types";
 
 const VALID_SPREADS = new Set<string>([
@@ -737,6 +741,9 @@ export const Route = createFileRoute("/$lang/$" as any)({
       });
     } else if (loaderData?.kind === "numerology") {
       const item = loaderData.pair ?? loaderData.mulank ?? loaderData.page;
+      const localPair = loaderData.pair
+        ? getLocalizedMulankBhagyankPair(loaderData.pair.mulank, loaderData.pair.bhagyank, code)
+        : undefined;
       const itemName =
         loaderData.crumbName ??
         (loaderData.pair
@@ -757,9 +764,13 @@ export const Route = createFileRoute("/$lang/$" as any)({
           { name: t("numerology.navLabel", code), path: localizePath("/numerology", code) },
           { name: itemName, path },
         ],
-        faqs: item?.faqs ?? [],
+        faqs: localPair ? localPair.faqs : (item?.faqs ?? []),
       });
     } else {
+      const compatFaqs =
+        sub === "numerology/compatibility"
+          ? getLocalizedCompatHubContent(code)?.faqs
+          : undefined;
       jsonLd = buildPageJsonLd({
         path,
         title,
@@ -769,6 +780,7 @@ export const Route = createFileRoute("/$lang/$" as any)({
         keywords: loaderData?.keywords,
         about: loaderData?.section ? [loaderData.section, "AstroFree"] : undefined,
         crumbs: [{ name: loaderData?.crumbTitle ?? title.replace(/\s*\|.*$/, ""), path }],
+        faqs: compatFaqs,
         article: loaderData?.section
           ? { updated: "2026-11-24", section: loaderData.section }
           : undefined,

@@ -6,6 +6,7 @@ import { buildContentJsonLd, buildContentMeta } from "@/lib/content-seo";
 import { SITE_URL } from "@/lib/site";
 import { getAllHreflangLinks } from "@/locales";
 import { BREADCRUMB_LABELS, getLocalizedNumerologySeo } from "@/locales/pages-seo";
+import { getLocalizedMulankBhagyankPair } from "@/locales/mulank-pairs-i18n";
 
 let cachedHindiMulankScreen: ComponentType | null = null;
 let cachedNumerologyNumberScreen: ComponentType | null = null;
@@ -101,6 +102,9 @@ export const Route = createFileRoute("/hi/numerology/$slug")({
     const nseo = pair
       ? getLocalizedNumerologySeo("pair", pair, "hi")
       : getLocalizedNumerologySeo("numerology", numPage!, "hi");
+    const pairFaqs = pair
+      ? getLocalizedMulankBhagyankPair(pair.mulank, pair.bhagyank, "hi").faqs
+      : undefined;
     return {
       meta: buildContentMeta({
         path,
@@ -137,7 +141,7 @@ export const Route = createFileRoute("/hi/numerology/$slug")({
                 { name: t("numerology.navLabel", "hi"), path: "/hi/numerology" },
                 { name: nseo.crumbName, path },
               ],
-              faqs: fallback.faqs,
+              faqs: pairFaqs ?? fallback.faqs,
             }),
           ),
         },

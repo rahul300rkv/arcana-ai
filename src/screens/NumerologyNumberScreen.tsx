@@ -37,6 +37,7 @@ import {
   getLocalizedElement,
   getLocalizedPlanet,
 } from "@/locales/card-terms";
+import { localizeColours, localizeDays } from "@/locales/mulank-pairs-i18n";
 
 export function NumerologyNumberScreen() {
   const [language] = useLanguage();
@@ -164,8 +165,8 @@ export function NumerologyNumberScreen() {
             { label: t("calcUi.rulingPlanet"), value: localizedPlanet },
             { label: t("tarotUi.element"), value: localizedElement },
             { label: ui.tarotArchetype.replace(/:\s*$/, ""), value: localizedTarot },
-            { label: t("calcUi.luckyColours"), value: page.luckyColours.join(", ") },
-            { label: t("calcUi.luckyDays"), value: page.luckyDays.join(", ") },
+            { label: t("calcUi.luckyColours"), value: localizeColours(page.luckyColours, language).join(", ") },
+            { label: t("calcUi.luckyDays"), value: localizeDays(page.luckyDays, language).join(", ") },
             { label: t("calcUi.luckyNumbers"), value: page.luckyNumbers.join(", ") },
             { label: t("tarotUi.arcana"), value: page.isMaster ? t("calcUi.masterNumber") : ui.rootNumWord },
           ]}

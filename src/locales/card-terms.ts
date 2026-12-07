@@ -465,6 +465,31 @@ export const ELEMENT_NAMES: Record<string, LocaleMap> = {
     mr: "पृथ्वी (Earth)", ta: "நிலம் (Earth)", gu: "પૃથ્વી (Earth)", kn: "ಭೂಮಿ (Earth)", ml: "ഭൂമി (Earth)",
     pa: "ਧਰਤੀ (Earth)", or: "ପୃଥିବୀ (Earth)", as: "পৃথিৱী (Earth)",
   },
+  "Ether / Fire": {
+    en: "Ether / Fire", hi: "आकाश / अग्नि", hinglish: "Akash / Agni", bn: "আকাশ / অগ্নি", te: "ఆకాశం / అగ్ని",
+    mr: "आकाश / अग्नी", ta: "ஆகாயம் / நெருப்பு", gu: "આકાશ / અગ્નિ", kn: "ಆಕಾಶ / ಅಗ್ನಿ", ml: "ആകാശം / അഗ്നി",
+    pa: "ਆਕਾਸ਼ / ਅੱਗ", or: "ଆକାଶ / ଅଗ୍ନି", as: "আকাশ / অগ্নি",
+  },
+  "Earth / Air": {
+    en: "Earth / Air", hi: "पृथ्वी / वायु", hinglish: "Prithvi / Vayu", bn: "পৃথিবী / বায়ু", te: "భూమి / వాయువు",
+    mr: "पृथ्वी / वायू", ta: "நிலம் / காற்று", gu: "પૃથ્વી / વાયુ", kn: "ಭೂಮಿ / ವಾಯು", ml: "ഭൂമി / വായു",
+    pa: "ਧਰਤੀ / ਹਵਾ", or: "ପୃଥିବୀ / ବାୟୁ", as: "পৃথিৱী / বায়ু",
+  },
+  "Air / Earth": {
+    en: "Air / Earth", hi: "वायु / पृथ्वी", hinglish: "Vayu / Prithvi", bn: "বায়ু / পৃথিবী", te: "వాయువు / భూమి",
+    mr: "वायू / पृथ्वी", ta: "காற்று / நிலம்", gu: "વાયુ / પૃથ્વી", kn: "ವಾಯು / ಭೂಮಿ", ml: "വായു / ഭൂമി",
+    pa: "ਹਵਾ / ਧਰਤੀ", or: "ବାୟୁ / ପୃଥିବୀ", as: "বায়ু / পৃথিৱী",
+  },
+  "Earth / Water": {
+    en: "Earth / Water", hi: "पृथ्वी / जल", hinglish: "Prithvi / Jal", bn: "পৃথিবী / জল", te: "భూమి / జలం",
+    mr: "पृथ्वी / जल", ta: "நிலம் / நீர்", gu: "પૃથ્વી / જળ", kn: "ಭೂಮಿ / ಜಲ", ml: "ഭൂമി / ജലം",
+    pa: "ਧਰਤੀ / ਪਾਣੀ", or: "ପୃଥିବୀ / ଜଳ", as: "পৃথিৱী / জল",
+  },
+  "Water / Ether": {
+    en: "Water / Ether", hi: "जल / आकाश", hinglish: "Jal / Akash", bn: "জল / আকাশ", te: "జలం / ఆకాశం",
+    mr: "जल / आकाश", ta: "நீர் / ஆகாயம்", gu: "જળ / આકાશ", kn: "ಜಲ / ಆಕಾಶ", ml: "ജലം / ആകാശം",
+    pa: "ਪਾਣੀ / ਆਕਾਸ਼", or: "ଜଳ / ଆକାଶ", as: "জল / আকাশ",
+  },
 };
 
 export const PLANET_NAMES: Record<string, LocaleMap> = {
@@ -527,6 +552,61 @@ export const PLANET_NAMES: Record<string, LocaleMap> = {
     en: "Elemental (earth of the suit)", hi: "पृथ्वी तत्व अनुभाव", hinglish: "Elemental (Earth of suit)", bn: "পার্থিব প্রকাশ", te: "పార్థివ అంశం",
     mr: "पार्थिव रूप", ta: "பூத வடிவம்", gu: "પાર્થિવ સ્વરૂપ", kn: "ಪಾರ್ಥಿವ ರೂಪ", ml: "ഭൗമിക രൂപം",
     pa: "ਧਰਤੀ ਤੱਤ (Court)", or: "ପାର୍ଥିବ ରୂପ", as: "পাৰ্থিৱ ৰূপ",
+  },
+  "Sun (Surya)": {
+    en: "Sun (Surya)", hi: "सूर्य (Surya)", hinglish: "Surya (Sun)", bn: "সূর্য (Surya)", te: "సూర్యుడు (Surya)",
+    mr: "सूर्य (Surya)", ta: "சூரியன் (Surya)", gu: "સૂર્ય (Surya)", kn: "ಸೂರ್ಯ (Surya)", ml: "സൂര്യൻ (Surya)",
+    pa: "ਸੂਰਜ (Surya)", or: "ସୂର୍ଯ୍ୟ (Surya)", as: "সূৰ্য (Surya)",
+  },
+  "Moon (Chandra)": {
+    en: "Moon (Chandra)", hi: "चंद्रमा (Chandra)", hinglish: "Chandra (Moon)", bn: "চন্দ্র (Chandra)", te: "చంద్రుడు (Chandra)",
+    mr: "चंद्र (Chandra)", ta: "சந்திரன் (Chandra)", gu: "ચંદ્ર (Chandra)", kn: "ಚಂದ್ರ (Chandra)", ml: "ചന്ദ്രൻ (Chandra)",
+    pa: "ਚੰਦਰਮਾ (Chandra)", or: "ଚନ୍ଦ୍ର (Chandra)", as: "চন্দ্ৰ (Chandra)",
+  },
+  "Jupiter (Guru)": {
+    en: "Jupiter (Guru)", hi: "बृहस्पति / गुरु (Guru)", hinglish: "Guru (Jupiter)", bn: "বৃহস্পতি (Guru)", te: "గురుడు (Guru)",
+    mr: "गुरू (Guru)", ta: "வியாழன் (Guru)", gu: "ગુરુ (Guru)", kn: "ಗುರು (Guru)", ml: "വ്യാഴം (Guru)",
+    pa: "ਬ੍ਰਹਿਸਪਤੀ (Guru)", or: "ବୃହସ୍ପତି (Guru)", as: "বৃহস্পতি (Guru)",
+  },
+  "Rahu (North Node)": {
+    en: "Rahu (North Node)", hi: "राहु (Rahu)", hinglish: "Rahu (North Node)", bn: "রাহু (Rahu)", te: "రాహువు (Rahu)",
+    mr: "राहू (Rahu)", ta: "ராகு (Rahu)", gu: "રાહુ (Rahu)", kn: "ರಾಹು (Rahu)", ml: "രാഹു (Rahu)",
+    pa: "ਰਾਹੂ (Rahu)", or: "ରାହୁ (Rahu)", as: "ৰাহু (Rahu)",
+  },
+  Rahu: {
+    en: "Rahu", hi: "राहु", hinglish: "Rahu", bn: "রাহু", te: "రాహువు",
+    mr: "राहू", ta: "ராகு", gu: "રાહુ", kn: "ರಾಹು", ml: "രാഹു",
+    pa: "ਰਾਹੂ", or: "ରାହୁ", as: "ৰাহু",
+  },
+  "Mercury (Budha)": {
+    en: "Mercury (Budha)", hi: "बुध (Budha)", hinglish: "Budha (Mercury)", bn: "বুধ (Budha)", te: "బుధుడు (Budha)",
+    mr: "बुध (Budha)", ta: "புதன் (Budha)", gu: "બુધ (Budha)", kn: "ಬುಧ (Budha)", ml: "ബുധൻ (Budha)",
+    pa: "ਬੁੱਧ (Budha)", or: "ବୁଧ (Budha)", as: "বুধ (Budha)",
+  },
+  "Venus (Shukra)": {
+    en: "Venus (Shukra)", hi: "शुक्र (Shukra)", hinglish: "Shukra (Venus)", bn: "শুক্র (Shukra)", te: "శుక్రుడు (Shukra)",
+    mr: "शुक्र (Shukra)", ta: "சுக்கிரன் (Shukra)", gu: "શુક્ર (Shukra)", kn: "ಶುಕ್ರ (Shukra)", ml: "ശുക്രൻ (Shukra)",
+    pa: "ਸ਼ੁੱਕਰ (Shukra)", or: "ଶୁକ୍ର (Shukra)", as: "শুক্ৰ (Shukra)",
+  },
+  "Ketu (South Node)": {
+    en: "Ketu (South Node)", hi: "केतु (Ketu)", hinglish: "Ketu (South Node)", bn: "কেতু (Ketu)", te: "కేతువు (Ketu)",
+    mr: "केतू (Ketu)", ta: "கேது (Ketu)", gu: "કેતુ (Ketu)", kn: "ಕೇತು (Ketu)", ml: "കേതു (Ketu)",
+    pa: "ਕੇਤੂ (Ketu)", or: "କେତୁ (Ketu)", as: "কেতু (Ketu)",
+  },
+  Ketu: {
+    en: "Ketu", hi: "केतु", hinglish: "Ketu", bn: "কেতু", te: "కేతువు",
+    mr: "केतू", ta: "கேது", gu: "કેતુ", kn: "ಕೇತು", ml: "കേതു",
+    pa: "ਕੇਤੂ", or: "କେତୁ", as: "কেতু",
+  },
+  "Saturn (Shani)": {
+    en: "Saturn (Shani)", hi: "शनि (Shani)", hinglish: "Shani (Saturn)", bn: "শনি (Shani)", te: "శని (Shani)",
+    mr: "शनी (Shani)", ta: "சனி (Shani)", gu: "શનિ (Shani)", kn: "ಶನಿ (Shani)", ml: "ശനി (Shani)",
+    pa: "ਸ਼ਨੀ (Shani)", or: "ଶନି (Shani)", as: "শনি (Shani)",
+  },
+  "Mars (Mangal)": {
+    en: "Mars (Mangal)", hi: "मंगल (Mangal)", hinglish: "Mangal (Mars)", bn: "মঙ্গল (Mangal)", te: "కుజుడు (Mangal)",
+    mr: "मंगळ (Mangal)", ta: "செவ்வாய் (Mangal)", gu: "મંગળ (Mangal)", kn: "ಮಂಗಳ (Mangal)", ml: "ചൊവ്വ (Mangal)",
+    pa: "ਮੰਗਲ (Mangal)", or: "ମଙ୍ଗଳ (Mangal)", as: "মঙ্গল (Mangal)",
   },
   "Elemental court": {
     en: "Elemental court", hi: "तत्व राजदरबार (Court)", hinglish: "Elemental court", bn: "মৌলিক রাজদরবার", te: "మూలక దర్బార్",

@@ -1,6 +1,5 @@
 import { Link } from "@/components/LocalizedLink";
 import {
-  ArrowRight,
   BookOpen,
   Briefcase,
   Coins,
@@ -26,6 +25,7 @@ import { useLanguage, useTranslate, setLanguage } from "@/lib/i18n";
 import { BREADCRUMB_LABELS } from "@/locales/pages-seo";
 import { getNumerologyNumUi } from "@/locales/guides-num-i18n";
 import { getLocalizedCardNameBySlug, getLocalizedPlanet } from "@/locales/card-terms";
+import { getLocalizedMulankBhagyankPair } from "@/locales/mulank-pairs-i18n";
 
 const NUMBERS = [1, 2, 3, 4, 5, 6, 7, 8, 9] as const;
 
@@ -33,20 +33,21 @@ export function MulankBhagyankPairScreen({ pair }: { pair: MulankBhagyankProfile
   const [language] = useLanguage();
   const t = useTranslate();
   const ui = getNumerologyNumUi(language);
-  const path = `/numerology/${pair.slug}`;
+  const p = getLocalizedMulankBhagyankPair(pair.mulank, pair.bhagyank, language);
+  const path = `/numerology/${p.slug}`;
 
   const mulankLabel = BREADCRUMB_LABELS.mulank[language];
   const bhagyankLabel = BREADCRUMB_LABELS.bhagyank[language];
-  const mulankPlanet = getLocalizedPlanet(pair.mulankPlanet, language);
-  const bhagyankPlanet = getLocalizedPlanet(pair.bhagyankPlanet, language);
+  const mulankPlanet = getLocalizedPlanet(p.mulankPlanet, language);
+  const bhagyankPlanet = getLocalizedPlanet(p.bhagyankPlanet, language);
   const mulankCard = getLocalizedCardNameBySlug(
-    pair.tarotBridge.mulankTarotSlug,
-    pair.tarotBridge.mulankCard,
+    p.tarotBridge.mulankTarotSlug,
+    p.tarotBridge.mulankCard,
     language,
   );
   const bhagyankCard = getLocalizedCardNameBySlug(
-    pair.tarotBridge.bhagyankTarotSlug,
-    pair.tarotBridge.bhagyankCard,
+    p.tarotBridge.bhagyankTarotSlug,
+    p.tarotBridge.bhagyankCard,
     language,
   );
 
@@ -55,30 +56,30 @@ export function MulankBhagyankPairScreen({ pair }: { pair: MulankBhagyankProfile
       crumbs={[
         { label: BREADCRUMB_LABELS.numerology[language], to: "/numerology" },
         { label: BREADCRUMB_LABELS.compatibility[language], to: "/numerology/compatibility" },
-        { label: `${mulankLabel} ${pair.mulank} × ${bhagyankLabel} ${pair.bhagyank}` },
+        { label: `${mulankLabel} ${p.mulank} × ${bhagyankLabel} ${p.bhagyank}` },
       ]}
       eyebrow={`${mulankPlanet} × ${bhagyankPlanet}`}
-      title={`${mulankLabel} ${pair.mulank} × ${bhagyankLabel} ${pair.bhagyank}: ${pair.archetypeTitle}`}
-      intro={pair.summary}
+      title={`${mulankLabel} ${p.mulank} × ${bhagyankLabel} ${p.bhagyank}: ${p.archetypeTitle}`}
+      intro={p.summary}
       url={`${SITE_URL}${path}`}
-      updated={pair.updated}
+      updated={p.updated}
       readingMinutes={5}
       wordCount={820}
       aside={
         <GlassCard className="grid aspect-square place-items-center p-6 text-center">
           <div>
             <span className="block font-display text-4xl aurora-text">
-              {pair.mulank} · {pair.bhagyank}
+              {p.mulank} · {p.bhagyank}
             </span>
             <span className="mt-2 block text-xs uppercase tracking-[0.2em] text-[color:var(--gold)]">
-              {pair.score}/100 {ui.pairScoreMatch}
+              {p.score}/100 {ui.pairScoreMatch}
             </span>
           </div>
         </GlassCard>
       }
       afterHeader={
         <section
-          aria-label="Pair quick links"
+          aria-label={`${mulankLabel} ${p.mulank} × ${bhagyankLabel} ${p.bhagyank}`}
           className="rounded-2xl border border-white/15 bg-white/[0.03] p-5 text-sm"
         >
           <div className="flex flex-wrap items-center justify-between gap-3">
@@ -87,41 +88,41 @@ export function MulankBhagyankPairScreen({ pair }: { pair: MulankBhagyankProfile
                 {t("calcUi.planetaryVerdict")}
               </span>
               <p className="mt-1 font-display text-lg text-foreground">
-                {pair.harmonyLabel} ({pair.score}/100)
+                {p.harmonyLabel} ({p.score}/100)
               </p>
             </div>
             <div className="flex flex-wrap gap-3 text-xs">
               <Link
                 to="/numerology/$slug"
-                params={{ slug: `mulank-${pair.mulank}` }}
+                params={{ slug: `mulank-${p.mulank}` }}
                 className="rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-1.5 text-foreground hover:border-[color:var(--gold)]/50"
               >
-                {ui.pairMulankGuide} {pair.mulank}
+                {ui.pairMulankGuide} {p.mulank}
               </Link>
               <Link
                 to="/numerology/$slug"
-                params={{ slug: `life-path-${pair.bhagyank}` }}
+                params={{ slug: `life-path-${p.bhagyank}` }}
                 className="rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-1.5 text-foreground hover:border-[color:var(--gold)]/50"
               >
-                {ui.pairBhagyankGuide} {pair.bhagyank}
+                {ui.pairBhagyankGuide} {p.bhagyank}
               </Link>
-              {language === "hi" ? (
-                <Link
-                  to="/numerology/$slug"
-                  params={{ slug: `mulank-${pair.mulank}` }}
-                  onClick={() => setLanguage("en")}
-                  className="rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-1.5 text-[color:var(--gold)] hover:border-[color:var(--gold)]/50"
-                >
-                  English: Mulank {pair.mulank}
-                </Link>
-              ) : (
+              {language === "en" ? (
                 <Link
                   to="/hi/numerology/$slug"
-                  params={{ slug: `mulank-${pair.mulank}` }}
+                  params={{ slug: `mulank-${p.mulank}` }}
                   onClick={() => setLanguage("hi")}
                   className="rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-1.5 text-[color:var(--gold)] hover:border-[color:var(--gold)]/50"
                 >
-                  हिंदी: मूलांक {pair.mulank}
+                  हिंदी: मूलांक {p.mulank}
+                </Link>
+              ) : (
+                <Link
+                  to="/numerology/$slug"
+                  params={{ slug: `mulank-${p.mulank}` }}
+                  onClick={() => setLanguage("en")}
+                  className="rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-1.5 text-[color:var(--gold)] hover:border-[color:var(--gold)]/50"
+                >
+                  English: Mulank {p.mulank}
                 </Link>
               )}
             </div>
@@ -132,31 +133,31 @@ export function MulankBhagyankPairScreen({ pair }: { pair: MulankBhagyankProfile
       <ContentSection id="profile-at-a-glance" title={ui.pairProfileGlance} icon={Compass}>
         <InfoGrid
           items={[
-            { label: ui.pairMulankDriver, value: `${pair.mulank} (${mulankPlanet})` },
-            { label: ui.pairBhagyankDestiny, value: `${pair.bhagyank} (${bhagyankPlanet})` },
-            { label: ui.pairSynergyRating, value: `${pair.harmonyLabel} (${pair.score}/100)` },
-            { label: t("tarotUi.archetype"), value: pair.archetypeTitle },
-            { label: t("calcUi.luckyDays"), value: pair.luckyDays.join(", ") },
-            { label: t("calcUi.luckyColours"), value: pair.luckyColours.join(", ") },
+            { label: ui.pairMulankDriver, value: `${p.mulank} (${mulankPlanet})` },
+            { label: ui.pairBhagyankDestiny, value: `${p.bhagyank} (${bhagyankPlanet})` },
+            { label: ui.pairSynergyRating, value: `${p.harmonyLabel} (${p.score}/100)` },
+            { label: t("tarotUi.archetype"), value: p.archetypeTitle },
+            { label: t("calcUi.luckyDays"), value: p.luckyDays.join(", ") },
+            { label: t("calcUi.luckyColours"), value: p.luckyColours.join(", ") },
           ]}
         />
       </ContentSection>
 
       <ContentSection
         id="inner-vs-outer"
-        title={`${ui.pairInnerVsOuter} (${mulankLabel} ${pair.mulank} × ${bhagyankLabel} ${pair.bhagyank})`}
+        title={`${ui.pairInnerVsOuter} (${mulankLabel} ${p.mulank} × ${bhagyankLabel} ${p.bhagyank})`}
         icon={BookOpen}
-        paragraphs={pair.innerVsOuter}
+        paragraphs={p.innerVsOuter}
       />
 
       <ContentSection
         id="career"
         title={ui.pairCareerDir}
         icon={Briefcase}
-        paragraphs={pair.careerAlignment}
+        paragraphs={p.careerAlignment}
       >
         <div className="flex flex-wrap gap-2">
-          {pair.careerRoles.map((role) => (
+          {p.careerRoles.map((role) => (
             <span key={role} className="rounded-full glass px-3 py-1 text-xs text-muted-foreground">
               {role}
             </span>
@@ -168,32 +169,32 @@ export function MulankBhagyankPairScreen({ pair }: { pair: MulankBhagyankProfile
         id="love"
         title={ui.pairLoveHarmony}
         icon={HeartHandshake}
-        paragraphs={pair.loveDynamics}
+        paragraphs={p.loveDynamics}
       />
 
       <ContentSection
         id="timing"
         title={ui.pairMoneyTiming}
         icon={Coins}
-        paragraphs={pair.moneyAndTiming}
+        paragraphs={p.moneyAndTiming}
       />
 
       <ContentSection id="tarot-bridge" title={ui.pairTarotBridge} icon={Sparkles}>
         <GlassCard className="p-6">
           <p className="text-base leading-relaxed text-muted-foreground">
-            {pair.tarotBridge.synthesis}
+            {p.tarotBridge.synthesis}
           </p>
           <div className="mt-4 flex flex-wrap gap-4 text-sm">
             <Link
               to="/tarot/$slug"
-              params={{ slug: pair.tarotBridge.mulankTarotSlug }}
+              params={{ slug: p.tarotBridge.mulankTarotSlug }}
               className="font-semibold text-[color:var(--gold)] hover:underline"
             >
               {ui.pairMulankCard} {mulankCard} →
             </Link>
             <Link
               to="/tarot/$slug"
-              params={{ slug: pair.tarotBridge.bhagyankTarotSlug }}
+              params={{ slug: p.tarotBridge.bhagyankTarotSlug }}
               className="font-semibold text-[color:var(--gold)] hover:underline"
             >
               {ui.pairBhagyankCard} {bhagyankCard} →
@@ -204,7 +205,7 @@ export function MulankBhagyankPairScreen({ pair }: { pair: MulankBhagyankProfile
 
       <ContentSection id="remedies" title={ui.pairRemedies} icon={Wand2}>
         <ul className="space-y-3">
-          {pair.remedies.map((r) => (
+          {p.remedies.map((r) => (
             <li key={r} className="flex gap-3 text-base sm:text-[15px] leading-relaxed text-muted-foreground">
               <span aria-hidden className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[color:var(--gold)]" />
               {r}
@@ -215,17 +216,17 @@ export function MulankBhagyankPairScreen({ pair }: { pair: MulankBhagyankProfile
 
       <section aria-labelledby="sibling-pairs-heading" className="scroll-mt-24">
         <h2 id="sibling-pairs-heading" className="font-display text-2xl aurora-text sm:text-3xl">
-          {ui.pairComparePrefix} {pair.mulank} {ui.pairCompareSuffix}
+          {ui.pairComparePrefix} {p.mulank} {ui.pairCompareSuffix}
         </h2>
         <div className="mt-4 grid grid-cols-3 gap-2.5 sm:grid-cols-9">
           {NUMBERS.map((b) => {
-            const p = buildMulankBhagyankPair(pair.mulank, b);
-            const active = b === pair.bhagyank;
+            const sib = buildMulankBhagyankPair(p.mulank, b);
+            const active = b === p.bhagyank;
             return (
               <Link
-                key={p.slug}
+                key={sib.slug}
                 to="/numerology/$slug"
-                params={{ slug: p.slug }}
+                params={{ slug: sib.slug }}
                 className={`flex flex-col items-center justify-center rounded-xl border px-2 py-2.5 text-center transition-colors ${
                   active
                     ? "border-[color:var(--gold)] bg-[color:var(--gold)]/15 text-foreground"
@@ -233,9 +234,9 @@ export function MulankBhagyankPairScreen({ pair }: { pair: MulankBhagyankProfile
                 }`}
               >
                 <span className="font-display text-sm font-semibold">
-                  {pair.mulank}×{b}
+                  {p.mulank}×{b}
                 </span>
-                <span className="text-[10px] text-[color:var(--gold)]">{p.score}%</span>
+                <span className="text-[10px] text-[color:var(--gold)]">{sib.score}%</span>
               </Link>
             );
           })}
@@ -243,7 +244,7 @@ export function MulankBhagyankPairScreen({ pair }: { pair: MulankBhagyankProfile
       </section>
 
       <ContentSection id="faq" title={t("common.faqHeading")} icon={HelpCircle}>
-        <FAQAccordion items={pair.faqs} />
+        <FAQAccordion items={p.faqs} />
       </ContentSection>
 
       <KeepExploring

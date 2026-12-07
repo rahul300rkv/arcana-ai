@@ -16,6 +16,10 @@ import { useLanguage, useTranslate } from "@/lib/i18n";
 import { SITE_URL } from "@/lib/site";
 import { getLocalizedPlanet } from "@/locales/card-terms";
 import { getNumerologyNumUi } from "@/locales/guides-num-i18n";
+import {
+  getLocalizedCompatHubContent,
+  getLocalizedMulankBhagyankPair,
+} from "@/locales/mulank-pairs-i18n";
 import { BREADCRUMB_LABELS } from "@/locales/pages-seo";
 
 export const COMPATIBILITY_HUB_FAQS = [
@@ -57,9 +61,10 @@ export function MulankCompatibilityHubScreen() {
   const [selectedBhagyank, setSelectedBhagyank] = useState<number>(5);
 
   const livePair = useMemo(
-    () => buildMulankBhagyankPair(selectedMulank, selectedBhagyank),
-    [selectedMulank, selectedBhagyank],
+    () => getLocalizedMulankBhagyankPair(selectedMulank, selectedBhagyank, language),
+    [selectedMulank, selectedBhagyank, language],
   );
+  const compatContent = useMemo(() => getLocalizedCompatHubContent(language), [language]);
 
   const harmonyLabel =
     livePair.harmony === "synergy"
@@ -227,14 +232,18 @@ export function MulankCompatibilityHubScreen() {
         id="how-planetary-friendship-works"
         title={ui.compatPlanetaryTitle}
         icon={HeartHandshake}
-        paragraphs={[
-          "Traditional Indian Ank Shastra evaluates every Mulank and Bhagyank pair through the relationship of their ruling Navagraha lords. Harmonious combinations such as Sun (1) with Jupiter (3) or Venus (6) with Mercury (5) minimize internal self-sabotage so talent reaches its goal without unnecessary second-guessing.",
-          "Contrasting combinations such as Saturn (8) with Sun (1) or Mars (9) with Mercury (5) are often misunderstood as unlucky. In lived experience, they create highly capable individuals who combine opposing strengths once they outgrow youthful impatience.",
-        ]}
+        paragraphs={
+          compatContent
+            ? compatContent.planetaryParas
+            : [
+                "Traditional Indian Ank Shastra evaluates every Mulank and Bhagyank pair through the relationship of their ruling Navagraha lords. Harmonious combinations such as Sun (1) with Jupiter (3) or Venus (6) with Mercury (5) minimize internal self-sabotage so talent reaches its goal without unnecessary second-guessing.",
+                "Contrasting combinations such as Saturn (8) with Sun (1) or Mars (9) with Mercury (5) are often misunderstood as unlucky. In lived experience, they create highly capable individuals who combine opposing strengths once they outgrow youthful impatience.",
+              ]
+        }
       />
 
       <ContentSection id="faq" title={t("common.faqHeading")} icon={HelpCircle}>
-        <FAQAccordion items={COMPATIBILITY_HUB_FAQS} />
+        <FAQAccordion items={compatContent ? compatContent.faqs : COMPATIBILITY_HUB_FAQS} />
       </ContentSection>
 
       <KeepExploring

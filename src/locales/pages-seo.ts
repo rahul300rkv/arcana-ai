@@ -6,6 +6,7 @@ import {
   getLocalizedPlanet,
 } from "./card-terms";
 import { getNumerologyNumUi } from "./guides-num-i18n";
+import { getLocalizedMulankBhagyankPair } from "./mulank-pairs-i18n";
 
 type LocaleMap<T = string> = Record<LocaleCode, T>;
 
@@ -927,9 +928,10 @@ export function getLocalizedNumerologySeo(
     if (lang === "en") {
       return { title: item.title, description: item.description, section, crumbName };
     }
+    const localized = getLocalizedMulankBhagyankPair(item.mulank, item.bhagyank, lang);
     return {
-      title: `${crumbName} — ${section} | AstroFree`,
-      description: `${crumbName}: ${section}.`,
+      title: `${localized.title} | AstroFree`,
+      description: localized.description,
       section,
       crumbName,
     };

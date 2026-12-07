@@ -28,6 +28,7 @@ import { SITE_URL } from "@/lib/site";
 import { getLocalizedCardNameBySlug, getLocalizedElement, getLocalizedPlanet } from "@/locales/card-terms";
 import { BREADCRUMB_LABELS } from "@/locales/pages-seo";
 import { getNumerologyNumUi } from "@/locales/guides-num-i18n";
+import { localizeColours, localizeDays } from "@/locales/mulank-pairs-i18n";
 
 /** Full article body for a single `/numerology/mulank-N` page. */
 export function MulankArticle({ page }: { page: MulankPage }) {
@@ -82,17 +83,7 @@ export function MulankArticle({ page }: { page: MulankPage }) {
             <strong className="text-foreground">{page.dates.join(", ")}</strong>
           </span>
           <div className="flex flex-wrap items-center gap-4">
-            {lang === "hi" ? (
-              <Link
-                to="/numerology/$slug"
-                params={{ slug: page.slug }}
-                onClick={() => setLanguage("en")}
-                className="inline-flex items-center gap-1.5 font-semibold text-[var(--gold)] hover:underline"
-              >
-                <Globe className="h-3.5 w-3.5" aria-hidden />
-                English: Mulank {page.number}
-              </Link>
-            ) : (
+            {lang === "en" ? (
               <Link
                 to="/hi/numerology/$slug"
                 params={{ slug: page.slug }}
@@ -101,6 +92,16 @@ export function MulankArticle({ page }: { page: MulankPage }) {
               >
                 <Globe className="h-3.5 w-3.5" aria-hidden />
                 हिंदी: मूलांक {page.number}
+              </Link>
+            ) : (
+              <Link
+                to="/numerology/$slug"
+                params={{ slug: page.slug }}
+                onClick={() => setLanguage("en")}
+                className="inline-flex items-center gap-1.5 font-semibold text-[var(--gold)] hover:underline"
+              >
+                <Globe className="h-3.5 w-3.5" aria-hidden />
+                English: Mulank {page.number}
               </Link>
             )}
             <Link
@@ -147,8 +148,8 @@ export function MulankArticle({ page }: { page: MulankPage }) {
             { label: t("calcUi.gemstone"), value: page.gemstone },
             { label: ui.tarotArchetype.replace(/:$/, ""), value: localTarotCard },
             { label: ui.birthDates, value: page.dates.join(", ") },
-            { label: t("calcUi.luckyColours"), value: page.luckyColours.join(", ") },
-            { label: t("calcUi.luckyDays"), value: page.luckyDays.join(", ") },
+            { label: t("calcUi.luckyColours"), value: localizeColours(page.luckyColours, lang).join(", ") },
+            { label: t("calcUi.luckyDays"), value: localizeDays(page.luckyDays, lang).join(", ") },
           ]}
         />
       </ContentSection>
