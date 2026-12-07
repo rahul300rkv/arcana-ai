@@ -12,6 +12,7 @@ import { useLanguage, useTranslate } from "@/lib/i18n";
 import { BREADCRUMB_LABELS } from "@/locales/pages-seo";
 import { MAJOR_GUIDE_I18N } from "@/locales/guides-tarot-i18n";
 import { getLocalizedCardNameBySlug } from "@/locales/card-terms";
+import { getLocalizedMajorCard } from "@/locales/major-arcana-guide-i18n";
 
 const PATH = "/major-arcana-tarot-cards-meanings";
 const UPDATED = "2026-11-18";
@@ -395,6 +396,7 @@ export function GuideMajorArcanaMeaningsScreen() {
             <tbody className="divide-y divide-white/10">
               {MAJOR_ARCANA.map((c) => {
                 const locName = getLocalizedCardNameBySlug(c.slug, c.name, language);
+                const locCard = getLocalizedMajorCard(c.slug, language, c);
                 return (
                   <tr key={c.slug} className="hover:bg-white/[0.02]">
                     <td className="whitespace-nowrap px-4 py-3 font-display text-[color:var(--gold)]">
@@ -410,10 +412,10 @@ export function GuideMajorArcanaMeaningsScreen() {
                       </Link>
                     </td>
                     <td className="whitespace-nowrap px-4 py-3 text-muted-foreground">
-                      {c.archetype}
+                      {locCard.archetype}
                     </td>
-                    <td className="px-4 py-3 text-foreground/90">{c.keywords}</td>
-                    <td className="px-4 py-3 text-muted-foreground">{c.reversedKeywords}</td>
+                    <td className="px-4 py-3 text-foreground/90">{locCard.keywords}</td>
+                    <td className="px-4 py-3 text-muted-foreground">{locCard.reversedKeywords}</td>
                   </tr>
                 );
               })}
@@ -484,6 +486,7 @@ export function GuideMajorArcanaMeaningsScreen() {
         <div className="grid gap-4 sm:grid-cols-2">
           {MAJOR_ARCANA.map((c) => {
             const locName = getLocalizedCardNameBySlug(c.slug, c.name, language);
+            const locCard = getLocalizedMajorCard(c.slug, language, c);
             return (
               <GlassCard key={c.slug} id={c.slug} className="scroll-mt-24 p-5">
                 <div className="flex items-center justify-between gap-3">
@@ -497,18 +500,18 @@ export function GuideMajorArcanaMeaningsScreen() {
                     </Link>
                   </h3>
                   <span className="text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
-                    {c.archetype}
+                    {locCard.archetype}
                   </span>
                 </div>
                 <p className="mt-1 text-[11px] uppercase tracking-[0.15em] text-[var(--gold)]">
-                  {c.keywords}
+                  {locCard.keywords}
                 </p>
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{c.meaning}</p>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{locCard.meaning}</p>
                 <p className="mt-3 text-sm leading-relaxed text-foreground/80">
                   <span className="text-xs uppercase tracking-wide text-muted-foreground">
                     {loc.realExampleLabel}{" "}
                   </span>
-                  {c.example}
+                  {locCard.example}
                 </p>
               </GlassCard>
             );
