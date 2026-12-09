@@ -4,9 +4,9 @@ import { SITE_URL } from "@/lib/site";
 import { getAllHreflangLinks } from "@/locales";
 
 const PATH = "/bhagyank-calculator";
-const META_TITLE = "Bhagyank Calculator: Find Your Destiny Number";
+const META_TITLE = "Bhagyank Calculator by Date of Birth (Destiny Number)";
 const DESCRIPTION =
-  "Calculate your Bhagyank (Destiny Number) from your date of birth. Get your number, calculation breakdown, meaning, personality traits, career insights and more.";
+  "Free Bhagyank calculator by date of birth: find your Destiny Number, ruling planet, personality traits, career path, lucky numbers & remedies instantly.";
 
 export const Route = createFileRoute("/bhagyank-calculator")({
   loader: async () => {

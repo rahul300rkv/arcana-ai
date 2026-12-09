@@ -11,6 +11,7 @@ import { SITE_URL } from "@/lib/site";
 import { useLanguage, useTranslate } from "@/lib/i18n";
 import { BREADCRUMB_LABELS } from "@/locales/pages-seo";
 import { getBhagyankLocale } from "@/locales/guides-num-i18n";
+import { getLocalizedBhagyankHubFaqs } from "@/locales/faqs-i18n";
 
 export function BhagyankHubScreen() {
   const [language] = useLanguage();
@@ -130,7 +131,7 @@ export function BhagyankHubScreen() {
       />
 
       <ContentSection id="faq" title={t("common.faqHeading")} icon={HelpCircle}>
-        <FAQAccordion items={BHAGYANK_HUB_FAQS} />
+        <FAQAccordion items={getLocalizedBhagyankHubFaqs(language, BHAGYANK_HUB_FAQS)} />
       </ContentSection>
 
       <KeepExploring

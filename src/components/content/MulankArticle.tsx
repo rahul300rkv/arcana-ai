@@ -28,6 +28,7 @@ import { SITE_URL } from "@/lib/site";
 import { getLocalizedCardNameBySlug, getLocalizedElement, getLocalizedPlanet } from "@/locales/card-terms";
 import { BREADCRUMB_LABELS } from "@/locales/pages-seo";
 import { getNumerologyNumUi } from "@/locales/guides-num-i18n";
+import { getLocalizedMulankFaqs } from "@/locales/faqs-i18n";
 import { localizeColours, localizeDays } from "@/locales/mulank-pairs-i18n";
 
 /** Full article body for a single `/numerology/mulank-N` page. */
@@ -327,7 +328,7 @@ export function MulankArticle({ page }: { page: MulankPage }) {
       </section>
 
       <ContentSection id="faq" title={t("common.faqHeading")} icon={HelpCircle}>
-        <FAQAccordion items={page.faqs} />
+        <FAQAccordion items={getLocalizedMulankFaqs(page, lang)} />
       </ContentSection>
 
       <nav aria-label={ui.completeMulankGuide} className="grid gap-4 sm:grid-cols-2">

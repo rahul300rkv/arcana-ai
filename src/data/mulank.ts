@@ -776,7 +776,7 @@ const SEEDS: MulankSeed[] = [
     tarotSlug: "the-chariot",
     hero: "Unblinking investigative depth, serene inward intuition, and detaching peacefully past noisy fashion toward verified quiet truth.",
     description:
-      "Mulank 7 (born on the 7, 16, or 25): Ketu/Neptune driver traits, deep specialist work, unhurried intimacy, nature walks, remedies and FAQs.",
+      "Mulank 7 (born 7, 16, or 25): Ketu & Neptune traits, analytical intuition, best careers, love compatibility, lucky dates, colours, remedies & FAQs.",
     meaning: [
       "Born on day 7, 16, or 25 places quiet analytical radar directly under mysterious Ketu and misty Neptune: an archetype stripped deliberately of hollow chatter so sharp penetrating intelligence isolates hidden root truth rapidly.",
       "Unfazed by glittering crowds cheering noisy empty trends, Mulank 7 frequently prefers solitary morning coffee, rigorous research rabbit holes, silent sunlit garden walks, and honest nuanced debates questioning lazy consensus assumptions.",
@@ -1120,7 +1120,7 @@ function buildPage(seed: MulankSeed): MulankPage {
     number: n,
     label,
     archetype: seed.archetype,
-    title: `Mulank ${n} | ${seed.archetype}: Personality, Career, Love & Remedies`,
+    title: `Mulank ${n} (Born ${seed.dates.join(", ")}): Nature, Career & Love`,
     description: seed.description,
     keywords: [
       `mulank ${n}`,

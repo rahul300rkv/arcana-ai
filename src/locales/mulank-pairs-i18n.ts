@@ -1588,8 +1588,8 @@ export function getLocalizedMulankBhagyankPair(
     const archetypeTitle = isSame
       ? `Double ${mShort} Energy`
       : `${mShort} Driver · ${bShort} Path`;
-    const title = `${mWord} ${mulank} aur ${bWord} ${bhagyank} Combination: Meaning, Career & Love`;
-    const description = `${mWord} ${mulank} (${mPlanet}) aur ${bWord} ${bhagyank} (${bPlanet}) ka poora Vedic analysis: nature, career, love, tarot link aur remedies.`;
+    const title = `${mWord} ${mulank} aur ${bWord} ${bhagyank}: Kaise Hote Hain? Career & Love`;
+    const description = `${mWord} ${mulank} (${mPlanet}) aur ${bWord} ${bhagyank} (${bPlanet}) wale log kaise hote hain? Nature, career, shadi, lucky rang aur upay padhein.`;
     const summary = isSame
       ? `Jab aapka ${mWord} (${mulank}) aur ${bWord} (${bhagyank}) dono ${mPlanet} se jude hon, toh inner nature aur destiny ek hi direction mein chalte hain. ${m.blindSpot} ko control rakhna sabse badi key hai.`
       : `${mWord} ${mulank} (${mPlanet}) aur ${bWord} ${bhagyank} (${bPlanet}) ka combination "${harmonyLabel}" (${base.score}/100) banata hai. Aapka daily style (${m.innerDrive}) dheere-dheere aapke bade goal (${b.destinyPull}) ko support karta hai.`;

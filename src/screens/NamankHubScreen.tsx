@@ -11,6 +11,7 @@ import { SITE_URL } from "@/lib/site";
 import { useLanguage, useTranslate } from "@/lib/i18n";
 import { BREADCRUMB_LABELS } from "@/locales/pages-seo";
 import { getNamankLocale } from "@/locales/guides-num-i18n";
+import { getLocalizedNamankHubFaqs } from "@/locales/faqs-i18n";
 
 export function NamankHubScreen() {
   const [language] = useLanguage();
@@ -125,7 +126,7 @@ export function NamankHubScreen() {
       />
 
       <ContentSection id="faq" title={t("common.faqHeading")} icon={HelpCircle}>
-        <FAQAccordion items={NAMANK_HUB_FAQS} />
+        <FAQAccordion items={getLocalizedNamankHubFaqs(language, NAMANK_HUB_FAQS)} />
       </ContentSection>
 
       <KeepExploring

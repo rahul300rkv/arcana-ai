@@ -25,6 +25,15 @@ import {
   getLocalizedCompatHubContent,
   getLocalizedMulankBhagyankPair,
 } from "@/locales/mulank-pairs-i18n";
+import {
+  getLocalizedBhagyankHubFaqs,
+  getLocalizedMulankFaqs,
+  getLocalizedNamankHubFaqs,
+  getLocalizedNumerologyFaqs,
+  getLocalizedTarotCardFaqs,
+  getLocalizedTarotComboFaqs,
+  getLocalizedYesNoFaqs,
+} from "@/locales/faqs-i18n";
 import type { SpreadId } from "@/lib/tarot/types";
 
 const VALID_SPREADS = new Set<string>([
@@ -53,6 +62,24 @@ const WEB_APP_STATIC_SUBS = new Set<string>([
   "numerology/compatibility",
   "reading/question",
 ]);
+
+const NOINDEX_SUBS = new Set<string>([
+  "dashboard",
+  "journal",
+  "profile",
+  "settings",
+  "reading/question",
+  "reading/shuffle",
+  "reading/reveal",
+  "reading/result",
+]);
+
+const ALIAS_CANONICAL_MAP: Record<string, string> = {
+  "tarot/yes-no": "yes-no-tarot",
+  "tarot/career": "career-tarot-reading",
+  "guide/major-arcana-meanings": "major-arcana-tarot-cards-meanings",
+  "guide/reversed-tarot-cards": "what-do-reversed-tarot-cards-mean",
+};
 
 const STATIC_SCREEN_SEO: Record<
   string,
@@ -134,17 +161,29 @@ const STATIC_SCREEN_SEO: Record<
     section: "Numerology",
   },
   "yes-no-tarot": {
-    title: "Yes or No Tarot Reading: Free Instant Oracle | AstroFree",
+    title: "Free Yes or No Tarot Reading Online — Instant Oracle | AstroFree",
     description:
-      "Draw a free Yes or No tarot card for instant upright or reversed clarity on love, career, and life decisions.",
-    keywords: ["yes or no tarot", "yes no tarot reading", "free yes or no tarot oracle"],
+      "Free online yes or no tarot reading: draw an instant card for clear Yes, No, or Maybe predictions & astrology oracle insights—no signup.",
+    keywords: [
+      "free yes or no tarot reading online",
+      "yes or no tarot accurate free",
+      "instant tarot yes no",
+      "yes no oracle",
+      "astrology yes or no",
+    ],
     section: "Tarot Spreads",
   },
   "tarot/yes-no": {
-    title: "Yes or No Tarot Reading: Free Instant Oracle | AstroFree",
+    title: "Free Yes or No Tarot Reading Online — Instant Oracle | AstroFree",
     description:
-      "Draw a free Yes or No tarot card for instant upright or reversed clarity on love, career, and life decisions.",
-    keywords: ["yes or no tarot", "yes no tarot reading", "free yes or no tarot oracle"],
+      "Free online yes or no tarot reading: draw an instant card for clear Yes, No, or Maybe predictions & astrology oracle insights—no signup.",
+    keywords: [
+      "free yes or no tarot reading online",
+      "yes or no tarot accurate free",
+      "instant tarot yes no",
+      "yes no oracle",
+      "astrology yes or no",
+    ],
     section: "Tarot Spreads",
   },
   "career-tarot-reading": {
@@ -519,6 +558,17 @@ export const Route = createFileRoute("/$lang/$" as any)({
       const seo = STATIC_SCREEN_SEO[sub];
       const lseo = getLocalizedStaticSeo(sub, code) ?? getAppOrLegalSeo(sub, code);
       const resolvedTitle = lseo?.title ?? (seo ? seo.title : t("seo.home.title", code));
+      let staticFaqs: { question: string; answer: string }[] | undefined;
+      if (sub === "yes-no-tarot" || sub === "tarot/yes-no") {
+        const { YES_NO_CONFIG } = await import("@/data/tarot-landings");
+        staticFaqs = getLocalizedYesNoFaqs(code, YES_NO_CONFIG.faqs);
+      } else if (sub === "numerology/bhagyank") {
+        const { BHAGYANK_HUB_FAQS } = await import("@/data/bhagyank");
+        staticFaqs = getLocalizedBhagyankHubFaqs(code, BHAGYANK_HUB_FAQS);
+      } else if (sub === "numerology/namank") {
+        const { NAMANK_HUB_FAQS } = await import("@/data/namank");
+        staticFaqs = getLocalizedNamankHubFaqs(code, NAMANK_HUB_FAQS);
+      }
       return {
         locale,
         kind: "static" as const,
@@ -529,6 +579,7 @@ export const Route = createFileRoute("/$lang/$" as any)({
         keywords: seo?.keywords ?? ["astrofree", locale.meta.englishName, sub],
         section: lseo?.section ?? seo?.section,
         crumbTitle: lseo?.crumbTitle ?? resolvedTitle.replace(/\s*\|.*$/, ""),
+        staticFaqs,
       };
     }
 
@@ -673,8 +724,10 @@ export const Route = createFileRoute("/$lang/$" as any)({
       return { meta: [{ title: "Not found" }, { name: "robots", content: "noindex" }] };
     }
     const code = locale.meta.code as LocaleCode;
-    const basePath = `/${sub}`;
+    const canonicalSub = ALIAS_CANONICAL_MAP[sub] ?? sub;
+    const basePath = `/${canonicalSub}`;
     const path = localizePath(basePath, code);
+    const isNoindex = NOINDEX_SUBS.has(sub);
     const title = loaderData?.title ?? "AstroFree";
     const description = loaderData?.description ?? t("seo.home.desc", code);
     const homeLabel = t("nav.home", code);
@@ -712,7 +765,7 @@ export const Route = createFileRoute("/$lang/$" as any)({
           { name: t("nav.tarot", code), path: localizePath("/tarot", code) },
           { name: cardName, path },
         ],
-        faqs: p.faqs,
+        faqs: getLocalizedTarotCardFaqs(p, code),
       });
     } else if (loaderData?.kind === "tarot-combo" && loaderData.combo) {
       const c = loaderData.combo;
@@ -737,13 +790,20 @@ export const Route = createFileRoute("/$lang/$" as any)({
           { name: BREADCRUMB_LABELS.combinations[code], path: localizePath("/tarot/combinations", code) },
           { name: pairTitle, path },
         ],
-        faqs: c.faqs,
+        faqs: getLocalizedTarotComboFaqs(c, code),
       });
     } else if (loaderData?.kind === "numerology") {
       const item = loaderData.pair ?? loaderData.mulank ?? loaderData.page;
       const localPair = loaderData.pair
         ? getLocalizedMulankBhagyankPair(loaderData.pair.mulank, loaderData.pair.bhagyank, code)
         : undefined;
+      const localizedNumFaqs = loaderData.pair
+        ? localPair?.faqs ?? []
+        : loaderData.mulank
+          ? getLocalizedMulankFaqs(loaderData.mulank, code)
+          : loaderData.page
+            ? getLocalizedNumerologyFaqs(loaderData.page, code)
+            : [];
       const itemName =
         loaderData.crumbName ??
         (loaderData.pair
@@ -764,13 +824,13 @@ export const Route = createFileRoute("/$lang/$" as any)({
           { name: t("numerology.navLabel", code), path: localizePath("/numerology", code) },
           { name: itemName, path },
         ],
-        faqs: localPair ? localPair.faqs : (item?.faqs ?? []),
+        faqs: localizedNumFaqs,
       });
     } else {
       const compatFaqs =
         sub === "numerology/compatibility"
           ? getLocalizedCompatHubContent(code)?.faqs
-          : undefined;
+          : loaderData?.staticFaqs;
       jsonLd = buildPageJsonLd({
         path,
         title,
@@ -782,7 +842,7 @@ export const Route = createFileRoute("/$lang/$" as any)({
         crumbs: [{ name: loaderData?.crumbTitle ?? title.replace(/\s*\|.*$/, ""), path }],
         faqs: compatFaqs,
         article: loaderData?.section
-          ? { updated: "2026-11-24", section: loaderData.section }
+          ? { updated: "2026-12-07", section: loaderData.section }
           : undefined,
         webApp: WEB_APP_STATIC_SUBS.has(sub)
           ? { name: title.replace(/\s*\|.*$/, "") }
@@ -798,6 +858,7 @@ export const Route = createFileRoute("/$lang/$" as any)({
         image,
         exactTitle: true,
         locale: locale.meta.ogLocale,
+        noindex: isNoindex,
         keywords: loaderData?.keywords ?? ["astrofree", locale.meta.englishName, sub],
       }),
       links: [

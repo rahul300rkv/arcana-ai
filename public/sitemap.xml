@@ -2,7 +2,6 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <!-- English (Default) (248 URLs) -->
   <url><loc>https://astrofree.vercel.app</loc><lastmod>2026-11-19</lastmod></url>
-  <url><loc>https://astrofree.vercel.app/reading</loc><lastmod>2026-11-20</lastmod></url>
   <url><loc>https://astrofree.vercel.app/tarot</loc><lastmod>2026-11-19</lastmod></url>
   <url><loc>https://astrofree.vercel.app/tarot/one-card</loc><lastmod>2026-11-19</lastmod></url>
   <url><loc>https://astrofree.vercel.app/tarot/three-card</loc><lastmod>2026-11-19</lastmod></url>
@@ -251,7 +250,6 @@
   <url><loc>https://astrofree.vercel.app/tarot/combinations/the-hermit-and-judgement</loc><lastmod>2026-11-19</lastmod></url>
   <!-- Locale: /hi (248 URLs) -->
   <url><loc>https://astrofree.vercel.app/hi</loc><lastmod>2026-11-19</lastmod></url>
-  <url><loc>https://astrofree.vercel.app/hi/reading</loc><lastmod>2026-11-20</lastmod></url>
   <url><loc>https://astrofree.vercel.app/hi/tarot</loc><lastmod>2026-11-20</lastmod></url>
   <url><loc>https://astrofree.vercel.app/hi/tarot/one-card</loc><lastmod>2026-11-24</lastmod></url>
   <url><loc>https://astrofree.vercel.app/hi/tarot/three-card</loc><lastmod>2026-11-24</lastmod></url>
@@ -500,7 +498,6 @@
   <url><loc>https://astrofree.vercel.app/hi/tarot/combinations/the-hermit-and-judgement</loc><lastmod>2026-11-24</lastmod></url>
   <!-- Locale: /hinglish (248 URLs) -->
   <url><loc>https://astrofree.vercel.app/hinglish</loc><lastmod>2026-11-20</lastmod></url>
-  <url><loc>https://astrofree.vercel.app/hinglish/reading</loc><lastmod>2026-11-20</lastmod></url>
   <url><loc>https://astrofree.vercel.app/hinglish/tarot</loc><lastmod>2026-11-20</lastmod></url>
   <url><loc>https://astrofree.vercel.app/hinglish/tarot/one-card</loc><lastmod>2026-11-24</lastmod></url>
   <url><loc>https://astrofree.vercel.app/hinglish/tarot/three-card</loc><lastmod>2026-11-24</lastmod></url>
@@ -749,7 +746,6 @@
   <url><loc>https://astrofree.vercel.app/hinglish/tarot/combinations/the-hermit-and-judgement</loc><lastmod>2026-11-24</lastmod></url>
   <!-- Locale: /bn (248 URLs) -->
   <url><loc>https://astrofree.vercel.app/bn</loc><lastmod>2026-11-20</lastmod></url>
-  <url><loc>https://astrofree.vercel.app/bn/reading</loc><lastmod>2026-11-20</lastmod></url>
   <url><loc>https://astrofree.vercel.app/bn/tarot</loc><lastmod>2026-11-20</lastmod></url>
   <url><loc>https://astrofree.vercel.app/bn/tarot/one-card</loc><lastmod>2026-11-24</lastmod></url>
   <url><loc>https://astrofree.vercel.app/bn/tarot/three-card</loc><lastmod>2026-11-24</lastmod></url>
@@ -998,7 +994,6 @@
   <url><loc>https://astrofree.vercel.app/bn/tarot/combinations/the-hermit-and-judgement</loc><lastmod>2026-11-24</lastmod></url>
   <!-- Locale: /te (248 URLs) -->
   <url><loc>https://astrofree.vercel.app/te</loc><lastmod>2026-11-20</lastmod></url>
-  <url><loc>https://astrofree.vercel.app/te/reading</loc><lastmod>2026-11-20</lastmod></url>
   <url><loc>https://astrofree.vercel.app/te/tarot</loc><lastmod>2026-11-20</lastmod></url>
   <url><loc>https://astrofree.vercel.app/te/tarot/one-card</loc><lastmod>2026-11-24</lastmod></url>
   <url><loc>https://astrofree.vercel.app/te/tarot/three-card</loc><lastmod>2026-11-24</lastmod></url>
@@ -1247,7 +1242,6 @@
   <url><loc>https://astrofree.vercel.app/te/tarot/combinations/the-hermit-and-judgement</loc><lastmod>2026-11-24</lastmod></url>
   <!-- Locale: /mr (248 URLs) -->
   <url><loc>https://astrofree.vercel.app/mr</loc><lastmod>2026-11-20</lastmod></url>
-  <url><loc>https://astrofree.vercel.app/mr/reading</loc><lastmod>2026-11-20</lastmod></url>
   <url><loc>https://astrofree.vercel.app/mr/tarot</loc><lastmod>2026-11-20</lastmod></url>
   <url><loc>https://astrofree.vercel.app/mr/tarot/one-card</loc><lastmod>2026-11-24</lastmod></url>
   <url><loc>https://astrofree.vercel.app/mr/tarot/three-card</loc><lastmod>2026-11-24</lastmod></url>
@@ -1496,7 +1490,6 @@
   <url><loc>https://astrofree.vercel.app/mr/tarot/combinations/the-hermit-and-judgement</loc><lastmod>2026-11-24</lastmod></url>
   <!-- Locale: /ta (248 URLs) -->
   <url><loc>https://astrofree.vercel.app/ta</loc><lastmod>2026-11-20</lastmod></url>
-  <url><loc>https://astrofree.vercel.app/ta/reading</loc><lastmod>2026-11-20</lastmod></url>
   <url><loc>https://astrofree.vercel.app/ta/tarot</loc><lastmod>2026-11-20</lastmod></url>
   <url><loc>https://astrofree.vercel.app/ta/tarot/one-card</loc><lastmod>2026-11-24</lastmod></url>
   <url><loc>https://astrofree.vercel.app/ta/tarot/three-card</loc><lastmod>2026-11-24</lastmod></url>
@@ -1745,7 +1738,6 @@
   <url><loc>https://astrofree.vercel.app/ta/tarot/combinations/the-hermit-and-judgement</loc><lastmod>2026-11-24</lastmod></url>
   <!-- Locale: /gu (248 URLs) -->
   <url><loc>https://astrofree.vercel.app/gu</loc><lastmod>2026-11-20</lastmod></url>
-  <url><loc>https://astrofree.vercel.app/gu/reading</loc><lastmod>2026-11-20</lastmod></url>
   <url><loc>https://astrofree.vercel.app/gu/tarot</loc><lastmod>2026-11-20</lastmod></url>
   <url><loc>https://astrofree.vercel.app/gu/tarot/one-card</loc><lastmod>2026-11-24</lastmod></url>
   <url><loc>https://astrofree.vercel.app/gu/tarot/three-card</loc><lastmod>2026-11-24</lastmod></url>
@@ -1994,7 +1986,6 @@
   <url><loc>https://astrofree.vercel.app/gu/tarot/combinations/the-hermit-and-judgement</loc><lastmod>2026-11-24</lastmod></url>
   <!-- Locale: /kn (248 URLs) -->
   <url><loc>https://astrofree.vercel.app/kn</loc><lastmod>2026-11-20</lastmod></url>
-  <url><loc>https://astrofree.vercel.app/kn/reading</loc><lastmod>2026-11-20</lastmod></url>
   <url><loc>https://astrofree.vercel.app/kn/tarot</loc><lastmod>2026-11-20</lastmod></url>
   <url><loc>https://astrofree.vercel.app/kn/tarot/one-card</loc><lastmod>2026-11-24</lastmod></url>
   <url><loc>https://astrofree.vercel.app/kn/tarot/three-card</loc><lastmod>2026-11-24</lastmod></url>
@@ -2243,7 +2234,6 @@
   <url><loc>https://astrofree.vercel.app/kn/tarot/combinations/the-hermit-and-judgement</loc><lastmod>2026-11-24</lastmod></url>
   <!-- Locale: /ml (248 URLs) -->
   <url><loc>https://astrofree.vercel.app/ml</loc><lastmod>2026-11-20</lastmod></url>
-  <url><loc>https://astrofree.vercel.app/ml/reading</loc><lastmod>2026-11-20</lastmod></url>
   <url><loc>https://astrofree.vercel.app/ml/tarot</loc><lastmod>2026-11-20</lastmod></url>
   <url><loc>https://astrofree.vercel.app/ml/tarot/one-card</loc><lastmod>2026-11-24</lastmod></url>
   <url><loc>https://astrofree.vercel.app/ml/tarot/three-card</loc><lastmod>2026-11-24</lastmod></url>
@@ -2492,7 +2482,6 @@
   <url><loc>https://astrofree.vercel.app/ml/tarot/combinations/the-hermit-and-judgement</loc><lastmod>2026-11-24</lastmod></url>
   <!-- Locale: /pa (248 URLs) -->
   <url><loc>https://astrofree.vercel.app/pa</loc><lastmod>2026-11-20</lastmod></url>
-  <url><loc>https://astrofree.vercel.app/pa/reading</loc><lastmod>2026-11-20</lastmod></url>
   <url><loc>https://astrofree.vercel.app/pa/tarot</loc><lastmod>2026-11-20</lastmod></url>
   <url><loc>https://astrofree.vercel.app/pa/tarot/one-card</loc><lastmod>2026-11-24</lastmod></url>
   <url><loc>https://astrofree.vercel.app/pa/tarot/three-card</loc><lastmod>2026-11-24</lastmod></url>
@@ -2741,7 +2730,6 @@
   <url><loc>https://astrofree.vercel.app/pa/tarot/combinations/the-hermit-and-judgement</loc><lastmod>2026-11-24</lastmod></url>
   <!-- Locale: /or (248 URLs) -->
   <url><loc>https://astrofree.vercel.app/or</loc><lastmod>2026-11-20</lastmod></url>
-  <url><loc>https://astrofree.vercel.app/or/reading</loc><lastmod>2026-11-20</lastmod></url>
   <url><loc>https://astrofree.vercel.app/or/tarot</loc><lastmod>2026-11-20</lastmod></url>
   <url><loc>https://astrofree.vercel.app/or/tarot/one-card</loc><lastmod>2026-11-24</lastmod></url>
   <url><loc>https://astrofree.vercel.app/or/tarot/three-card</loc><lastmod>2026-11-24</lastmod></url>
@@ -2990,7 +2978,6 @@
   <url><loc>https://astrofree.vercel.app/or/tarot/combinations/the-hermit-and-judgement</loc><lastmod>2026-11-24</lastmod></url>
   <!-- Locale: /as (248 URLs) -->
   <url><loc>https://astrofree.vercel.app/as</loc><lastmod>2026-11-20</lastmod></url>
-  <url><loc>https://astrofree.vercel.app/as/reading</loc><lastmod>2026-11-20</lastmod></url>
   <url><loc>https://astrofree.vercel.app/as/tarot</loc><lastmod>2026-11-20</lastmod></url>
   <url><loc>https://astrofree.vercel.app/as/tarot/one-card</loc><lastmod>2026-11-24</lastmod></url>
   <url><loc>https://astrofree.vercel.app/as/tarot/three-card</loc><lastmod>2026-11-24</lastmod></url>

@@ -1,6 +1,29 @@
 import { SITE_URL, SITE_NAME } from "@/lib/site";
 import { PRIMARY_SOURCE_URLS } from "@/data/sources";
 
+const LOCALE_PREFIX_SET = new Set([
+  "hi",
+  "hinglish",
+  "bn",
+  "te",
+  "mr",
+  "ta",
+  "gu",
+  "kn",
+  "ml",
+  "pa",
+  "or",
+  "as",
+]);
+
+function resolveHomeUrl(path: string, homePath?: string): string {
+  if (homePath) {
+    return homePath === "/" ? SITE_URL : `${SITE_URL}${homePath.startsWith("/") ? homePath : `/${homePath}`}`;
+  }
+  const seg = path.split("/")[1];
+  return seg && LOCALE_PREFIX_SET.has(seg) ? `${SITE_URL}/${seg}` : SITE_URL;
+}
+
 interface JsonLdArgs {
   path: string;
   title: string;
@@ -10,6 +33,7 @@ interface JsonLdArgs {
   updated: string;
   inLanguage?: string;
   homeLabel?: string;
+  homePath?: string;
   section?: string;
   keywords?: string[];
   about?: string[];
@@ -36,6 +60,7 @@ export function buildContentJsonLd({
   updated,
   inLanguage = "en",
   homeLabel = "Home",
+  homePath,
   section,
   keywords,
   about,
@@ -44,6 +69,7 @@ export function buildContentJsonLd({
   webApp,
 }: JsonLdArgs) {
   const url = `${SITE_URL}${path}`;
+  const homeUrl = resolveHomeUrl(path, homePath);
   const publishedDate = published ?? updated;
   const aboutNodes = buildAboutNodes(about, section);
 
@@ -97,7 +123,7 @@ export function buildContentJsonLd({
     {
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: homeLabel, item: SITE_URL },
+        { "@type": "ListItem", position: 1, name: homeLabel, item: homeUrl },
         ...crumbs.map((c, i) => ({
           "@type": "ListItem",
           position: i + 2,
@@ -151,6 +177,7 @@ export function buildContentMeta({
   image,
   exactTitle = false,
   locale,
+  noindex = false,
 }: {
   path: string;
   title: string;
@@ -159,6 +186,7 @@ export function buildContentMeta({
   image?: string;
   exactTitle?: boolean;
   locale?: string;
+  noindex?: boolean;
 }) {
   const url = `${SITE_URL}${path}`;
   const absoluteImage = image ? `${SITE_URL}${image}` : undefined;
@@ -166,7 +194,10 @@ export function buildContentMeta({
     { title: exactTitle ? title : `${title} | ${SITE_NAME}` },
     { name: "description", content: description },
     { name: "keywords", content: keywords.join(", ") },
-    { name: "robots", content: "index, follow, max-image-preview:large" },
+    {
+      name: "robots",
+      content: noindex ? "noindex, nofollow" : "index, follow, max-image-preview:large",
+    },
     { property: "og:title", content: title },
     { property: "og:description", content: description },
     { property: "og:type", content: "article" },
@@ -187,6 +218,7 @@ interface PageJsonLdArgs {
   description: string;
   inLanguage?: string;
   homeLabel?: string;
+  homePath?: string;
   keywords?: string[];
   about?: string[];
   /** Breadcrumb trail after Home. */
@@ -204,6 +236,7 @@ export function buildPageJsonLd({
   description,
   inLanguage = "en",
   homeLabel = "Home",
+  homePath,
   keywords,
   about,
   crumbs,
@@ -212,6 +245,7 @@ export function buildPageJsonLd({
   webApp,
 }: PageJsonLdArgs) {
   const url = `${SITE_URL}${path}`;
+  const homeUrl = resolveHomeUrl(path, homePath);
   const publishedDate = article?.published ?? article?.updated;
   const aboutNodes = buildAboutNodes(about, article?.section);
 
@@ -231,7 +265,7 @@ export function buildPageJsonLd({
     {
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: homeLabel, item: SITE_URL },
+        { "@type": "ListItem", position: 1, name: homeLabel, item: homeUrl },
         ...crumbs.map((c, i) => ({
           "@type": "ListItem",
           position: i + 2,

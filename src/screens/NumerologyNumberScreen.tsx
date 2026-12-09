@@ -32,6 +32,7 @@ import { SITE_URL } from "@/lib/site";
 import { useLanguage, useTranslate } from "@/lib/i18n";
 import { BREADCRUMB_LABELS } from "@/locales/pages-seo";
 import { getNumerologyNumUi } from "@/locales/guides-num-i18n";
+import { getLocalizedNumerologyFaqs } from "@/locales/faqs-i18n";
 import {
   getLocalizedCardNameBySlug,
   getLocalizedElement,
@@ -373,7 +374,7 @@ export function NumerologyNumberScreen() {
       />
 
       <ContentSection id="faq" title={t("common.faqHeading")} icon={HelpCircle}>
-        <FAQAccordion items={page.faqs} />
+        <FAQAccordion items={getLocalizedNumerologyFaqs(page, language)} />
       </ContentSection>
 
       <KeepExploring

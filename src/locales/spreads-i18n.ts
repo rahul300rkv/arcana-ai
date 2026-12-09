@@ -12,6 +12,7 @@ import {
   getLocalizedCardName,
   getLocalizedCardNameBySlug,
 } from "./card-terms";
+import { getLocalizedYesNoFaqs } from "./faqs-i18n";
 
 type LMap<T = string> = Record<LocaleCode, T>;
 
@@ -259,36 +260,36 @@ const LANDING_META: Record<
   },
   "yes-no": {
     eyebrow: {
-      en: "Yes or No Reading", hi: "हां या ना टैरो रीडिंग", hinglish: "Yes or No Tarot Reading",
+      en: "Free Yes or No Tarot Oracle", hi: "हां या ना टैरो रीडिंग", hinglish: "Yes or No Tarot Reading",
       bn: "হ্যাঁ বা না ট্যারো রিডিং", te: "అవును లేదా కాదు టారో", mr: "होय किंवा नाही टॅरो वाचन",
       ta: "ஆம் அல்லது இல்லை டாரோட்", gu: "હા કે ના ટેરો રીડિંગ", kn: "ಹೌದು ಅಥವಾ ಇಲ್ಲ ಟ್ಯಾರೋ",
       ml: "അതെ അല്ലെങ്കിൽ ഇല്ല ടാരോ", pa: "ਹਾਂ ਜਾਂ ਨਾਂਹ ਟੈਰੋ ਰੀਡਿੰਗ", or: "ହଁ କିମ୍ବା ନା ଟ୍ୟାରୋ ରିଡିଂ",
       as: "হয় নে নহয় টেৰো ৰিডিং",
     },
     h1: {
-      en: "Yes or No Tarot Reading", hi: "हां या ना टैरो रीडिंग (तुरंत उत्तर)", hinglish: "Yes or No Tarot Reading (Instant Answer)",
-      bn: "হ্যাঁ বা না ট্যারো রিডিং (তাৎক্ষণিক উত্তর)", te: "అవును లేదా కాదు టారో రీడింగ్", mr: "होय किंवा नाही टॅरो वाचन",
-      ta: "ஆம் அல்லது இல்லை டாரோட் வாசிப்பு", gu: "હા કે ના ટેરો રીડિંગ (ત્વરિત ઉત્તર)", kn: "ಹೌದು ಅಥವಾ ಇಲ್ಲ ಟ್ಯಾರೋ ಓದುವಿಕೆ",
-      ml: "അതെ അല്ലെങ്കിൽ ഇല്ല ടാരോ റീഡിംഗ്", pa: "ਹਾਂ ਜਾਂ ਨਾਂਹ ਟੈਰੋ ਰੀਡਿੰਗ", or: "ହଁ କିମ୍ବା ନା ଟ୍ୟାରୋ ରିଡିଂ",
-      as: "হয় নে নহয় টেৰো ৰিডিং",
+      en: "Free Yes or No Tarot Reading Online", hi: "मुफ्त हां या ना टैरो रीडिंग (तुरंत उत्तर)", hinglish: "Free Yes or No Tarot Reading (Instant Answer)",
+      bn: "বিনামূল্যে হ্যাঁ বা না ট্যারো রিডিং (তাৎক্ষণিক উত্তর)", te: "ఉచిత అవును లేదా కాదు టారో రీడింగ్", mr: "मोफत होय किंवा नाही टॅरो वाचन",
+      ta: "இலவச ஆம் அல்லது இல்லை டாரோட் வாசிப்பு", gu: "મફત હા કે ના ટેરો રીડિંગ (ત્વરિત ઉત્તર)", kn: "ಉಚಿತ ಹೌದು ಅಥವಾ ಇಲ್ಲ ಟ್ಯಾರೋ ಓದುವಿಕೆ",
+      ml: "സൗജന്യ അതെ അല്ലെങ്കിൽ ഇല്ല ടാരോ റീഡിംഗ്", pa: "ਮੁਫ਼ਤ ਹਾਂ ਜਾਂ ਨਾਂਹ ਟੈਰੋ ਰੀਡਿੰਗ", or: "ମାଗଣା ହଁ କିମ୍ବା ନା ଟ୍ୟାରୋ ରିଡିଂ",
+      as: "বিনামূলীয়া হয় নে নহয় টেৰো ৰিডিং",
     },
     intro: {
-      en: "Draw a single tarot card upright or reversed for an instant Yes, No, or Maybe verdict with clear reasoning on love, career, or life choices.",
-      hi: "प्रेम, करियर या किसी महत्वपूर्ण निर्णय पर सीधा हां, ना या शायद (Yes / No / Maybe) उत्तर और स्पष्ट कारण पाने के लिए एक कार्ड चुनें।",
-      hinglish: "Love, career ya kisi faisle par instant Yes, No ya Maybe jawab aur clear reasoning paane ke liye ek card chunein.",
-      bn: "প্রেম, ক্যারিয়ার বা যেকোনো সিদ্ধান্তের জন্য হ্যাঁ, না বা হতে পারে উত্তর ও যুক্তিসহ তাৎক্ষণিক নির্দেশনা পান।",
-      te: "ప్రేమ, కెరీర్ లేదా ఏదైనా నిర్ణయం పై తక్షణ అవును, కాదు లేదా కావచ్చు సమాధానం కోసం ఒక కార్డ్ తీయండి.",
-      mr: "प्रेम, करिअर किंवा कोणत्याही निर्णयावर होय, नाही किंवा कदाचित उत्तर आणि स्पष्ट कारण मिळवण्यासाठी एक कार्ड निवडा.",
-      ta: "காதல், தொழில் அல்லது வாழ்க்கை முடிவுகளுக்கு உடனடி ஆம், இல்லை அல்லது ஒருவேளை என்ற விடையையும் காரணத்தையும் பெற ஒரு அட்டையை எடுக்கவும்.",
-      gu: "પ્રેમ, કારકિર્દી કે કોઈ નિર્ણય પર હા, ના કે કદાચ ઉત્તર અને સ્પષ્ટ સમજ મેળવવા એક ટેરો કાર્ડ ખેંચો.",
-      kn: "ಪ್ರೀತಿ, ವೃತ್ತಿ ಅಥವಾ ಯಾವುದೇ ನಿರ್ಧಾರಕ್ಕೆ ತಕ್ಷಣದ ಹೌದು, ಇಲ್ಲ ಅಥವಾ ಇರಬಹುದು ಉತ್ತರ ಪಡೆಯಲು ಒಂದು ಕಾರ್ಡ್ ಎಳೆಯಿರಿ.",
-      ml: "പ്രണയം, കരിയർ, ജീവിത തീരുമാനങ്ങൾ എന്നിവയ്ക്ക് അതെ, ഇല്ല, അല്ലെങ്കിൽ ആകാം എന്ന ഉടനടി ഉത്തരത്തിനായി ഒരു കാർഡ് എടുക്കൂ.",
-      pa: "ਪਿਆਰ, ਕਰੀਅਰ ਜਾਂ ਕਿਸੇ ਫੈਸਲੇ ਤੇ ਤੁਰੰਤ ਹਾਂ, ਨਾਂਹ ਜਾਂ ਸ਼ਾਇਦ ਜਵਾਬ ਅਤੇ ਕਾਰਨ ਜਾਣਨ ਲਈ ਇੱਕ ਕਾਰਡ ਕੱਢੋ।",
-      or: "ପ୍ରେମ, କ୍ୟାରିଅର କିମ୍ବା କୌଣସି ନିଷ୍ପତ୍ତି ପାଇଁ ତୁରନ୍ତ ହଁ, ନା କିମ୍ବା ହୋଇପାରେ ଉତ୍ତର ଜାଣିବାକୁ ଗୋଟିଏ କାର୍ଡ ବାହାର କରନ୍ତୁ।",
-      as: "প্ৰেম, কেৰিয়াৰ বা যিকোনো সিদ্ধান্তৰ বাবে হয়, নহয় বা হ’ব পাৰে উত্তৰ পাবলৈ এখন কাৰ্ড টানক।",
+      en: "Ask a direct question and pull an instant card—or a 3-card confirmation spread—for a free Yes, No, or Maybe prediction online. Every draw pairs 1909 Rider-Waite-Smith symbolism with planetary astrology rulers so you get clear reasoning in seconds, with no signup required.",
+      hi: "प्रेम, करियर या किसी महत्वपूर्ण निर्णय पर सीधा हां, ना या शायद (Yes / No / Maybe) उत्तर और ज्योतिषीय संकेत पाने के लिए एक या तीन कार्ड चुनें।",
+      hinglish: "Love, career ya kisi faisle par instant Yes, No ya Maybe jawab aur astrology cues paane ke liye ek ya 3 cards pull karein.",
+      bn: "প্রেম, ক্যারিয়ার বা যেকোনো সিদ্ধান্তের জন্য হ্যাঁ, না বা হতে পারে উত্তর ও জ্যোতিষীয় নির্দেশনা পেতে কার্ড তুলুন।",
+      te: "ప్రేమ, కెరీర్ లేదా ఏదైనా నిర్ణయం పై తక్షణ అవును, కాదు లేదా కావచ్చు సమాధానం కోసం కార్డు తీయండి.",
+      mr: "प्रेम, करिअर किंवा कोणत्याही निर्णयावर होय, नाही किंवा कदाचित उत्तर आणि ग्रह संकेत मिळवण्यासाठी कार्ड निवडा.",
+      ta: "காதல், தொழில் அல்லது வாழ்க்கை முடிவுகளுக்கு உடனடி ஆம், இல்லை அல்லது ஒருவேளை என்ற விடையை பெற அட்டை எடுக்கவும்.",
+      gu: "પ્રેમ, કારકિર્દી કે કોઈ નિર્ણય પર હા, ના કે કદાચ ઉત્તર અને જ્યોતિષ સંકેત મેળવવા ટેરો કાર્ડ ખેંચો.",
+      kn: "ಪ್ರೀತಿ, ವೃತ್ತಿ ಅಥವಾ ಯಾವುದೇ ನಿರ್ಧಾರಕ್ಕೆ ತಕ್ಷಣದ ಹೌದು, ಇಲ್ಲ ಅಥವಾ ಇರಬಹುದು ಉತ್ತರ ಪಡೆಯಲು ಕಾರ್ಡ್ ಎಳೆಯಿರಿ.",
+      ml: "പ്രണയം, കരിയർ, ജീവിത തീരുമാനങ്ങൾ എന്നിവയ്ക്ക് അതെ, ഇല്ല, അല്ലെങ്കിൽ ആകാം എന്ന ഉടനടി ഉത്തരത്തിനായി കാർഡ് എടുക്കൂ.",
+      pa: "ਪਿਆਰ, ਕਰੀਅਰ ਜਾਂ ਕਿਸੇ ਫੈਸਲੇ ਤੇ ਤੁਰੰਤ ਹਾਂ, ਨਾਂਹ ਜਾਂ ਸ਼ਾਇਦ ਜਵਾਬ ਜਾਣਨ ਲਈ ਕਾਰਡ ਕੱਢੋ।",
+      or: "ପ୍ରେମ, କ୍ୟାରିଅର କିମ୍ବା କୌଣସି ନିଷ୍ପତ୍ତି ପାଇଁ ତୁରନ୍ତ ହଁ, ନା କିମ୍ବା ହୋଇପାରେ ଉତ୍ତର ଜାଣିବାକୁ କାର୍ଡ ବାହାର କରନ୍ତୁ।",
+      as: "প্ৰেম, কেৰিয়াৰ বা যিকোনো সিদ্ধান্তৰ বাবে হয়, নহয় বা হ’ব পাৰে উত্তৰ পাবলৈ কাৰ্ড টানক।",
     },
     ctaLabel: {
-      en: "Get your yes or no", hi: "हां या ना जानें", hinglish: "Apna Yes/No Jaanein",
+      en: "Draw your instant yes or no", hi: "हां या ना जानें", hinglish: "Apna Yes/No Jaanein",
       bn: "আপনার হ্যাঁ বা না জানুন", te: "అవును లేదా కాదు తెలుసుకోండి", mr: "होय किंवा नाही पहा",
       ta: "ஆம் அல்லது இல்லை காண்க", gu: "તમારું હા કે ના જાણો", kn: "ನಿಮ್ಮ ಹೌದು/ಇಲ್ಲ ಪಡೆಯಿರಿ",
       ml: "അതെ അല്ലെങ്കിൽ ഇല്ല അറിയുക", pa: "ਆਪਣਾ ਹਾਂ ਜਾਂ ਨਾਂਹ ਜਾਣੋ", or: "ଆପଣଙ୍କ ହଁ କିମ୍ବା ନା ଜାଣନ୍ତୁ",
@@ -296,18 +297,48 @@ const LANDING_META: Record<
     },
     sectionTitles: {
       "how-it-works": {
-        en: "How a yes or no tarot reading works", hi: "हां या ना टैरो रीडिंग कैसे काम करती है", hinglish: "Yes or No Tarot Kaise Kaam Karta Hai",
+        en: "How our free instant Yes or No tarot oracle works", hi: "हां या ना टैरो रीडिंग कैसे काम करती है", hinglish: "Yes or No Tarot Kaise Kaam Karta Hai",
         bn: "হ্যাঁ বা না ট্যারো কীভাবে কাজ করে", te: "అవును లేదా కాదు టారో ఎలా పనిచేస్తుంది", mr: "होय किंवा नाही टॅरो कसे कार्य करते",
         ta: "ஆம்/இல்லை டாரோட் எவ்வாறு செயல்படுகிறது", gu: "હા કે ના ટેરો કેવી રીતે કામ કરે છે", kn: "ಹೌದು ಅಥವಾ ಇಲ್ಲ ಟ್ಯಾರೋ ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ",
         ml: "അതെ അല്ലെങ്കിൽ ഇല്ല ടാരോ എങ്ങനെ പ്രവർത്തിക്കുന്നു", pa: "ਹਾਂ ਜਾਂ ਨਾਂਹ ਟੈਰੋ ਕਿਵੇਂ ਕੰਮ ਕਰਦਾ ਹੈ", or: "ହଁ କିମ୍ବା ନା ଟ୍ୟାରୋ କିପରି କାମ କରେ",
         as: "হয় নে নহয় টেৰো কেনেকৈ কাম কৰে",
       },
+      "accuracy-and-predictions": {
+        en: "What makes a free yes or no tarot prediction feel accurate?",
+        hi: "हां या ना टैरो भविष्यवाणी सटीक और उपयोगी कब होती है?",
+        hinglish: "Yes or No Tarot Prediction Kab Accurate Lagti Hai?",
+        bn: "হ্যাঁ বা না ট্যারো পূর্বাভাস কখন নির্ভুল ও কার্যকর হয়?",
+        te: "అవును లేదా కాదు టారో అంచనా ఎప్పుడు ఖచ్చితంగా అనిపిస్తుంది?",
+        mr: "मोफत होय किंवा नाही टॅरो अंदाज अचूक आणि उपयुक्त कधी ठरतो?",
+        ta: "ஆம் அல்லது இல்லை டாரோட் கணிப்பு எப்போது துல்லியமாக இருக்கும்?",
+        gu: "મફત હા કે ના ટેરો ભવિષ્યવાણી ક્યારે સચોટ લાગે છે?",
+        kn: "ಉಚಿತ ಹೌದು ಅಥವಾ ಇಲ್ಲ ಟ್ಯಾರೋ ಭವಿಷ್ಯವಾಣಿ ಯಾವಾಗ ನಿಖರವೆನಿಸುತ್ತದೆ?",
+        ml: "സൗജന്യ അതെ അല്ലെങ്കിൽ ഇല്ല ടാരോ പ്രവചനം എപ്പോൾ കൃത്യമായി തോന്നും?",
+        pa: "ਮੁਫ਼ਤ ਹਾਂ ਜਾਂ ਨਾਂਹ ਟੈਰੋ ਭਵਿੱਖਬਾਣੀ ਕਦੋਂ ਸਹੀ ਮਹਿਸੂਸ ਹੁੰਦੀ ਹੈ?",
+        or: "ମାଗଣା ହଁ କିମ୍ବା ନା ଟ୍ୟାରୋ ଭବିଷ୍ୟବାଣୀ କେବେ ସଠିକ୍ ଲାଗେ?",
+        as: "বিনামূলীয়া হয় নে নহয় টেৰো ভৱিষ্যদ্বাণী কেতিয়া সঠিক যেন লাগে?",
+      },
+      "astrology-yes-no": {
+        en: "Astrology yes or no: planetary rulers & elemental timing",
+        hi: "ज्योतिष हां या ना: ग्रह स्वामी और तत्वों का समय",
+        hinglish: "Astrology Yes or No: Planetary Rulers aur Timing",
+        bn: "জ্যোতিষ হ্যাঁ বা না: গ্রহ অধিপতি ও তত্ত্বের সময়",
+        te: "జ్యోతిష్యం అవును లేదా కాదు: గ్రహ అధిపతులు & సమయం",
+        mr: "ज्योतिष होय किंवा नाही: ग्रह स्वामी आणि पंचतत्त्व वेळ",
+        ta: "ஜோதிடம் ஆம்/இல்லை: கிரக அதிபதிகள் & நேரத் தத்துவம்",
+        gu: "જ્યોતિષ હા કે ના: ગ્રહ સ્વામી અને તત્વ સમય",
+        kn: "ಜ್ಯೋತಿಷ್ಯ ಹೌದು ಅಥವಾ ಇಲ್ಲ: ಗ್ರಹ ಅಧಿಪತಿಗಳು & ಸಮಯ",
+        ml: "ജ്യോതിഷം അതെ/ഇല്ല: ഗ്രഹാധിപന്മാരും സമയവും",
+        pa: "ਜੋਤਿਸ਼ ਹਾਂ ਜਾਂ ਨਾਂਹ: ਗ੍ਰਹਿ ਸੁਆਮੀ ਅਤੇ ਸਮਾਂ",
+        or: "ଜ୍ୟୋତିଷ ହଁ କିମ୍ବା ନା: ଗ୍ରହ ସ୍ୱାମୀ ଓ ସମୟ",
+        as: "জ্যোতিষ হয় নে নহয়: গ্ৰহ অধিপতি আৰু সময়",
+      },
       "when-to-use": {
-        en: "When to use a yes/no tarot pull", hi: "हां/ना टैरो कार्ड कब निकालना चाहिए", hinglish: "Yes/No Tarot Pull Kab Use Karein",
-        bn: "কখন হ্যাঁ/না ট্যারো কার্ড তুলবেন", te: "అవును/కాదు టారో ఎప్పుడు తీయాలి", mr: "होय/नाही टॅरो कार्ड केव्हा काढावे",
-        ta: "ஆம்/இல்லை டாரோட்டை எப்போது பயன்படுத்தலாம்", gu: "હા/ના ટેરો કાર્ડ ક્યારે ખેંચવું", kn: "ಹೌದು/ಇಲ್ಲ ಟ್ಯಾರೋವನ್ನು ಯಾವಾಗ ಬಳಸಬೇಕು",
-        ml: "അതെ/ഇല്ല ടാരോ എപ്പോൾ ഉപയോഗിക്കണം", pa: "ਹਾਂ/ਨਾਂਹ ਟੈਰੋ ਕਦੋਂ ਕੱਢੀਏ", or: "ହଁ/ନା ଟ୍ୟାରୋ କେବେ ବ୍ୟବହାର କରିବେ",
-        as: "হয়/নহয় টেৰো কেতিয়া ব্যৱহাৰ কৰিব",
+        en: "When to use a 1-card or 3-card yes/no tarot pull", hi: "1-कार्ड या 3-कार्ड हां/ना टैरो कब चुनें", hinglish: "1-Card ya 3-Card Yes/No Tarot Kab Use Karein",
+        bn: "কখন ১-কার্ড বা ৩-কার্ড হ্যাঁ/না ট্যারো তুলবেন", te: "1-కార్డ్ లేదా 3-కార్డ్ అవును/కాదు ఎప్పుడు తీయాలి", mr: "१-कार्ड किंवा ३-कार्ड होय/नाही टॅरो केव्हा काढावे",
+        ta: "1-அட்டை அல்லது 3-அட்டை ஆம்/இல்லை எப்போது பயன்படுத்தலாம்", gu: "૧-કાર્ડ કે ૩-કાર્ડ હા/ના ટેરો ક્યારે ખેંચવું", kn: "1-ಕಾರ್ಡ್ ಅಥವಾ 3-ಕಾರ್ಡ್ ಹೌದು/ಇಲ್ಲ ಯಾವಾಗ ಬಳಸಬೇಕು",
+        ml: "1-കാർഡ് അല്ലെങ്കിൽ 3-കാർഡ് അതെ/ഇല്ല എപ്പോൾ ഉപയോഗിക്കണം", pa: "1-ਕਾਰਡ ਜਾਂ 3-ਕਾਰਡ ਹਾਂ/ਨਾਂਹ ਕਦੋਂ ਕੱਢੀਏ", or: "୧-କାର୍ଡ କିମ୍ବା ୩-କାର୍ଡ ହଁ/ନା କେବେ ବ୍ୟବହାର କରିବେ",
+        as: "১-কাৰ্ড বা ৩-কাৰ্ড হয়/নহয় কেতিয়া ব্যৱহাৰ কৰিব",
       },
       "yes-no-maybe-spectrum": {
         en: "Understanding Yes, No, and Conditional 'Maybe' cards", hi: "हां, ना और 'शायद' कार्डों का अंतर समझें", hinglish: "Yes, No aur Conditional 'Maybe' Cards Samjhein",
@@ -821,6 +852,7 @@ export function getLocalizedReadingLanding(
         : base.positionsBreakdownHeading,
     positionsBreakdown: localizedBreakdown,
     sections: localizedSections,
+    faqs: key === "yes-no" ? getLocalizedYesNoFaqs(lang, base.faqs) : base.faqs,
     relatedCards: localizedRelatedCards,
     relatedLinks: localizedLinks,
   };
@@ -1330,20 +1362,335 @@ export interface YesNoUiText {
   revNotice: string;
   revLink: string;
   fullMeaningPrefix: string;
+  modeSingle: string;
+  modeThree: string;
+  promptsLabel: string;
+  prompts: { label: string; question: string }[];
+  astroLabel: string;
+  threeSpreadTitle: string;
+  threeSummaryStrongYes: string;
+  threeSummaryLeaningYes: string;
+  threeSummaryMaybe: string;
+  threeSummaryLeaningNo: string;
+  threeSummaryStrongNo: string;
+  tableEyebrow: string;
+  tableHeading: string;
+  tableSub: string;
+  filterMajor: string;
+  filterYes: string;
+  filterNo: string;
+  filterMaybe: string;
+  filterAll78: string;
+  colCard: string;
+  colAstrology: string;
+  colUpright: string;
+  colReversed: string;
+  colCue: string;
 }
 
-const YES_NO_UI_DEFAULT: YesNoUiText = {
-  kicker: "Universe Oracle · Single-Card Pull",
-  heading: "Ask the Universe for a Yes, No, or Maybe",
+const YES_NO_UI_EXTRAS_DEFAULT = {
+  modeSingle: "1-Card Instant Oracle",
+  modeThree: "3-Card Confirmation",
+  promptsLabel: "Quick question ideas:",
+  prompts: [
+    { label: "Love", question: "Is this romantic connection moving in a healthy direction for me?" },
+    { label: "Career", question: "Is this month a favorable time to apply or pitch my next career move?" },
+    { label: "Decision", question: "Will committing to this choice bring steady clarity over the next 30 days?" },
+    { label: "Timing", question: "Should I act on this plan now rather than waiting longer?" },
+  ],
+  astroLabel: "Astrology",
+  threeSpreadTitle: "3-Card Yes / No Confirmation Tally",
+  threeSummaryStrongYes: "Strong Yes",
+  threeSummaryLeaningYes: "Leaning Yes",
+  threeSummaryMaybe: "Balanced / Wait (Maybe)",
+  threeSummaryLeaningNo: "Leaning No",
+  threeSummaryStrongNo: "Clear Caution (No)",
+  tableEyebrow: "Complete Oracle Chart · Tarot & Astrology",
+  tableHeading: "Yes, No, or Maybe Tarot Card Reference Table",
+  tableSub: "Scan every card's upright and reversed Yes/No verdict alongside its traditional planetary ruler and elemental astrology cue.",
+  filterMajor: "Major Arcana (22)",
+  filterYes: "Strong Yes",
+  filterNo: "Cautionary No",
+  filterMaybe: "Conditional Maybe",
+  filterAll78: "All 78 Cards",
+  colCard: "Tarot Card",
+  colAstrology: "Astrology (Planet · Element)",
+  colUpright: "Upright",
+  colReversed: "Reversed",
+  colCue: "Oracle Cue",
+};
+
+type YesNoCoreText = Pick<
+  YesNoUiText,
+  "kicker" | "heading" | "aiLink" | "sub" | "questionPrefix" | "revNotice" | "revLink" | "fullMeaningPrefix"
+>;
+
+const YES_NO_CORE_DEFAULT: YesNoCoreText = {
+  kicker: "Instant Oracle · 1 or 3 Cards",
+  heading: "Ask for an Instant Yes, No, or Maybe Prediction",
   aiLink: "Open AI-Guided Pull →",
-  sub: "Hold one direct yes-or-no question in mind, then pull a single card from the 78-card deck to reveal your instant directional verdict and two-sentence guidance.",
+  sub: "Hold one direct yes-or-no question in mind and pull a single instant oracle card—or switch to 3-card confirmation—with astrology correspondence included.",
   questionPrefix: "Question:",
   revNotice: "Pulled reversed: check",
   revLink: "What Do Reversed Tarot Cards Mean?",
   fullMeaningPrefix: "Read full card meaning →",
 };
 
-const YES_NO_UI_BY_LANG: Partial<Record<LocaleCode, YesNoUiText>> = {
+const YES_NO_UI_DEFAULT: YesNoUiText = {
+  ...YES_NO_CORE_DEFAULT,
+  ...YES_NO_UI_EXTRAS_DEFAULT,
+};
+
+const YES_NO_EXTRAS_BY_LANG: Partial<Record<LocaleCode, Partial<typeof YES_NO_UI_EXTRAS_DEFAULT>>> = {
+  hi: {
+    modeSingle: "1-कार्ड तुरंत उत्तर",
+    modeThree: "3-कार्ड पुष्टि स्प्रेड",
+    promptsLabel: "तुरंत सवाल चुनें:",
+    prompts: [
+      { label: "प्रेम", question: "क्या यह रिश्ता सही और सकारात्मक दिशा में आगे बढ़ रहा है?" },
+      { label: "करियर", question: "क्या इस महीने नया करियर कदम या प्रस्ताव रखना शुभ रहेगा?" },
+      { label: "निर्णय", question: "क्या इस निर्णय को चुनना अगले 30 दिनों में स्पष्टता लाएगा?" },
+      { label: "समय", question: "क्या मुझे अभी पहल करनी चाहिए या थोड़ा इंतजार करना बेहतर है?" },
+    ],
+    astroLabel: "ज्योतिष संकेत",
+    threeSpreadTitle: "3-कार्ड हां / ना / शायद संयुक्त निष्कर्ष",
+    threeSummaryStrongYes: "स्पष्ट हां (Strong Yes)",
+    threeSummaryLeaningYes: "हां की ओर झुकाव",
+    threeSummaryMaybe: "संतुलित / प्रतीक्षा करें (शायद)",
+    threeSummaryLeaningNo: "सावधानी / न की ओर",
+    threeSummaryStrongNo: "स्पष्ट रोक (No)",
+    tableEyebrow: "संपूर्ण ओरेकल तालिका · टैरो और ज्योतिष",
+    tableHeading: "हां, ना या शायद (Yes/No/Maybe) टैरो कार्ड चार्ट",
+    tableSub: "प्रत्येक कार्ड का सीधा व उल्टा हां/ना उत्तर और उसके ग्रह व तत्व का ज्योतिषीय संबंध देखें।",
+    filterMajor: "मेजर आर्काना (22)",
+    filterYes: "प्रबल हां",
+    filterNo: "सावधानी / ना",
+    filterMaybe: "शर्त सहित शायद",
+    filterAll78: "सभी 78 कार्ड",
+    colCard: "टैरो कार्ड",
+    colAstrology: "ज्योतिष (ग्रह · तत्व)",
+    colUpright: "सीधा",
+    colReversed: "उल्टा",
+    colCue: "मुख्य संकेत",
+  },
+  hinglish: {
+    modeSingle: "1-Card Instant Pull",
+    modeThree: "3-Card Confirmation",
+    promptsLabel: "Quick sawal chunein:",
+    prompts: [
+      { label: "Love", question: "Kya yeh connection sahi aur healthy direction mein badh raha hai?" },
+      { label: "Career", question: "Kya is mahine career switch ya nayi shuruat karna sahi rahega?" },
+      { label: "Decision", question: "Kya yeh faisla agle 30 din mein clarity laayega?" },
+      { label: "Timing", question: "Kya abhi action lena chahiye ya thoda wait karna behtar hai?" },
+    ],
+    astroLabel: "Astrology",
+    threeSpreadTitle: "3-Card Yes / No Confirmation Tally",
+    threeSummaryStrongYes: "Strong Yes",
+    threeSummaryLeaningYes: "Leaning Yes",
+    threeSummaryMaybe: "Wait / Maybe",
+    threeSummaryLeaningNo: "Leaning No",
+    threeSummaryStrongNo: "Clear Caution (No)",
+    tableEyebrow: "Oracle Chart · Tarot & Astrology",
+    tableHeading: "Yes, No ya Maybe Tarot Card Reference Table",
+    tableSub: "Har card ka Upright/Reversed Yes-No verdict aur planetary astrology alignment dekhein.",
+    filterMajor: "Major Arcana (22)",
+    filterYes: "Strong Yes",
+    filterNo: "No / Caution",
+    filterMaybe: "Maybe",
+    filterAll78: "All 78 Cards",
+    colCard: "Tarot Card",
+    colAstrology: "Astrology (Planet · Element)",
+    colUpright: "Upright",
+    colReversed: "Reversed",
+    colCue: "Oracle Cue",
+  },
+  mr: {
+    modeSingle: "१-कार्ड झटपट उत्तर",
+    modeThree: "३-कार्ड पुष्टी स्प्रेड",
+    promptsLabel: "झटपट प्रश्न निवडा:",
+    prompts: [
+      { label: "प्रेम", question: "हे नाते योग्य आणि सकारात्मक दिशेने पुढे जात आहे का?" },
+      { label: "करिअर", question: "हा महिना नवीन करिअर पाऊल उचलण्यासाठी योग्य आहे का?" },
+      { label: "निर्णय", question: "हा निर्णय पुढील ३० दिवसांत स्पष्टता देईल का?" },
+      { label: "वेळ", question: "मी आताच कृती करावी की थोडी प्रतीक्षा करावी?" },
+    ],
+    astroLabel: "ज्योतिष संकेत",
+    threeSpreadTitle: "३-कार्ड होय / नाही / कदाचित निष्कर्ष",
+    threeSummaryStrongYes: "स्पष्ट होय",
+    threeSummaryLeaningYes: "होय कडे कल",
+    threeSummaryMaybe: "थांबा / कदाचित",
+    threeSummaryLeaningNo: "नाही कडे कल",
+    threeSummaryStrongNo: "सावधानता (नाही)",
+    tableEyebrow: "संपूर्ण ओरॅकल तक्ता · टॅरो व ज्योतिष",
+    tableHeading: "होय, नाही किंवा कदाचित टॅरो कार्ड संदर्भ तक्ता",
+    tableSub: "प्रत्येक कार्डाचे सरळ व उलट होय/नाही उत्तर आणि ग्रह-तत्त्व संबंध पहा.",
+    filterMajor: "मेजर आर्काना (२२)",
+    filterYes: "ठाम होय",
+    filterNo: "नाही / सावधान",
+    filterMaybe: "कदाचित",
+    filterAll78: "सर्व ७८ कार्ड्स",
+    colCard: "टॅरो कार्ड",
+    colAstrology: "ज्योतिष (ग्रह · तत्त्व)",
+    colUpright: "सरळ",
+    colReversed: "उलटे",
+    colCue: "मुख्य संकेत",
+  },
+  bn: {
+    modeSingle: "১-কার্ড তাৎক্ষণিক উত্তর",
+    modeThree: "৩-কার্ড নিশ্চিতকরণ",
+    astroLabel: "জ্যোতিষ",
+    tableEyebrow: "ওরাকল চার্ট · ট্যারো ও জ্যোতিষ",
+    tableHeading: "হ্যাঁ, না বা হতে পারে ট্যারো কার্ড তালিকা",
+    filterMajor: "মেজর আর্কানা (২২)",
+    filterYes: "স্পষ্ট হ্যাঁ",
+    filterNo: "সতর্ক না",
+    filterMaybe: "হতে পারে",
+    filterAll78: "সব ৭৮টি কার্ড",
+    colCard: "ট্যারো কার্ড",
+    colAstrology: "জ্যোতিষ (গ্রহ · তত্ত্ব)",
+    colUpright: "সোজা",
+    colReversed: "উল্টো",
+    colCue: "ইঙ্গিত",
+  },
+  te: {
+    modeSingle: "1-కార్డ్ తక్షణ సమాధానం",
+    modeThree: "3-కార్డ్ నిర్ధారణ",
+    astroLabel: "జ్యోతిష్యం",
+    tableEyebrow: "ఒరాకిల్ చార్ట్ · టారో & జ్యోతిష్యం",
+    tableHeading: "అవును, కాదు లేదా కావచ్చు టారో కార్డ్ పట్టిక",
+    filterMajor: "మేజర్ ఆర్కానా (22)",
+    filterYes: "స్పష్టమైన అవును",
+    filterNo: "కాదు / జాగ్రత్త",
+    filterMaybe: "కావచ్చు",
+    filterAll78: "అన్ని 78 కార్డులు",
+    colCard: "టారో కార్డ్",
+    colAstrology: "జ్యోతిష్యం (గ్రహం · తత్వం)",
+    colUpright: "నిలువు",
+    colReversed: "తలకిందులు",
+    colCue: "సూచన",
+  },
+  ta: {
+    modeSingle: "1-அட்டை உடனடி பதில்",
+    modeThree: "3-அட்டை உறுதிப்பாடு",
+    astroLabel: "ஜோதிடம்",
+    tableEyebrow: "ஆரக்கிள் அட்டவணை · டாரோட் & ஜோதிடம்",
+    tableHeading: "ஆம், இல்லை அல்லது ஒருவேளை டாரோட் அட்டை பட்டியல்",
+    filterMajor: "மேஜர் ஆர்கானா (22)",
+    filterYes: "தெளிவான ஆம்",
+    filterNo: "இல்லை / எச்சரிக்கை",
+    filterMaybe: "ஒருவேளை",
+    filterAll78: "அனைத்து 78 அட்டைகள்",
+    colCard: "டாரோட் அட்டை",
+    colAstrology: "ஜோதிடம் (கிரகம் · பூதம்)",
+    colUpright: "நேரான",
+    colReversed: "தலைகீழ்",
+    colCue: "குறிப்பு",
+  },
+  gu: {
+    modeSingle: "૧-કાર્ડ ત્વરિત ઉત્તર",
+    modeThree: "૩-કાર્ડ પુષ્ટિ સ્પ્રેડ",
+    astroLabel: "જ્યોતિષ",
+    tableEyebrow: "ઓરેકલ ચાર્ટ · ટેરો અને જ્યોતિષ",
+    tableHeading: "હા, ના કે કદાચ ટેરો કાર્ડ સંદર્ભ કોષ્ટક",
+    filterMajor: "મેજર આર્કાના (૨૨)",
+    filterYes: "સ્પષ્ટ હા",
+    filterNo: "ના / સાવધાની",
+    filterMaybe: "કદાચ",
+    filterAll78: "તમામ ૭૮ કાર્ડ",
+    colCard: "ટેરો કાર્ડ",
+    colAstrology: "જ્યોતિષ (ગ્રહ · તત્વ)",
+    colUpright: "સીધું",
+    colReversed: "ઊંધું",
+    colCue: "સંકેત",
+  },
+  kn: {
+    modeSingle: "1-ಕಾರ್ಡ್ ತಕ್ಷಣದ ಉತ್ತರ",
+    modeThree: "3-ಕಾರ್ಡ್ ದೃಢೀಕರಣ",
+    astroLabel: "ಜ್ಯೋತಿಷ್ಯ",
+    tableEyebrow: "ಒರಾಕಲ್ ಪಟ್ಟಿ · ಟ್ಯಾರೋ & ಜ್ಯೋತಿಷ್ಯ",
+    tableHeading: "ಹೌದು, ಇಲ್ಲ ಅಥವಾ ಬಹುಶಃ ಟ್ಯಾರೋ ಕಾರ್ಡ್ ಕೋಷ್ಟಕ",
+    filterMajor: "ಮೇಜರ್ ಆರ್ಕಾನಾ (22)",
+    filterYes: "ಸ್ಪಷ್ಟ ಹೌದು",
+    filterNo: "ಇಲ್ಲ / ಎಚ್ಚರಿಕೆ",
+    filterMaybe: "ಬಹುಶಃ",
+    filterAll78: "ಎಲ್ಲಾ 78 ಕಾರ್ಡ್‌ಗಳು",
+    colCard: "ಟ್ಯಾರೋ ಕಾರ್ಡ್",
+    colAstrology: "ಜ್ಯೋತಿಷ್ಯ (ಗ್ರಹ · ತತ್ವ)",
+    colUpright: "ನೇರ",
+    colReversed: "ತಲೆಕೆಳಗಾದ",
+    colCue: "ಸೂಚನೆ",
+  },
+  ml: {
+    modeSingle: "1-കാർഡ് ഉടനടി ഉത്തരം",
+    modeThree: "3-കാർഡ് സ്ഥിരീകരണം",
+    astroLabel: "ജ്യോതിഷം",
+    tableEyebrow: "ഒറാക്കിൾ പട്ടിക · ടാരോ & ജ്യോതിഷം",
+    tableHeading: "അതെ, ഇല്ല, അല്ലെങ്കിൽ ആകാം ടാരോ കാർഡ് പട്ടിക",
+    filterMajor: "മേജർ അർക്കാന (22)",
+    filterYes: "വ്യക്തമായ അതെ",
+    filterNo: "ഇല്ല / ജാഗ്രത",
+    filterMaybe: "ആകാം",
+    filterAll78: "എല്ലാ 78 കാർഡുകളും",
+    colCard: "ടാരോ കാർഡ്",
+    colAstrology: "ജ്യോതിഷം (ഗ്രഹം · തത്വം)",
+    colUpright: "നേരെയുള്ള",
+    colReversed: "തലതിരിഞ്ഞ",
+    colCue: "സൂചന",
+  },
+  pa: {
+    modeSingle: "1-ਕਾਰਡ ਤੁਰੰਤ ਜਵਾਬ",
+    modeThree: "3-ਕਾਰਡ ਪੁਸ਼ਟੀ ਸਪਰੈੱਡ",
+    astroLabel: "ਜੋਤਿਸ਼",
+    tableEyebrow: "ਓਰੈਕਲ ਚਾਰਟ · ਟੈਰੋ ਤੇ ਜੋਤਿਸ਼",
+    tableHeading: "ਹਾਂ, ਨਾਂਹ ਜਾਂ ਸ਼ਾਇਦ ਟੈਰੋ ਕਾਰਡ ਸਾਰਣੀ",
+    filterMajor: "ਮੇਜਰ ਆਰਕਾਨਾ (22)",
+    filterYes: "ਪੱਕਾ ਹਾਂ",
+    filterNo: "ਨਾਂਹ / ਸਾਵਧਾਨੀ",
+    filterMaybe: "ਸ਼ਾਇਦ",
+    filterAll78: "ਸਾਰੇ 78 ਕਾਰਡ",
+    colCard: "ਟੈਰੋ ਕਾਰਡ",
+    colAstrology: "ਜੋਤਿਸ਼ (ਗ੍ਰਹਿ · ਤੱਤ)",
+    colUpright: "ਸਿੱਧਾ",
+    colReversed: "ਉਲਟਾ",
+    colCue: "ਸੰਕੇਤ",
+  },
+  or: {
+    modeSingle: "୧-କାର୍ଡ ତୁରନ୍ତ ଉତ୍ତର",
+    modeThree: "୩-କାର୍ଡ ନିଶ୍ଚିତକରଣ",
+    astroLabel: "ଜ୍ୟୋତିଷ",
+    tableEyebrow: "ଓରାକଲ୍ ତାଲିକା · ଟ୍ୟାରୋ ଓ ଜ୍ୟୋତିଷ",
+    tableHeading: "ହଁ, ନା କିମ୍ବା ବୋଧହୁଏ ଟ୍ୟାରୋ କାର୍ଡ ସାରଣୀ",
+    filterMajor: "ମେଜର୍ ଆର୍କାନା (୨୨)",
+    filterYes: "ସ୍ପଷ୍ଟ ହଁ",
+    filterNo: "ନା / ସତର୍କତା",
+    filterMaybe: "ହୋଇପାରେ",
+    filterAll78: "ସମସ୍ତ ୭୮ କାର୍ଡ",
+    colCard: "ଟ୍ୟାରୋ କାର୍ଡ",
+    colAstrology: "ଜ୍ୟୋତିଷ (ଗ୍ରହ · ତତ୍ତ୍ୱ)",
+    colUpright: "ସିଧା",
+    colReversed: "ଓଲଟା",
+    colCue: "ସଂକେତ",
+  },
+  as: {
+    modeSingle: "১-কাৰ্ড তাৎক্ষণিক উত্তৰ",
+    modeThree: "৩-কাৰ্ড নিশ্চিতকৰণ",
+    astroLabel: "জ্যোতিষ",
+    tableEyebrow: "অৰাকেল তালিকা · টেৰো আৰু জ্যোতিষ",
+    tableHeading: "হয়, নহয় বা হ’ব পাৰে টেৰো কাৰ্ড তালিকা",
+    filterMajor: "মেজৰ আৰ্কানা (২২)",
+    filterYes: "স্পষ্ট হয়",
+    filterNo: "নহয় / সাৱধানতা",
+    filterMaybe: "হ’ব পাৰে",
+    filterAll78: "সকলো ৭৮ কাৰ্ড",
+    colCard: "টেৰো কাৰ্ড",
+    colAstrology: "জ্যোতিষ (গ্ৰহ · তত্ত্ব)",
+    colUpright: "পোনে পোনে",
+    colReversed: "ওলোটা",
+    colCue: "ইংগিত",
+  },
+};
+
+const YES_NO_UI_BY_LANG: Partial<Record<LocaleCode, YesNoCoreText>> = {
   hi: {
     kicker: "यूनिवर्स ओरेकल · एक-कार्ड उत्तर",
     heading: "ब्रह्मांड से हां, ना या शायद पूछें",
@@ -1467,7 +1814,13 @@ const YES_NO_UI_BY_LANG: Partial<Record<LocaleCode, YesNoUiText>> = {
 };
 
 export function getYesNoUi(lang: LocaleCode): YesNoUiText {
-  return YES_NO_UI_BY_LANG[lang] ?? YES_NO_UI_DEFAULT;
+  const core = YES_NO_UI_BY_LANG[lang] ?? YES_NO_CORE_DEFAULT;
+  const extras = YES_NO_EXTRAS_BY_LANG[lang];
+  return {
+    ...YES_NO_UI_DEFAULT,
+    ...core,
+    ...(extras ?? {}),
+  };
 }
 
 export function getLocalizedYesNoExplanation(

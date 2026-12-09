@@ -29,6 +29,7 @@ import { getTarotPage, TAROT_PAGES, type TarotPage, type YesNo } from "@/data/ta
 import { getCombinationsForCard } from "@/data/tarot-combinations";
 import { useLanguage, useTranslate } from "@/lib/i18n";
 import { SITE_URL } from "@/lib/site";
+import { getLocalizedTarotCardFaqs } from "@/locales/faqs-i18n";
 import {
   CARD_SCREEN_EXTRA,
   getLocalizedArcana,
@@ -310,8 +311,21 @@ export function TarotCardScreen() {
         id="love"
         title={`${headingName} — ${extra.loveHeadingSuffix}`}
         icon={HeartHandshake}
-        paragraphs={page.love}
-      />
+      >
+        <div className="space-y-4 text-base sm:text-[15px] leading-relaxed text-muted-foreground">
+          {page.love.map((p, i) => (
+            <p key={i}>{p}</p>
+          ))}
+        </div>
+        <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-xs">
+          <Link to="/tarot/love" className="font-semibold text-[var(--gold)] hover:underline">
+            {t("lfooter.s3")} →
+          </Link>
+          <Link to="/tarot/celtic-cross" className="text-foreground/85 hover:text-[var(--gold)] hover:underline">
+            {t("lfooter.s1")} →
+          </Link>
+        </div>
+      </ContentSection>
 
       <ContentSection
         id="career-finances"
@@ -381,6 +395,11 @@ export function TarotCardScreen() {
             </p>
           </GlassCard>
         </div>
+        <p className="mt-4 text-sm text-muted-foreground">
+          <Link to="/yes-no-tarot" className="font-semibold text-[color:var(--gold)] hover:underline">
+            {t("tarotUi.yesNoOracle")} →
+          </Link>
+        </p>
       </ContentSection>
 
       <ContentSection id="advice" title={t("tarotUi.adviceHeading")} icon={Lightbulb}>
@@ -442,7 +461,7 @@ export function TarotCardScreen() {
       />
 
       <ContentSection id="faq" title={t("common.faqHeading")} icon={HelpCircle}>
-        <FAQAccordion items={page.faqs} />
+        <FAQAccordion items={getLocalizedTarotCardFaqs(page, language)} />
       </ContentSection>
 
       {combinations.length > 0 && (

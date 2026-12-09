@@ -3,9 +3,9 @@ import { buildContentMeta, buildContentJsonLd } from "@/lib/content-seo";
 import { getAllHreflangLinks } from "@/locales";
 
 const CANONICAL_PATH = "/yes-no-tarot";
-const TITLE = "Free Yes or No Tarot Reading Online (Instant Oracle Answer)";
+const TITLE = "Free Yes or No Tarot Reading Online — Instant Oracle";
 const DESCRIPTION =
-  "Get a free yes or no tarot reading online: ask your question, draw a card, and reveal an instant Yes, No, or Maybe oracle answer with clear reasoning: no signup.";
+  "Free online yes or no tarot reading: ask a question and pull an instant card for accurate Yes, No, or Maybe predictions & astrology oracle insights—no signup.";
 
 export const Route = createFileRoute("/tarot/yes-no")({
   loader: async () => {
@@ -23,11 +23,11 @@ export const Route = createFileRoute("/tarot/yes-no")({
       description: DESCRIPTION,
       exactTitle: true,
       keywords: [
-        "yes or no tarot reading",
-        "yes no tarot",
-        "yes/no tarot",
-        "tarot yes or no answer",
-        "free tarot reading",
+        "free yes or no tarot reading online",
+        "yes or no tarot accurate free",
+        "instant tarot yes no",
+        "yes no oracle",
+        "astrology yes or no",
       ],
     }),
     links: [
@@ -43,12 +43,14 @@ export const Route = createFileRoute("/tarot/yes-no")({
             title: TITLE,
             description: DESCRIPTION,
             published: loaderData?.published ?? "2026-08-16",
-            updated: loaderData?.updated ?? "2026-11-16",
+            updated: loaderData?.updated ?? "2026-12-07",
+            section: "Tarot Spreads",
             crumbs: [
               { name: "Tarot", path: "/tarot" },
-              { name: "Yes or No Reading", path: CANONICAL_PATH },
+              { name: "Free Yes or No Tarot Reading", path: CANONICAL_PATH },
             ],
             faqs: loaderData?.faqs ?? [],
+            webApp: { name: "Free Online Yes or No Tarot Oracle" },
           }),
         ),
       },

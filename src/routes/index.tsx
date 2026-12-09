@@ -87,11 +87,11 @@ const COMPREHENSIVE_FAQS = [
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "AstroFree | Free AI Tarot Readings & Vedic Numerology Calculators" },
+      { title: "AstroFree — Free Tarot Reading & Vedic Numerology Calculator" },
       {
         name: "description",
         content:
-          "AstroFree offers free AI tarot readings, Card of the Day meanings, Celtic Cross & Yes/No spreads, and instant Vedic Mulank & Bhagyank numerology calculators.",
+          "AstroFree (100% Free, No Signup): Draw instant AI tarot readings, Yes/No oracle & Celtic Cross spreads, or calculate Mulank, Bhagyank & 78 card meanings.",
       },
       {
         name: "keywords",
@@ -100,23 +100,23 @@ export const Route = createFileRoute("/")({
       },
       {
         property: "og:title",
-        content: "AstroFree | Free AI Tarot Readings & Vedic Numerology Calculators",
+        content: "AstroFree — Free Tarot Reading & Vedic Numerology Calculator",
       },
       {
         property: "og:description",
         content:
-          "Explore AstroFree: free AI tarot readings, Card of the Day interpretations, Celtic Cross & Yes/No spreads, and instant Mulank & Bhagyank calculators.",
+          "AstroFree (100% Free, No Signup): Draw instant AI tarot readings, Yes/No oracle & Celtic Cross spreads, or calculate Mulank, Bhagyank & 78 card meanings.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: SITE_URL },
       {
         name: "twitter:title",
-        content: "AstroFree | Free AI Tarot Readings & Vedic Numerology Calculators",
+        content: "AstroFree — Free Tarot Reading & Vedic Numerology Calculator",
       },
       {
         name: "twitter:description",
         content:
-          "Explore AstroFree: free AI tarot readings, Card of the Day interpretations, Celtic Cross & Yes/No spreads, and instant Mulank & Bhagyank calculators.",
+          "AstroFree (100% Free, No Signup): Draw instant AI tarot readings, Yes/No oracle & Celtic Cross spreads, or calculate Mulank, Bhagyank & 78 card meanings.",
       },
       {
         "script:ld+json": {
@@ -318,15 +318,24 @@ export function HomeScreen() {
                   {t("lhome.majorBody")}
                 </p>
                 <div className="mt-6 flex flex-wrap gap-2 text-xs">
-                  <span className="rounded-full border border-[#f5e7d0]/25 bg-[#3a0c18]/65 px-3 py-1 font-medium text-[#faf2e4] shadow-[inset_0_1px_1px_rgba(255,248,235,0.2)]">
-                    {t("lhome.majorTag1")}
-                  </span>
-                  <span className="rounded-full border border-[#f5e7d0]/25 bg-[#3a0c18]/65 px-3 py-1 font-medium text-[#faf2e4] shadow-[inset_0_1px_1px_rgba(255,248,235,0.2)]">
-                    {t("lhome.majorTag2")}
-                  </span>
-                  <span className="rounded-full border border-[#f5e7d0]/25 bg-[#3a0c18]/65 px-3 py-1 font-medium text-[#faf2e4] shadow-[inset_0_1px_1px_rgba(255,248,235,0.2)]">
-                    {t("lhome.majorTag3")}
-                  </span>
+                  <Link
+                    to={localizePath("/major-arcana-tarot-cards-meanings", language) as any}
+                    className="rounded-full border border-[#f5e7d0]/25 bg-[#3a0c18]/65 px-3 py-1 font-medium text-[#faf2e4] shadow-[inset_0_1px_1px_rgba(255,248,235,0.2)] hover:border-[#f5e7d0]/55"
+                  >
+                    {t("lhome.majorTag1")} →
+                  </Link>
+                  <Link
+                    to={localizePath("/yes-no-tarot", language) as any}
+                    className="rounded-full border border-[#f5e7d0]/25 bg-[#3a0c18]/65 px-3 py-1 font-medium text-[#faf2e4] shadow-[inset_0_1px_1px_rgba(255,248,235,0.2)] hover:border-[#f5e7d0]/55"
+                  >
+                    {t("lnav.yesNo")} →
+                  </Link>
+                  <Link
+                    to={localizePath("/what-do-reversed-tarot-cards-mean", language) as any}
+                    className="rounded-full border border-[#f5e7d0]/25 bg-[#3a0c18]/65 px-3 py-1 font-medium text-[#faf2e4] shadow-[inset_0_1px_1px_rgba(255,248,235,0.2)] hover:border-[#f5e7d0]/55"
+                  >
+                    {t("guideHub.g5Title")} →
+                  </Link>
                 </div>
               </div>
 
@@ -365,6 +374,20 @@ export function HomeScreen() {
                       <strong className="text-[#faf2e4]">{t("lhome.suit4Title")}</strong> {t("lhome.suit4Desc")}
                     </div>
                   </div>
+                </div>
+                <div className="mt-5 pt-4 border-t border-[#f5e7d0]/15 flex flex-wrap gap-4 text-xs">
+                  <Link
+                    to={localizePath("/guide/tarot-card-meanings", language) as any}
+                    className="font-semibold text-[#faf2e4] hover:underline"
+                  >
+                    {t("lfooter.w2")} →
+                  </Link>
+                  <Link
+                    to={localizePath("/tarot/love", language) as any}
+                    className="font-semibold text-[#ead9c3] hover:text-[#faf2e4] hover:underline"
+                  >
+                    {t("lfooter.s3")} →
+                  </Link>
                 </div>
               </div>
             </div>

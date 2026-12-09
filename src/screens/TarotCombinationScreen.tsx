@@ -25,6 +25,7 @@ import { useLanguage, useTranslate } from "@/lib/i18n";
 import { SITE_URL } from "@/lib/site";
 import { getLocalizedCardNameBySlug, getLocalizedElement } from "@/locales/card-terms";
 import { COMBOS_I18N } from "@/locales/guides-tarot-i18n";
+import { getLocalizedTarotComboFaqs } from "@/locales/faqs-i18n";
 import { BREADCRUMB_LABELS } from "@/locales/pages-seo";
 
 export function TarotCombinationScreen() {
@@ -231,7 +232,7 @@ export function TarotCombinationScreen() {
       )}
 
       <ContentSection id="faq" title={t("common.faqHeading")} icon={HelpCircle}>
-        <FAQAccordion items={combo.faqs} />
+        <FAQAccordion items={getLocalizedTarotComboFaqs(combo, language)} />
       </ContentSection>
 
       <KeepExploring

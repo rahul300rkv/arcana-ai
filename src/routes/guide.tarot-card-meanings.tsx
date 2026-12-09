@@ -34,18 +34,18 @@ const MEANINGS_FAQS = [
 export const Route = createFileRoute("/guide/tarot-card-meanings")({
   head: () => ({
     meta: [
-      { title: "Tarot Card Meanings | All 78 Cards, Upright & Reversed | AstroFree" },
+      { title: "All 78 Tarot Card Meanings List (Upright & Reversed) | AstroFree" },
       {
         name: "description",
         content:
-          "A complete free tarot card meanings guide: upright and reversed meanings for all 22 Major Arcana and 56 Minor Arcana cards, plus deck structure, four elements, and domain applications.",
+          "Complete 78 tarot card meanings list: instant Major & Minor Arcana upright, reversed, love & yes/no cheat sheet based on Rider-Waite-Smith—100% free.",
       },
       {
         name: "keywords",
         content:
-          "tarot card meanings, major arcana meanings, minor arcana meanings, tarot cards upright reversed, tarot card guide, wands cups swords pentacles meanings",
+          "tarot card meanings, all 78 tarot card meanings list, major arcana meanings, minor arcana meanings, tarot cards upright reversed, tarot card guide, wands cups swords pentacles meanings",
       },
-      { property: "og:title", content: "Tarot Card Meanings | All 78 Cards, Upright & Reversed" },
+      { property: "og:title", content: "All 78 Tarot Card Meanings List (Upright & Reversed) | AstroFree" },
       { property: "og:url", content: `${SITE_URL}/guide/tarot-card-meanings` },
     ],
     links: [
@@ -58,9 +58,9 @@ export const Route = createFileRoute("/guide/tarot-card-meanings")({
         children: JSON.stringify(
           buildPageJsonLd({
             path: "/guide/tarot-card-meanings",
-            title: "Tarot Card Meanings | All 78 Cards, Upright & Reversed",
+            title: "All 78 Tarot Card Meanings List (Upright & Reversed) | AstroFree",
             description:
-              "Free tarot card meanings for all 78 Rider-Waite-Smith cards, with upright and reversed interpretations and deck architecture guide.",
+              "Complete 78 tarot card meanings list: instant Major & Minor Arcana upright, reversed, love & yes/no cheat sheet based on Rider-Waite-Smith—100% free.",
             crumbs: [
               {
                 name: "Guides",

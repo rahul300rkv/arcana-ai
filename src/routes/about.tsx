@@ -6,30 +6,30 @@ import { getAllHreflangLinks } from "@/locales";
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: "About AstroFree | Mission, Editorial Standards & Privacy" },
+      { title: "About AstroFree — Free AI Tarot & Vedic Numerology Platform" },
       {
         name: "description",
         content:
-          "Discover how AstroFree builds free AI tarot readings and Vedic numerology guides with strict privacy, editorial review, and clear disclaimers.",
+          "Learn how AstroFree creates free AI-guided tarot readings and Vedic Ank Shastra numerology calculators with strict privacy, editorial review & no signup.",
       },
       {
         property: "og:title",
-        content: "About AstroFree | Mission, Editorial Standards & Privacy",
+        content: "About AstroFree — Free AI Tarot & Vedic Numerology Platform",
       },
       {
         property: "og:description",
         content:
-          "Discover how AstroFree builds free AI tarot readings and Vedic numerology guides with strict privacy, editorial review, and clear disclaimers.",
+          "Learn how AstroFree creates free AI-guided tarot readings and Vedic Ank Shastra numerology calculators with strict privacy, editorial review & no signup.",
       },
       { property: "og:url", content: `${SITE_URL}/about` },
       {
         name: "twitter:title",
-        content: "About AstroFree | Mission, Editorial Standards & Privacy",
+        content: "About AstroFree — Free AI Tarot & Vedic Numerology Platform",
       },
       {
         name: "twitter:description",
         content:
-          "Discover how AstroFree builds free AI tarot readings and Vedic numerology guides with strict privacy, editorial review, and clear disclaimers.",
+          "Learn how AstroFree creates free AI-guided tarot readings and Vedic Ank Shastra numerology calculators with strict privacy, editorial review & no signup.",
       },
     ],
     links: [
@@ -42,9 +42,9 @@ export const Route = createFileRoute("/about")({
         children: JSON.stringify(
           buildPageJsonLd({
             path: "/about",
-            title: "About AstroFree | Mission, Editorial Standards & Privacy",
+            title: "About AstroFree — Free AI Tarot & Vedic Numerology Platform",
             description:
-              "Discover how AstroFree builds free AI tarot readings and Vedic numerology guides with strict privacy, editorial review, and clear disclaimers.",
+              "Learn how AstroFree creates free AI-guided tarot readings and Vedic Ank Shastra numerology calculators with strict privacy, editorial review & no signup.",
             crumbs: [
               {
                 name: "About",

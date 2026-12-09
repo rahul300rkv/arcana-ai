@@ -4,10 +4,10 @@ import { buildContentJsonLd, buildContentMeta } from "@/lib/content-seo";
 import { getAllHreflangLinks } from "@/locales";
 
 const PATH = "/guide/mulank-vs-bhagyank";
-const TITLE = "Mulank vs Bhagyank: Numerology in Indian Tradition";
+const TITLE = "Mulank vs Bhagyank: Difference, Formula & Examples";
 const DESCRIPTION =
-  "The difference between Mulank (birth number) and Bhagyank (destiny number) in Indian Vedic numerology: how each is calculated, what they govern, and how to read them together.";
-const UPDATED = "2026-08-14";
+  "Mulank vs Bhagyank explained simply: Mulank comes from your birth day (1–31), Bhagyank from your full DOB. Compare formula, meaning & which matters more.";
+const UPDATED = "2026-12-07";
 
 const FAQS = [
   {

@@ -13,6 +13,26 @@
       "source": "/guide/reversed-tarot-cards",
       "destination": "/what-do-reversed-tarot-cards-mean",
       "permanent": true
+    },
+    {
+      "source": "/:lang(hi|hinglish|bn|te|mr|ta|gu|ml|pa|or|as)/tarot/career",
+      "destination": "/:lang/career-tarot-reading",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(hi|hinglish|bn|te|mr|ta|gu|ml|pa|or|as)/tarot/yes-no",
+      "destination": "/:lang/yes-no-tarot",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(hi|hinglish|bn|te|mr|ta|gu|ml|pa|or|as)/guide/major-arcana-meanings",
+      "destination": "/:lang/major-arcana-tarot-cards-meanings",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(hi|hinglish|bn|te|mr|ta|gu|ml|pa|or|as)/guide/reversed-tarot-cards",
+      "destination": "/:lang/what-do-reversed-tarot-cards-mean",
+      "permanent": true
     }
   ],
   "rewrites": [
@@ -69,6 +89,19 @@
     },
     {
       "source": "/(reading|dashboard|journal|profile|settings)(/.*)?",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
+    },
+    {
+      "source": "/:lang(hi|hinglish|bn|te|mr|ta|gu|ml|pa|or|as)/(reading|dashboard|journal|profile|settings)(/.*)?",
       "headers": [
         {
           "key": "X-Robots-Tag",

@@ -168,9 +168,14 @@ export async function renderRoute(urlPath: string): Promise<PrerenderResult> {
     headLines.push(`<script type="application/ld+json">${escapeJsonLd(block)}</script>`);
   }
 
-  const hasNotFound = router.state.matches.some(
-    (m) => m.status === "notFound" || m.status === "error",
-  );
+  const hasNotFound =
+    (router.state as { statusCode?: number }).statusCode === 404 ||
+    router.state.matches.some(
+      (m) =>
+        m.status === "notFound" ||
+        m.status === "error" ||
+        (m as { globalNotFound?: boolean }).globalNotFound === true,
+    );
 
     return {
       appHtml,

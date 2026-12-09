@@ -29,6 +29,7 @@ export const Route = createFileRoute("/$lang/reading/" as any)({
         description,
         exactTitle: true,
         locale: locale.meta.ogLocale,
+        noindex: true,
         keywords: ["free tarot reading", "tarot spreads", "celtic cross", locale.meta.englishName],
       }),
       links: [

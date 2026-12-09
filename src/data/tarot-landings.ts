@@ -511,53 +511,69 @@ export const LOVE_CONFIG: ReadingLandingConfig = {
 export const YES_NO_CONFIG: ReadingLandingConfig = {
   path: "/yes-no-tarot",
   spreadId: "single",
-  eyebrow: "Yes or No Reading",
-  h1: "Yes or No Tarot Reading",
+  eyebrow: "Free Yes or No Tarot Oracle",
+  h1: "Free Yes or No Tarot Reading Online",
   intro:
-    "The Yes or No Tarot Reading uses a single card, drawn upright or reversed, to give a clear lean on a direct question. It's the same single-card mechanic as our One Card Reading, framed specifically around questions that have a yes/no shape rather than an open-ended one.",
+    "Ask a direct question and pull an instant card—or a 3-card confirmation spread—for a free Yes, No, or Maybe prediction online. Every draw pairs 1909 Rider-Waite-Smith symbolism with planetary astrology rulers so you get clear reasoning in seconds, with no signup required.",
   published: "2026-08-16",
-  updated: "2026-11-16",
-  readingTime: "6 min read",
+  updated: "2026-12-07",
+  readingTime: "8 min read",
   sections: [
     {
       id: "how-it-works",
-      title: "How a yes or no tarot reading works",
+      title: "How our free instant Yes or No tarot oracle works",
       paragraphs: [
-        'Phrase your question so it genuinely has a yes/no shape ("should I take this role?" reads much more cleanly than "what should I do about my career?") then draw a single card from the 78-card deck. Traditionally, upright cards lean toward yes and reversed cards lean toward no or "not yet," though the card\'s actual archetype always outweighs orientation alone.',
-        "For instance, The Tower upright is still a signal to pause and examine unstable foundations, while The Star reversed may simply mean yes, provided you rebuild confidence first rather than rushing ahead.",
-        'AstroFree\'s interpretation does not flatten tarot into a sterile coin flip. Instead of outputting a bare "yes" or "no," the reading explains the reasoning behind the directional lean using the card\'s symbolism, element, and timing cues so you understand the condition underneath the answer.',
+        'Phrase your question so it genuinely has a yes/no shape ("should I pitch this project this week?" reads much more cleanly than "what happens to my career?"), choose either an Instant 1-Card Pull or a 3-Card Confirmation Spread, and draw directly from the shuffled 78-card deck. Traditionally, upright cards lean toward Yes and reversed cards lean toward No or "not yet," though each card\'s classic archetype always outweighs orientation alone.',
+        "For example, drawing The Tower upright remains a signal to pause and inspect unstable foundations, while The Star reversed softens toward a conditional Maybe—meaning patience and rebuilding confidence come first before moving ahead.",
+        "Instead of outputting a sterile coin flip, AstroFree pairs a deterministic 3-tier classification (Yes, No, or Maybe) with the card's Rider-Waite-Smith symbolism and planetary correspondence so you understand the condition underneath the answer.",
+      ],
+    },
+    {
+      id: "accuracy-and-predictions",
+      title: "What makes a free yes or no tarot prediction feel accurate?",
+      paragraphs: [
+        "No tarot oracle predicts fixed empirical outcomes with certainty, and AstroFree frames every yes/no pull as symbolic reflection rather than guaranteed fortune-telling or medical, legal, or financial advice. What makes an online yes or no tarot reading genuinely helpful and remarkably resonant is nuance: separating emphatic 'Yes' archetypes, cautionary 'No' warnings, and nuanced 'Maybe' timing cards instead of forcing everything into a 50/50 binary.",
+        "Clarity also depends on discipline. Single-question focus, honest emotional framing, and reading upright versus reversed conditions honestly prevent wishful thinking. When a draw feels accurate, it is usually because the card mirrors patterns, hesitation, or readiness you had not yet articulated consciously.",
+      ],
+    },
+    {
+      id: "astrology-yes-no",
+      title: "Astrology yes or no: planetary rulers & elemental timing",
+      paragraphs: [
+        "Traditional Golden Dawn and Western tarot correspondences link every Major and Minor Arcana card to a ruling planet, zodiac sign, and element (Fire, Water, Air, or Earth). In an astrology yes or no pull, expansive luminaries and benefics such as the Sun (The Sun, 6 of Wands), Jupiter (Wheel of Fortune, Temperance), and Venus (The Empress, 2 of Cups) naturally reinforce constructive Yes momentum.",
+        "By contrast, Saturn (The Devil, 8 of Cups), Mars in friction (The Tower, 3 of Swords), or misty Neptune (The Moon, The Hanged Man) highlight delays, illusion, or boundaries that point toward Wait / Maybe or protective No. You can also cross-reference your draw with Vedic Navagraha planetary rulerships in our free Mulank & Bhagyank numerology calculators to compare tarot timing against your birth-date numbers.",
       ],
     },
     {
       id: "when-to-use",
-      title: "When to use a yes/no tarot pull",
+      title: "When to use a 1-card or 3-card yes/no tarot pull",
       paragraphs: [
-        'This spread works best for direct, timely questions where you want a quick directional read rather than a sweeping analysis: "is this week a good moment to pitch my idea?" or "should I attend this event?" For decisions involving two competing choices or deep emotional history, the Three Card Reading or Celtic Cross spread gives you the context a binary answer leaves out.',
-        "A yes/no pull is also surprisingly helpful as a gut-check mirror: notice your instant emotional reaction the moment the card flips. If you draw a cautious 'no' and feel quietly relieved, your intuition already knew your true answer before you shuffled.",
+        'Use the 1-card instant oracle for direct, timely questions where you want a fast directional read: "is this week a good window to apply?" or "should I reach out today?" Switch to the 3-Card Confirmation mode above when a decision carries competing dynamics and you want to see whether supportive Yes energy outweighs caution.',
+        "For complex relationship histories or open-ended career choices involving two different paths, step into our Three Card Reading or Celtic Cross spread so you get full situational context rather than compressing nuance into a binary score.",
       ],
     },
     {
       id: "yes-no-maybe-spectrum",
       title: "Understanding Yes, No, and Conditional 'Maybe' cards",
       paragraphs: [
-        "Experienced readers view yes/no tarot across a three-part spectrum rather than strict absolutes. Cards of expansion, clarity, and fruition, such as The Sun, Ace of Wands, Six of Wands, Nine of Cups, or Ten of Pentacles, naturally carry an enthusiastic 'Yes' lean when upright.",
-        "Cards associated with illusion, inner conflict, or suspension (like The Moon, Two of Swords, Seven of Cups, or The Hanged Man) commonly signal 'Maybe' or 'Wait for clearer facts.' Meanwhile, cards of sharp friction or depletion (Three of Swords, Five of Pentacles, Ten of Swords) or reversed momentum typically urge a protective 'No' or suggest changing your timing before acting.",
+        "Experienced readers view yes/no tarot across a three-part spectrum rather than rigid absolutes. Cards of expansion, clarity, and fruition—such as The Sun, The Star, Ace of Wands, Six of Wands, Nine of Cups, or Ten of Pentacles—carry a clean 'Yes' verdict when drawn upright.",
+        "Cards linked with reflection, threshold waiting, or conflicting choices (such as The High Priestess, The Moon, Two of Swords, Seven of Cups, or The Hanged Man) point to 'Maybe' or 'Wait for clearer facts.' Meanwhile, cards of acute disruption or depletion (The Tower, Three of Swords, Five of Pentacles, Ten of Swords) or blocked reversals signal a protective 'No' until conditions stabilize.",
       ],
     },
     {
       id: "major-vs-minor-weight",
       title: "Major Arcana gravity vs. Minor Arcana timing",
       paragraphs: [
-        "Pay close attention to whether your yes/no pull lands on a Major Arcana card or a Minor Arcana card. Major Arcana cards carry long-range archetypal weight: drawing Judgement or The Wheel of Fortune suggests the question touches a significant turning point or deeper personal lesson.",
-        "Minor Arcana cards speak to everyday practicality and faster-moving circumstances. An upright Knight of Wands says 'move swiftly while enthusiasm is high,' whereas an upright Four of Pentacles suggests holding your resources steady rather than spending or committing impulsively.",
+        "Notice whether your yes/no tarot draw reveals a Major Arcana card or a Minor Arcana card. Major Arcana cards carry deeper archetypal weight: drawing Judgement, Justice, or Wheel of Fortune implies the question touches a significant turning point or personal value test.",
+        "Minor Arcana cards describe practical, faster-moving day-to-day timing. An upright Eight of Wands says movement and communication are accelerating quickly, whereas Four of Pentacles advises protecting your stability and budget before making an impulsive commitment.",
       ],
     },
     {
       id: "framing-questions",
       title: "How to phrase clear yes or no questions",
       paragraphs: [
-        "Avoid double-barreled or negative questions like 'Should I quit my job or stay until December?': a single card cannot answer two different paths at once. Split compound questions into one clear proposition, such as 'Is leaving this role in the next month aligned with my growth?'",
-        "Equally important: avoid health diagnoses, legal outcomes, or high-stakes financial wagers. Treat a yes or no tarot draw as a thoughtful sounding board that clarifies your own priorities rather than a substitute for real-world verification.",
+        "Avoid compound 'A or B' questions like 'Should I stay in my job or freelance?': one yes/no draw cannot evaluate two mutually exclusive paths simultaneously. Split compound dilemmas into a single testable proposition such as 'Is preparing to launch my freelance portfolio over the next 30 days aligned with my goals?'",
+        "Equally important: never rely on tarot or astrology yes/no draws for medical diagnoses, legal rulings, or high-risk financial bets. Use the oracle as a structured sounding board that sharpens your own judgment.",
       ],
     },
   ],
@@ -565,81 +581,96 @@ export const YES_NO_CONFIG: ReadingLandingConfig = {
     question: "Is this month the right time to propose my new workflow idea at work?",
     positions: [
       {
-        position: "Single Card · Directional Lean",
-        card: "Seven of Pentacles (Upright): Conditional Yes",
+        position: "Single Card · Directional Oracle",
+        card: "Seven of Pentacles (Upright): Conditional Maybe / Patience",
         reading:
-          "Seven of Pentacles leans yes, but with a patient, measured tempo. The groundwork you already invested is bearing quiet fruit; however, rushing a half-finished pitch tomorrow could undersell the value. Take one more week to gather concrete metrics before presenting.",
+          "Ruled by Saturn in Taurus (Earth element), Seven of Pentacles signals that steady groundwork is maturing, yet rushing an unpolished pitch today could understate its value. Take one extra week to assemble concrete metrics before presenting.",
       },
     ],
     synthesis:
-      "Directional answer: Conditional Yes: prepare your supporting data carefully, then pitch from a position of calm patience rather than urgency.",
+      "Oracle takeaway: Wait briefly rather than rushing—organize your proof points first, then present calmly when readiness and timing match.",
   },
   faqs: [
     {
-      question: "How accurate is a yes or no tarot reading?",
+      question: "Is this free online yes or no tarot reading accurate?",
       answer:
-        "Tarot doesn't predict outcomes with certainty: it reflects patterns and energy connected to your question. Treat the yes/no lean as a prompt for your own judgement, not a guaranteed forecast.",
+        "No tarot draw can guarantee fixed future events, so AstroFree frames every yes/no prediction as structured self-reflection grounded in classical 1909 Rider-Waite-Smith symbolism rather than empirical certainty. Using a deterministic 3-tier verdict system (Yes, No, and conditional Maybe) plus upright/reversed rules gives far clearer, more nuanced guidance than an arbitrary coin flip.",
     },
     {
-      question: "What if I get a card that doesn't clearly mean yes or no?",
+      question: "How does astrology connect to yes or no tarot predictions?",
       answer:
-        'Some cards are genuinely ambiguous by design: that\'s often the most useful answer, pointing to a "maybe, depending on X" rather than a clean binary. The written interpretation will explain the nuance.',
+        "Every card in our 78-card oracle carries traditional planetary and elemental correspondences (such as Sun/Leo on The Sun, Moon/Cancer on The High Priestess, and Golden Dawn planetary decans across numbered cards). Reviewing the card's ruling planet and element helps clarify whether momentum feels expansive (Sun, Jupiter, Venus) or cautious and inward (Saturn, Mars, Neptune).",
     },
     {
-      question: "Can I ask the same yes/no question twice?",
+      question: "What is the difference between a 1-card instant pull and 3-card confirmation?",
       answer:
-        "You can, but re-asking the same question repeatedly until you get the answer you want defeats the purpose of the reflection. If the question still feels unresolved, try reframing it instead.",
+        "A 1-card instant oracle pull gives the quickest, cleanest Yes, No, or Maybe read for a single straightforward question. Switching to 3-card confirmation draws three distinct cards and tallies their verdicts together so you can see whether supportive momentum clearly outweighs any caution.",
     },
     {
-      question: "Do reversed cards always mean 'No' in a yes or no reading?",
+      question: "What if I draw a 'Maybe' card that doesn't clearly mean yes or no?",
       answer:
-        "Not always. While reversals often indicate delay, blockage, or a cautionary 'no,' positive cards like The Sun or The Empress reversed may instead point to a quiet 'yes, once you slow down or address an internal block.'",
+        "Ambiguous 'Maybe' cards such as The Moon, Two of Swords, or Seven of Cups appear when key facts are still unfolding or when timing is not yet ripe. Their explanation points out what missing information or internal hesitation needs resolution before you commit.",
     },
     {
-      question: "Why not just flip a coin instead of drawing a tarot card?",
+      question: "Do reversed cards always mean 'No' in a yes or no tarot oracle?",
       answer:
-        "A coin only gives heads or tails without context. A tarot card pairs directional momentum with rich symbolism: showing you why a path feels aligned or what hidden obstacle deserves attention before you decide.",
+        "No. While reversed cards often signify delay, resistance, or a protective 'No,' encouraging Major Arcana cards like The Empress, Strength, Temperance, The Star, or The Sun reversed soften to 'Maybe'—meaning the door remains open once you slow down or resolve an internal block.",
+    },
+    {
+      question: "What kinds of yes/no predictions work best with tarot cards?",
+      answer:
+        "Yes/no tarot shines for everyday clarity: relationship timing, creative projects, conversation readiness, travel plans, and personal next steps. Avoid using tarot or astrology predictions for medical, legal, or financial guarantees.",
+    },
+    {
+      question: "Can I ask the same yes or no question twice?",
+      answer:
+        "Re-drawing repeatedly until you see the verdict you hoped for defeats honest self-reflection. If your initial answer feels unclear, switch to a 3-card open spread or wait until real-world circumstances shift before asking again.",
+    },
+    {
+      question: "Why use a yes or no tarot oracle instead of flipping a coin?",
+      answer:
+        "A coin only returns blind heads or tails. A tarot card attaches actionable symbolism, planetary timing context, and reversed nuances to its Yes/No/Maybe lean—showing you why a path feels aligned or what hidden obstacle deserves attention.",
     },
   ],
   relatedCards: [
-    { slug: "the-sun", name: "The Sun", subtitle: "A strong, clear yes", base: "/tarot/$slug" },
+    { slug: "the-sun", name: "The Sun", subtitle: "Sun · Fire · Clear Yes", base: "/tarot/$slug" },
     {
       slug: "the-tower",
       name: "The Tower",
-      subtitle: "A caution, often a no",
+      subtitle: "Mars · Fire · Cautionary No",
       base: "/tarot/$slug",
     },
     {
       slug: "the-moon",
       name: "The Moon",
-      subtitle: "Unclear | more information needed",
+      subtitle: "Neptune · Water · Wait / Maybe",
       base: "/tarot/$slug",
     },
-    { slug: "the-star", name: "The Star", subtitle: "A hopeful, gentle yes", base: "/tarot/$slug" },
+    { slug: "the-star", name: "The Star", subtitle: "Uranus · Air · Hopeful Yes", base: "/tarot/$slug" },
   ],
   relatedLinks: [
     {
       to: "/tarot",
       label: "All 78 tarot card meanings",
-      blurb: "Browse the full major and minor arcana library.",
+      blurb: "Browse every Major and Minor Arcana card's upright, reversed, and Yes/No verdict.",
     },
     {
       to: "/tarot/one-card",
       label: "One Card Reading",
-      blurb: "The same single-card pull, framed for open-ended questions.",
+      blurb: "Draw a single card for open-ended daily guidance and deeper AI synthesis.",
     },
     {
-      to: "/guide/tarot-spreads",
-      label: "All tarot spreads",
-      blurb: "Compare every spread AstroFree offers.",
+      to: "/tarot/three-card",
+      label: "Three Card Reading",
+      blurb: "Explore Past, Present, Future or Situation, Challenge, Advice.",
     },
     {
-      to: "/guide/tarot-card-meanings",
-      label: "Tarot card meanings guide",
-      blurb: "Check every card's yes/no leaning at a glance.",
+      to: "/numerology",
+      label: "Vedic Numerology Calculator",
+      blurb: "Compare your tarot draw with your birth-date Mulank, Bhagyank & ruling planet.",
     },
   ],
-  ctaLabel: "Get your yes or no",
+  ctaLabel: "Draw your instant yes or no",
 };
 
 export const CAREER_CONFIG: ReadingLandingConfig = {
