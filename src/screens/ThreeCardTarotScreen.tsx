@@ -7,6 +7,7 @@ import { TarotCard } from "@/components/tarot/TarotCard";
 import { ReadingLanding } from "@/components/tarot/ReadingLanding";
 import { THREE_CARD_CONFIG } from "@/data/tarot-landings";
 import { useLanguage, useTranslate } from "@/lib/i18n";
+import { useQuickDeck } from "@/lib/tarot/card-i18n";
 import { drawCards, getCardById } from "@/lib/tarot/engine";
 import type { DrawnCard } from "@/lib/tarot/types";
 import {
@@ -33,6 +34,7 @@ function cardSlug(name: string): string {
 
 function InteractiveThreeCardSpread() {
   const [language] = useLanguage();
+  useQuickDeck(language);
   const t = useTranslate();
   const ui = getThreeCardUi(language);
   const bofu = getBofuUi(language);

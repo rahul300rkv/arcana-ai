@@ -26,6 +26,7 @@ import { InArticleAd } from "@/components/ads/InArticleAd";
 import { getBcp47, useLanguage, useTranslate } from "@/lib/i18n";
 import { BREADCRUMB_LABELS } from "@/locales/pages-seo";
 import { getGuideNumerologyLocale, type GuideNumLocale } from "@/locales/guides-num-i18n";
+import { getGuideNumProse } from "@/locales/guides-extra-num-i18n";
 import { getLocalizedCardName } from "@/locales/card-terms";
 
 const NUMBERS: RootNumber[] = [1, 2, 3, 4, 5, 6, 7, 8, 9];
@@ -323,6 +324,7 @@ export function GuideNumerologyScreen() {
   const [language] = useLanguage();
   const t = useTranslate();
   const loc = getGuideNumerologyLocale(language);
+  const prose = getGuideNumProse(language);
   const dateFmt = useMemo(
     () =>
       new Intl.DateTimeFormat(getBcp47(language), {
@@ -592,56 +594,42 @@ export function GuideNumerologyScreen() {
               {loc.rootsEye}
             </p>
             <h2 className="font-display text-2xl sm:text-3xl">{loc.rootsTitle}</h2>
+            <p className="text-sm leading-relaxed text-muted-foreground">{prose.rootsP1}</p>
             <p className="text-sm leading-relaxed text-muted-foreground">
-              In traditional Indian numerology (Ank Shastra), numbers are never treated as dry
-              arithmetic; each single digit from 1 through 9 corresponds to one of the nine classical
-              celestial influences (Navagraha): Sun (1), Moon (2), Jupiter (3), Rahu (4), Mercury (5),
-              Venus (6), Ketu (7), Saturn (8), and Mars (9). While Western Pythagorean numerology
-              often focuses first on the full Life Path sum, Indian practice begins with the Mulank
-              (the day of birth alone) because it reveals how your mind instinctively greets the
-              world every morning.
-            </p>
-            <p className="text-sm leading-relaxed text-muted-foreground">
-              Pairing Vedic root numbers with Major Arcana tarot archetypes bridges two symbolic
-              languages that share an astonishing structural harmony: Mulank 1 aligns with{" "}
-              {magicianName}, Mulank 2 with {priestessName}, and Mulank 4 with {emperorName}.
+              {prose.rootsP2Part1}
+              {magicianName}
+              {prose.rootsP2Mulank2Label}
+              {priestessName}
+              {prose.rootsP2Mulank4Label}
+              {emperorName}
+              {prose.rootsP2End}
             </p>
           </GlassCard>
 
           <GlassCard className="p-6 sm:p-8 space-y-4">
             <h2 className="font-display text-2xl sm:text-3xl">{loc.togetherTitle}</h2>
             <p className="text-sm leading-relaxed text-muted-foreground">
-              Think of your three core numerology numbers like weather layered over climate. Your{" "}
-              <strong className="text-foreground">{loc.mulankRoot}</strong> is your permanent
-              psychological climate: it never changes across your lifetime. Your{" "}
-              <strong className="text-foreground">{loc.personalYear}</strong> describes the annual
-              season you are walking through from January to December.
+              {prose.togetherP1Part1}
+              <strong className="text-foreground">{loc.mulankRoot}</strong>
+              {prose.togetherP1Part2}
+              <strong className="text-foreground">{loc.personalYear}</strong>
+              {prose.togetherP1Part3}
             </p>
             <p className="text-sm leading-relaxed text-muted-foreground">
-              Your <strong className="text-foreground">{loc.personalMonth}</strong> narrows that
-              seasonal arc down to a 30-day window so you can align bold starts or quiet study with
-              monthly energy.
+              {prose.togetherP2Part1}
+              <strong className="text-foreground">{loc.personalMonth}</strong>
+              {prose.togetherP2Part2}
             </p>
           </GlassCard>
 
           <GlassCard className="p-6 sm:p-8 space-y-4">
             <h2 className="font-display text-2xl sm:text-3xl">{loc.mistakesTitle}</h2>
             <ul className="space-y-2.5 text-sm leading-relaxed text-muted-foreground list-disc pl-5">
-              <li>
-                <strong className="text-foreground">Confusing Mulank with Bhagyank:</strong> Mulank
-                uses only your calendar day (1–31), whereas Bhagyank sums your entire birth day,
-                month, and four-digit year. Make sure you know which lens you are calculating.
-              </li>
-              <li>
-                <strong className="text-foreground">Stopping too early on two-digit totals:</strong>{" "}
-                For example, being born on the 29th gives 2 + 9 = 11, which must reduce one step
-                further (1 + 1 = 2) when finding your single-digit Mulank 1–9.
-              </li>
-              <li>
-                <strong className="text-foreground">Mixing target years on Personal Month:</strong>{" "}
-                Always compute the Personal Year for the specific calendar year you are planning for
-                before adding the target month digit (1–12).
-              </li>
+              {prose.mistakes.map((item) => (
+                <li key={item.title}>
+                  <strong className="text-foreground">{item.title}</strong> {item.body}
+                </li>
+              ))}
             </ul>
           </GlassCard>
         </section>

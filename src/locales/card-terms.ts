@@ -1131,7 +1131,7 @@ export const CARD_SCREEN_EXTRA: LocaleMap<{
     comboComparePrefix: "ଅନ୍ୟ ଦୁଇ-କାର୍ଡ ଯୋଡ଼ି ତୁଳନା କରନ୍ତୁ:",
     comboCompareLink: "ଟ୍ୟାରୋ କମ୍ବିନେସନ୍ ଏକ୍ସପ୍ଲୋରର୍",
     drawLivePrefix: "ଲାଇଭ୍ ସ୍ପ୍ରେଡ୍‌ରେ ଏହି କାର୍ଡ ବାହାର କରନ୍ତୁ",
-    drawLiveCta: "ଆପଣଙ୍କ ମାଗଣା ରିଡିଂ ଆରମ୍ଭ করুন".replace("করুন", "କରନ୍ତୁ"),
+    drawLiveCta: "ଆପଣଙ୍କ ମାଗଣା ରିଡିଂ ଆରମ୍ଭ କରନ୍ତୁ",
     lifePathWord: "ଲାଇଫ୍ ପାଥ୍ / ଭାଗ୍ୟାଙ୍କ",
     masterWord: "ମାଷ୍ଟର ନମ୍ବର",
     rootNumWord: "ମୂଳ ସଂଖ୍ୟା",

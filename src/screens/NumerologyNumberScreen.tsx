@@ -31,7 +31,7 @@ import { MulankBhagyankPairScreen } from "@/screens/MulankBhagyankPairScreen";
 import { SITE_URL } from "@/lib/site";
 import { useLanguage, useTranslate } from "@/lib/i18n";
 import { BREADCRUMB_LABELS } from "@/locales/pages-seo";
-import { getNumerologyNumUi } from "@/locales/guides-num-i18n";
+import { getLocalizedNumerologyArchetype, getNumerologyNumUi } from "@/locales/guides-num-i18n";
 import { getLocalizedNumerologyFaqs } from "@/locales/faqs-i18n";
 import {
   getLocalizedCardNameBySlug,
@@ -69,7 +69,8 @@ export function NumerologyNumberScreen() {
   const localizedLabel = page.isMaster
     ? `${ui.masterWord} ${page.number}`
     : `${ui.lifePathWord} ${page.number}`;
-  const headingTitle = `${localizedLabel}: ${page.archetype}`;
+  const localizedArchetype = getLocalizedNumerologyArchetype(page.slug, page.archetype, language);
+  const headingTitle = `${localizedLabel}: ${localizedArchetype}`;
   const localizedTarot = getLocalizedCardNameBySlug(page.tarotSlug, page.tarotCard, language);
   const localizedPlanet = getLocalizedPlanet(page.planet, language);
   const localizedElement = getLocalizedElement(page.element, language);
@@ -162,7 +163,7 @@ export function NumerologyNumberScreen() {
         <InfoGrid
           items={[
             { label: BREADCRUMB_LABELS.numerology[language], value: String(page.number) },
-            { label: t("tarotUi.archetype"), value: page.archetype },
+            { label: t("tarotUi.archetype"), value: localizedArchetype },
             { label: t("calcUi.rulingPlanet"), value: localizedPlanet },
             { label: t("tarotUi.element"), value: localizedElement },
             { label: ui.tarotArchetype.replace(/:\s*$/, ""), value: localizedTarot },

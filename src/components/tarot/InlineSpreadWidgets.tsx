@@ -5,7 +5,11 @@ import { GlassCard } from "@/components/arcana/GlassCard";
 import { GoldButton } from "@/components/arcana/GoldButton";
 import { TarotCard } from "@/components/tarot/TarotCard";
 import { useLanguage, useTranslate } from "@/lib/i18n";
-import { getCardMeaning } from "@/lib/tarot/card-i18n";
+import {
+  getCardMeaning,
+  getCardTopicMeaning,
+  useQuickDeck,
+} from "@/lib/tarot/card-i18n";
 import { drawCards, getCardById } from "@/lib/tarot/engine";
 import { getLocalizedSpread, getSpread } from "@/lib/tarot/spreads";
 import type { DrawnCard } from "@/lib/tarot/types";
@@ -25,6 +29,7 @@ function cardSlug(name: string): string {
 
 export function InteractiveOneCardSpread() {
   const [language] = useLanguage();
+  useQuickDeck(language);
   const t = useTranslate();
   const bofu = getBofuUi(language);
   const spread = getLocalizedSpread(getSpread("single"), t);
@@ -160,6 +165,7 @@ export function InteractiveOneCardSpread() {
 
 export function InteractiveLoveSpread() {
   const [language] = useLanguage();
+  useQuickDeck(language);
   const t = useTranslate();
   const bofu = getBofuUi(language);
   const spread = getLocalizedSpread(getSpread("love"), t);
@@ -254,10 +260,9 @@ export function InteractiveLoveSpread() {
               const isRevealed = revealed[i];
               const slug = cardSlug(card.name);
               const locName = getLocalizedCardNameBySlug(slug, card.name, language);
-              const meaningText =
-                language === "en" && !draw.reversed
-                  ? card.loveMeaning
-                  : getCardMeaning(card, draw.reversed, language);
+              const meaningText = !draw.reversed
+                ? getCardTopicMeaning(card, "love", language)
+                : getCardMeaning(card, true, language);
 
               return (
                 <div
@@ -336,6 +341,7 @@ export function InteractiveLoveSpread() {
 
 export function InteractiveCelticPreviewSpread() {
   const [language] = useLanguage();
+  useQuickDeck(language);
   const t = useTranslate();
   const bofu = getBofuUi(language);
   const spread = getLocalizedSpread(getSpread("celtic-cross"), t);

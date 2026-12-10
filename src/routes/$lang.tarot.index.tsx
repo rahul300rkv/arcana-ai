@@ -4,13 +4,17 @@ import { LocaleProvider } from "@/lib/language";
 import { buildContentMeta, buildPageJsonLd } from "@/lib/content-seo";
 import { SITE_URL } from "@/lib/site";
 import { getAllHreflangLinks, getLocaleByPrefix, localizePath } from "@/locales";
+import { ensureLocalizedQuickDeck } from "@/locales/tarot-quick";
 import { TarotIndexScreen } from "@/screens/TarotIndexScreen";
 
 export const Route = createFileRoute("/$lang/tarot/" as any)({
   loader: async ({ params }: { params: { lang: string } }) => {
     const locale = getLocaleByPrefix(params.lang);
     if (!locale) throw notFound();
-    const { TAROT_CARD_LIST } = await import("@/data/tarot-list");
+    const [{ TAROT_CARD_LIST }] = await Promise.all([
+      import("@/data/tarot-list"),
+      ensureLocalizedQuickDeck(locale.meta.code),
+    ]);
     return { locale, cards: TAROT_CARD_LIST };
   },
   head: ({ loaderData, params }: { loaderData?: { locale: any }; params: { lang: string } }) => {
@@ -47,6 +51,12 @@ export const Route = createFileRoute("/$lang/tarot/" as any)({
               inLanguage: locale.meta.bcp47,
               homeLabel: t("nav.home", code),
               crumbs: [{ name: t("nav.tarot", code), path }],
+              faqs: [
+                { question: t("tarotHub.faq1Q", code), answer: t("tarotHub.faq1A", code) },
+                { question: t("tarotHub.faq2Q", code), answer: t("tarotHub.faq2A", code) },
+                { question: t("tarotHub.faq3Q", code), answer: t("tarotHub.faq3A", code) },
+                { question: t("tarotHub.faq4Q", code), answer: t("tarotHub.faq4A", code) },
+              ],
             }),
           ),
         },

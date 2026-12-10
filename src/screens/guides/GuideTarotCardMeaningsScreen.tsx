@@ -19,40 +19,19 @@ import { getBcp47, useLanguage, useTranslate } from "@/lib/i18n";
 import type { LocaleCode } from "@/locales";
 import { BREADCRUMB_LABELS } from "@/locales/pages-seo";
 import { GUIDE_COMMON, MEANINGS_GUIDE_I18N } from "@/locales/guides-tarot-i18n";
+import { getMeaningsProse } from "@/locales/guides-extra-tarot-i18n";
+import {
+  getCardKeywords,
+  getCardMeaning,
+  getCardTopicMeaning,
+  useQuickDeck,
+} from "@/lib/tarot/card-i18n";
 import {
   getLocalizedArcana,
   getLocalizedCardNameBySlug,
   getLocalizedElement,
   getLocalizedSuit,
 } from "@/locales/card-terms";
-
-const MEANINGS_FAQS_EN = [
-  {
-    question: "How many tarot cards are there?",
-    answer:
-      "A standard tarot deck has 78 cards: 22 Major Arcana trump cards tracing major life chapters from The Fool to The World, and 56 Minor Arcana cards split evenly across four elemental suits of 14 cards each.",
-  },
-  {
-    question: "What does a reversed tarot card mean?",
-    answer:
-      "A reversed card usually softens, delays, blocks, or turns inward the upright archetype, signaling where energy feels internalized, resisted, or overdue for balanced adjustment rather than automatic doom.",
-  },
-  {
-    question: "Which tarot deck are these meanings based on?",
-    answer:
-      "All meanings follow the classic 1909 Rider-Waite-Smith pictorial system illustrated by Pamela Colman Smith under Arthur Edward Waite, chosen for its clear narrative scenes across every pip card.",
-  },
-  {
-    question: "How do the four Minor Arcana suits map to daily life?",
-    answer:
-      "Wands (Fire) track creativity, ambition, and courage; Cups (Water) trace relationships, intuition, and emotional depth; Swords (Air) dissect intellect, conflict, and candid truth; and Pentacles (Earth) anchor finances, physical health, craftsmanship, and steady security.",
-  },
-  {
-    question: "Should beginners memorize keywords or read the card artwork first?",
-    answer:
-      "Always observe posture, color, gaze direction, and weather inside the illustration before consulting memorized keywords. Connecting visual cues directly to your spread question produces far sharper, less mechanical readings.",
-  },
-];
 
 const SUIT_ORDER = ["wands", "cups", "swords", "pentacles"] as const;
 const SUIT_ELEMENT_KEY: Record<(typeof SUIT_ORDER)[number], string> = {
@@ -70,6 +49,13 @@ function CardEntry({ card, language }: { card: TarotCard; language: LocaleCode }
     card.arcana === "major"
       ? `${getLocalizedArcana("major", language)} · ${romanize(card.number)}`
       : `${getLocalizedSuit(card.suit, language)} · ${card.number}`;
+  const keywords = getCardKeywords(card, language);
+  const uprightMeaning = getCardMeaning(card, false, language);
+  const reversedMeaning = getCardMeaning(card, true, language);
+  const loveMeaning = getCardTopicMeaning(card, "love", language);
+  const careerMeaning = getCardTopicMeaning(card, "career", language);
+  const financeMeaning = getCardTopicMeaning(card, "finance", language);
+  const spiritMeaning = getCardTopicMeaning(card, "spirituality", language);
 
   return (
     <div id={card.id} className="scroll-mt-28">
@@ -110,7 +96,7 @@ function CardEntry({ card, language }: { card: TarotCard; language: LocaleCode }
             </div>
 
             <div className="mt-2 flex flex-wrap gap-1.5">
-              {card.keywords.map((k) => (
+              {keywords.map((k) => (
                 <span
                   key={k}
                   className="rounded-full border border-[color-mix(in_oklab,var(--gold)_25%,transparent)] bg-white/[0.03] px-2.5 py-0.5 text-[11px] text-foreground/80"
@@ -126,7 +112,7 @@ function CardEntry({ card, language }: { card: TarotCard; language: LocaleCode }
                   <Sparkles className="h-3 w-3" /> {t("tarotUi.upright")}
                 </div>
                 <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-                  {card.uprightMeaning}.
+                  {uprightMeaning}
                 </p>
               </div>
               <div className="rounded-lg border border-white/10 bg-white/[0.02] p-3">
@@ -134,16 +120,16 @@ function CardEntry({ card, language }: { card: TarotCard; language: LocaleCode }
                   <Sparkles className="h-3 w-3 rotate-180" /> {t("tarotUi.reversed")}
                 </div>
                 <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-                  {card.reversedMeaning}.
+                  {reversedMeaning}
                 </p>
               </div>
             </div>
 
             <dl className="mt-3 grid gap-2 text-sm sm:grid-cols-2">
-              <MetaRow icon={Heart} label={t("tarotUi.loveHeading")} value={card.loveMeaning} />
-              <MetaRow icon={Briefcase} label={t("tarotUi.careerHeading")} value={card.careerMeaning} />
-              <MetaRow icon={Coins} label={t("tarotUi.moneyHeading")} value={card.financeMeaning} />
-              <MetaRow icon={Flame} label={t("tarotUi.spiritualHeading")} value={card.spiritualityMeaning} />
+              <MetaRow icon={Heart} label={t("tarotUi.loveHeading")} value={loveMeaning} />
+              <MetaRow icon={Briefcase} label={t("tarotUi.careerHeading")} value={careerMeaning} />
+              <MetaRow icon={Coins} label={t("tarotUi.moneyHeading")} value={financeMeaning} />
+              <MetaRow icon={Flame} label={t("tarotUi.spiritualHeading")} value={spiritMeaning} />
             </dl>
             <div className="mt-3 pt-2 border-t border-white/10">
               <Link
@@ -202,8 +188,10 @@ function romanize(n: number): string {
 
 export function GuideTarotCardMeaningsScreen() {
   const [language] = useLanguage();
+  useQuickDeck(language);
   const t = useTranslate();
   const ui = MEANINGS_GUIDE_I18N[language];
+  const prose = getMeaningsProse(language);
   const bcp47 = getBcp47(language);
 
   const formatUtcDate = (iso: string) =>
@@ -229,15 +217,7 @@ export function GuideTarotCardMeaningsScreen() {
     [],
   );
 
-  const faqs = useMemo(() => {
-    if (language === "en") return MEANINGS_FAQS_EN;
-    return [
-      { question: ui.card1Title, answer: `${ui.majorBody} ${ui.suitIntro.wands}` },
-      { question: t("guideHub.faq4Q"), answer: t("guideHub.faq4A") },
-      { question: t("guideHub.faq2Q"), answer: t("guideHub.faq2A") },
-      { question: t("tarotHub.faq4Q"), answer: t("tarotHub.faq4A") },
-    ];
-  }, [language, ui, t]);
+  const faqs = useMemo(() => prose.faqs, [prose]);
 
   return (
     <div className="relative min-h-dvh overflow-hidden">
@@ -272,60 +252,21 @@ export function GuideTarotCardMeaningsScreen() {
 
         <section className="mt-10 grid gap-6 md:grid-cols-2">
           <GlassCard className="p-6 space-y-3">
-            <h2 className="font-display text-xl text-foreground">
-              {ui.card1Title}
-            </h2>
-            {language === "en" ? (
-              <>
-                <p className="text-base sm:text-[15px] leading-relaxed text-muted-foreground">
-                  Understanding deck architecture eliminates brute rote memorization. The 22{" "}
-                  <strong className="text-foreground">Major Arcana</strong> trump cards trace sweeping
-                  developmental chapters (courage, disillusionment, moral choice, loss, and renewal),
-                  marking turning points that outlast any single busy week. When several Major cards
-                  dominate one spread, pay close attention: you are standing at a pivotal crossroads
-                  rather than navigating ordinary administrative chores.
-                </p>
-                <p className="text-base sm:text-[15px] leading-relaxed text-muted-foreground">
-                  By contrast, the 56 <strong className="text-foreground">Minor Arcana</strong> cards
-                  mirror daily texture across four classical elements: fiery Wands fuel creative
-                  initiative, watery Cups hold shifting relationships, airy Swords sharpen candid
-                  analysis, and earthy Pentacles ground real budgets, craft, and physical wellbeing.
-                </p>
-              </>
-            ) : (
-              <p className="text-base sm:text-[15px] leading-relaxed text-muted-foreground">
-                {t("tarotHub.t2Body")}
+            <h2 className="font-display text-xl text-foreground">{ui.card1Title}</h2>
+            {prose.card1Paras.map((para) => (
+              <p key={para} className="text-base sm:text-[15px] leading-relaxed text-muted-foreground">
+                {para}
               </p>
-            )}
+            ))}
           </GlassCard>
 
           <GlassCard className="p-6 space-y-3">
-            <h2 className="font-display text-xl text-foreground">
-              {ui.card2Title}
-            </h2>
-            {language === "en" ? (
-              <>
-                <p className="text-base sm:text-[15px] leading-relaxed text-muted-foreground">
-                  Inside every Minor suit, pip cards numbered Ace through Ten tell a continuous ten-step
-                  story: Aces offer pure unshaped potential; Twos negotiate balance; Fives test
-                  resilience under sudden disruption; Sixes restore constructive reciprocity; Eights
-                  accelerate craft or speed; and Tens close cycles completely before renewal starts.
-                </p>
-                <p className="text-base sm:text-[15px] leading-relaxed text-muted-foreground">
-                  Above the tens sit four <strong className="text-foreground">Court Cards</strong>.
-                  Pages embody curious learners or unexpected news, Knights rush outward with focused
-                  drive, Queens steward elemental wisdom intuitively from within, and Kings govern
-                  mature outward order. When any card lands{" "}
-                  <strong className="text-foreground">reversed</strong>, check whether the theme is
-                  delayed, internalized silently, blocked by hesitation, or tipped slightly past healthy
-                  moderation.
-                </p>
-              </>
-            ) : (
-              <p className="text-base sm:text-[15px] leading-relaxed text-muted-foreground">
-                {t("reading.reversedNotice")}
+            <h2 className="font-display text-xl text-foreground">{ui.card2Title}</h2>
+            {prose.card2Paras.map((para) => (
+              <p key={para} className="text-base sm:text-[15px] leading-relaxed text-muted-foreground">
+                {para}
               </p>
-            )}
+            ))}
           </GlassCard>
         </section>
 

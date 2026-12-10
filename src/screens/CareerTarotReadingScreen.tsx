@@ -7,12 +7,14 @@ import { TarotCard } from "@/components/tarot/TarotCard";
 import { ReadingLanding } from "@/components/tarot/ReadingLanding";
 import { CAREER_CONFIG } from "@/data/tarot-landings";
 import { useLanguage, useTranslate } from "@/lib/i18n";
+import { useQuickDeck } from "@/lib/tarot/card-i18n";
 import { drawCards, getCardById } from "@/lib/tarot/engine";
 import type { DrawnCard } from "@/lib/tarot/types";
 import { getLocalizedCardNameBySlug } from "@/locales/card-terms";
 import {
   buildLocalizedCareerNote,
   getCareerUi,
+  getLocalizedLifePathCareers,
 } from "@/locales/spreads-i18n";
 import { getBofuUi } from "@/locales/bofu-i18n";
 
@@ -91,6 +93,7 @@ function cardSlug(name: string): string {
 
 function InteractiveCareerSpread() {
   const [language] = useLanguage();
+  useQuickDeck(language);
   const t = useTranslate();
   const ui = getCareerUi(language);
   const bofu = getBofuUi(language);
@@ -295,6 +298,7 @@ function LifePathCareerTable() {
   const [language] = useLanguage();
   const ui = getCareerUi(language);
   const t = useTranslate();
+  const rows = getLocalizedLifePathCareers(language, LIFE_PATH_CAREERS);
   return (
     <section aria-labelledby="life-path-career-heading">
       <div className="flex items-center gap-2 text-[color:var(--gold)]">
@@ -327,7 +331,7 @@ function LifePathCareerTable() {
             </tr>
           </thead>
           <tbody className="divide-y divide-white/10">
-            {LIFE_PATH_CAREERS.map((row) => (
+            {rows.map((row) => (
               <tr key={row.num} className="hover:bg-white/[0.02]">
                 <td className="whitespace-nowrap px-4 py-3.5 font-display text-base">
                   <Link

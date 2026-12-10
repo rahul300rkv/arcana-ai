@@ -32,6 +32,9 @@ export interface ReadingSamplePull {
   synthesis: string;
 }
 
+export type ReadingLandingFaq = FaqItem;
+export type SamplePullExample = ReadingSamplePull;
+
 export interface SpreadPositionBreakdownItem {
   number: number;
   label: string;

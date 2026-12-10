@@ -22,23 +22,32 @@ import {
   type TarotCombinationProfile,
 } from "@/data/tarot-combinations";
 import { useLanguage, useTranslate } from "@/lib/i18n";
+import { getCardById } from "@/lib/tarot/engine";
+import { getCardKeywords, useQuickDeck } from "@/lib/tarot/card-i18n";
 import { SITE_URL } from "@/lib/site";
 import { getLocalizedCardNameBySlug, getLocalizedElement } from "@/locales/card-terms";
 import { COMBOS_I18N } from "@/locales/guides-tarot-i18n";
 import { getLocalizedTarotComboFaqs } from "@/locales/faqs-i18n";
+import { getLocalizedCombo } from "@/locales/tarot-combos-i18n";
 import { BREADCRUMB_LABELS } from "@/locales/pages-seo";
 
 export function TarotCombinationScreen() {
   const { combo } = useLoaderData({ strict: false }) as { combo: TarotCombinationProfile };
   const [language] = useLanguage();
+  useQuickDeck(language);
   const t = useTranslate();
   const ui = COMBOS_I18N[language];
+  const locCombo = getLocalizedCombo(combo, language);
   const path = `/tarot/combinations/${combo.slug}`;
 
   const locNameA = getLocalizedCardNameBySlug(combo.cardASlug, combo.cardA.name, language);
   const locNameB = getLocalizedCardNameBySlug(combo.cardBSlug, combo.cardB.name, language);
   const locElemA = getLocalizedElement(combo.cardA.element, language);
   const locElemB = getLocalizedElement(combo.cardB.element, language);
+  const cardModelA = getCardById(combo.cardA.id);
+  const cardModelB = getCardById(combo.cardB.id);
+  const kwA = cardModelA ? getCardKeywords(cardModelA, language) : combo.cardA.uprightKeywords;
+  const kwB = cardModelB ? getCardKeywords(cardModelB, language) : combo.cardB.uprightKeywords;
 
   const related = Array.from(
     new Map(
@@ -58,9 +67,9 @@ export function TarotCombinationScreen() {
         { label: BREADCRUMB_LABELS.combinations[language], to: "/tarot/combinations" },
         { label: `${locNameA} + ${locNameB}` },
       ]}
-      eyebrow={`${ui.pairEyebrowPrefix} · ${combo.themeBadge}`}
-      title={language === "en" ? combo.headline : `${locNameA} + ${locNameB} — ${combo.themeBadge}`}
-      intro={combo.quickSummary}
+      eyebrow={`${ui.pairEyebrowPrefix} · ${locCombo.themeBadge}`}
+      title={language === "en" ? combo.headline : `${locNameA} + ${locNameB} — ${locCombo.themeBadge}`}
+      intro={locCombo.quickSummary}
       url={`${SITE_URL}${path}`}
       updated={combo.updated}
       readingMinutes={5}
@@ -102,7 +111,7 @@ export function TarotCombinationScreen() {
         >
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-3">
             <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[color:var(--gold)]">
-              {t("calcUi.combinedYesNo")} {combo.yesNoCombined.label}
+              {t("calcUi.combinedYesNo")} {locCombo.yesNoLabel}
             </span>
             <Link
               to="/tarot/combinations"
@@ -117,7 +126,7 @@ export function TarotCombinationScreen() {
                 {locNameA} ({locElemA})
               </dt>
               <dd className="mt-1 text-foreground">
-                {combo.cardA.uprightKeywords.join(", ")}
+                {kwA.join(", ")}
               </dd>
               <Link
                 to="/tarot/$slug"
@@ -132,7 +141,7 @@ export function TarotCombinationScreen() {
                 {locNameB} ({locElemB})
               </dt>
               <dd className="mt-1 text-foreground">
-                {combo.cardB.uprightKeywords.join(", ")}
+                {kwB.join(", ")}
               </dd>
               <Link
                 to="/tarot/$slug"
@@ -150,12 +159,12 @@ export function TarotCombinationScreen() {
         id="combined-meaning"
         title={`${locNameA} + ${locNameB} (${ui.meanTogetherSuffix})`}
         icon={BookOpen}
-        paragraphs={combo.combinedMeaning}
+        paragraphs={locCombo.combinedMeaning}
       />
 
       <ContentSection id="card-of-the-day-pair" title={ui.cardOfDayPairTitle} icon={Sun}>
         <GlassCard className="p-6">
-          <p className="text-base leading-relaxed text-foreground/90">{combo.cardOfTheDayNote}</p>
+          <p className="text-base leading-relaxed text-foreground/90">{locCombo.cardOfTheDayNote}</p>
         </GlassCard>
       </ContentSection>
 
@@ -163,32 +172,32 @@ export function TarotCombinationScreen() {
         id="love"
         title={t("tarotUi.loveHeading")}
         icon={HeartHandshake}
-        paragraphs={combo.loveMeaning}
+        paragraphs={locCombo.loveMeaning}
       />
 
       <ContentSection
         id="career"
         title={t("tarotUi.careerHeading")}
         icon={Briefcase}
-        paragraphs={combo.careerMeaning}
+        paragraphs={locCombo.careerMeaning}
       />
 
       <ContentSection
         id="yes-no"
-        title={`${t("calcUi.combinedYesNo")} ${combo.yesNoCombined.label}`}
+        title={`${t("calcUi.combinedYesNo")} ${locCombo.yesNoLabel}`}
         icon={Compass}
       >
         <GlassCard className="p-6">
-          <p className="font-display text-2xl aurora-text">{combo.yesNoCombined.label}</p>
+          <p className="font-display text-2xl aurora-text">{locCombo.yesNoLabel}</p>
           <p className="mt-2 text-base leading-relaxed text-muted-foreground">
-            {combo.yesNoCombined.explanation}
+            {locCombo.yesNoExplanation}
           </p>
         </GlassCard>
       </ContentSection>
 
       <ContentSection id="advice" title={t("calcUi.practicalGuidance")} icon={Lightbulb}>
         <ul className="space-y-3">
-          {combo.advice.map((item) => (
+          {locCombo.advice.map((item) => (
             <li key={item} className="flex gap-3 text-base sm:text-[15px] leading-relaxed text-muted-foreground">
               <span aria-hidden className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[color:var(--gold)]" />
               {item}
@@ -213,7 +222,7 @@ export function TarotCombinationScreen() {
                   <GlassCard className="flex h-full flex-col justify-between p-4">
                     <div>
                       <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[color:var(--gold)]">
-                        {r.themeBadge}
+                        {getLocalizedCombo(r, language).themeBadge}
                       </span>
                       <span className="mt-1 block font-display text-base text-foreground">
                         {getLocalizedCardNameBySlug(r.cardASlug, r.cardA.name, language)} +{" "}

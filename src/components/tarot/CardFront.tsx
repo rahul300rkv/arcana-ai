@@ -2,6 +2,7 @@ import { cn } from "@/lib/utils";
 import type { TarotCard } from "@/lib/tarot/types";
 import { useLanguage, useTranslate } from "@/lib/i18n";
 import { getLocalizedArcana, getLocalizedCardName, getLocalizedSuit } from "@/locales/card-terms";
+import { getLocalizedQuickCard } from "@/locales/tarot-quick";
 
 export type CardFrontCard = Pick<TarotCard, "id" | "name" | "arcana" | "image" | "keywords"> & {
   suit?: TarotCard["suit"];
@@ -27,7 +28,8 @@ export function CardFront({
   const suitLabel =
     card.arcana === "major" ? arcanaLabel : `${getLocalizedSuit(card.suit, lang)} · ${arcanaLabel}`;
   const orientation = reversed ? ` (${t("tarotUi.reversed")})` : "";
-  const themes = card.keywords.slice(0, 3).join(", ");
+  const quick = lang === "en" ? undefined : getLocalizedQuickCard(card.id, lang);
+  const themes = (quick?.keywords?.length ? quick.keywords : card.keywords).slice(0, 3).join(", ");
   const altText = `${localName}${orientation} (${suitLabel})${themes ? ` — ${themes}` : ""}`;
 
   return (

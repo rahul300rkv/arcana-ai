@@ -15,9 +15,11 @@ import {
   TAROT_PAGES,
 } from "@/data/tarot-combinations";
 import { useLanguage, useTranslate } from "@/lib/i18n";
+import { useQuickDeck } from "@/lib/tarot/card-i18n";
 import { SITE_URL } from "@/lib/site";
 import { getLocalizedCardNameBySlug } from "@/locales/card-terms";
 import { COMBOS_I18N } from "@/locales/guides-tarot-i18n";
+import { getLocalizedCombo, getLocalizedComboHubFaqs } from "@/locales/tarot-combos-i18n";
 import { BREADCRUMB_LABELS } from "@/locales/pages-seo";
 
 export const COMBINATIONS_HUB_FAQS = [
@@ -45,6 +47,7 @@ export const COMBINATIONS_HUB_FAQS = [
 
 export function TarotCombinationsHubScreen() {
   const [language] = useLanguage();
+  useQuickDeck(language);
   const t = useTranslate();
   const ui = COMBOS_I18N[language];
   const [slugA, setSlugA] = useState("the-high-priestess");
@@ -149,7 +152,9 @@ export function TarotCombinationsHubScreen() {
               {t("calcUi.sameCardWarn")}
             </GlassCard>
           ) : (
-            liveSynthesis && (
+            liveSynthesis && (() => {
+              const locLive = getLocalizedCombo(liveSynthesis, language);
+              return (
               <GlassCard className="mt-5 p-5 sm:p-6">
                 <div className="grid gap-5 md:grid-cols-[200px_1fr] md:items-center">
                   <div className="grid grid-cols-2 gap-2.5">
@@ -162,17 +167,17 @@ export function TarotCombinationsHubScreen() {
                   </div>
                   <div>
                     <span className="rounded-full border border-[color:var(--gold)]/45 bg-[color:var(--gold)]/12 px-3 py-1 text-[11px] font-semibold text-[color:var(--gold)]">
-                      {liveSynthesis.themeBadge} · {t("tarotUi.yesNoVerdict")}: {liveSynthesis.yesNoCombined.label}
+                      {locLive.themeBadge} · {t("tarotUi.yesNoVerdict")}: {locLive.yesNoLabel}
                     </span>
                     <h3 className="mt-3 font-display text-xl text-foreground">
                       {language === "en" ? liveSynthesis.headline : `${locNameA} + ${locNameB}`}
                     </h3>
                     <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                      {liveSynthesis.quickSummary}
+                      {locLive.quickSummary}
                     </p>
                     <p className="mt-2 text-xs text-muted-foreground">
                       <strong className="text-foreground">{t("calcUi.elementalSynth")}</strong>{" "}
-                      {liveSynthesis.elementalDynamic}
+                      {locLive.elementalDynamic}
                     </p>
                     <div className="mt-4 flex flex-wrap gap-4 text-xs">
                       <Link
@@ -187,7 +192,8 @@ export function TarotCombinationsHubScreen() {
                   </div>
                 </div>
               </GlassCard>
-            )
+              );
+            })()
           )}
         </section>
       }
@@ -202,6 +208,7 @@ export function TarotCombinationsHubScreen() {
           {CURATED_TAROT_COMBINATIONS.map((combo) => {
             const nameA = getLocalizedCardNameBySlug(combo.cardASlug, combo.cardA.name, language);
             const nameB = getLocalizedCardNameBySlug(combo.cardBSlug, combo.cardB.name, language);
+            const locCombo = getLocalizedCombo(combo, language);
             return (
               <li key={combo.slug}>
                 <Link
@@ -212,14 +219,14 @@ export function TarotCombinationsHubScreen() {
                   <GlassCard className="flex h-full flex-col justify-between p-5 transition-transform duration-300 hover:-translate-y-0.5">
                     <div>
                       <div className="flex items-center justify-between gap-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-[color:var(--gold)]">
-                        <span>{combo.themeBadge}</span>
-                        <span>{combo.yesNoCombined.label}</span>
+                        <span>{locCombo.themeBadge}</span>
+                        <span>{locCombo.yesNoLabel}</span>
                       </div>
                       <h3 className="mt-2 font-display text-lg text-foreground">
                         {nameA} + {nameB}
                       </h3>
                       <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-muted-foreground">
-                        {combo.quickSummary}
+                        {locCombo.quickSummary}
                       </p>
                     </div>
                     <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[color:var(--gold)]">
@@ -241,7 +248,7 @@ export function TarotCombinationsHubScreen() {
       />
 
       <ContentSection id="faq" title={t("common.faqHeading")} icon={HelpCircle}>
-        <FAQAccordion items={COMBINATIONS_HUB_FAQS} />
+        <FAQAccordion items={getLocalizedComboHubFaqs(language)} />
       </ContentSection>
 
       <KeepExploring

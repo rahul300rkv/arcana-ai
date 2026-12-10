@@ -181,9 +181,9 @@ const STATIC_LOCALIZED_SEO: Record<string, StaticMetaInput> = {
   "tarot/one-card": {
     sectionKey: "tarotSpreads",
     title: {
-      en: "One Card Tarot Reading: Free Daily Card Pull | AstroFree",
+      en: "1 Card Tarot Reading: Free One-Card Daily Pull | AstroFree",
       hi: "वन कार्ड टैरो रीडिंग: आज का मुफ्त दैनिक कार्ड | AstroFree",
-      hinglish: "One Card Tarot Reading: Free Daily Card Pull | AstroFree",
+      hinglish: "1 Card Tarot Reading (One Card): Free Daily Pull | AstroFree",
       bn: "ওয়ান কার্ড ট্যারো রিডিং: ফ্রি দৈনিক কার্ড | AstroFree",
       te: "వన్ కార్డ్ టారో రీడింగ్: ఉచిత రోజువారీ కార్డు | AstroFree",
       mr: "एक कार्ड टॅरो वाचन: आजचे मोफत कार्ड | AstroFree",
@@ -196,7 +196,7 @@ const STATIC_LOCALIZED_SEO: Record<string, StaticMetaInput> = {
       as: "ৱান কাৰ্ড টেৰো ৰিডিং: বিনামূলীয়া দৈনিক কাৰ্ড | AstroFree",
     },
     description: {
-      en: "Draw one tarot card for a focused, free AI-guided reading for daily check-ins, yes/no clarity, or reflection.",
+      en: "Draw a free 1 card tarot reading (one-card daily pull) for focused clarity, daily check-ins, yes/no guidance, or reflection.",
       hi: "दैनिक मार्गदर्शन, स्पष्ट सोच और त्वरित उत्तर के लिए एक मुफ्त टैरो कार्ड निकालें।",
       hinglish: "Daily check-in aur quick clarity ke liye ek tarot card draw karein.",
       bn: "দৈনিক স্পষ্টতা ও আত্মচিন্তার জন্য একটি ফ্রি ট্যারো কার্ড তুলুন।",
@@ -247,9 +247,9 @@ const STATIC_LOCALIZED_SEO: Record<string, StaticMetaInput> = {
   "tarot/love": {
     sectionKey: "tarotSpreads",
     title: {
-      en: "Free Love Tarot Reading: Relationships & Clarity | AstroFree",
+      en: "Free Love & Relationship Tarot Reading | AstroFree",
       hi: "मुफ्त लव टैरो रीडिंग: प्रेम और रिश्तों की स्पष्टता | AstroFree",
-      hinglish: "Free Love Tarot Reading: Relationships & Clarity | AstroFree",
+      hinglish: "Free Love & Relationship Tarot Reading | AstroFree",
       bn: "ফ্রি লাভ ট্যারো রিডিং: প্রেম ও সম্পর্কের স্পষ্টতা | AstroFree",
       te: "ఉచిత లవ్ టారో రీడింగ్: ప్రేమ & సంబంధాల స్పష్టత | AstroFree",
       mr: "मोफत लव्ह टॅरो वाचन: प्रेम आणि नातेसंबंध | AstroFree",
@@ -262,7 +262,7 @@ const STATIC_LOCALIZED_SEO: Record<string, StaticMetaInput> = {
       as: "বিনামূলীয়া লাভ টেৰো ৰিডিং: প্ৰেম আৰু সম্পৰ্ক | AstroFree",
     },
     description: {
-      en: "Pull a free love tarot spread to explore relationship dynamics, mutual feelings, and emotional clarity.",
+      en: "Pull a free love & relationship tarot spread to explore mutual feelings, relationship dynamics, and emotional clarity.",
       hi: "आपसी भावनाओं, रिश्ते की स्थिति और प्रेम भविष्य को समझने के लिए 4-कार्ड लव टैरो रीडिंग पाएं।",
       hinglish: "Relationship dynamics aur mutual feelings samajhne ke liye free love tarot spread draw karein.",
       bn: "সম্পর্কের অনুভূতি ও গতিপথ বুঝতে ফ্রি ৪-কার্ড লাভ ট্যারো স্প্রেড তুলুন।",

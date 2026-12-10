@@ -10,7 +10,7 @@ import { GlassCard } from "@/components/arcana/GlassCard";
 import { SITE_URL } from "@/lib/site";
 import { useLanguage, useTranslate } from "@/lib/i18n";
 import { BREADCRUMB_LABELS } from "@/locales/pages-seo";
-import { MAJOR_GUIDE_I18N } from "@/locales/guides-tarot-i18n";
+import { MAJOR_GUIDE_I18N, getMajorArcanaGuideFaqs } from "@/locales/guides-tarot-i18n";
 import { getLocalizedCardNameBySlug } from "@/locales/card-terms";
 import { getLocalizedMajorCard } from "@/locales/major-arcana-guide-i18n";
 
@@ -313,50 +313,12 @@ const STAGE_RANGES: readonly [number, number][] = [
   [15, 21],
 ];
 
-const FAQS_EN = [
-  {
-    question: "What makes a card part of the Major Arcana rather than the Minor Arcana?",
-    answer:
-      "The 22 Major Arcana are numbered 0 (The Fool) through 21 (The World) and represent significant, archetypal life themes rather than everyday events. The 56 Minor Arcana, split into four suits, describe more immediate, situational influences.",
-  },
-  {
-    question: "Does drawing a lot of Major Arcana cards in one spread mean something?",
-    answer:
-      "Many readers treat a spread dominated by Major Arcana as a sign the question touches something significant (a real turning point rather than routine day-to-day matters) while a Minor-Arcana-heavy spread points to more immediate, practical circumstances.",
-  },
-  {
-    question: "Are Death and The Tower always bad cards?",
-    answer:
-      "No. Both describe necessary, often overdue change rather than literal disaster. Death marks an ending that clears space for growth, and The Tower marks the fast collapse of something unstable: disruptive, but usually clarifying rather than purely negative.",
-  },
-  {
-    question: "Is there a correct order to learn the Major Arcana in?",
-    answer:
-      "The numbered sequence (0 to 21) is often read as a symbolic journey (The Fool's Journey) where each card represents a stage of growth across three acts (0–7, 8–14, and 15–21). Learning them in that order builds intuitive structure.",
-  },
-  {
-    question: "Do Major Arcana meanings change much when reversed?",
-    answer:
-      "The core theme stays the same, but reversed Major Arcana cards typically describe that theme as blocked, delayed, or turned inward rather than reversed outright: see AstroFree's dedicated guide to reversed tarot cards for the full method.",
-  },
-];
-
 export function GuideMajorArcanaMeaningsScreen() {
   const [language] = useLanguage();
   const t = useTranslate();
   const loc = MAJOR_GUIDE_I18N[language];
 
-  const faqs = useMemo(() => {
-    if (language === "en") return FAQS_EN;
-    return [
-      { question: loc.secWhatIs, answer: loc.whatIsParas.join(" ") },
-      {
-        question: loc.secJourney,
-        answer: loc.stages.map((s) => `${s.stage} (${s.title}): ${s.summary}`).join(" "),
-      },
-      { question: loc.secUsing, answer: loc.usingPara },
-    ];
-  }, [language, loc]);
+  const faqs = useMemo(() => getMajorArcanaGuideFaqs(language), [language]);
 
   return (
     <ArticleLayout

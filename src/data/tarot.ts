@@ -221,10 +221,19 @@ function countWords(page: Omit<TarotPage, "wordCount" | "readingMinutes">): numb
   return chunks.join(" ").split(/\s+/).filter(Boolean).length;
 }
 
-const ALT_NAME_MAP: Record<string, string> = {
-  "swords-nine": "9 of Swords",
-  "swords-ten": "10 of Swords",
+const SUIT_TITLE: Record<string, string> = {
+  wands: "Wands",
+  cups: "Cups",
+  swords: "Swords",
+  pentacles: "Pentacles",
 };
+
+function getNumericAltName(card: TarotCard): string | undefined {
+  if (card.arcana === "minor" && card.suit && card.number >= 2 && card.number <= 10) {
+    return `${card.number} of ${SUIT_TITLE[card.suit] ?? card.suit}`;
+  }
+  return undefined;
+}
 
 function buildCardOfTheDay(
   card: TarotCard,
@@ -250,7 +259,7 @@ function buildPage(card: TarotCard, all: TarotCard[]): TarotPage {
   const yesNoRevValue: YesNo = getReversedYesNo(card.id);
   const slug = slugify(card.name);
   const suitLabel = card.suit ? SUIT_LABEL[card.suit] : "Major Arcana";
-  const altName = ALT_NAME_MAP[card.id];
+  const altName = getNumericAltName(card);
 
   const override = KEYWORD_OVERRIDES[card.id];
   const suitUpExtras = card.suit ? SUIT_UPRIGHT_EXTRAS[card.suit] : ["archetypal turning point", "life lesson", "conscious shift"];

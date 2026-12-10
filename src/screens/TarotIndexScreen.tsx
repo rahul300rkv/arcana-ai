@@ -15,13 +15,15 @@ import { Input } from "@/components/ui/input";
 import { TAROT_PAGES } from "@/data/tarot";
 import { NUMEROLOGY_PAGES } from "@/data/numerology";
 import { getBcp47, useLanguage, useTranslate } from "@/lib/i18n";
+import { getCardById } from "@/lib/tarot/engine";
+import { getCardKeywords, useQuickDeck } from "@/lib/tarot/card-i18n";
 import { localizePath } from "@/locales";
 import {
   getLocalizedArcana,
   getLocalizedCardNameBySlug,
   getLocalizedSuit,
 } from "@/locales/card-terms";
-import { getNumerologyNumUi } from "@/locales/guides-num-i18n";
+import { getLocalizedNumerologyArchetype, getNumerologyNumUi } from "@/locales/guides-num-i18n";
 import { cn } from "@/lib/utils";
 
 export const TAROT_HUB_FAQS = [
@@ -52,6 +54,7 @@ type FilterKey = "all" | "major" | "wands" | "cups" | "swords" | "pentacles";
 export function TarotIndexScreen() {
   const t = useTranslate();
   const [language] = useLanguage();
+  useQuickDeck(language);
   const numUi = getNumerologyNumUi(language);
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState<FilterKey>("all");
@@ -137,10 +140,13 @@ export function TarotIndexScreen() {
       if (filter !== "all" && filter !== "major" && p.suit !== filter) return false;
       if (!q) return true;
       const locName = getLocalizedCardNameBySlug(p.slug, p.name, language).toLowerCase();
+      const card = getCardById(p.id);
+      const locKws = card ? getCardKeywords(card, language) : p.cardKeywords;
       return (
         p.name.toLowerCase().includes(q) ||
         locName.includes(q) ||
         p.cardKeywords.some((k) => k.toLowerCase().includes(q)) ||
+        locKws.some((k) => k.toLowerCase().includes(q)) ||
         p.archetype.toLowerCase().includes(q)
       );
     });
@@ -297,6 +303,8 @@ export function TarotIndexScreen() {
               p.arcana === "major"
                 ? getLocalizedArcana("major", language)
                 : getLocalizedSuit(p.suit, language);
+            const card = getCardById(p.id);
+            const locKws = card ? getCardKeywords(card, language) : p.cardKeywords;
             return (
               <li key={p.slug}>
                 <Link to="/tarot/$slug" params={{ slug: p.slug }} className="block h-full">
@@ -312,7 +320,7 @@ export function TarotIndexScreen() {
                     />
                     <h2 className="mt-3 font-display text-sm sm:text-base">{locName}</h2>
                     <p className="mt-1 line-clamp-2 text-[11px] text-muted-foreground">
-                      {p.cardKeywords.join(", ")}
+                      {locKws.join(", ")}
                     </p>
                   </GlassCard>
                 </Link>
@@ -344,7 +352,9 @@ export function TarotIndexScreen() {
                       <span className="block font-display text-lg text-[var(--gold)]">
                         {locNumLabel}
                       </span>
-                      <span className="mt-1 block text-xs text-muted-foreground">{n.archetype}</span>
+                      <span className="mt-1 block text-xs text-muted-foreground">
+                        {getLocalizedNumerologyArchetype(n.slug, n.archetype, language)}
+                      </span>
                     </GlassCard>
                   </Link>
                 </li>

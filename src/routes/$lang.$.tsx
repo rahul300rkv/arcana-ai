@@ -34,6 +34,8 @@ import {
   getLocalizedTarotComboFaqs,
   getLocalizedYesNoFaqs,
 } from "@/locales/faqs-i18n";
+import { ensureLocalizedQuickDeck } from "@/locales/tarot-quick";
+import { ensureLocalizedTarotCards } from "@/locales/tarot-cards";
 import type { SpreadId } from "@/lib/tarot/types";
 
 const VALID_SPREADS = new Set<string>([
@@ -229,10 +231,10 @@ const STATIC_SCREEN_SEO: Record<
     section: "Tarot Guides",
   },
   "tarot/one-card": {
-    title: "One Card Tarot Reading: Free Daily Card Pull | AstroFree",
+    title: "1 Card Tarot Reading: Free One-Card Daily Pull | AstroFree",
     description:
-      "Draw one tarot card for a focused, free AI-guided reading for daily check-ins, yes/no clarity, or reflection.",
-    keywords: ["one card tarot reading", "single card tarot pull", "card of the day reading"],
+      "Draw a free 1 card tarot reading (one-card daily pull) for focused, AI-guided clarity, daily check-ins, yes/no guidance, or reflection.",
+    keywords: ["1 card tarot", "1 card tarot reading", "one card tarot reading", "single card tarot pull", "card of the day reading"],
     section: "Tarot Spreads",
   },
   "tarot/three-card": {
@@ -243,10 +245,10 @@ const STATIC_SCREEN_SEO: Record<
     section: "Tarot Spreads",
   },
   "tarot/love": {
-    title: "Free Love Tarot Reading: Relationships & Clarity | AstroFree",
+    title: "Free Love & Relationship Tarot Reading | AstroFree",
     description:
-      "Pull a free love tarot spread to explore relationship dynamics, mutual feelings, and emotional clarity.",
-    keywords: ["love tarot reading", "relationship tarot spread", "free love tarot"],
+      "Pull a free love & relationship tarot spread to explore mutual feelings, relationship dynamics, and emotional clarity.",
+    keywords: ["free relationship tarot", "love tarot reading", "relationship tarot spread", "free love tarot"],
     section: "Tarot Spreads",
   },
   "tarot/celtic-cross": {
@@ -552,6 +554,7 @@ export const Route = createFileRoute("/$lang/$" as any)({
     if (!sub) throw notFound();
 
     const code = locale.meta.code;
+    await ensureLocalizedQuickDeck(code);
     const staticLoader = STATIC_SCREEN_LOADERS[sub];
     if (staticLoader) {
       await loadScreen(sub, staticLoader);
@@ -562,12 +565,76 @@ export const Route = createFileRoute("/$lang/$" as any)({
       if (sub === "yes-no-tarot" || sub === "tarot/yes-no") {
         const { YES_NO_CONFIG } = await import("@/data/tarot-landings");
         staticFaqs = getLocalizedYesNoFaqs(code, YES_NO_CONFIG.faqs);
+      } else if (sub === "tarot/one-card") {
+        const [{ TAROT_LANDINGS }, { getLocalizedLandingFaqs }] = await Promise.all([
+          import("@/data/tarot-landings"),
+          import("@/locales/spreads-i18n"),
+        ]);
+        staticFaqs = getLocalizedLandingFaqs("one-card", code, TAROT_LANDINGS["one-card"].faqs);
+      } else if (sub === "tarot/three-card") {
+        const [{ TAROT_LANDINGS }, { getLocalizedLandingFaqs }] = await Promise.all([
+          import("@/data/tarot-landings"),
+          import("@/locales/spreads-i18n"),
+        ]);
+        staticFaqs = getLocalizedLandingFaqs("three-card", code, TAROT_LANDINGS["three-card"].faqs);
+      } else if (sub === "tarot/love") {
+        const [{ TAROT_LANDINGS }, { getLocalizedLandingFaqs }] = await Promise.all([
+          import("@/data/tarot-landings"),
+          import("@/locales/spreads-i18n"),
+        ]);
+        staticFaqs = getLocalizedLandingFaqs("love", code, TAROT_LANDINGS["love"].faqs);
+      } else if (sub === "career-tarot-reading" || sub === "tarot/career") {
+        const [{ TAROT_LANDINGS }, { getLocalizedLandingFaqs }] = await Promise.all([
+          import("@/data/tarot-landings"),
+          import("@/locales/spreads-i18n"),
+        ]);
+        staticFaqs = getLocalizedLandingFaqs("career", code, TAROT_LANDINGS["career"].faqs);
+      } else if (sub === "tarot/celtic-cross") {
+        const [{ TAROT_LANDINGS }, { getLocalizedLandingFaqs }] = await Promise.all([
+          import("@/data/tarot-landings"),
+          import("@/locales/spreads-i18n"),
+        ]);
+        staticFaqs = getLocalizedLandingFaqs(
+          "celtic-cross",
+          code,
+          TAROT_LANDINGS["celtic-cross"].faqs,
+        );
+      } else if (sub === "tarot/combinations") {
+        const { getLocalizedComboHubFaqs } = await import("@/locales/tarot-combos-i18n");
+        staticFaqs = getLocalizedComboHubFaqs(code);
       } else if (sub === "numerology/bhagyank") {
         const { BHAGYANK_HUB_FAQS } = await import("@/data/bhagyank");
         staticFaqs = getLocalizedBhagyankHubFaqs(code, BHAGYANK_HUB_FAQS);
       } else if (sub === "numerology/namank") {
         const { NAMANK_HUB_FAQS } = await import("@/data/namank");
         staticFaqs = getLocalizedNamankHubFaqs(code, NAMANK_HUB_FAQS);
+      } else if (sub === "guide/celtic-cross-guide") {
+        const { getCelticGuideFaqs } = await import("@/locales/guides-tarot-i18n");
+        staticFaqs = getCelticGuideFaqs(code);
+      } else if (
+        sub === "major-arcana-tarot-cards-meanings" ||
+        sub === "guide/major-arcana-meanings"
+      ) {
+        const { getMajorArcanaGuideFaqs } = await import("@/locales/guides-tarot-i18n");
+        staticFaqs = getMajorArcanaGuideFaqs(code);
+      } else if (
+        sub === "what-do-reversed-tarot-cards-mean" ||
+        sub === "guide/reversed-tarot-cards"
+      ) {
+        const { getReversedGuideFaqs } = await import("@/locales/guides-tarot-i18n");
+        staticFaqs = getReversedGuideFaqs(code);
+      } else if (sub === "guide/tarot-for-beginners") {
+        const { getBeginnersProse } = await import("@/locales/guides-extra-tarot-i18n");
+        staticFaqs = getBeginnersProse(code).faqs;
+      } else if (sub === "guide/tarot-spreads") {
+        const { getSpreadsProse } = await import("@/locales/guides-extra-tarot-i18n");
+        staticFaqs = getSpreadsProse(code).faqs;
+      } else if (sub === "guide/tarot-card-meanings") {
+        const { getMeaningsProse } = await import("@/locales/guides-extra-tarot-i18n");
+        staticFaqs = getMeaningsProse(code).faqs;
+      } else if (sub === "guide/mulank-vs-bhagyank") {
+        const { getGuideVsFaqs } = await import("@/locales/guides-extra-num-i18n");
+        staticFaqs = getGuideVsFaqs(code);
       }
       return {
         locale,
@@ -616,6 +683,7 @@ export const Route = createFileRoute("/$lang/$" as any)({
       if (slug && !slug.includes("/")) {
         const [{ getTarotPage }] = await Promise.all([
           import("@/data/tarot"),
+          ensureLocalizedTarotCards(code),
           loadScreen("__tarot_card__", () =>
             import("@/screens/TarotCardScreen").then((m) => m.TarotCardScreen),
           ),

@@ -25,11 +25,14 @@ import { CTASection } from "@/components/content/CTASection";
 import { GlassCard } from "@/components/arcana/GlassCard";
 import { CardFront } from "@/components/tarot/CardFront";
 import { getCardById } from "@/lib/tarot/engine";
+import { getCardKeywords, useQuickDeck } from "@/lib/tarot/card-i18n";
 import { getTarotPage, TAROT_PAGES, type TarotPage, type YesNo } from "@/data/tarot";
 import { getCombinationsForCard } from "@/data/tarot-combinations";
 import { useLanguage, useTranslate } from "@/lib/i18n";
 import { SITE_URL } from "@/lib/site";
 import { getLocalizedTarotCardFaqs } from "@/locales/faqs-i18n";
+import { getLocalizedTarotCopy, useLocalizedTarotCards } from "@/locales/tarot-cards";
+import { getLocalizedCombo } from "@/locales/tarot-combos-i18n";
 import {
   CARD_SCREEN_EXTRA,
   getLocalizedArcana,
@@ -53,6 +56,9 @@ export function TarotCardScreen() {
   const { page } = useLoaderData({ strict: false }) as { page: TarotPage };
   const [language] = useLanguage();
   const t = useTranslate();
+  useQuickDeck(language);
+  useLocalizedTarotCards(language);
+  const locCopy = getLocalizedTarotCopy(page, language);
   const extra = CARD_SCREEN_EXTRA[language];
   const card = getCardById(page.id);
   const path = `/tarot/${page.slug}`;
@@ -92,12 +98,35 @@ export function TarotCardScreen() {
     language,
   );
 
+  const uprightKeywords = locCopy?.uprightKeywords ?? page.uprightKeywords;
+  const reversedKeywords = locCopy?.reversedKeywords ?? page.reversedKeywords;
+  const cardOfTheDay = locCopy?.cardOfTheDay ?? page.cardOfTheDay;
+  const numberLabel = locCopy?.numberLabel ?? page.numberLabel;
+  const archetype = locCopy?.archetype ?? page.archetype;
+  const overview = locCopy?.overview ?? page.overview;
+  const upright = locCopy?.upright ?? page.upright;
+  const reversed = locCopy?.reversed ?? page.reversed;
+  const outcomeUpright = locCopy?.outcomeUpright ?? page.outcomeUpright;
+  const outcomeReversed = locCopy?.outcomeReversed ?? page.outcomeReversed;
+  const timeline = locCopy?.timeline ?? page.timeline;
+  const love = locCopy?.love ?? page.love;
+  const career = locCopy?.career ?? page.career;
+  const finance = locCopy?.finance ?? page.finance;
+  const health = locCopy?.health ?? page.health;
+  const spiritual = locCopy?.spiritual ?? page.spiritual;
+  const yesNoText = locCopy?.yesNoText ?? page.yesNoText;
+  const yesNoReversedText = locCopy?.yesNoReversedText ?? page.yesNoReversedText;
+  const advice = locCopy?.advice ?? page.advice;
+  const journalPrompts = locCopy?.journalPrompts ?? page.journalPrompts;
+  const meditation = locCopy?.meditation ?? page.meditation;
+  const affirmation = locCopy?.affirmation ?? page.affirmation;
+
   return (
     <ArticleLayout
       crumbs={[{ label: t("tarotUi.all78Cards"), to: "/tarot" }, { label: locName }]}
       eyebrow={`${locArcana}${page.suit ? ` · ${locSuit}` : ""}`}
       title={pageH1}
-      intro={language === "en" ? page.intro : `${summaryLead} ${page.intro}`}
+      intro={language === "en" ? page.intro : (locCopy?.intro ?? `${summaryLead} ${page.intro}`)}
       url={`${SITE_URL}${path}`}
       updated={page.updated}
       readingMinutes={page.readingMinutes}
@@ -146,7 +175,7 @@ export function TarotCardScreen() {
                 {t("tarotUi.uprightKeywords")}
               </dt>
               <dd className="mt-2 text-sm leading-relaxed text-foreground">
-                {page.uprightKeywords.join(", ")}
+                {uprightKeywords.join(", ")}
               </dd>
             </div>
 
@@ -155,7 +184,7 @@ export function TarotCardScreen() {
                 {t("tarotUi.reversedKeywords")}
               </dt>
               <dd className="mt-2 text-sm leading-relaxed text-foreground">
-                {page.reversedKeywords.join(", ")}
+                {reversedKeywords.join(", ")}
               </dd>
             </div>
 
@@ -188,7 +217,7 @@ export function TarotCardScreen() {
                   {t("tarotUi.todaysEnergy")}
                 </dt>
                 <dd className="mt-1 leading-relaxed text-muted-foreground">
-                  {page.cardOfTheDay.energy}
+                  {cardOfTheDay.energy}
                 </dd>
               </div>
               <div>
@@ -196,7 +225,7 @@ export function TarotCardScreen() {
                   {t("tarotUi.leanInto")}
                 </dt>
                 <dd className="mt-1 leading-relaxed text-muted-foreground">
-                  {page.cardOfTheDay.leanInto}
+                  {cardOfTheDay.leanInto}
                 </dd>
               </div>
               <div>
@@ -204,7 +233,7 @@ export function TarotCardScreen() {
                   {t("tarotUi.watchOut")}
                 </dt>
                 <dd className="mt-1 leading-relaxed text-muted-foreground">
-                  {page.cardOfTheDay.watchOutFor}
+                  {cardOfTheDay.watchOutFor}
                 </dd>
               </div>
             </dl>
@@ -215,30 +244,30 @@ export function TarotCardScreen() {
       <ContentSection id="correspondences" title={t("tarotUi.cardAtGlance")} icon={Compass}>
         <InfoGrid
           items={[
-            { label: t("tarotUi.cardNumber"), value: page.numberLabel },
+            { label: t("tarotUi.cardNumber"), value: numberLabel },
             { label: t("tarotUi.arcana"), value: locArcana },
             { label: t("tarotUi.suit"), value: locSuit },
             { label: t("tarotUi.element"), value: locElement },
             { label: t("tarotUi.planet"), value: locPlanet },
             { label: t("tarotUi.zodiac"), value: locZodiac },
-            { label: t("tarotUi.archetype"), value: page.archetype },
+            { label: t("tarotUi.archetype"), value: archetype },
             {
               label: t("tarotUi.yesNoVerdict"),
               value: `${t("tarotUi.upright")}: ${verdictLabel[page.yesNo]} · ${t("tarotUi.reversed")}: ${verdictLabel[page.yesNoReversed]}`,
             },
-            { label: t("tarotUi.uprightKeywords"), value: page.uprightKeywords.join(", ") },
+            { label: t("tarotUi.uprightKeywords"), value: uprightKeywords.join(", ") },
           ]}
         />
       </ContentSection>
 
-      <ContentSection id="overview" title={t("tarotUi.overview")} icon={BookOpen} paragraphs={page.overview} />
+      <ContentSection id="overview" title={t("tarotUi.overview")} icon={BookOpen} paragraphs={overview} />
 
       <ContentSection id="meaning" title={`${headingName} — ${extra.meaningHeadingSuffix}`} icon={Sparkles}>
         <div className="grid gap-6 md:grid-cols-2">
           <GlassCard className="p-6">
             <h3 className="font-display text-lg text-[var(--gold)]">{t("tarotUi.uprightMeaning")}</h3>
             <div className="mt-3 space-y-3 text-base sm:text-[15px] leading-relaxed text-muted-foreground">
-              {page.upright.map((p, i) => (
+              {upright.map((p, i) => (
                 <p key={i}>{p}</p>
               ))}
             </div>
@@ -249,7 +278,7 @@ export function TarotCardScreen() {
               {t("tarotUi.reversedMeaning")}
             </h3>
             <div className="mt-3 space-y-3 text-base sm:text-[15px] leading-relaxed text-muted-foreground">
-              {page.reversed.map((p, i) => (
+              {reversed.map((p, i) => (
                 <p key={i}>{p}</p>
               ))}
             </div>
@@ -278,7 +307,7 @@ export function TarotCardScreen() {
               {t("tarotUi.futureUpright")}
             </h3>
             <p className="mt-3 text-base sm:text-[15px] leading-relaxed text-muted-foreground">
-              {page.outcomeUpright}
+              {outcomeUpright}
             </p>
           </GlassCard>
           <GlassCard className="p-6">
@@ -286,13 +315,13 @@ export function TarotCardScreen() {
               {t("tarotUi.futureReversed")}
             </h3>
             <p className="mt-3 text-base sm:text-[15px] leading-relaxed text-muted-foreground">
-              {page.outcomeReversed}
+              {outcomeReversed}
             </p>
           </GlassCard>
         </div>
 
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
-          {page.timeline
+          {timeline
             .filter((item) => item.label !== "Future")
             .map((item) => (
               <GlassCard key={item.label} className="p-5">
@@ -313,7 +342,7 @@ export function TarotCardScreen() {
         icon={HeartHandshake}
       >
         <div className="space-y-4 text-base sm:text-[15px] leading-relaxed text-muted-foreground">
-          {page.love.map((p, i) => (
+          {love.map((p, i) => (
             <p key={i}>{p}</p>
           ))}
         </div>
@@ -336,7 +365,7 @@ export function TarotCardScreen() {
           <GlassCard className="p-6">
             <h3 className="font-display text-lg text-[var(--gold)]">{t("tarotUi.careerHeading")}</h3>
             <div className="mt-3 space-y-3 text-base sm:text-[15px] leading-relaxed text-muted-foreground">
-              {page.career.map((p, i) => (
+              {career.map((p, i) => (
                 <p key={i}>{p}</p>
               ))}
             </div>
@@ -344,7 +373,7 @@ export function TarotCardScreen() {
           <GlassCard className="p-6">
             <h3 className="font-display text-lg text-[var(--gold)]">{t("tarotUi.moneyHeading")}</h3>
             <div className="mt-3 space-y-3 text-base sm:text-[15px] leading-relaxed text-muted-foreground">
-              {page.finance.map((p, i) => (
+              {finance.map((p, i) => (
                 <p key={i}>{p}</p>
               ))}
             </div>
@@ -363,13 +392,13 @@ export function TarotCardScreen() {
         id="health"
         title={t("tarotUi.healthHeading")}
         icon={HeartPulse}
-        paragraphs={page.health}
+        paragraphs={health}
       />
       <ContentSection
         id="spiritual"
         title={t("tarotUi.spiritualHeading")}
         icon={MoonStar}
-        paragraphs={page.spiritual}
+        paragraphs={spiritual}
       />
 
       <ContentSection id="yes-no" title={`${headingName} — ${extra.yesNoHeadingSuffix}`} icon={HelpCircle}>
@@ -380,7 +409,7 @@ export function TarotCardScreen() {
             </p>
             <p className="mt-1 font-display text-3xl aurora-text">{verdictLabel[page.yesNo]}</p>
             <p className="mt-3 text-base sm:text-[15px] leading-relaxed text-muted-foreground">
-              {page.yesNoText}
+              {yesNoText}
             </p>
           </GlassCard>
           <GlassCard className="p-6">
@@ -391,7 +420,7 @@ export function TarotCardScreen() {
               {verdictLabel[page.yesNoReversed]}
             </p>
             <p className="mt-3 text-base sm:text-[15px] leading-relaxed text-muted-foreground">
-              {page.yesNoReversedText}
+              {yesNoReversedText}
             </p>
           </GlassCard>
         </div>
@@ -404,7 +433,7 @@ export function TarotCardScreen() {
 
       <ContentSection id="advice" title={t("tarotUi.adviceHeading")} icon={Lightbulb}>
         <ul className="space-y-3">
-          {page.advice.map((a, i) => (
+          {advice.map((a, i) => (
             <li key={i} className="flex gap-3 text-base sm:text-[15px] leading-relaxed text-muted-foreground">
               <span
                 aria-hidden
@@ -421,7 +450,7 @@ export function TarotCardScreen() {
           <GlassCard className="p-6">
             <h3 className="font-display text-lg">{t("tarotUi.journalPrompts")}</h3>
             <ul className="mt-3 space-y-2 text-base sm:text-[15px] leading-relaxed text-muted-foreground">
-              {page.journalPrompts.map((p, i) => (
+              {journalPrompts.map((p, i) => (
                 <li key={i} className="flex gap-2">
                   <span aria-hidden className="text-[var(--gold)]">•</span>
                   <span>{p}</span>
@@ -433,13 +462,13 @@ export function TarotCardScreen() {
             <GlassCard className="p-6">
               <h3 className="font-display text-lg">{t("tarotUi.meditation")}</h3>
               <p className="mt-3 text-base sm:text-[15px] leading-relaxed text-muted-foreground">
-                {page.meditation}
+                {meditation}
               </p>
             </GlassCard>
             <GlassCard className="p-6">
               <h3 className="font-display text-lg">{t("tarotUi.affirmation")}</h3>
               <p className="mt-3 text-base sm:text-[15px] italic leading-relaxed text-foreground/90">
-                “{page.affirmation}”
+                “{affirmation}”
               </p>
             </GlassCard>
           </div>
@@ -451,13 +480,16 @@ export function TarotCardScreen() {
         items={page.relatedSlugs
           .map((slug) => getTarotPage(slug))
           .filter((p): p is NonNullable<typeof p> => Boolean(p))
-          .map((p) => ({
-            slug: p.slug,
-            name: getLocalizedCardNameBySlug(p.slug, p.name, language),
-            subtitle: p.cardKeywords.join(", "),
-            image: p.image,
-            base: "/tarot/$slug" as const,
-          }))}
+          .map((p) => {
+            const relCard = getCardById(p.id);
+            return {
+              slug: p.slug,
+              name: getLocalizedCardNameBySlug(p.slug, p.name, language),
+              subtitle: (relCard ? getCardKeywords(relCard, language) : p.cardKeywords).join(", "),
+              image: p.image,
+              base: "/tarot/$slug" as const,
+            };
+          })}
       />
 
       <ContentSection id="faq" title={t("common.faqHeading")} icon={HelpCircle}>
@@ -474,6 +506,7 @@ export function TarotCardScreen() {
             {combinations.map((combo) => {
               const nameA = getLocalizedCardNameBySlug(combo.cardASlug, combo.cardA.name, language);
               const nameB = getLocalizedCardNameBySlug(combo.cardBSlug, combo.cardB.name, language);
+              const locCombo = getLocalizedCombo(combo, language);
               return (
                 <Link
                   key={combo.slug}
@@ -484,13 +517,13 @@ export function TarotCardScreen() {
                   <GlassCard className="flex h-full flex-col justify-between p-5 transition-colors hover:border-[color-mix(in_oklab,var(--gold)_45%,transparent)]">
                     <div>
                       <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[var(--gold)]">
-                        {combo.themeBadge}
+                        {locCombo.themeBadge}
                       </p>
                       <h3 className="mt-1.5 font-display text-lg text-foreground">
                         {nameA} + {nameB}
                       </h3>
                       <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-muted-foreground">
-                        {combo.quickSummary}
+                        {locCombo.quickSummary}
                       </p>
                     </div>
                     <span className="mt-3 text-xs font-semibold text-[var(--gold)]">
@@ -566,7 +599,7 @@ export function TarotCardScreen() {
                     }
                     className="text-[var(--gold)] underline underline-offset-4"
                   >
-                    {page.suit ? `${locSuit} — ${t("guideHub.g3Title")}` : t("guideHub.g6Title")} →
+                    {page.suit ? `${locSuit} — ${t("guideHub.g1Title")}` : t("guideHub.g6Title")} →
                   </Link>
                   <Link to="/guide/tarot-spreads" className="underline underline-offset-4 hover:text-foreground">
                     {t("guideHub.g2Title")}
@@ -653,7 +686,7 @@ export function TarotCardScreen() {
 
       <CTASection
         title={`${locName} — ${extra.drawLivePrefix}`}
-        body={page.cardOfTheDay.energy}
+        body={cardOfTheDay.energy}
         ctaLabel={extra.drawLiveCta}
         to="/reading"
       />

@@ -12,11 +12,11 @@ export const ONE_CARD_CONFIG: ReadingLandingConfig = {
   path: "/tarot/one-card",
   spreadId: "single",
   eyebrow: "One Card Reading",
-  h1: "One Card Tarot Reading",
+  h1: "1 Card Tarot Reading (One Card Pull)",
   intro:
-    "The One Card Tarot Reading is the simplest, fastest way to draw on tarot for clarity: a single card drawn against a single question or moment, interpreted upright or reversed. It's the spread most people reach for as a daily ritual, and the one we'd suggest if you're new to reading cards.",
+    "A 1 card tarot reading (one-card pull) is the simplest, fastest way to draw on tarot for clarity: a single card drawn against one question or daily intention, interpreted upright or reversed. It's the spread most people reach for as a daily ritual, and the one we'd suggest if you're new to reading cards.",
   published: "2026-08-16",
-  updated: "2026-11-16",
+  updated: "2026-12-10",
   readingTime: "6 min read",
   sections: [
     {
@@ -350,11 +350,11 @@ export const LOVE_CONFIG: ReadingLandingConfig = {
   path: "/tarot/love",
   spreadId: "love",
   eyebrow: "Love Reading",
-  h1: "Love Tarot Reading",
+  h1: "Free Love & Relationship Tarot Reading",
   intro:
-    "The Love Tarot Reading lays out four cards (You, Partner, The Relationship, and Future) to illuminate the dynamics between you and another person, whether that's an existing relationship, a situationship, or someone you're still figuring out.",
+    "This free love & relationship tarot reading lays out four cards (You, Partner, The Relationship, and Future) to illuminate the emotional dynamics between you and another person, whether that's an existing partnership, a situationship, or someone you're still figuring out.",
   published: "2026-08-16",
-  updated: "2026-11-16",
+  updated: "2026-12-10",
   readingTime: "6 min read",
   sections: [
     {
@@ -368,7 +368,7 @@ export const LOVE_CONFIG: ReadingLandingConfig = {
     },
     {
       id: "when-to-use",
-      title: "When to use a relationship tarot reading",
+      title: "When to use a free relationship tarot reading",
       paragraphs: [
         "This spread fits any question involving another person's energy alongside your own: a new connection you're unsure about, a long-term partnership moving through a quiet or strained chapter, or a question about whether to initiate an honest conversation. It's less suited to purely individual career or personal habit questions, where our Career Reading or Three Card spread reads more accurately.",
         "A love reading reflects emotional patterns and relational dynamics, never a guaranteed fate. Tarot cannot override another person's choices or promise what someone else will decide tomorrow; instead, it offers a calm mirror so you can see your own expectations, boundaries, and needs clearly.",

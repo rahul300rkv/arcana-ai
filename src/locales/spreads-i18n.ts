@@ -2,17 +2,29 @@ import type { LocaleCode } from "./types";
 import type { TranslationKey } from "./index";
 import type {
   ReadingLandingConfig,
+  ReadingLandingFaq,
   SpreadPositionBreakdownItem,
 } from "@/components/tarot/ReadingLanding";
 import type { TarotLandingKey } from "@/data/tarot-landings";
 import type { TarotCard } from "@/lib/tarot/types";
 import type { YesNo } from "@/lib/tarot/yesNo";
+import { t as translate } from "@/lib/i18n";
+import { getCardMeaning, getCardTopicMeaning } from "@/lib/tarot/card-i18n";
 import { getSpread, getLocalizedSpread } from "@/lib/tarot/spreads";
 import {
   getLocalizedCardName,
   getLocalizedCardNameBySlug,
 } from "./card-terms";
 import { getLocalizedYesNoFaqs } from "./faqs-i18n";
+import {
+  LANDING_FAQS_BY_KEY,
+  LANDING_SECTIONS_BY_KEY,
+  LIFE_PATH_CAREERS_BY_LANG,
+  RELATED_CARD_SUBTITLES,
+  RELATED_LINK_BLURBS,
+  SAMPLE_PULL_BY_KEY,
+  type LifePathCareerRow,
+} from "./spreads-content-i18n";
 
 type LMap<T = string> = Record<LocaleCode, T>;
 
@@ -35,14 +47,14 @@ const LANDING_META: Record<
       as: "এটা কাৰ্ড টেৰো ৰিডিং",
     },
     h1: {
-      en: "One Card Tarot Reading", hi: "एक कार्ड टैरो रीडिंग (दैनिक कार्ड)", hinglish: "One Card Tarot Reading (Daily Card)",
+      en: "1 Card Tarot Reading (One Card Pull)", hi: "एक कार्ड टैरो रीडिंग (दैनिक कार्ड)", hinglish: "One Card Tarot Reading (Daily Card)",
       bn: "এক কার্ড ট্যারো রিডিং (দৈনিক কার্ড)", te: "ఒక్క కార్డ్ టారో రీడింగ్ (రోజువారీ కార్డ్)", mr: "एक कार्ड टॅरो वाचन (दैनिक कार्ड)",
       ta: "ஒற்றை அட்டை டாரோட் வாசிப்பு (தினசரி)", gu: "એક કાર્ડ ટેરો રીડિંગ (દૈનિક કાર્ડ)", kn: "ಒಂದು ಕಾರ್ಡ್ ಟ್ಯಾರೋ ಓದುವಿಕೆ (ದೈನಂದಿನ)",
       ml: "ഒരു കാർഡ് ടാരോ റീഡിംഗ് (ദൈനംദിന കാർഡ്)", pa: "ਇੱਕ ਕਾਰਡ ਟੈਰੋ ਰੀਡਿੰਗ (ਰੋਜ਼ਾਨਾ ਕਾਰਡ)", or: "ଗୋଟିଏ କାର୍ଡ ଟ୍ୟାରୋ ରିଡିଂ (ଦୈନିକ)",
       as: "এটা কাৰ্ড টেৰো ৰিডিং (দৈনিক কাৰ্ড)",
     },
     intro: {
-      en: "Draw a single tarot card against one focused question or daily intention, interpreted upright or reversed across 78 Rider-Waite-Smith cards.",
+      en: "Draw a 1 card tarot reading (one-card pull) against one focused question or daily intention, interpreted upright or reversed across 78 Rider-Waite-Smith cards.",
       hi: "अपने एक सवाल या आज के दिन के इरादे के लिए 78 टैरो कार्डों में से एक कार्ड निकालें और सीधा या उल्टा (Upright / Reversed) स्पष्ट अर्थ जानें।",
       hinglish: "Apne ek sawal ya aaj ke din ki clarity ke liye 78-card deck se ek card nikaalein aur upright/reversed meaning padhein.",
       bn: "আপনার একটি প্রশ্ন বা আজকের দিনের নির্দেশনার জন্য ৭৮টি ট্যারো কার্ড থেকে একটি কার্ড তুলুন এবং সোজা ও উল্টো অর্থ জানুন।",
@@ -192,14 +204,14 @@ const LANDING_META: Record<
       as: "প্ৰেম টেৰো ৰিডিং",
     },
     h1: {
-      en: "Love Tarot Reading", hi: "लव टैरो रीडिंग (प्रेम और रिश्ते)", hinglish: "Love Tarot Reading (Relationships & Clarity)",
+      en: "Free Love & Relationship Tarot Reading", hi: "लव टैरो रीडिंग (प्रेम और रिश्ते)", hinglish: "Love Tarot Reading (Relationships & Clarity)",
       bn: "প্রেম ট্যারো রিডিং (সম্পর্ক ও স্পষ্টতা)", te: "లవ్ టారో రీడింగ్ (ప్రేమ & బంధం)", mr: "लव्ह टॅरो वाचन (नातेसंबंध व स्पष्टता)",
       ta: "காதல் டாரோட் வாசிப்பு (உறவுகள் & தெளிவு)", gu: "લવ ટેરો રીડિંગ (પ્રેમ અને સંબંધો)", kn: "ಪ್ರೇಮ ಟ್ಯಾರೋ ಓದುವಿಕೆ (ಸಂಬಂಧಗಳು)",
       ml: "പ്രണയ ടാരോ റീഡിംഗ് (ബന്ധങ്ങളും വ്യക്തതയും)", pa: "ਪਿਆਰ ਟੈਰੋ ਰੀਡਿੰਗ (ਰਿਸ਼ਤੇ ਤੇ ਸਪਸ਼ਟਤਾ)", or: "ପ୍ରେମ ଟ୍ୟାରୋ ରିଡିଂ (ସମ୍ପର୍କ ଓ ସ୍ପଷ୍ଟତା)",
       as: "প্ৰেম টেৰো ৰিডিং (সম্পৰ্ক আৰু স্পষ্টতা)",
     },
     intro: {
-      en: "Four cards — You, Partner, The Relationship, and Future — illuminate emotional dynamics, unspoken feelings, and where a connection is heading.",
+      en: "A free love & relationship tarot reading laying out four cards — You, Partner, The Relationship, and Future — to illuminate emotional dynamics and where a connection is heading.",
       hi: "चार कार्ड — आप, साथी, आपका रिश्ता और भविष्य — आपके रिश्ते की भावनात्मक स्थिति, अनकही भावनाओं और आगे की दिशा को स्पष्ट करते हैं।",
       hinglish: "Chaar cards — You, Partner, The Relationship, aur Future — aapke rishte ki dynamics, feelings aur aane wale mod ko dikhate hain.",
       bn: "চারটি কার্ড — আপনি, সঙ্গী, সম্পর্ক ও ভবিষ্যৎ — আপনাদের আবেগের গতিপ্রকৃতি ও সম্পর্কের ভবিষ্যৎ স্পষ্ট করে তোলে।",
@@ -229,7 +241,7 @@ const LANDING_META: Record<
         as: "প্ৰেম টেৰো ৰিডিং কেনেকৈ কাম কৰে",
       },
       "when-to-use": {
-        en: "When to use a relationship tarot reading", hi: "रिलेशनशिप टैरो रीडिंग कब करें", hinglish: "Relationship Tarot Reading Kab Use Karein",
+        en: "When to use a free relationship tarot reading", hi: "रिलेशनशिप टैरो रीडिंग कब करें", hinglish: "Relationship Tarot Reading Kab Use Karein",
         bn: "কখন সম্পর্কের ট্যারো রিডিং করবেন", te: "సంబంధాల టారో రీడింగ్ ఎప్పుడు ఉపయోగించాలి", mr: "नातेसंबंधांचे टॅरो वाचन केव्हा करावे",
         ta: "உறவு டாரோட் வாசிப்பை எப்போது பயன்படுத்தலாம்", gu: "સંબંધ માટે ટેરો રીડિંગ ક્યારે કરવું", kn: "ಸಂಬಂಧದ ಟ್ಯಾರೋ ಓದುವಿಕೆಯನ್ನು ಯಾವಾಗ ಬಳಸಬೇಕು",
         ml: "പ്രണയ ടാരോ റീഡിംഗ് എപ്പോൾ ഉപയോഗിക്കണം", pa: "ਰਿਸ਼ਤੇ ਦੀ ਟੈਰੋ ਰੀਡਿੰਗ ਕਦੋਂ ਕਰੀਏ", or: "ସମ୍ପର୍କ ଟ୍ୟାରୋ ରିଡିଂ କେବେ କରିବେ",
@@ -763,6 +775,16 @@ const CELTIC_SECTION_COPY: Record<string, LMap<string[]>> = {
   },
 };
 
+export function getLocalizedLandingFaqs(
+  key: TarotLandingKey,
+  lang: LocaleCode,
+  fallback: ReadingLandingFaq[],
+): ReadingLandingFaq[] {
+  if (lang === "en") return fallback;
+  if (key === "yes-no") return getLocalizedYesNoFaqs(lang, fallback);
+  return LANDING_FAQS_BY_KEY[key]?.[lang] ?? fallback;
+}
+
 export function getLocalizedReadingLanding(
   key: TarotLandingKey,
   base: ReadingLandingConfig,
@@ -799,10 +821,12 @@ export function getLocalizedReadingLanding(
     }
   }
 
+  const spreadSections =
+    key === "celtic-cross" ? CELTIC_SECTION_COPY : LANDING_SECTIONS_BY_KEY[key];
+
   const localizedSections = base.sections.map((sec) => {
     const title = meta.sectionTitles[sec.id]?.[lang] ?? sec.title;
-    const customParas =
-      key === "celtic-cross" ? CELTIC_SECTION_COPY[sec.id]?.[lang] : undefined;
+    const customParas = spreadSections?.[sec.id]?.[lang];
     return {
       ...sec,
       title,
@@ -810,9 +834,11 @@ export function getLocalizedReadingLanding(
     };
   });
 
+  const cardSubMap = RELATED_CARD_SUBTITLES[key];
   const localizedRelatedCards = base.relatedCards.map((rc) => ({
     ...rc,
     name: getLocalizedCardNameBySlug(rc.slug, rc.name, lang),
+    subtitle: cardSubMap?.[rc.slug]?.[lang] ?? rc.subtitle,
   }));
 
   const linkLabelMap: Record<string, string> = {
@@ -833,6 +859,7 @@ export function getLocalizedReadingLanding(
   const localizedLinks = base.relatedLinks.map((rl) => ({
     ...rl,
     label: linkLabelMap[rl.to] ?? rl.label,
+    blurb: RELATED_LINK_BLURBS[rl.to]?.[lang] ?? rl.blurb,
   }));
 
   return {
@@ -852,7 +879,8 @@ export function getLocalizedReadingLanding(
         : base.positionsBreakdownHeading,
     positionsBreakdown: localizedBreakdown,
     sections: localizedSections,
-    faqs: key === "yes-no" ? getLocalizedYesNoFaqs(lang, base.faqs) : base.faqs,
+    samplePull: SAMPLE_PULL_BY_KEY[key]?.[lang] ?? base.samplePull,
+    faqs: getLocalizedLandingFaqs(key, lang, base.faqs),
     relatedCards: localizedRelatedCards,
     relatedLinks: localizedLinks,
   };
@@ -1349,8 +1377,10 @@ export function buildLocalizedThreeCardNote(
     }
     return `${posName}: ${card.name} reversed signals quiet recalibration around ${reversedSummary}.`;
   }
-  const summary = reversed ? card.reversedMeaning : card.uprightMeaning;
-  return `${posName} — ${locName} (${reversed ? "Reversed" : "Upright"}): ${summary}. ${card.spiritualityMeaning}.`;
+  const dirLabel = translate(reversed ? "tarotUi.reversed" : "tarotUi.upright", lang);
+  const summary = getCardMeaning(card, reversed, lang);
+  const spirit = getCardTopicMeaning(card, "spirituality", lang);
+  return `${posName} — ${locName} (${dirLabel}): ${summary}. ${spirit}.`;
 }
 
 export interface YesNoUiText {
@@ -1538,9 +1568,23 @@ const YES_NO_EXTRAS_BY_LANG: Partial<Record<LocaleCode, Partial<typeof YES_NO_UI
   bn: {
     modeSingle: "১-কার্ড তাৎক্ষণিক উত্তর",
     modeThree: "৩-কার্ড নিশ্চিতকরণ",
+    promptsLabel: "দ্রুত প্রশ্ন বেছে নিন:",
+    prompts: [
+      { label: "প্রেম", question: "এই সম্পর্কটি কি আমার জন্য ইতিবাচক দিকে এগোচ্ছে?" },
+      { label: "ক্যারিয়ার", question: "এই মাসে নতুন কাজের প্রস্তাব দেওয়া কি শুভ হবে?" },
+      { label: "সিদ্ধান্ত", question: "এই সিদ্ধান্ত আগামী ৩০ দিনে স্পষ্টতা আনবে কি?" },
+      { label: "সময়", question: "এখনই পদক্ষেপ নেব নাকি আরও কিছুদিন অপেক্ষা করব?" },
+    ],
     astroLabel: "জ্যোতিষ",
+    threeSpreadTitle: "৩-কার্ড হ্যাঁ / না / হতে পারে ফলাফল",
+    threeSummaryStrongYes: "স্পষ্ট হ্যাঁ",
+    threeSummaryLeaningYes: "হ্যাঁ-র দিকে ঝোঁক",
+    threeSummaryMaybe: "অপেক্ষা / হতে পারে",
+    threeSummaryLeaningNo: "না-র দিকে ঝোঁক",
+    threeSummaryStrongNo: "সতর্ক না",
     tableEyebrow: "ওরাকল চার্ট · ট্যারো ও জ্যোতিষ",
     tableHeading: "হ্যাঁ, না বা হতে পারে ট্যারো কার্ড তালিকা",
+    tableSub: "প্রতিটি কার্ডের সোজা ও উল্টো হ্যাঁ/না নির্দেশ এবং গ্রহ ও তত্ত্বের জ্যোতিষ সম্পর্ক দেখুন।",
     filterMajor: "মেজর আর্কানা (২২)",
     filterYes: "স্পষ্ট হ্যাঁ",
     filterNo: "সতর্ক না",
@@ -1555,9 +1599,23 @@ const YES_NO_EXTRAS_BY_LANG: Partial<Record<LocaleCode, Partial<typeof YES_NO_UI
   te: {
     modeSingle: "1-కార్డ్ తక్షణ సమాధానం",
     modeThree: "3-కార్డ్ నిర్ధారణ",
+    promptsLabel: "త్వరిత ప్రశ్న ఆలోచనలు:",
+    prompts: [
+      { label: "ప్రేమ", question: "ఈ బంధం నాకు ఆరోగ్యకరమైన దిశలో సాగుతోందా?" },
+      { label: "కెరీర్", question: "ఈ నెల కొత్త ఉద్యోగ ప్రయత్నానికి అనుకూలమేనా?" },
+      { label: "నిర్ణయం", question: "ఈ నిర్ణయం రాబోయే 30 రోజుల్లో స్పష్టతనిస్తుందా?" },
+      { label: "సమయం", question: "ఇప్పుడే అడుగు వేయాలా లేక కొంతకాలం వేచి చూడాలా?" },
+    ],
     astroLabel: "జ్యోతిష్యం",
+    threeSpreadTitle: "3-కార్డ్ అవును / కాదు / కావచ్చు ఫలితం",
+    threeSummaryStrongYes: "బలమైన అవును",
+    threeSummaryLeaningYes: "అవును వైపు మొగ్గు",
+    threeSummaryMaybe: "సమతుల్యం / కావచ్చు",
+    threeSummaryLeaningNo: "కాదు వైపు మొగ్గు",
+    threeSummaryStrongNo: "స్పష్టమైన జాగ్రత్త (కాదు)",
     tableEyebrow: "ఒరాకిల్ చార్ట్ · టారో & జ్యోతిష్యం",
     tableHeading: "అవును, కాదు లేదా కావచ్చు టారో కార్డ్ పట్టిక",
+    tableSub: "ప్రతి కార్డు నిలువు మరియు తలకిందుల అవును/కాదు ఫలితాన్ని దాని గ్రహ అధిపతి మరియు తత్వంతో చూడండి.",
     filterMajor: "మేజర్ ఆర్కానా (22)",
     filterYes: "స్పష్టమైన అవును",
     filterNo: "కాదు / జాగ్రత్త",
@@ -1572,9 +1630,23 @@ const YES_NO_EXTRAS_BY_LANG: Partial<Record<LocaleCode, Partial<typeof YES_NO_UI
   ta: {
     modeSingle: "1-அட்டை உடனடி பதில்",
     modeThree: "3-அட்டை உறுதிப்பாடு",
+    promptsLabel: "விரைவு கேள்வி யோசனைகள்:",
+    prompts: [
+      { label: "காதல்", question: "இந்த உறவு எனக்கு நல்ல திசையில் நகர்கிறதா?" },
+      { label: "தொழில்", question: "இந்த மாதம் புதிய தொழில் முயற்சிக்கு சாதகமானதா?" },
+      { label: "முடிவு", question: "இந்த முடிவு அடுத்த 30 நாட்களில் தெளிவைத் தருமா?" },
+      { label: "நேரம்", question: "இப்போது செயல்படலாமா அல்லது காத்திருக்கலாமா?" },
+    ],
     astroLabel: "ஜோதிடம்",
+    threeSpreadTitle: "3-அட்டை ஆம் / இல்லை / ஒருவேளை முடிவு",
+    threeSummaryStrongYes: "உறுதியான ஆம்",
+    threeSummaryLeaningYes: "ஆம் நோக்கிய சாய்வு",
+    threeSummaryMaybe: "காத்திரு / ஒருவேளை",
+    threeSummaryLeaningNo: "இல்லை நோக்கிய சாய்வு",
+    threeSummaryStrongNo: "தெளிவான எச்சரிக்கை (இல்லை)",
     tableEyebrow: "ஆரக்கிள் அட்டவணை · டாரோட் & ஜோதிடம்",
     tableHeading: "ஆம், இல்லை அல்லது ஒருவேளை டாரோட் அட்டை பட்டியல்",
+    tableSub: "ஒவ்வொரு அட்டையின் நேரான மற்றும் தலைகீழ் பதில் மற்றும் கிரக-பூத தொடர்பைப் பாருங்கள்.",
     filterMajor: "மேஜர் ஆர்கானா (22)",
     filterYes: "தெளிவான ஆம்",
     filterNo: "இல்லை / எச்சரிக்கை",
@@ -1589,9 +1661,23 @@ const YES_NO_EXTRAS_BY_LANG: Partial<Record<LocaleCode, Partial<typeof YES_NO_UI
   gu: {
     modeSingle: "૧-કાર્ડ ત્વરિત ઉત્તર",
     modeThree: "૩-કાર્ડ પુષ્ટિ સ્પ્રેડ",
+    promptsLabel: "ઝડપી પ્રશ્ન વિચારો:",
+    prompts: [
+      { label: "પ્રેમ", question: "શું આ સંબંધ મારા માટે સાચી દિશામાં આગળ વધી રહ્યો છે?" },
+      { label: "કરિયર", question: "શું આ મહિનો નવી કરિયર શરૂઆત માટે અનુકૂળ છે?" },
+      { label: "નિર્ણય", question: "શું આ નિર્ણય આગામી ૩૦ દિવસમાં સ્પષ્ટતા લાવશે?" },
+      { label: "સમય", question: "શું મારે અત્યારે પગલું ભરવું જોઈએ કે રાહ જોવી?" },
+    ],
     astroLabel: "જ્યોતિષ",
+    threeSpreadTitle: "૩-કાર્ડ હા / ના / કદાચ પરિણામ",
+    threeSummaryStrongYes: "સ્પષ્ટ હા",
+    threeSummaryLeaningYes: "હા તરફ ઝુકાવ",
+    threeSummaryMaybe: "રાહ / કદાચ",
+    threeSummaryLeaningNo: "ના તરફ ઝુકાવ",
+    threeSummaryStrongNo: "સાવચેત ના",
     tableEyebrow: "ઓરેકલ ચાર્ટ · ટેરો અને જ્યોતિષ",
     tableHeading: "હા, ના કે કદાચ ટેરો કાર્ડ સંદર્ભ કોષ્ટક",
+    tableSub: "દરેક કાર્ડનો સીધો અને ઊંધો હા/ના નિર્ણય તથા ગ્રહ અને તત્વ સાથેનો સંબંધ જુઓ.",
     filterMajor: "મેજર આર્કાના (૨૨)",
     filterYes: "સ્પષ્ટ હા",
     filterNo: "ના / સાવધાની",
@@ -1606,9 +1692,23 @@ const YES_NO_EXTRAS_BY_LANG: Partial<Record<LocaleCode, Partial<typeof YES_NO_UI
   kn: {
     modeSingle: "1-ಕಾರ್ಡ್ ತಕ್ಷಣದ ಉತ್ತರ",
     modeThree: "3-ಕಾರ್ಡ್ ದೃಢೀಕರಣ",
+    promptsLabel: "ತ್ವರಿತ ಪ್ರಶ್ನೆಗಳು:",
+    prompts: [
+      { label: "ಪ್ರೀತಿ", question: "ಈ ಸಂಬಂಧವು ನನಗೆ ಆರೋಗ್ಯಕರ ದಿಕ್ಕಿನಲ್ಲಿ ಸಾಗುತ್ತಿದೆಯೇ?" },
+      { label: "ವೃತ್ತಿ", question: "ಈ ತಿಂಗಳು ಹೊಸ ವೃತ್ತಿ ಹೆಜ್ಜೆಗೆ ಅನುಕೂಲಕರವಾಗಿದೆಯೇ?" },
+      { label: "ನಿರ್ಧಾರ", question: "ಈ ಆಯ್ಕೆಯು ಮುಂದಿನ 30 ದಿನಗಳಲ್ಲಿ ಸ್ಪಷ್ಟತೆ ತರುತ್ತದೆಯೇ?" },
+      { label: "ಸಮಯ", question: "ಈಗಲೇ ಕಾರ್ಯರೂಪಕ್ಕೆ ತರಬೇಕೇ ಅಥವಾ ಕಾಯಬೇಕೇ?" },
+    ],
     astroLabel: "ಜ್ಯೋತಿಷ್ಯ",
+    threeSpreadTitle: "3-ಕಾರ್ಡ್ ಹೌದು / ಇಲ್ಲ / ಬಹುಶಃ ತೀರ್ಪು",
+    threeSummaryStrongYes: "ಸ್ಪಷ್ಟ ಹೌದು",
+    threeSummaryLeaningYes: "ಹೌದು ಕಡೆ ಒಲವು",
+    threeSummaryMaybe: "ಕಾಯಿರಿ / ಬಹುಶಃ",
+    threeSummaryLeaningNo: "ಇಲ್ಲ ಕಡೆ ಒಲವು",
+    threeSummaryStrongNo: "ಎಚ್ಚರಿಕೆಯ ಇಲ್ಲ",
     tableEyebrow: "ಒರಾಕಲ್ ಪಟ್ಟಿ · ಟ್ಯಾರೋ & ಜ್ಯೋತಿಷ್ಯ",
     tableHeading: "ಹೌದು, ಇಲ್ಲ ಅಥವಾ ಬಹುಶಃ ಟ್ಯಾರೋ ಕಾರ್ಡ್ ಕೋಷ್ಟಕ",
+    tableSub: "ಪ್ರತಿ ಕಾರ್ಡ್‌ನ ನೇರ ಮತ್ತು ತಲೆಕೆಳಗಾದ ಹೌದು/ಇಲ್ಲ ಫಲಿತಾಂಶ ಹಾಗೂ ಗ್ರಹ-ತತ್ವ ಸಂಬಂಧ ನೋಡಿ.",
     filterMajor: "ಮೇಜರ್ ಆರ್ಕಾನಾ (22)",
     filterYes: "ಸ್ಪಷ್ಟ ಹೌದು",
     filterNo: "ಇಲ್ಲ / ಎಚ್ಚರಿಕೆ",
@@ -1623,9 +1723,23 @@ const YES_NO_EXTRAS_BY_LANG: Partial<Record<LocaleCode, Partial<typeof YES_NO_UI
   ml: {
     modeSingle: "1-കാർഡ് ഉടനടി ഉത്തരം",
     modeThree: "3-കാർഡ് സ്ഥിരീകരണം",
+    promptsLabel: "ചോദ്യ ആശയങ്ങൾ:",
+    prompts: [
+      { label: "പ്രണയം", question: "ഈ ബന്ധം ആരോഗ്യകരമായ ദിശയിലാണോ നീങ്ങുന്നത്?" },
+      { label: "കരിയർ", question: "ഈ മാസം പുതിയ ജോലി ശ്രമത്തിന് അനുയോജ്യമാണോ?" },
+      { label: "തീരുമാനം", question: "ഈ തീരുമാനം അടുത്ത 30 ദിവസത്തിനുള്ളിൽ വ്യക്തത നൽകുമോ?" },
+      { label: "സമയം", question: "ഇപ്പോൾ തന്നെ പ്രവർത്തിക്കണോ അതോ കാത്തിരിക്കണോ?" },
+    ],
     astroLabel: "ജ്യോതിഷം",
+    threeSpreadTitle: "3-കാർഡ് അതെ / ഇല്ല / ആകാം ഫലം",
+    threeSummaryStrongYes: "വ്യക്തമായ അതെ",
+    threeSummaryLeaningYes: "അതെ എന്ന ചായ്‌വ്",
+    threeSummaryMaybe: "കാത്തിരിക്കുക / ആകാം",
+    threeSummaryLeaningNo: "ഇല്ല എന്ന ചായ്‌വ്",
+    threeSummaryStrongNo: "കരുതലോടെയുള്ള ഇല്ല",
     tableEyebrow: "ഒറാക്കിൾ പട്ടിക · ടാരോ & ജ്യോതിഷം",
     tableHeading: "അതെ, ഇല്ല, അല്ലെങ്കിൽ ആകാം ടാരോ കാർഡ് പട്ടിക",
+    tableSub: "ഓരോ കാർഡിന്റെയും നേരെയും തലതിരിഞ്ഞതുമായ അതെ/ഇല്ല ഫലവും ഗ്രഹ-മൂലക ബന്ധവും കാണുക.",
     filterMajor: "മേജർ അർക്കാന (22)",
     filterYes: "വ്യക്തമായ അതെ",
     filterNo: "ഇല്ല / ജാഗ്രത",
@@ -1640,9 +1754,23 @@ const YES_NO_EXTRAS_BY_LANG: Partial<Record<LocaleCode, Partial<typeof YES_NO_UI
   pa: {
     modeSingle: "1-ਕਾਰਡ ਤੁਰੰਤ ਜਵਾਬ",
     modeThree: "3-ਕਾਰਡ ਪੁਸ਼ਟੀ ਸਪਰੈੱਡ",
+    promptsLabel: "ਝਟਪਟ ਸਵਾਲ ਚੁਣੋ:",
+    prompts: [
+      { label: "ਪਿਆਰ", question: "ਕੀ ਇਹ ਰਿਸ਼ਤਾ ਮੇਰੇ ਲਈ ਸਹੀ ਅਤੇ ਸਿਹਤਮੰਦ ਦਿਸ਼ਾ ਵਿੱਚ ਜਾ ਰਿਹਾ ਹੈ?" },
+      { label: "ਕਰੀਅਰ", question: "ਕੀ ਇਹ ਮਹੀਨਾ ਨਵਾਂ ਕਰੀਅਰ ਕਦਮ ਚੁੱਕਣ ਲਈ ਚੰਗਾ ਹੈ?" },
+      { label: "ਫੈਸਲਾ", question: "ਕੀ ਇਹ ਫੈਸਲਾ ਅਗਲੇ 30 ਦਿਨਾਂ ਵਿੱਚ ਸਪਸ਼ਟਤਾ ਲਿਆਵੇਗਾ?" },
+      { label: "ਸਮਾਂ", question: "ਕੀ ਮੈਨੂੰ ਹੁਣੇ ਕਦਮ ਚੁੱਕਣਾ ਚਾਹੀਦਾ ਹੈ ਜਾਂ ਇੰਤਜ਼ਾਰ ਕਰਨਾ ਚਾਹੀਦਾ ਹੈ?" },
+    ],
     astroLabel: "ਜੋਤਿਸ਼",
+    threeSpreadTitle: "3-ਕਾਰਡ ਹਾਂ / ਨਾਂਹ / ਸ਼ਾਇਦ ਨਤੀਜਾ",
+    threeSummaryStrongYes: "ਪੱਕਾ ਹਾਂ",
+    threeSummaryLeaningYes: "ਹਾਂ ਵੱਲ ਝੁਕਾਅ",
+    threeSummaryMaybe: "ਇੰਤਜ਼ਾਰ / ਸ਼ਾਇਦ",
+    threeSummaryLeaningNo: "ਨਾਂਹ ਵੱਲ ਝੁਕਾਅ",
+    threeSummaryStrongNo: "ਸਾਵਧਾਨ ਨਾਂਹ",
     tableEyebrow: "ਓਰੈਕਲ ਚਾਰਟ · ਟੈਰੋ ਤੇ ਜੋਤਿਸ਼",
     tableHeading: "ਹਾਂ, ਨਾਂਹ ਜਾਂ ਸ਼ਾਇਦ ਟੈਰੋ ਕਾਰਡ ਸਾਰਣੀ",
+    tableSub: "ਹਰ ਕਾਰਡ ਦਾ ਸਿੱਧਾ ਤੇ ਉਲਟਾ ਹਾਂ/ਨਾਂਹ ਨਤੀਜਾ ਅਤੇ ਗ੍ਰਹਿ ਤੇ ਤੱਤ ਸਬੰਧ ਦੇਖੋ।",
     filterMajor: "ਮੇਜਰ ਆਰਕਾਨਾ (22)",
     filterYes: "ਪੱਕਾ ਹਾਂ",
     filterNo: "ਨਾਂਹ / ਸਾਵਧਾਨੀ",
@@ -1657,9 +1785,23 @@ const YES_NO_EXTRAS_BY_LANG: Partial<Record<LocaleCode, Partial<typeof YES_NO_UI
   or: {
     modeSingle: "୧-କାର୍ଡ ତୁରନ୍ତ ଉତ୍ତର",
     modeThree: "୩-କାର୍ଡ ନିଶ୍ଚିତକରଣ",
-    astroLabel: "ଜ୍ୟୋତିଷ",
+    promptsLabel: "ଶୀଘ୍ର ପ୍ରଶ୍ନ ବାଛନ୍ତୁ:",
+    prompts: [
+      { label: "ପ୍ରେମ", question: "ଏହି ସମ୍ପର୍କ ମୋ ପାଇଁ ସଠିକ୍ ଦିଗରେ ଆଗକୁ ବଢ଼ୁଛି କି?" },
+      { label: "କ୍ୟାରିୟର୍", question: "ଏହି ମାସ ନୂଆ କ୍ୟାରିୟର୍ ପଦକ୍ଷେପ ପାଇଁ ଅନୁକୂଳ କି?" },
+      { label: "ନିଷ୍ପତ୍ତି", question: "ଏହି ନିଷ୍ପତ୍ତି ଆଗାମୀ ୩୦ ଦିନରେ ସ୍ପଷ୍ଟତା ଆଣିବ କି?" },
+      { label: "ସମୟ", question: "ମୁଁ ଏବେ ଆଗକୁ ବଢ଼ିବି ନା ଆଉ କିଛି ଦିନ ଅପେକ୍ଷା କରିବି?" },
+    ],
+    astroLabel: "ଜ୍ୟୋতিଷ",
+    threeSpreadTitle: "୩-କାର୍ଡ ହଁ / ନା / ହୋଇପାରେ ଫଳାଫଳ",
+    threeSummaryStrongYes: "ଦୃଢ଼ ହଁ",
+    threeSummaryLeaningYes: "ହଁ ଆଡ଼କୁ ଢଳା",
+    threeSummaryMaybe: "ଅପେକ୍ଷା / ହୋଇପାରେ",
+    threeSummaryLeaningNo: "ନା ଆଡ଼କୁ ଢଳା",
+    threeSummaryStrongNo: "ସତର୍କ ନା",
     tableEyebrow: "ଓରାକଲ୍ ତାଲିକା · ଟ୍ୟାରୋ ଓ ଜ୍ୟୋତିଷ",
     tableHeading: "ହଁ, ନା କିମ୍ବା ବୋଧହୁଏ ଟ୍ୟାରୋ କାର୍ଡ ସାରଣୀ",
+    tableSub: "ପ୍ରତ୍ୟେକ କାର୍ଡର ସିଧା ଓ ଓଲଟା ହଁ/ନା ନିର୍ଣ୍ଣୟ ଏବଂ ଗ୍ରହ ଓ ତତ୍ତ୍ୱ ସମ୍ପର୍କ ଦେଖନ୍ତୁ।",
     filterMajor: "ମେଜର୍ ଆର୍କାନା (୨୨)",
     filterYes: "ସ୍ପଷ୍ଟ ହଁ",
     filterNo: "ନା / ସତର୍କତା",
@@ -1674,9 +1816,23 @@ const YES_NO_EXTRAS_BY_LANG: Partial<Record<LocaleCode, Partial<typeof YES_NO_UI
   as: {
     modeSingle: "১-কাৰ্ড তাৎক্ষণিক উত্তৰ",
     modeThree: "৩-কাৰ্ড নিশ্চিতকৰণ",
+    promptsLabel: "দ্রুত প্ৰশ্ন বাছনি কৰক:",
+    prompts: [
+      { label: "প্ৰেম", question: "এই সম্পৰ্কটো মোৰ বাবে সঠিক দিশত আগবাঢ়িছে নে?" },
+      { label: "কেৰিয়াৰ", question: "এই মাহটো নতুন কেৰিয়াৰ পদক্ষেপৰ বাবে অনুকূল নে?" },
+      { label: "সিদ্ধান্ত", question: "এই সিদ্ধান্তই অহা ৩০ দিনত স্পষ্টতা আনিবনে?" },
+      { label: "সময়", question: "মই এতিয়াই আগবাঢ়িম নে অলপ অপেক্ষা কৰিম?" },
+    ],
     astroLabel: "জ্যোতিষ",
+    threeSpreadTitle: "৩-কাৰ্ড হয় / নহয় / হ’ব পাৰে ফলাফল",
+    threeSummaryStrongYes: "দৃঢ় হয়",
+    threeSummaryLeaningYes: "হয়ৰ ফালে হেলনীয়া",
+    threeSummaryMaybe: "অপেক্ষা / হ’ব পাৰে",
+    threeSummaryLeaningNo: "নহয়ৰ ফালে হেলনীয়া",
+    threeSummaryStrongNo: "সাৱধান নহয়",
     tableEyebrow: "অৰাকেল তালিকা · টেৰো আৰু জ্যোতিষ",
     tableHeading: "হয়, নহয় বা হ’ব পাৰে টেৰো কাৰ্ড তালিকা",
+    tableSub: "প্ৰতিখন কাৰ্ডৰ পোনে পোনে আৰু ওলোটা হয়/নহয় নিৰ্ণয় তথা গ্ৰহ-তত্ত্ব সংযোগ চাওক।",
     filterMajor: "মেজৰ আৰ্কানা (২২)",
     filterYes: "স্পষ্ট হয়",
     filterNo: "নহয় / সাৱধানতা",
@@ -1826,7 +1982,7 @@ export function getYesNoUi(lang: LocaleCode): YesNoUiText {
 export function getLocalizedYesNoExplanation(
   card: TarotCard,
   reversed: boolean,
-  verdict: YesNo,
+  _verdict: YesNo,
   lang: LocaleCode,
   verdictLabel: string,
 ): string {
@@ -1835,8 +1991,9 @@ export function getLocalizedYesNoExplanation(
     return `${card.name} (${reversed ? "Reversed" : "Upright"}) → ${verdictLabel}: ${focus}.`;
   }
   const locName = getLocalizedCardName(card.name, lang);
-  const baseMeaning = reversed ? card.reversedMeaning : card.uprightMeaning;
-  return `${locName} — ${verdictLabel}: ${baseMeaning}.`;
+  const dirLabel = translate(reversed ? "tarotUi.reversed" : "tarotUi.upright", lang);
+  const baseMeaning = getCardMeaning(card, reversed, lang);
+  return `${locName} (${dirLabel}) — ${verdictLabel}: ${baseMeaning}.`;
 }
 
 export interface CareerUiText {
@@ -2152,6 +2309,14 @@ export function getCareerUi(lang: LocaleCode): CareerUiText {
   return CAREER_UI_BY_LANG[lang] ?? CAREER_UI_DEFAULT;
 }
 
+export function getLocalizedLifePathCareers(
+  lang: LocaleCode,
+  fallback: LifePathCareerRow[],
+): LifePathCareerRow[] {
+  if (lang === "en") return fallback;
+  return LIFE_PATH_CAREERS_BY_LANG[lang] ?? fallback;
+}
+
 export function buildLocalizedCareerNote(
   card: TarotCard,
   reversed: boolean,
@@ -2164,7 +2329,10 @@ export function buildLocalizedCareerNote(
     return `${posLabel}: ${card.name} (${reversed ? "Reversed" : "Upright"}) — ${card.careerMeaning}. ${card.financeMeaning}.`;
   }
   const locName = getLocalizedCardName(card.name, lang);
-  const core = reversed ? card.reversedMeaning : card.uprightMeaning;
-  return `${posLabel} — ${locName}: ${core}. ${card.careerMeaning}.`;
+  const dirLabel = translate(reversed ? "tarotUi.reversed" : "tarotUi.upright", lang);
+  const primary = getCardTopicMeaning(card, reversed ? "reversed" : "career", lang);
+  const secondary = getCardTopicMeaning(card, "finance", lang);
+  return `${posLabel} — ${locName} (${dirLabel}): ${primary}. ${secondary}.`;
 }
+
 

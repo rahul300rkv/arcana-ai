@@ -14,36 +14,13 @@ import { InArticleAd } from "@/components/ads/InArticleAd";
 import { getBcp47, useLanguage, useTranslate } from "@/lib/i18n";
 import { BREADCRUMB_LABELS } from "@/locales/pages-seo";
 import { GUIDE_COMMON, SPREADS_GUIDE_I18N } from "@/locales/guides-tarot-i18n";
-import { CELTIC_GUIDE_I18N } from "@/locales/guides-tarot-i18n";
-
-const SPREADS_FAQS_EN = [
-  {
-    question: "Which tarot spread should a beginner use?",
-    answer:
-      "Start with the Single Card or Three Card spread: few positions, crisp narrative structure, and easy to cross-check against real-world events without overwhelm.",
-  },
-  {
-    question: "What is the Celtic Cross spread?",
-    answer:
-      "The Celtic Cross is a traditional ten-card layout examining present situation, immediate crossing challenge, conscious aims, subconscious roots, recent past, near future, internal stance, external influences, hopes and fears, and likely outcome.",
-  },
-  {
-    question: "Can I use any spread for any question?",
-    answer:
-      "Yes, though tailored topic layouts deliver clearer contrast: Love spreads compare two partners evenly while Decision spreads illuminate blindspots between distinct paths.",
-  },
-  {
-    question: "How should I word questions before pulling a spread?",
-    answer:
-      "Frame open-ended questions beginning with 'What helps me see...', 'How can I approach...', or 'What dynamic deserves attention in...' rather than passive fatalistic 'When will...' phrasing.",
-  },
-];
+import { getSpreadsProse } from "@/locales/guides-extra-tarot-i18n";
 
 export function GuideTarotSpreadsScreen() {
   const [language] = useLanguage();
   const t = useTranslate();
   const ui = SPREADS_GUIDE_I18N[language];
-  const celticLoc = CELTIC_GUIDE_I18N[language];
+  const prose = getSpreadsProse(language);
   const bcp47 = getBcp47(language);
 
   const formatUtcDate = (iso: string) =>
@@ -59,31 +36,7 @@ export function GuideTarotSpreadsScreen() {
     [t],
   );
 
-  const faqs = useMemo(() => {
-    if (language === "en") return SPREADS_FAQS_EN;
-    return [
-      {
-        question: t("tarotHub.faq3Q"),
-        answer: t("tarotHub.faq3A"),
-      },
-      {
-        question: celticLoc.summaryTitle,
-        answer: celticLoc.summaryBody,
-      },
-      {
-        question: ui.secSizeTitle,
-        answer: [
-          `${t("spread.single.name")}: ${ui.whenToUse.single}`,
-          `${t("spread.three.name")}: ${ui.whenToUse["three-card"]}`,
-          `${t("spread.celtic.name")}: ${ui.whenToUse["celtic-cross"]}`,
-        ].join(" "),
-      },
-      {
-        question: t("tarotHub.faq4Q"),
-        answer: t("tarotHub.faq4A"),
-      },
-    ];
-  }, [language, t, celticLoc, ui]);
+  const faqs = useMemo(() => prose.faqs, [prose]);
 
   return (
     <div className="relative min-h-dvh overflow-hidden">
@@ -167,93 +120,63 @@ export function GuideTarotSpreadsScreen() {
 
         <section className="mt-14 space-y-8">
           <GlassCard className="p-6 sm:p-8 space-y-4">
-            <h2 className="font-display text-2xl sm:text-3xl">
-              {ui.secContextTitle}
-            </h2>
-            {language === "en" ? (
-              <>
-                <p className="text-sm leading-relaxed text-muted-foreground">
-                  Beginners often treat tarot cards as fixed flashcards: The Sun equals joy, Five of
-                  Pentacles equals hardship, Three of Swords equals heartbreak. In practice, a spread&apos;s
-                  architecture acts like grammar in a sentence. A card acts as a noun or verb, while the
-                  position it lands in decides whether that energy describes a past habit, an unseen ally,
-                  a present obstacle, or an emerging solution.
-                </p>
-                <p className="text-sm leading-relaxed text-muted-foreground">
-                  Consider drawing the Eight of Swords inside a Challenge position versus an Advice
-                  position. As a Challenge, it points out where overthinking or self-imposed rules have
-                  convinced you that you have fewer options than you actually do. Inside an Advice slot,
-                  however, it invites you to question unexamined assumptions immediately: noticing that
-                  the blindfold in traditional artwork is tied loosely enough to remove yourself.
-                </p>
-              </>
-            ) : (
-              <p className="text-sm leading-relaxed text-muted-foreground">{ui.intro}</p>
-            )}
+            <h2 className="font-display text-2xl sm:text-3xl">{ui.secContextTitle}</h2>
+            {prose.contextParas.map((para) => (
+              <p key={para} className="text-sm leading-relaxed text-muted-foreground">
+                {para}
+              </p>
+            ))}
           </GlassCard>
 
           <GlassCard className="p-6 sm:p-8 space-y-4">
-            <h2 className="font-display text-2xl sm:text-3xl">
-              {ui.secSizeTitle}
-            </h2>
+            <h2 className="font-display text-2xl sm:text-3xl">{ui.secSizeTitle}</h2>
             <ul className="space-y-2.5 text-sm leading-relaxed text-muted-foreground list-disc pl-5">
               <li>
-                <strong className="text-foreground">{t("spread.single.name")} (1 {t("tarotUi.cardUnit")}):</strong>{" "}
+                <strong className="text-foreground">
+                  {t("spread.single.name")} (1 {t("tarotUi.cardUnit")}):
+                </strong>{" "}
                 {ui.whenToUse.single}
               </li>
               <li>
-                <strong className="text-foreground">{t("spread.three.name")} &amp; {t("spread.decision.name")} (3–5 {ui.cardsUnit}):</strong>{" "}
+                <strong className="text-foreground">
+                  {t("spread.three.name")} &amp; {t("spread.decision.name")} (3–5 {ui.cardsUnit}):
+                </strong>{" "}
                 {ui.whenToUse["three-card"]} {ui.whenToUse.decision}
               </li>
               <li>
-                <strong className="text-foreground">{t("spread.love.name")}, {t("spread.career.name")}, {t("spread.money.name")} (4 {ui.cardsUnit}):</strong>{" "}
+                <strong className="text-foreground">
+                  {t("spread.love.name")}, {t("spread.career.name")}, {t("spread.money.name")} (4{" "}
+                  {ui.cardsUnit}):
+                </strong>{" "}
                 {ui.whenToUse.love} {ui.whenToUse.career}
               </li>
               <li>
-                <strong className="text-foreground">{t("spread.celtic.name")} &amp; {t("spread.year.name")} (10–12 {ui.cardsUnit}):</strong>{" "}
+                <strong className="text-foreground">
+                  {t("spread.celtic.name")} &amp; {t("spread.year.name")} (10–12 {ui.cardsUnit}):
+                </strong>{" "}
                 {ui.whenToUse["celtic-cross"]}
               </li>
             </ul>
           </GlassCard>
 
-          {language === "en" && (
-            <>
-              <GlassCard className="p-6 sm:p-8 space-y-4">
-                <h2 className="font-display text-2xl sm:text-3xl">
-                  {ui.secExampleTitle}
-                </h2>
-                <p className="text-sm leading-relaxed text-muted-foreground">
-                  Suppose a reader asks, &ldquo;How should I approach a possible job transition next
-                  quarter?&rdquo; and draws <strong className="text-foreground">The Hermit</strong> (Past),{" "}
-                  <strong className="text-foreground">Seven of Swords</strong> (Present), and{" "}
-                  <strong className="text-foreground">Ace of Pentacles</strong> (Future).
-                </p>
-                <p className="text-sm leading-relaxed text-muted-foreground">
-                  Read mechanically, Seven of Swords might trigger alarm about betrayal. Read inside the
-                  spread arc, however, a calm narrative emerges: months of quiet private research (The
-                  Hermit) have taught you quietly to inspect fine print and keep your plans discreet until
-                  ready (Seven of Swords: tactical discretion rather than deceit), paving cleanly toward
-                  a solid, tangible offer or contract (Ace of Pentacles). Notice the shift from Air
-                  reflection to concrete Earth prosperity: discernment protects the seed.
-                </p>
-              </GlassCard>
+          <GlassCard className="p-6 sm:p-8 space-y-4">
+            <h2 className="font-display text-2xl sm:text-3xl">{ui.secExampleTitle}</h2>
+            <p className="text-sm leading-relaxed text-muted-foreground">
+              {prose.exampleP1Pre1}
+              <strong className="text-foreground">{prose.exampleCard1}</strong>
+              {prose.exampleP1Mid1}
+              <strong className="text-foreground">{prose.exampleCard2}</strong>
+              {prose.exampleP1Mid2}
+              <strong className="text-foreground">{prose.exampleCard3}</strong>
+              {prose.exampleP1End}
+            </p>
+            <p className="text-sm leading-relaxed text-muted-foreground">{prose.exampleP2}</p>
+          </GlassCard>
 
-              <GlassCard className="p-6 sm:p-8 space-y-4">
-                <h2 className="font-display text-2xl sm:text-3xl">
-                  {ui.secSynthTitle}
-                </h2>
-                <p className="text-sm leading-relaxed text-muted-foreground">
-                  When staring at four to ten cards at once, resist reading each one in isolation. First,
-                  scan the whole layout for elemental balance: an abundance of Cups points to emotional
-                  sensitivity, Wands signals creative urgency, Swords reveals heavy mental analysis, and
-                  Pentacles anchors the question in tangible stability, craft, or finances. Next, note
-                  how many Major Arcana cards appear: two or more suggest deeper life themes at play
-                  rather than minor passing moods. Finally, look at the first and last cards together as
-                  a headline summarizing where the energy starts and where it resolves.
-                </p>
-              </GlassCard>
-            </>
-          )}
+          <GlassCard className="p-6 sm:p-8 space-y-4">
+            <h2 className="font-display text-2xl sm:text-3xl">{ui.secSynthTitle}</h2>
+            <p className="text-sm leading-relaxed text-muted-foreground">{prose.synthPara}</p>
+          </GlassCard>
 
           <div className="space-y-4">
             <h2 className="font-display text-2xl sm:text-3xl">{ui.faqTitle}</h2>

@@ -8,6 +8,7 @@ import { ReadingLanding } from "@/components/tarot/ReadingLanding";
 import { YES_NO_CONFIG } from "@/data/tarot-landings";
 import { useLanguage, useTranslate } from "@/lib/i18n";
 import { getCardAstroAttribution } from "@/lib/tarot/astro";
+import { getCardKeywords, useQuickDeck } from "@/lib/tarot/card-i18n";
 import { DECK, drawCards, getCardById } from "@/lib/tarot/engine";
 import {
   getReversedYesNo,
@@ -51,6 +52,7 @@ function verdictToScore(verdict: YesNo): number {
 }
 
 function InteractiveYesNoOracle() {
+  useQuickDeck(useLanguage()[0]);
   const [language] = useLanguage();
   const t = useTranslate();
   const ui = getYesNoUi(language);
@@ -155,7 +157,7 @@ function InteractiveYesNoOracle() {
         {ui.sub}
       </p>
 
-      <div className="mt-4 inline-flex rounded-xl border border-white/10 bg-white/[0.03] p-1" role="tablist" aria-label="Yes or No oracle spread mode">
+      <div className="mt-4 inline-flex rounded-xl border border-white/10 bg-white/[0.03] p-1" role="tablist" aria-label={ui.threeSpreadTitle}>
         <button
           type="button"
           role="tab"
@@ -417,6 +419,7 @@ type TableFilter = "major" | "yes" | "no" | "maybe" | "all";
 
 function YesNoReferenceTable() {
   const [language] = useLanguage();
+  const quickReady = useQuickDeck(language);
   const t = useTranslate();
   const ui = getYesNoUi(language);
   const [filter, setFilter] = useState<TableFilter>("major");
@@ -438,6 +441,11 @@ function YesNoReferenceTable() {
       const astro = getCardAstroAttribution(card);
       const upright = getUprightYesNo(card.id);
       const reversed = getReversedYesNo(card.id);
+      const keywords = getCardKeywords(card, language);
+      const cue =
+        language === "en" || quickReady
+          ? keywords.slice(0, 2).join(", ")
+          : `${getLocalizedZodiac(astro.zodiac, language)} · ${getLocalizedArcana(card.arcana, language)}`;
       return {
         id: card.id,
         slug,
@@ -448,13 +456,10 @@ function YesNoReferenceTable() {
         uprightLabel: verdictLabel(upright),
         reversed,
         reversedLabel: verdictLabel(reversed),
-        cue:
-          language === "en"
-            ? card.keywords.slice(0, 2).join(", ")
-            : `${getLocalizedZodiac(astro.zodiac, language)} · ${getLocalizedArcana(card.arcana, language)}`,
+        cue,
       };
     });
-  }, [filter, language, t]);
+  }, [filter, language, quickReady, t]);
 
   const filterButtons: { key: TableFilter; label: string }[] = [
     { key: "major", label: ui.filterMajor },

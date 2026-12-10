@@ -3,9 +3,9 @@ import { buildContentMeta, buildContentJsonLd } from "@/lib/content-seo";
 import { getAllHreflangLinks } from "@/locales";
 
 const PATH = "/tarot/one-card";
-const TITLE = "One Card Tarot Reading: Free Daily Card Pull";
+const TITLE = "1 Card Tarot Reading: Free One-Card Daily Pull";
 const DESCRIPTION =
-  "Draw one tarot card for a focused, free AI-guided reading. A quick single-card pull for daily check-ins, yes/no questions, or a clear message right now.";
+  "Draw a free 1 card tarot reading (one-card daily pull) for focused clarity. Instant AI-guided interpretation for daily check-ins, yes/no questions & reflection.";
 
 export const Route = createFileRoute("/tarot/one-card")({
   loader: async () => {
@@ -22,6 +22,8 @@ export const Route = createFileRoute("/tarot/one-card")({
       title: TITLE,
       description: DESCRIPTION,
       keywords: [
+        "1 card tarot",
+        "1 card tarot reading",
         "one card tarot reading",
         "single card tarot reading",
         "one card tarot",

@@ -49,8 +49,14 @@ export const Route = createFileRoute("/$lang/guide/" as any)({
               article: {
                 published: "2026-07-15",
                 updated: "2026-11-16",
-                section: "Guides",
+                section: t("nav.guides", code),
               },
+              faqs: [
+                { question: t("guideHub.faq1Q", code), answer: t("guideHub.faq1A", code) },
+                { question: t("guideHub.faq2Q", code), answer: t("guideHub.faq2A", code) },
+                { question: t("guideHub.faq3Q", code), answer: t("guideHub.faq3A", code) },
+                { question: t("guideHub.faq4Q", code), answer: t("guideHub.faq4A", code) },
+              ],
             }),
           ),
         },
