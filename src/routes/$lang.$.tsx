@@ -723,6 +723,7 @@ export const Route = createFileRoute("/$lang/$" as any)({
         const pair = getMulankBhagyankPair(slug);
         if (pair) {
           const nseo = getLocalizedNumerologySeo("pair", pair, code);
+          const localPair = getLocalizedMulankBhagyankPair(pair.mulank, pair.bhagyank, code);
           return {
             locale,
             kind: "numerology" as const,
@@ -735,7 +736,7 @@ export const Route = createFileRoute("/$lang/$" as any)({
             description: nseo.description,
             section: nseo.section,
             crumbName: nseo.crumbName,
-            keywords: [...pair.keywords, locale.meta.englishName],
+            keywords: localPair.keywords,
           };
         }
         const mulank = getMulankPage(slug);
@@ -886,7 +887,7 @@ export const Route = createFileRoute("/$lang/$" as any)({
         inLanguage: locale.meta.bcp47,
         homeLabel,
         section,
-        keywords: item?.keywords,
+        keywords: localPair?.keywords ?? item?.keywords,
         about: [itemName, section, BREADCRUMB_LABELS.mulank[code], BREADCRUMB_LABELS.bhagyank[code]],
         crumbs: [
           { name: t("numerology.navLabel", code), path: localizePath("/numerology", code) },

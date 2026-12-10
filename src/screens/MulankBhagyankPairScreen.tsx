@@ -29,6 +29,14 @@ import { getLocalizedMulankBhagyankPair } from "@/locales/mulank-pairs-i18n";
 
 const NUMBERS = [1, 2, 3, 4, 5, 6, 7, 8, 9] as const;
 
+function firstSentence(text: string): string {
+  const clean = text.trim();
+  if (!clean) return "";
+  const match = clean.match(/^.+?[।.!?](?=\s|$)/u);
+  if (match && match[0].length >= 24) return match[0];
+  return clean.length > 220 ? `${clean.slice(0, 217).trimEnd()}…` : clean;
+}
+
 export function MulankBhagyankPairScreen({ pair }: { pair: MulankBhagyankProfile }) {
   const [language] = useLanguage();
   const t = useTranslate();
@@ -51,6 +59,25 @@ export function MulankBhagyankPairScreen({ pair }: { pair: MulankBhagyankProfile
     language,
   );
 
+  const dynamicWordCount = [
+    p.headline,
+    p.summary,
+    p.harmonyLabel,
+    ...p.innerVsOuter,
+    ...p.careerAlignment,
+    ...p.careerRoles,
+    ...p.loveDynamics,
+    ...p.moneyAndTiming,
+    p.tarotBridge.synthesis,
+    ...p.remedies,
+    ...p.faqs.flatMap((f) => [f.question, f.answer]),
+  ]
+    .join(" ")
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean).length;
+  const readingMinutes = Math.max(3, Math.ceil(dynamicWordCount / 180));
+
   return (
     <ArticleLayout
       crumbs={[
@@ -59,12 +86,12 @@ export function MulankBhagyankPairScreen({ pair }: { pair: MulankBhagyankProfile
         { label: `${mulankLabel} ${p.mulank} × ${bhagyankLabel} ${p.bhagyank}` },
       ]}
       eyebrow={`${mulankPlanet} × ${bhagyankPlanet}`}
-      title={`${mulankLabel} ${p.mulank} × ${bhagyankLabel} ${p.bhagyank}: ${p.archetypeTitle}`}
+      title={p.headline}
       intro={p.summary}
       url={`${SITE_URL}${path}`}
       updated={p.updated}
-      readingMinutes={5}
-      wordCount={820}
+      readingMinutes={readingMinutes}
+      wordCount={dynamicWordCount}
       aside={
         <GlassCard className="grid aspect-square place-items-center p-6 text-center">
           <div>
@@ -80,7 +107,7 @@ export function MulankBhagyankPairScreen({ pair }: { pair: MulankBhagyankProfile
       afterHeader={
         <section
           aria-label={`${mulankLabel} ${p.mulank} × ${bhagyankLabel} ${p.bhagyank}`}
-          className="rounded-2xl border border-white/15 bg-white/[0.03] p-5 text-sm"
+          className="rounded-2xl border border-[color-mix(in_oklab,var(--gold)_38%,transparent)] bg-[color-mix(in_oklab,var(--bg-elevated,#14111d)_88%,transparent)] p-5 text-sm shadow-[0_12px_36px_-18px_rgba(212,175,55,0.28)] sm:p-6"
         >
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
@@ -109,24 +136,59 @@ export function MulankBhagyankPairScreen({ pair }: { pair: MulankBhagyankProfile
               {language === "en" ? (
                 <Link
                   to="/hi/numerology/$slug"
-                  params={{ slug: `mulank-${p.mulank}` }}
+                  params={{ slug: p.slug }}
                   onClick={() => setLanguage("hi")}
                   className="rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-1.5 text-[color:var(--gold)] hover:border-[color:var(--gold)]/50"
                 >
-                  हिंदी: मूलांक {p.mulank}
+                  हिंदी: मूलांक {p.mulank} भाग्यांक {p.bhagyank}
                 </Link>
               ) : (
                 <Link
                   to="/numerology/$slug"
-                  params={{ slug: `mulank-${p.mulank}` }}
+                  params={{ slug: p.slug }}
                   onClick={() => setLanguage("en")}
                   className="rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-1.5 text-[color:var(--gold)] hover:border-[color:var(--gold)]/50"
                 >
-                  English: Mulank {p.mulank}
+                  English: Mulank {p.mulank} &amp; Bhagyank {p.bhagyank}
                 </Link>
               )}
             </div>
           </div>
+
+          <dl className="mt-4 grid gap-3 border-t border-white/10 pt-4 text-sm sm:grid-cols-2">
+            <div>
+              <dt className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[color:var(--gold)]">
+                {ui.pairProfileGlance}
+              </dt>
+              <dd className="mt-1 leading-relaxed text-foreground/90">
+                {p.mulank} ({mulankPlanet}) × {p.bhagyank} ({bhagyankPlanet}) · {p.archetypeTitle}
+              </dd>
+            </div>
+            <div>
+              <dt className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[color:var(--gold)]">
+                {ui.pairCareerDir}
+              </dt>
+              <dd className="mt-1 leading-relaxed text-muted-foreground">
+                {p.careerRoles.slice(0, 4).join(", ")}
+              </dd>
+            </div>
+            <div>
+              <dt className="text-[11px] font-semibold uppercase tracking-[0.18em] text-foreground/90">
+                {ui.pairLoveHarmony}
+              </dt>
+              <dd className="mt-1 leading-relaxed text-muted-foreground">
+                {firstSentence(p.loveDynamics[0] ?? "")}
+              </dd>
+            </div>
+            <div>
+              <dt className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[color:var(--aurora-1)]">
+                {t("calcUi.luckyDays")} · {t("calcUi.luckyColours")}
+              </dt>
+              <dd className="mt-1 leading-relaxed text-muted-foreground">
+                {p.luckyDays.join(", ")} · {p.luckyColours.join(", ")}
+              </dd>
+            </div>
+          </dl>
         </section>
       }
     >

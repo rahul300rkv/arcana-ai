@@ -105,20 +105,8 @@ export function buildContentJsonLd({
       genre: "Reference",
       educationalUse: "Cultural study and personal reflection",
       citation: PRIMARY_SOURCE_URLS,
-      author: {
-        "@type": "Organization",
-        "@id": `${SITE_URL}/#organization`,
-        name: `${SITE_NAME} Editorial Desk`,
-        url: SITE_URL,
-      },
-      publisher: {
-        "@type": "Organization",
-        "@id": `${SITE_URL}/#organization`,
-        name: SITE_NAME,
-        url: SITE_URL,
-        publishingPrinciples: `${SITE_URL}/editorial-policy`,
-        logo: { "@type": "ImageObject", url: `${SITE_URL}/logo.webp` },
-      },
+      author: { "@id": `${SITE_URL}/#organization` },
+      publisher: { "@id": `${SITE_URL}/#organization` },
     },
     {
       "@type": "BreadcrumbList",
@@ -294,20 +282,8 @@ export function buildPageJsonLd({
       genre: "Reference",
       educationalUse: "Cultural study and personal reflection",
       citation: PRIMARY_SOURCE_URLS,
-      author: {
-        "@type": "Organization",
-        "@id": `${SITE_URL}/#organization`,
-        name: `${SITE_NAME} Editorial Desk`,
-        url: SITE_URL,
-      },
-      publisher: {
-        "@type": "Organization",
-        "@id": `${SITE_URL}/#organization`,
-        name: SITE_NAME,
-        url: SITE_URL,
-        publishingPrinciples: `${SITE_URL}/editorial-policy`,
-        logo: { "@type": "ImageObject", url: `${SITE_URL}/logo.webp` },
-      },
+      author: { "@id": `${SITE_URL}/#organization` },
+      publisher: { "@id": `${SITE_URL}/#organization` },
     });
   }
 

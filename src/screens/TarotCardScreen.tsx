@@ -46,6 +46,14 @@ import {
   getLocalizedZodiac,
 } from "@/locales/card-terms";
 
+function firstSentence(text: string): string {
+  const clean = text.trim();
+  if (!clean) return "";
+  const match = clean.match(/^.+?[।.!?](?=\s|$)/u);
+  if (match && match[0].length >= 24) return match[0];
+  return clean.length > 220 ? `${clean.slice(0, 217).trimEnd()}…` : clean;
+}
+
 const VERDICT_BADGE: Record<YesNo, string> = {
   yes: "border-emerald-400/50 bg-emerald-500/15 text-emerald-200",
   no: "border-rose-400/50 bg-rose-500/15 text-rose-200",
@@ -203,6 +211,41 @@ export function TarotCardScreen() {
                 >
                   {t("tarotUi.reversed")}: {verdictLabel[page.yesNoReversed]}
                 </span>
+              </dd>
+            </div>
+          </dl>
+
+          <dl className="mt-4 grid gap-3 border-t border-white/10 pt-4 text-sm sm:grid-cols-2">
+            <div>
+              <dt className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[color:var(--gold)]">
+                {t("tarotUi.element")} · {t("tarotUi.planet")} · {t("tarotUi.zodiac")}
+              </dt>
+              <dd className="mt-1 leading-relaxed text-foreground/90">
+                {locArcana}{page.suit ? ` (${locSuit})` : ""} · {locElement} · {locPlanet} · {locZodiac}
+              </dd>
+            </div>
+            <div>
+              <dt className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[color:var(--gold)]">
+                {t("tarotUi.uprightMeaning")}
+              </dt>
+              <dd className="mt-1 leading-relaxed text-muted-foreground">
+                {firstSentence(upright[0] ?? page.intro)}
+              </dd>
+            </div>
+            <div>
+              <dt className="text-[11px] font-semibold uppercase tracking-[0.18em] text-foreground/90">
+                {t("tarotUi.loveHeading")}
+              </dt>
+              <dd className="mt-1 leading-relaxed text-muted-foreground">
+                {firstSentence(love[0] ?? "")}
+              </dd>
+            </div>
+            <div>
+              <dt className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[color:var(--aurora-1)]">
+                {t("tarotUi.careerHeading")} &amp; {t("tarotUi.moneyHeading")}
+              </dt>
+              <dd className="mt-1 leading-relaxed text-muted-foreground">
+                {firstSentence(career[0] ?? finance[0] ?? "")}
               </dd>
             </div>
           </dl>

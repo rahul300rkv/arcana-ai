@@ -34,7 +34,7 @@ export interface MulankBhagyankProfile {
   updated: string;
 }
 
-export const PAIRS_UPDATED = "2026-11-19";
+export const PAIRS_UPDATED = "2026-12-10";
 
 interface NumberEssence {
   number: number;
@@ -281,16 +281,16 @@ export function buildMulankBhagyankPair(mulank: number, bhagyank: number): Mulan
     ? `Double ${m.shortPlanet} Concentration`
     : `${m.shortPlanet} Driver on ${b.shortPlanet} Path`;
 
-  const title = `Mulank ${mulank} and Bhagyank ${bhagyank} Combination: Meaning, Career & Love`;
-  const description = `Complete Vedic analysis of Mulank ${mulank} (${m.shortPlanet}) with Bhagyank ${bhagyank} (${b.shortPlanet}): personality interplay, career fit, marriage harmony, Tarot link and remedies.`;
+  const title = `Mulank ${mulank} and Bhagyank ${bhagyank} (Moolank ${mulank} Bhagyank ${bhagyank})`;
+  const description = `Mulank ${mulank} and Bhagyank ${bhagyank} (Moolank ${mulank} Bhagyank ${bhagyank}): ${m.shortPlanet} × ${b.shortPlanet} career, love, marriage & remedies.`;
 
   const summary = isSame
-    ? `When both your Mulank (${mulank}) and Bhagyank (${bhagyank}) carry the vibration of ${m.planet}, your inner temperament and outer destiny march in the same direction. Strengths double quickly, so managing ${m.blindSpot} becomes the single biggest lever for lasting peace.`
+    ? `Mulank ${mulank} and Bhagyank ${bhagyank} (also spelled Moolank ${mulank} Bhagyank ${bhagyank}) unite your inner nature and destiny under ${m.planet}. Strengths double quickly, so managing ${m.blindSpot} becomes the single biggest lever for lasting peace.`
     : harmony === "synergy"
-      ? `Mulank ${mulank} (${m.planet}) and Bhagyank ${bhagyank} (${b.planet}) form a natural Vedic friendship (${label}). Your instinctive daily habits (${m.innerDrive}) steadily reinforce your long-term destiny (${b.destinyPull}), creating smooth momentum once focus stays anchored.`
+      ? `Mulank ${mulank} and Bhagyank ${bhagyank} (Moolank ${mulank} Bhagyank ${bhagyank}) unite ${m.planet} and ${b.planet} in natural Vedic friendship (${label}). Your daily habits (${m.innerDrive}) steadily reinforce your long-term destiny (${b.destinyPull}), creating smooth momentum once focus stays anchored.`
       : harmony === "balanced"
-        ? `Mulank ${mulank} (${m.planet}) paired with Bhagyank ${bhagyank} (${b.planet}) offers a grounded middle path. Because ${m.shortPlanet} and ${b.shortPlanet} neither clash nor spoil one another, consistent effort shapes your results cleanly without dramatic swings.`
-        : `Mulank ${mulank} (${m.planet}) with Bhagyank ${bhagyank} (${b.planet}) pairs two distinct planetary teachers. Your native instinct favors ${m.innerDrive}, yet life repeatedly asks you to mature into ${b.destinyPull}. Once you integrate both without resisting the contrast, this combination builds rare resilience.`;
+        ? `Mulank ${mulank} and Bhagyank ${bhagyank} (Moolank ${mulank} Bhagyank ${bhagyank}) pair ${m.planet} with ${b.planet} for a grounded middle path. Because ${m.shortPlanet} and ${b.shortPlanet} neither clash nor spoil one another, consistent effort shapes your results cleanly.`
+        : `Mulank ${mulank} and Bhagyank ${bhagyank} (Moolank ${mulank} Bhagyank ${bhagyank}) pair ${m.planet} with ${b.planet} as contrasting planetary teachers. Your instinct favors ${m.innerDrive}, yet life asks you to mature into ${b.destinyPull}—building rare resilience.`;
 
   const innerVsOuter = isSame
     ? [
@@ -349,13 +349,16 @@ export function buildMulankBhagyankPair(mulank: number, bhagyank: number): Mulan
     title,
     description,
     keywords: [
+      `mulank ${mulank} and bhagyank ${bhagyank}`,
+      `moolank ${mulank} bhagyank ${bhagyank}`,
       `mulank ${mulank} bhagyank ${bhagyank}`,
+      `moolank ${mulank} and bhagyank ${bhagyank}`,
       `mulank ${mulank} and bhagyank ${bhagyank} combination`,
       `driver ${mulank} conductor ${bhagyank}`,
       `mulank ${mulank} compatibility with bhagyank ${bhagyank}`,
       `${m.shortPlanet.toLowerCase()} ${b.shortPlanet.toLowerCase()} numerology`,
     ],
-    headline: `Mulank ${mulank} with Bhagyank ${bhagyank}: ${archetypeTitle}`,
+    headline: `Mulank ${mulank} and Bhagyank ${bhagyank}: ${archetypeTitle}`,
     archetypeTitle,
     mulankPlanet: m.planet,
     bhagyankPlanet: b.planet,
@@ -380,7 +383,7 @@ export function buildMulankBhagyankPair(mulank: number, bhagyank: number): Mulan
     },
     faqs: [
       {
-        question: `Is Mulank ${mulank} and Bhagyank ${bhagyank} a good combination?`,
+        question: `Is Mulank ${mulank} and Bhagyank ${bhagyank} (Moolank ${mulank} Bhagyank ${bhagyank}) a good combination?`,
         answer:
           harmony === "synergy"
             ? `Yes. In Vedic Ank Shastra, ${m.planet} (Mulank ${mulank}) and ${b.planet} (Bhagyank ${bhagyank}) share a ${label.toLowerCase()} bond (compatibility index ${score}/100), allowing daily habits and long-term destiny to support each other.`

@@ -231,15 +231,15 @@ export const Route = createFileRoute("/hi/numerology/$slug")({
     const nseo = pair
       ? getLocalizedNumerologySeo("pair", pair, "hi")
       : getLocalizedNumerologySeo("numerology", numPage!, "hi");
-    const pairFaqs = pair
-      ? getLocalizedMulankBhagyankPair(pair.mulank, pair.bhagyank, "hi").faqs
-      : undefined;
+    const localPair = pair ? getLocalizedMulankBhagyankPair(pair.mulank, pair.bhagyank, "hi") : undefined;
+    const pairFaqs = localPair?.faqs;
+    const effectiveKeywords = localPair ? localPair.keywords : [...fallback.keywords, "Hindi"];
     return {
       meta: buildContentMeta({
         path,
         title: nseo.title,
         description: nseo.description,
-        keywords: [...fallback.keywords, "Hindi"],
+        keywords: effectiveKeywords,
         exactTitle: true,
         locale: "hi_IN",
       }),
@@ -259,7 +259,7 @@ export const Route = createFileRoute("/hi/numerology/$slug")({
               inLanguage: "hi",
               homeLabel: t("nav.home", "hi"),
               section: nseo.section,
-              keywords: fallback.keywords,
+              keywords: effectiveKeywords,
               about: [
                 nseo.crumbName,
                 nseo.section ?? BREADCRUMB_LABELS.numerology.hi,

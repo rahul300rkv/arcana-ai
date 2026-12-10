@@ -1510,14 +1510,15 @@ export function getLocalizedMulankBhagyankPair(
     const archetypeTitle = isSame
       ? `दोहरा ${mShort} प्रभाव`
       : `${mShort} चालक · ${bShort} जीवन पथ`;
-    const title = `${mWord} ${mulank} और ${bWord} ${bhagyank} संयोग: अर्थ, करियर व प्रेम`;
-    const description = `${mWord} ${mulank} (${mPlanet}) और ${bWord} ${bhagyank} (${bPlanet}) का पूरा वैदिक विश्लेषण: स्वभाव, करियर, विवाह, टैरो संबंध और उपाय।`;
+    const title = `${mWord} ${mulank} ${bWord} ${bhagyank} (${mWord} ${mulank} और ${bWord} ${bhagyank})`;
+    const description = `${mWord} ${mulank} ${bWord} ${bhagyank} (${mWord} ${mulank} और ${bWord} ${bhagyank}) का संपूर्ण वैदिक विश्लेषण: ${mPlanet} व ${bPlanet} स्वभाव, करियर, विवाह, टैरो और उपाय।`;
+    const headline = `${mWord} ${mulank} और ${bWord} ${bhagyank} (${mWord} ${mulank} ${bWord} ${bhagyank}): ${archetypeTitle}`;
     const summary = isSame
-      ? `जब आपका ${mWord} (${mulank}) और ${bWord} (${bhagyank}) दोनों ${mPlanet} से जुड़े होते हैं, तो आपका आंतरिक स्वभाव और जीवन दिशा एक ही धारा में बहते हैं। इसलिए ${m.blindSpot} पर नियंत्रण रखना सबसे बड़ा लाभ देता है।`
-      : `${mWord} ${mulank} (${mPlanet}) और ${bWord} ${bhagyank} (${bPlanet}) का यह संयोग "${harmonyLabel}" (${base.score}/100) दर्शाता है। आपकी सहज प्रवृत्ति (${m.innerDrive}) धीरे-धीरे आपके बड़े लक्ष्य (${b.destinyPull}) से जुड़ती है।`;
+      ? `${mWord} ${mulank} ${bWord} ${bhagyank}: जब आपका ${mWord} ${mulank} और ${bWord} ${bhagyank} दोनों ${mPlanet} से जुड़े होते हैं, तो आपका आंतरिक स्वभाव और जीवन दिशा एक ही धारा में बहते हैं। इसलिए ${m.blindSpot} पर नियंत्रण रखना सबसे बड़ा लाभ देता है।`
+      : `${mWord} ${mulank} ${bWord} ${bhagyank} (${mWord} ${mulank} और ${bWord} ${bhagyank}) का संयोग ${mPlanet} व ${bPlanet} के साथ "${harmonyLabel}" (${base.score}/100) दर्शाता है। आपकी सहज प्रवृत्ति (${m.innerDrive}) धीरे-धीरे आपके बड़े लक्ष्य (${b.destinyPull}) से जुड़ती है।`;
     const innerVsOuter = isSame
       ? [
-          `${mPlanet} के दोहरे प्रभाव के कारण लोग पहली मुलाकात से ही आपके व्यक्तित्व में स्पष्ट निरंतरता महसूस करते हैं।`,
+          `${mWord} ${mulank} और ${bWord} ${bhagyank} में ${mPlanet} के दोहरे प्रभाव के कारण लोग पहली मुलाकात से ही आपके व्यक्तित्व में स्पष्ट निरंतरता महसूस करते हैं।`,
           `आपकी मुख्य शक्ति ${m.gift} है, लेकिन दबाव में ${m.blindSpot} से बचना जरूरी है।`,
         ]
       : [
@@ -1548,7 +1549,7 @@ export function getLocalizedMulankBhagyankPair(
       : `${mCard} (${mWord} ${mulank}) आपकी तात्कालिक शुरुआत है, जबकि ${bCard} (${bWord} ${bhagyank}) जीवन का दीर्घकालिक सबक दर्शाता है।`;
     const faqs = [
       {
-        question: `क्या ${mWord} ${mulank} और ${bWord} ${bhagyank} का संयोग शुभ है?`,
+        question: `क्या ${mWord} ${mulank} ${bWord} ${bhagyank} (${mWord} ${mulank} और ${bWord} ${bhagyank}) का संयोग शुभ है?`,
         answer: `यह ${harmonyLabel} (${base.score}/100) संयोग है, जिसमें ${mPlanet} और ${bPlanet} के संतुलन से करियर और रिश्तों में बढ़िया सफलता मिलती है।`,
       },
       {
@@ -1560,11 +1561,20 @@ export function getLocalizedMulankBhagyankPair(
         answer: `शुभ दिन ${localDays.join(", ")} तथा शुभ रंग ${localColours.join(", ")} हैं।`,
       },
     ];
+    const hiKeywords = [
+      `${mWord} ${mulank} ${bWord} ${bhagyank}`,
+      `${mWord} ${mulank} और ${bWord} ${bhagyank}`,
+      `mulank ${mulank} bhagyank ${bhagyank} combination in hindi`,
+      `mulank ${mulank} bhagyank ${bhagyank} in hindi`,
+      `moolank ${mulank} bhagyank ${bhagyank} in hindi`,
+      `mulank ${mulank} and bhagyank ${bhagyank} in hindi`,
+    ];
     return {
       ...base,
       title,
       description,
-      headline: `${mWord} ${mulank} × ${bWord} ${bhagyank}: ${archetypeTitle}`,
+      keywords: hiKeywords,
+      headline,
       archetypeTitle,
       mulankPlanet: mPlanet,
       bhagyankPlanet: bPlanet,
@@ -1588,13 +1598,14 @@ export function getLocalizedMulankBhagyankPair(
     const archetypeTitle = isSame
       ? `Double ${mShort} Energy`
       : `${mShort} Driver · ${bShort} Path`;
-    const title = `${mWord} ${mulank} aur ${bWord} ${bhagyank}: Kaise Hote Hain? Career & Love`;
-    const description = `${mWord} ${mulank} (${mPlanet}) aur ${bWord} ${bhagyank} (${bPlanet}) wale log kaise hote hain? Nature, career, shadi, lucky rang aur upay padhein.`;
+    const title = `Mulank ${mulank} Bhagyank ${bhagyank} Combination in Hindi`;
+    const description = `Mulank ${mulank} Bhagyank ${bhagyank} in Hindi: ${mWord} ${mulank} aur ${bWord} ${bhagyank} combination (${mPlanet} × ${bPlanet}) nature, career, shadi aur upay.`;
+    const headline = `Mulank ${mulank} Bhagyank ${bhagyank} Combination in Hindi (${archetypeTitle})`;
     const summary = isSame
-      ? `Jab aapka ${mWord} (${mulank}) aur ${bWord} (${bhagyank}) dono ${mPlanet} se jude hon, toh inner nature aur destiny ek hi direction mein chalte hain. ${m.blindSpot} ko control rakhna sabse badi key hai.`
-      : `${mWord} ${mulank} (${mPlanet}) aur ${bWord} ${bhagyank} (${bPlanet}) ka combination "${harmonyLabel}" (${base.score}/100) banata hai. Aapka daily style (${m.innerDrive}) dheere-dheere aapke bade goal (${b.destinyPull}) ko support karta hai.`;
+      ? `Mulank ${mulank} Bhagyank ${bhagyank} in Hindi: jab aapka ${mWord} ${mulank} aur ${bWord} ${bhagyank} (Moolank ${mulank} Bhagyank ${bhagyank}) dono ${mPlanet} se jude hon, toh inner nature aur destiny ek hi direction mein chalte hain. ${m.blindSpot} ko control rakhna sabse badi key hai.`
+      : `Mulank ${mulank} Bhagyank ${bhagyank} in Hindi (${mWord} ${mulank} aur ${bWord} ${bhagyank} combination): ${mPlanet} aur ${bPlanet} ka ye yog "${harmonyLabel}" (${base.score}/100) banata hai. Aapka daily style (${m.innerDrive}) dheere-dheere aapke bade goal (${b.destinyPull}) ko support karta hai.`;
     const innerVsOuter = [
-      `Aapka ${mWord} ${mulank} (${mPlanet}) daily habits mein ${m.innerDrive} dikhata hai aur aapki sabse badi strength ${m.gift} hai.`,
+      `Mulank ${mulank} Bhagyank ${bhagyank} combination mein aapka ${mWord} ${mulank} (${mPlanet}) daily habits mein ${m.innerDrive} dikhata hai aur aapki sabse badi strength ${m.gift} hai.`,
       `Age 28–34 ke aaspaas ${bWord} ${bhagyank} (${bPlanet}) strong hota hai aur life ko ${b.destinyPull} ki taraf le jaata hai.`,
     ];
     const careerAlignment = [
@@ -1621,8 +1632,8 @@ export function getLocalizedMulankBhagyankPair(
       : `${mCard} (${mWord} ${mulank}) aapki instant energy hai, aur ${bCard} (${bWord} ${bhagyank}) aapke long-term path ko dikhata hai.`;
     const faqs = [
       {
-        question: `Kya ${mWord} ${mulank} aur ${bWord} ${bhagyank} accha combination hai?`,
-        answer: `Ye ${harmonyLabel} (${base.score}/100) combination hai. ${mPlanet} aur ${bPlanet} ko balance karke aap career aur relationships mein badi safalta paa sakte hain.`,
+        question: `Mulank ${mulank} Bhagyank ${bhagyank} combination in Hindi mein kaisa hota hai?`,
+        answer: `Mulank ${mulank} Bhagyank ${bhagyank} in Hindi ke anusaar ye ${harmonyLabel} (${base.score}/100) yog hai. ${mPlanet} aur ${bPlanet} ko balance karke aap career aur relationships mein badi safalta paa sakte hain.`,
       },
       {
         question: `${mWord} ${mulank} aur ${bWord} ${bhagyank} ke liye best career kaunsa hai?`,
@@ -1633,11 +1644,19 @@ export function getLocalizedMulankBhagyankPair(
         answer: `Favorable days ${localDays.join(", ")} hain, aur lucky colours ${localColours.join(", ")} hain.`,
       },
     ];
+    const hinglishKeywords = [
+      `mulank ${mulank} bhagyank ${bhagyank} combination in hindi`,
+      `mulank ${mulank} bhagyank ${bhagyank} in hindi`,
+      `moolank ${mulank} bhagyank ${bhagyank} in hindi`,
+      `mulank ${mulank} and bhagyank ${bhagyank} in hindi`,
+      `mulank ${mulank} aur bhagyank ${bhagyank}`,
+    ];
     return {
       ...base,
       title,
       description,
-      headline: `${mWord} ${mulank} × ${bWord} ${bhagyank}: ${archetypeTitle}`,
+      keywords: hinglishKeywords,
+      headline,
       archetypeTitle,
       mulankPlanet: mPlanet,
       bhagyankPlanet: bPlanet,

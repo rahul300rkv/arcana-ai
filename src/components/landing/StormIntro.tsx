@@ -151,6 +151,7 @@ export function StormIntro() {
               <span className="chrome-text">Astro</span>
               <span className="ml-1 font-light tracking-wide text-[#faf2e4]">Free</span>
             </span>
+            <span className="sr-only"> — </span>
             <span className="mt-3 max-w-xl font-display text-lg sm:text-2xl font-semibold tracking-wide text-[#faf2e4]/95">
               {language === "en"
                 ? "Free AI Tarot Readings & Vedic Numerology"
