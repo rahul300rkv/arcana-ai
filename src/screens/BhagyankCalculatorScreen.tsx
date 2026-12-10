@@ -22,6 +22,7 @@ import { BHAGYANK_EXAMPLES, BHAGYANK_FAQS, BHAGYANK_UPDATED } from "@/data/bhagy
 import { SITE_URL } from "@/lib/site";
 import { useLanguage, useTranslate } from "@/lib/i18n";
 import { getBhagyankLocale } from "@/locales/guides-num-i18n";
+import { getLoShuLocale } from "@/locales/loshu";
 
 export function BhagyankCalculatorScreen() {
   const [language] = useLanguage();
@@ -172,6 +173,11 @@ export function BhagyankCalculatorScreen() {
             to: "/guide/numerology",
             label: "Mulank & Numerology Guide",
             blurb: t("numerologyLanding.subtitle"),
+          },
+          {
+            to: "/loshu-grid-calculator",
+            label: getLoShuLocale(language).ui.crumb,
+            blurb: getLoShuLocale(language).ui.intro,
           },
           {
             to: "/tarot",

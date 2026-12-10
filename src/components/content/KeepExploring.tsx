@@ -22,6 +22,7 @@ type Hub =
   | "/tarot/combinations"
   | "/bhagyank-calculator"
   | "/namank-calculator"
+  | "/loshu-grid-calculator"
   | "/guide"
   | "/guide/tarot-card-meanings"
   | "/guide/tarot-spreads"

@@ -4,6 +4,7 @@ import {
   BookOpen,
   Briefcase,
   Compass,
+  Eye,
   HeartHandshake,
   HelpCircle,
   HeartPulse,
@@ -33,6 +34,7 @@ import { SITE_URL } from "@/lib/site";
 import { getLocalizedTarotCardFaqs } from "@/locales/faqs-i18n";
 import { getLocalizedTarotCopy, useLocalizedTarotCards } from "@/locales/tarot-cards";
 import { getLocalizedCombo } from "@/locales/tarot-combos-i18n";
+import { getCardSymbols, getSymbolsUi } from "@/data/tarot-symbols";
 import {
   CARD_SCREEN_EXTRA,
   getLocalizedArcana,
@@ -74,6 +76,8 @@ export function TarotCardScreen() {
   const prev = index > 0 ? TAROT_PAGES[index - 1] : undefined;
   const next = index >= 0 && index < TAROT_PAGES.length - 1 ? TAROT_PAGES[index + 1] : undefined;
   const combinations = getCombinationsForCard(page.slug);
+  const symbols = getCardSymbols(page.id, language);
+  const symbolsUi = getSymbolsUi(language);
 
   const verdictLabel: Record<YesNo, string> = {
     yes: t("tarotUi.yes"),
@@ -250,6 +254,23 @@ export function TarotCardScreen() {
             </div>
           </dl>
 
+          {symbols.length > 0 && (
+            <div className="mt-4 border-t border-white/10 pt-3">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[color:var(--gold)]">
+                {symbolsUi.quickLabel}
+              </p>
+              <p className="mt-1 text-sm leading-relaxed text-foreground/90">
+                {symbols.map((s) => s.name).join(" · ")}{" "}
+                <a
+                  href="#symbols"
+                  className="ml-1 inline-block text-xs font-semibold text-[color:var(--gold)] underline underline-offset-4"
+                >
+                  ↓
+                </a>
+              </p>
+            </div>
+          )}
+
           <div className="mt-5 border-t border-white/10 pt-5">
             <h2 className="font-display text-lg text-foreground sm:text-xl">
               {language === "en" ? page.cardOfTheDayTitle : `${locName} — ${t("tarotUi.drawDaily")}`}
@@ -304,6 +325,26 @@ export function TarotCardScreen() {
       </ContentSection>
 
       <ContentSection id="overview" title={t("tarotUi.overview")} icon={BookOpen} paragraphs={overview} />
+
+      {symbols.length > 0 && (
+        <ContentSection
+          id="symbols"
+          title={`${headingName} — ${symbolsUi.sectionHeadingSuffix}`}
+          icon={Eye}
+        >
+          <p className="mb-4 text-sm leading-relaxed text-muted-foreground">
+            {symbolsUi.sectionSubheading}
+          </p>
+          <div className="grid gap-4 md:grid-cols-3">
+            {symbols.map((sym) => (
+              <GlassCard key={sym.id} className="p-5">
+                <h3 className="font-display text-base text-[var(--gold)]">{sym.name}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{sym.meaning}</p>
+              </GlassCard>
+            ))}
+          </div>
+        </ContentSection>
+      )}
 
       <ContentSection id="meaning" title={`${headingName} — ${extra.meaningHeadingSuffix}`} icon={Sparkles}>
         <div className="grid gap-6 md:grid-cols-2">

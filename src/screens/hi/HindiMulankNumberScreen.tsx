@@ -20,6 +20,7 @@ import { FAQAccordion } from "@/components/content/FAQAccordion";
 import { KeepExploring } from "@/components/content/KeepExploring";
 import { CTASection } from "@/components/content/CTASection";
 import { GlassCard } from "@/components/arcana/GlassCard";
+import { VedicRemedyTable } from "@/components/numerology/VedicRemedyTable";
 import { HI_MULANK_PAGES, type HindiMulankPage } from "@/data/hi-mulank";
 import { LocaleProvider, setLanguage } from "@/lib/language";
 import { SITE_URL } from "@/lib/site";
@@ -166,7 +167,11 @@ export function HindiMulankNumberScreen() {
       <ContentSection id="money" title="आर्थिक स्थिति और धन" icon={Coins} paragraphs={page.money} />
 
       <ContentSection id="remedies" title="सरल और प्रभावी उपाय" icon={Wand2}>
-        <ul className="space-y-3">
+        <VedicRemedyTable
+          numbers={[page.number]}
+          labels={{ [page.number]: page.label }}
+        />
+        <ul className="mt-5 space-y-3">
           {page.remedies.map((r) => (
             <li key={r} className="flex gap-3 text-base sm:text-[15px] leading-relaxed text-muted-foreground">
               <span aria-hidden className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--gold)]" />
@@ -238,6 +243,11 @@ export function HindiMulankNumberScreen() {
               to: "/hi/numerology",
               label: "फ्री मूलांक व भाग्यांक कैलकुलेटर",
               blurb: "जन्मतिथि डालकर अपना पूरा अंक ज्योतिष चार्ट प्राप्त करें।",
+            },
+            {
+              to: "/loshu-grid-calculator",
+              label: "फ्री लो शू ग्रिड कैलकुलेटर",
+              blurb: "3×3 लो शू ग्रिड, कुआ नंबर, राजयोग और अनुपस्थित अंक के उपाय देखें।",
             },
             {
               to: "/hi/reading",

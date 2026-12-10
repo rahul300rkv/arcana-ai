@@ -9,6 +9,7 @@ import {
   localizePath,
   stripLocalePrefix,
 } from "@/locales";
+import { getLoShuLocale } from "@/locales/loshu";
 
 export function Footer() {
   const t = useTranslate();
@@ -54,6 +55,7 @@ export function Footer() {
               { label: t("lfooter.n3"), to: localizePath("/numerology/compatibility", language) },
               { label: t("lfooter.n4"), to: localizePath("/bhagyank-calculator", language) },
               { label: t("lfooter.n5"), to: localizePath("/namank-calculator", language) },
+              { label: getLoShuLocale(language).ui.crumb, to: localizePath("/loshu-grid-calculator", language) },
               { label: t("lfooter.n6"), to: localizePath("/guide/mulank-vs-bhagyank", language) },
               { label: t("guideHub.g3Title"), to: localizePath("/guide/numerology", language) },
               { label: t("lfooter.n7"), to: "/hi", onClick: () => setLanguage("hi") },

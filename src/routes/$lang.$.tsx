@@ -52,6 +52,7 @@ const VALID_SPREADS = new Set<string>([
 const WEB_APP_STATIC_SUBS = new Set<string>([
   "bhagyank-calculator",
   "namank-calculator",
+  "loshu-grid-calculator",
   "yes-no-tarot",
   "tarot/yes-no",
   "career-tarot-reading",
@@ -160,6 +161,13 @@ const STATIC_SCREEN_SEO: Record<
     description:
       "Calculate your Namank (Name Number) using Vedic & Chaldean numerology to check letter vibrations and compatibility with Mulank.",
     keywords: ["namank calculator", "chaldean name numerology calculator", "name number compatibility"],
+    section: "Numerology",
+  },
+  "loshu-grid-calculator": {
+    title: "Free Lo Shu Grid Calculator by Date of Birth (Kua & Raj Yoga) | AstroFree",
+    description:
+      "Free Lo Shu Grid calculator by date of birth: generate your 3x3 chart (4-9-2 / 3-5-7 / 8-1-6), Mulank, Bhagyank, Kua number, Golden & Silver Raj Yoga & Vedic remedies.",
+    keywords: ["lo shu grid calculator", "kua number calculator", "golden raj yoga 456", "lo shu remedies"],
     section: "Numerology",
   },
   "yes-no-tarot": {
@@ -367,6 +375,8 @@ const STATIC_SCREEN_LOADERS: Record<string, () => Promise<ComponentType<any>>> =
     import("@/screens/BhagyankCalculatorScreen").then((m) => m.BhagyankCalculatorScreen),
   "namank-calculator": () =>
     import("@/screens/NamankCalculatorScreen").then((m) => m.NamankCalculatorScreen),
+  "loshu-grid-calculator": () =>
+    import("@/screens/LoShuCalculatorScreen").then((m) => m.LoShuCalculatorScreen),
   "yes-no-tarot": () =>
     import("@/screens/TarotLandingScreens").then((m) => m.YesNoReadingScreen),
   "tarot/yes-no": () =>
@@ -635,6 +645,9 @@ export const Route = createFileRoute("/$lang/$" as any)({
       } else if (sub === "guide/mulank-vs-bhagyank") {
         const { getGuideVsFaqs } = await import("@/locales/guides-extra-num-i18n");
         staticFaqs = getGuideVsFaqs(code);
+      } else if (sub === "loshu-grid-calculator") {
+        const { getLoShuLocale } = await import("@/locales/loshu");
+        staticFaqs = getLoShuLocale(code).faqs;
       }
       return {
         locale,

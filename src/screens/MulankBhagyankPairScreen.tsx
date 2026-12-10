@@ -16,6 +16,7 @@ import { FAQAccordion } from "@/components/content/FAQAccordion";
 import { KeepExploring } from "@/components/content/KeepExploring";
 import { CTASection } from "@/components/content/CTASection";
 import { GlassCard } from "@/components/arcana/GlassCard";
+import { VedicRemedyTable } from "@/components/numerology/VedicRemedyTable";
 import {
   buildMulankBhagyankPair,
   type MulankBhagyankProfile,
@@ -266,7 +267,18 @@ export function MulankBhagyankPairScreen({ pair }: { pair: MulankBhagyankProfile
       </ContentSection>
 
       <ContentSection id="remedies" title={ui.pairRemedies} icon={Wand2}>
-        <ul className="space-y-3">
+        <VedicRemedyTable
+          numbers={Array.from(new Set([p.mulank, p.bhagyank]))}
+          labels={
+            p.mulank === p.bhagyank
+              ? { [p.mulank]: `${mulankLabel} & ${bhagyankLabel} ${p.mulank}` }
+              : {
+                  [p.mulank]: `${mulankLabel} ${p.mulank}`,
+                  [p.bhagyank]: `${bhagyankLabel} ${p.bhagyank}`,
+                }
+          }
+        />
+        <ul className="mt-5 space-y-3">
           {p.remedies.map((r) => (
             <li key={r} className="flex gap-3 text-base sm:text-[15px] leading-relaxed text-muted-foreground">
               <span aria-hidden className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[color:var(--gold)]" />

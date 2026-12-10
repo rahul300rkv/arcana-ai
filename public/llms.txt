@@ -17,10 +17,11 @@ All core features are completely free with no paywall, credit card, or account r
 - [Mulank & Bhagyank Calculator](https://astrofree.vercel.app/numerology): Free Vedic numerology calculator by date of birth with 1–31 lookup tables.
 - [Bhagyank Calculator](https://astrofree.vercel.app/bhagyank-calculator): Destiny number calculator by full date of birth.
 - [Namank Calculator](https://astrofree.vercel.app/namank-calculator): Chaldean name numerology calculator.
+- [Lo Shu Grid Calculator](https://astrofree.vercel.app/loshu-grid-calculator): Free 3×3 Lo Shu Grid calculator by date of birth with Mulank, Bhagyank, Kua number, Golden & Silver Raj Yogas, and missing-number Vedic remedies.
 
 ## Tarot Topical Hubs & Guides
 
-- [All 78 Tarot Cards & Card of the Day](https://astrofree.vercel.app/tarot): Upright, reversed, love, career, and Card of the Day meanings for all 78 cards.
+- [All 78 Tarot Cards & Card of the Day](https://astrofree.vercel.app/tarot): Upright, reversed, love, career, visual card symbolism & imagery breakdown, and Card of the Day meanings for all 78 cards.
 - [Tarot Card Combinations Library](https://astrofree.vercel.app/tarot/combinations): Meanings and synthesis patterns for key two-card tarot pairings.
 - [Major Arcana Meanings (All 22 Cards)](https://astrofree.vercel.app/major-arcana-tarot-cards-meanings): Complete Major Arcana table and The Fool's Journey stages.
 - [Reversed Tarot Cards Guide](https://astrofree.vercel.app/what-do-reversed-tarot-cards-mean): How to interpret upside-down cards in spreads.
@@ -35,7 +36,8 @@ All core features are completely free with no paywall, credit card, or account r
 - [Mulank (Root Number) Hub](https://astrofree.vercel.app/numerology/mulank): Complete overview of Mulank 1–9, planetary rulers, and birth date chart.
 - [Bhagyank (Destiny Number) Hub](https://astrofree.vercel.app/numerology/bhagyank): How full-date Bhagyank shapes life direction and career path.
 - [Namank (Name Number) Hub](https://astrofree.vercel.app/numerology/namank): Chaldean letter values and name vibration analysis.
-- [81 Mulank x Bhagyank Compatibility Matrix](https://astrofree.vercel.app/numerology/compatibility): All 81 Birth Number and Destiny Number pairings explained.
+- [81 Mulank x Bhagyank Compatibility Matrix](https://astrofree.vercel.app/numerology/compatibility): All 81 Birth Number and Destiny Number pairings explained with structured planetary Vedic remedy tables.
+- [Lo Shu Grid Calculator & Vedic Remedies](https://astrofree.vercel.app/loshu-grid-calculator): Interactive 3×3 grid, 8 planes & Raj Yogas, and complete 1–9 Navagraha remedy matrix (Beej Mantra, fast day, Daan, Gem/Rudraksha & missing-number cure).
 - [Mulank vs Bhagyank Guide](https://astrofree.vercel.app/guide/mulank-vs-bhagyank): Difference between Birth Number and Destiny Number.
 - [Vedic Numerology Study Guide](https://astrofree.vercel.app/guide/numerology): Comprehensive guide to Ank Shastra, Life Path numbers, Master Numbers 11 & 22, and Chaldean name math.
 - [Hindi Numerology Hub](https://astrofree.vercel.app/hi/numerology): Complete Hindi Mulank, Bhagyank, and Namank resources.

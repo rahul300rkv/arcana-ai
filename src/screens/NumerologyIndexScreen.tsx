@@ -27,6 +27,7 @@ import { Input } from "@/components/ui/input";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { getBcp47, useLanguage, useTranslate, type TranslationKey } from "@/lib/i18n";
 import { localizePath } from "@/locales";
+import { getLoShuLocale } from "@/locales/loshu";
 import { generateNumerologyReading } from "@/lib/numerology/ai.server";
 import { reduceToSingleDigit } from "@/lib/numerology/engine";
 import { calculateBhagyank, type BhagyankValue } from "@/lib/numerology/bhagyank";
@@ -1573,6 +1574,11 @@ export function NumerologyIndexScreen() {
                 to: "/namank-calculator" as const,
                 title: t("numHub.rel3Title"),
                 body: t("numHub.rel3Body"),
+              },
+              {
+                to: "/loshu-grid-calculator" as const,
+                title: getLoShuLocale(language).ui.crumb,
+                body: getLoShuLocale(language).ui.intro,
               },
               {
                 to: "/guide/mulank-vs-bhagyank" as const,

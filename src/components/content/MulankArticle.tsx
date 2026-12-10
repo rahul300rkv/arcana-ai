@@ -21,6 +21,7 @@ import { FAQAccordion } from "@/components/content/FAQAccordion";
 import { KeepExploring } from "@/components/content/KeepExploring";
 import { CTASection } from "@/components/content/CTASection";
 import { GlassCard } from "@/components/arcana/GlassCard";
+import { VedicRemedyTable } from "@/components/numerology/VedicRemedyTable";
 import { MULANK_PAGES, getMulankPage, type MulankPage } from "@/data/mulank";
 import { setLanguage } from "@/lib/language";
 import { useLanguage, useTranslate } from "@/lib/i18n";
@@ -249,7 +250,11 @@ export function MulankArticle({ page }: { page: MulankPage }) {
       <ContentSection id="money" title={t("calcUi.moneyFin")} icon={Coins} paragraphs={page.money} />
 
       <ContentSection id="remedies" title={t("calcUi.remediesTitle")} icon={Wand2}>
-        <ul className="space-y-3">
+        <VedicRemedyTable
+          numbers={[page.number]}
+          labels={{ [page.number]: `${mulankWord} ${page.number}` }}
+        />
+        <ul className="mt-5 space-y-3">
           {page.remedies.map((r) => (
             <li key={r} className="flex gap-3 text-base sm:text-[15px] leading-relaxed text-muted-foreground">
               <span

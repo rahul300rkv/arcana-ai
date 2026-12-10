@@ -15,6 +15,7 @@ import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as ProfileRouteImport } from './routes/profile'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as NamankCalculatorRouteImport } from './routes/namank-calculator'
+import { Route as LoShuGridCalculatorRouteImport } from './routes/loshu-grid-calculator'
 import { Route as JournalRouteImport } from './routes/journal'
 import { Route as EditorialPolicyRouteImport } from './routes/editorial-policy'
 import { Route as DisclaimerRouteImport } from './routes/disclaimer'
@@ -98,6 +99,11 @@ const PrivacyRoute = PrivacyRouteImport.update({
 const NamankCalculatorRoute = NamankCalculatorRouteImport.update({
   id: '/namank-calculator',
   path: '/namank-calculator',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoShuGridCalculatorRoute = LoShuGridCalculatorRouteImport.update({
+  id: '/loshu-grid-calculator',
+  path: '/loshu-grid-calculator',
   getParentRoute: () => rootRouteImport,
 } as any)
 const JournalRoute = JournalRouteImport.update({
@@ -385,6 +391,7 @@ export interface FileRoutesByFullPath {
   '/disclaimer': typeof DisclaimerRoute
   '/editorial-policy': typeof EditorialPolicyRoute
   '/journal': typeof JournalRoute
+  '/loshu-grid-calculator': typeof LoShuGridCalculatorRoute
   '/major-arcana-tarot-cards-meanings': typeof MajorArcanaTarotCardsMeaningsRoute
   '/namank-calculator': typeof NamankCalculatorRoute
   '/privacy': typeof PrivacyRoute
@@ -447,6 +454,7 @@ export interface FileRoutesByTo {
   '/disclaimer': typeof DisclaimerRoute
   '/editorial-policy': typeof EditorialPolicyRoute
   '/journal': typeof JournalRoute
+  '/loshu-grid-calculator': typeof LoShuGridCalculatorRoute
   '/major-arcana-tarot-cards-meanings': typeof MajorArcanaTarotCardsMeaningsRoute
   '/namank-calculator': typeof NamankCalculatorRoute
   '/privacy': typeof PrivacyRoute
@@ -510,6 +518,7 @@ export interface FileRoutesById {
   '/disclaimer': typeof DisclaimerRoute
   '/editorial-policy': typeof EditorialPolicyRoute
   '/journal': typeof JournalRoute
+  '/loshu-grid-calculator': typeof LoShuGridCalculatorRoute
   '/major-arcana-tarot-cards-meanings': typeof MajorArcanaTarotCardsMeaningsRoute
   '/namank-calculator': typeof NamankCalculatorRoute
   '/privacy': typeof PrivacyRoute
@@ -574,6 +583,7 @@ export interface FileRouteTypes {
     | '/disclaimer'
     | '/editorial-policy'
     | '/journal'
+    | '/loshu-grid-calculator'
     | '/major-arcana-tarot-cards-meanings'
     | '/namank-calculator'
     | '/privacy'
@@ -636,6 +646,7 @@ export interface FileRouteTypes {
     | '/disclaimer'
     | '/editorial-policy'
     | '/journal'
+    | '/loshu-grid-calculator'
     | '/major-arcana-tarot-cards-meanings'
     | '/namank-calculator'
     | '/privacy'
@@ -698,6 +709,7 @@ export interface FileRouteTypes {
     | '/disclaimer'
     | '/editorial-policy'
     | '/journal'
+    | '/loshu-grid-calculator'
     | '/major-arcana-tarot-cards-meanings'
     | '/namank-calculator'
     | '/privacy'
@@ -855,6 +867,13 @@ declare module '@tanstack/react-router' {
       path: '/namank-calculator'
       fullPath: '/namank-calculator'
       preLoaderRoute: typeof NamankCalculatorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/loshu-grid-calculator': {
+      id: '/loshu-grid-calculator'
+      path: '/loshu-grid-calculator'
+      fullPath: '/loshu-grid-calculator'
+      preLoaderRoute: typeof LoShuGridCalculatorRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/journal': {
@@ -1250,6 +1269,7 @@ const rootRouteChildren: RootRouteChildren = {
   EditorialPolicyRoute: EditorialPolicyRoute,
   JournalRoute: JournalRoute,
   MajorArcanaTarotCardsMeaningsRoute: MajorArcanaTarotCardsMeaningsRoute,
+  LoShuGridCalculatorRoute: LoShuGridCalculatorRoute,
   NamankCalculatorRoute: NamankCalculatorRoute,
   PrivacyRoute: PrivacyRoute,
   ProfileRoute: ProfileRoute,
