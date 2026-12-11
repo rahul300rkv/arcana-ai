@@ -133,7 +133,8 @@ export function Footer() {
             <a
               href="https://launchtory.com/projects/astrofree-vercel-app"
               target="_blank"
-                className="inline-flex min-h-12 min-w-12 sm:min-h-0 sm:min-w-0 items-center justify-center px-2 hover:text-[#fffaf0] transition-colors"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-12 min-w-12 sm:min-h-0 sm:min-w-0 items-center justify-center px-2 hover:text-[#fffaf0] transition-colors"
             >
               AstroFree on Launchtory
             </a>
