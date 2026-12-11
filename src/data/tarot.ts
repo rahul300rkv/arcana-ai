@@ -290,15 +290,25 @@ function buildPage(card: TarotCard, all: TarotCard[]): TarotPage {
   const outcomeUpright = `${unique.timeline[2]} In an upright future position, ${card.name} channels ${uprightKeywords.slice(0, 3).join(", ").toLowerCase()} into forward momentum.`;
   const outcomeReversed = `When ${card.name} lands reversed in a future or outcome slot, the trajectory turns inward or slows down: expect themes of ${reversedKeywords.slice(0, 3).join(", ").toLowerCase()} until the underlying block is addressed cleanly.`;
 
-  const displayPair = altName ? `${altName} (${card.name})` : card.name;
-  const title = altName
-    ? `${altName} (${card.name}) Tarot Meaning: Upright & Reversed`
-    : `${card.name} Tarot Card Meaning: Upright, Reversed & Yes/No`;
-  const rawDescription = `${displayPair} tarot card meaning: upright (${card.uprightMeaning.toLowerCase()}) vs. reversed (${card.reversedMeaning.toLowerCase()}). Love, career & Yes/No.`;
-  const description =
-    rawDescription.length <= 160
-      ? rawDescription
-      : `${displayPair} tarot card meaning — Upright: ${card.uprightMeaning.toLowerCase()}; Reversed: ${card.reversedMeaning.toLowerCase()}. Love & Yes/No.`;
+  const displayPair = altName ? `${card.name} (${altName})` : card.name;
+  let title: string;
+  if (altName) {
+    const tAlt = `${card.name} (${altName}) Tarot Meaning`;
+    title = tAlt.length <= 52 ? tAlt : `${card.name} (${altName}) Meaning`;
+  } else {
+    const tFull = `${card.name} Tarot Meaning: Upright & Reversed`;
+    title = tFull.length <= 52 ? tFull : `${card.name} Tarot Meaning: Love & Yes/No`;
+  }
+  const candidate1 = `${displayPair} tarot card meaning: upright (${card.uprightMeaning.toLowerCase()}) vs. reversed (${card.reversedMeaning.toLowerCase()}). Love, career & Yes/No.`;
+  const candidate2 = `${displayPair} tarot meaning — Upright: ${card.uprightMeaning.toLowerCase()}; Reversed: ${card.reversedMeaning.toLowerCase()}. Love & Yes/No.`;
+  let description = candidate1.length <= 158 ? candidate1 : candidate2;
+  if (description.length > 158) {
+    const cut = description.slice(0, 157);
+    const sp = cut.lastIndexOf(" ");
+    description = `${(sp > 110 ? cut.slice(0, sp) : cut).replace(/[,;:\-—\s]+$/, "")}.`;
+  } else if (description.length < 115) {
+    description = `${description} Free Rider–Waite–Smith guide.`;
+  }
   const intro = altName
     ? `${altName} (also known as ${card.name}) brings themes of ${card.keywords.join(", ").toLowerCase()} through Rider–Waite–Smith symbolism, ${a.element} energy, and ${a.planet} in ${a.zodiac}.`
     : `${card.name} (${card.keywords.join(", ").toLowerCase()}) explored through Rider–Waite–Smith symbolism, ${a.element} dynamics, and ${a.planet} in ${a.zodiac}.`;

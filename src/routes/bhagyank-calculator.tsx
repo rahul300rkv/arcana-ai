@@ -4,7 +4,7 @@ import { SITE_URL } from "@/lib/site";
 import { getAllHreflangLinks } from "@/locales";
 
 const PATH = "/bhagyank-calculator";
-const META_TITLE = "Bhagyank Calculator by Date of Birth (Destiny Number)";
+const META_TITLE = "Bhagyank Calculator by DOB (Destiny Number)";
 const DESCRIPTION =
   "Free Bhagyank calculator by date of birth: find your Destiny Number, ruling planet, personality traits, career path, lucky numbers & remedies instantly.";
 

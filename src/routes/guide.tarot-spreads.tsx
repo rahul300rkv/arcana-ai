@@ -29,7 +29,7 @@ const SPREADS_FAQS = [
 export const Route = createFileRoute("/guide/tarot-spreads")({
   head: () => ({
     meta: [
-      { title: "Tarot Spreads Explained | Single Card to Celtic Cross | AstroFree" },
+      { title: "Tarot Spreads Guide: 1-Card to Celtic Cross | AstroFree" },
       {
         name: "description",
         content:
@@ -40,14 +40,14 @@ export const Route = createFileRoute("/guide/tarot-spreads")({
         content:
           "tarot spreads, celtic cross spread, three card tarot spread, love tarot spread, career tarot spread, year ahead tarot spread, tarot spread meanings",
       },
-      { property: "og:title", content: "Tarot Spreads Explained | Single Card to Celtic Cross" },
+      { property: "og:title", content: "Tarot Spreads Guide: 1-Card to Celtic Cross" },
       {
         property: "og:description",
         content:
           "Explore 8 tarot spreads from Single Card to the 10-card Celtic Cross. Learn every card position for Love, Career, Decision, and Year Ahead draws.",
       },
       { property: "og:url", content: `${SITE_URL}/guide/tarot-spreads` },
-      { name: "twitter:title", content: "Tarot Spreads Explained | Single Card to Celtic Cross" },
+      { name: "twitter:title", content: "Tarot Spreads Guide: 1-Card to Celtic Cross" },
       {
         name: "twitter:description",
         content:
@@ -64,7 +64,7 @@ export const Route = createFileRoute("/guide/tarot-spreads")({
         children: JSON.stringify(
           buildPageJsonLd({
             path: "/guide/tarot-spreads",
-            title: "Tarot Spreads Explained | Single Card to Celtic Cross",
+            title: "Tarot Spreads Guide: 1-Card to Celtic Cross",
             description:
               "A free guide to tarot spreads: what each position means in the Single Card, Three Card, Love, Career, Money, Decision, Celtic Cross, and Year Ahead spreads.",
             crumbs: [

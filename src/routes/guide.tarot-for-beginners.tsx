@@ -6,7 +6,7 @@ import { getAllHreflangLinks } from "@/locales";
 const PATH = "/guide/tarot-for-beginners";
 const TITLE = "Complete Guide to Tarot Reading for Beginners";
 const DESCRIPTION =
-  "A step-by-step beginner's guide to tarot reading: the deck structure, how to shuffle and draw, your first spreads, and how to actually interpret a card instead of just memorising meanings.";
+  "Beginner's guide to tarot reading: deck structure, shuffling and drawing cards, first spreads, and practical tips for reading intuitively.";
 const UPDATED = "2026-08-14";
 
 const FAQS = [

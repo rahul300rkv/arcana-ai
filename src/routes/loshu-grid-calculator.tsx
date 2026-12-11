@@ -4,9 +4,9 @@ import { getAllHreflangLinks } from "@/locales";
 import { LOSHU_FAQS, LOSHU_UI } from "@/locales/loshu";
 
 const PATH = "/loshu-grid-calculator";
-const META_TITLE = "Free Lo Shu Grid Calculator by Date of Birth (Kua & Raj Yoga) | AstroFree";
+const META_TITLE = "Free Lo Shu Grid Calculator (Kua & Raj Yoga) | AstroFree";
 const DESCRIPTION =
-  "Free Lo Shu Grid calculator by date of birth: generate your 3x3 chart (4-9-2 / 3-5-7 / 8-1-6), Mulank, Bhagyank, Kua number, Golden & Silver Raj Yoga & Vedic remedies.";
+  "Free Lo Shu Grid calculator by birth date: get your 3x3 chart (4-9-2/3-5-7/8-1-6), Mulank, Bhagyank, Kua number, Raj Yoga, and Vedic remedies.";
 
 export const Route = createFileRoute("/loshu-grid-calculator")({
   loader: async () => {

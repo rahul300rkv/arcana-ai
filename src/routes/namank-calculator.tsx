@@ -6,7 +6,7 @@ import { getAllHreflangLinks } from "@/locales";
 const PATH = "/namank-calculator";
 const META_TITLE = "Namank Calculator: Find Your Name Number";
 const DESCRIPTION =
-  "Calculate your Namank (Name Number) using Chaldean numerology. Enter your name for an instant calculation, a transparent letter-by-letter breakdown, and a full guide to what your number means.";
+  "Calculate your Namank (Name Number) using Chaldean numerology for an instant letter breakdown, planet ruler, and full guide to what it means.";
 
 export const Route = createFileRoute("/namank-calculator")({
   loader: async () => {

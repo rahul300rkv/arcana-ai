@@ -1464,8 +1464,8 @@ function buildPage(seed: NumberSeed, all: NumberSeed[]): NumerologyPage {
     label,
     name,
     title: seed.isMaster
-      ? `Master Number ${seed.number} Meaning (${seed.archetype}): Personality, Career & Love`
-      : `Life Path Number ${seed.number} Meaning (${seed.archetype}): Personality, Career & Love`,
+      ? `Master Number ${seed.number} (${seed.archetype}) Meaning`
+      : `Life Path ${seed.number} (${seed.archetype}): Meaning & Love`,
     description: seed.description,
     keywords: [
       `${label.toLowerCase()}`,

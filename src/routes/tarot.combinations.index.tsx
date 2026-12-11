@@ -4,9 +4,9 @@ import { SITE_URL } from "@/lib/site";
 import { getAllHreflangLinks } from "@/locales";
 
 const PATH = "/tarot/combinations";
-const TITLE = "Tarot Card Combinations Meanings: Interactive 78×78 Pair Explorer";
+const TITLE = "Tarot Card Combinations: 78×78 Pair Explorer";
 const DESCRIPTION =
-  "Discover what any two tarot cards mean together. Interactive 78-card combination explorer plus deep guides on love, career, Card of the Day pairings, and combined Yes or No verdicts.";
+  "Discover what any two tarot cards mean together. Explore our interactive 78-card pair tool for love, career, daily draws, and Yes/No verdicts.";
 
 export const Route = createFileRoute("/tarot/combinations/")({
   loader: async () => {

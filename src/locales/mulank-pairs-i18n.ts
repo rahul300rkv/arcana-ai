@@ -1680,8 +1680,30 @@ export function getLocalizedMulankBhagyankPair(
   // Compose cleanly from 100% localized planets, innerDrive, destinyPull, gift, blindSpot,
   // careers, loveNeed, remedies, days, colours, and Tarot card names — zero raw English leaks!
   const archetypeTitle = isSame ? `${mShort} × ${mShort}` : `${mShort} × ${bShort}`;
-  const title = `${mWord} ${mulank} × ${bWord} ${bhagyank}: ${harmonyLabel}`;
-  const description = `${mWord} ${mulank} (${mPlanet}) × ${bWord} ${bhagyank} (${bPlanet}) — ${harmonyLabel} (${base.score}/100).`;
+  const rawTitle = `${mWord} ${mulank} × ${bWord} ${bhagyank}: ${harmonyLabel}`;
+  const title =
+    rawTitle.length <= 52
+      ? rawTitle
+      : `${mWord} ${mulank} × ${bWord} ${bhagyank}: ${mShort} · ${bShort}`;
+  const baseDesc = `${mWord} ${mulank} (${mPlanet}) × ${bWord} ${bhagyank} (${bPlanet}) — ${harmonyLabel} (${base.score}/100).`;
+  const careerHint = careerRoles.slice(0, 2).join(", ");
+  let description = `${baseDesc} ${careerHint} · ${m.gift}.`;
+  if (description.length < 112) {
+    description = `${description} ${localDays[0]}, ${localColours[0]}.`;
+  }
+  if (description.length < 112) {
+    description = `${baseDesc} ${m.innerDrive}; ${b.destinyPull} (${careerHint}, ${localDays[0]}).`;
+  }
+  if (description.length > 158) {
+    const shorter = `${baseDesc} ${careerHint} (${localDays[0]}).`;
+    if (shorter.length <= 158) {
+      description = shorter;
+    } else {
+      const cut = description.slice(0, 158);
+      const lastSpace = cut.lastIndexOf(" ");
+      description = `${(lastSpace > 110 ? cut.slice(0, lastSpace) : cut).replace(/[.,;:\s]+$/, "")}.`;
+    }
+  }
   const summary = `${mWord} ${mulank} (${mPlanet}): ${m.innerDrive}. ${bWord} ${bhagyank} (${bPlanet}): ${b.destinyPull}. (${harmonyLabel} · ${base.score}/100).`;
   const innerVsOuter = [
     `${mWord} ${mulank} (${mPlanet}): ${m.innerDrive} — ${m.gift}.`,

@@ -4,7 +4,7 @@ import { SITE_URL } from "@/lib/site";
 import { getAllHreflangLinks } from "@/locales";
 
 const PATH = "/numerology/namank";
-const TITLE = "Namank (Name Number) in Numerology: Complete Guide to 1–9";
+const TITLE = "Namank (Name Number) Guide: Chaldean Chart 1–9";
 const DESCRIPTION =
   "What Namank means, how to calculate your name number using Chaldean numerology, and detailed interpretations of all nine name numbers.";
 

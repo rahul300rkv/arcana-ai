@@ -2,9 +2,9 @@ import { createFileRoute, lazyRouteComponent } from "@tanstack/react-router";
 import { SITE_URL } from "@/lib/site";
 import { getAllHreflangLinks } from "@/locales";
 
-const PAGE_TITLE = "Mulank & Bhagyank Calculator by Date of Birth (Free Moolank Checker)";
+const PAGE_TITLE = "Mulank & Bhagyank Calculator by Date of Birth | AstroFree";
 const PAGE_DESC =
-  "Free Mulank & Bhagyank calculator by date of birth: check your Psychic (Birth) Number, Destiny (Life Path) Number, ruling planet, friendly numbers, and 1–31 lookup chart instantly.";
+  "Free Mulank & Bhagyank calculator by date of birth: check your Psychic and Destiny numbers, ruling planet, friendly numbers, and 1–31 chart.";
 const PAGE_URL = `${SITE_URL}/numerology`;
 
 export const Route = createFileRoute("/numerology/")({

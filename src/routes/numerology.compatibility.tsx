@@ -4,9 +4,9 @@ import { SITE_URL } from "@/lib/site";
 import { getAllHreflangLinks } from "@/locales";
 
 const PATH = "/numerology/compatibility";
-const TITLE = "Mulank & Bhagyank Compatibility Matrix: All 81 Pairs (1–9 × 1–9)";
+const TITLE = "Mulank & Bhagyank Compatibility: All 81 Pairs";
 const DESCRIPTION =
-  "Check your Vedic Mulank and Bhagyank compatibility across all 81 planetary pairs. Interactive matcher for career alignment, marriage harmony, Tarot correspondence, and remedies.";
+  "Check Vedic Mulank and Bhagyank compatibility across all 81 planetary pairs. Interactive matcher for career, marriage, tarot match, and remedies.";
 
 export const Route = createFileRoute("/numerology/compatibility")({
   loader: async () => {

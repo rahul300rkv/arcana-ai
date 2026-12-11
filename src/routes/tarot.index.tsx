@@ -3,9 +3,9 @@ import { buildContentMeta } from "@/lib/content-seo";
 import { SITE_URL } from "@/lib/site";
 import { getAllHreflangLinks } from "@/locales";
 
-const TITLE = "Free AI Tarot Reading & Tarot Card Meanings: All 78 Cards";
+const TITLE = "Free AI Tarot Reading & Meanings: All 78 Cards";
 const DESCRIPTION =
-  "Start a free AI tarot reading, or browse in-depth meanings for all 78 tarot cards: upright and reversed interpretations, love, career, money, and yes/no answers.";
+  "Start a free AI tarot reading or explore meanings for all 78 cards: upright, reversed, love, career, and yes/no answers.";
 
 const TAROT_FAQS = [
   {

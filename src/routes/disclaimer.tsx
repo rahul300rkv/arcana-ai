@@ -6,13 +6,13 @@ import { getAllHreflangLinks } from "@/locales";
 export const Route = createFileRoute("/disclaimer")({
   head: () => ({
     meta: [
-      { title: "Disclaimer | AstroFree" },
+      { title: "Disclaimer: Entertainment & Reflection | AstroFree" },
       {
         name: "description",
         content:
           "AstroFree's tarot and numerology readings are for entertainment and self-reflection only. Read our full disclaimer before using the app.",
       },
-      { property: "og:title", content: "Disclaimer | AstroFree" },
+      { property: "og:title", content: "Disclaimer: Entertainment & Reflection | AstroFree" },
       {
         property: "og:description",
         content: "Important context on what AstroFree's readings are, and are not, intended for.",

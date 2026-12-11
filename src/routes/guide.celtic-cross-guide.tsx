@@ -4,9 +4,9 @@ import { buildContentJsonLd, buildContentMeta } from "@/lib/content-seo";
 import { getAllHreflangLinks } from "@/locales";
 
 const PATH = "/guide/celtic-cross-guide";
-const TITLE = "10-Card Celtic Cross Tarot Spread: Step-by-Step Guide";
+const TITLE = "10-Card Celtic Cross Spread: Step-by-Step Guide";
 const DESCRIPTION =
-  "A complete step-by-step walkthrough of the 10 card tarot spread (Celtic Cross): what all 10 positions mean, how to lay them in order, and how to read them together.";
+  "Step-by-step walkthrough of the 10-card Celtic Cross tarot spread: what all 10 positions mean, how to lay them out, and how to read them together.";
 const UPDATED = "2026-11-18";
 
 const FAQS = [

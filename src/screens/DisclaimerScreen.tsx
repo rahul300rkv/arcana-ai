@@ -156,13 +156,29 @@ export function DisclaimerScreen() {
           </GlassCard>
         )}
 
-        <div className="mt-8">
+        <div className="mt-8 flex flex-wrap items-center gap-6">
           <Link
             to={localizePath("/", language) as any}
             className="inline-flex min-h-12 sm:min-h-0 items-center text-base sm:text-sm text-muted-foreground underline underline-offset-4 hover:text-foreground"
           >
             {t("privacy.back")}
           </Link>
+          {language !== "en" && (
+            <>
+              <Link
+                to={localizePath("/editorial-policy", language) as any}
+                className="inline-flex min-h-12 sm:min-h-0 items-center text-base sm:text-sm text-muted-foreground underline underline-offset-4 hover:text-foreground"
+              >
+                {t("editorial.title")}
+              </Link>
+              <Link
+                to={localizePath("/contact", language) as any}
+                className="inline-flex min-h-12 sm:min-h-0 items-center text-base sm:text-sm text-muted-foreground underline underline-offset-4 hover:text-foreground"
+              >
+                {t("contact.crumb")}
+              </Link>
+            </>
+          )}
         </div>
         <InArticleAd />
       </main>

@@ -3,7 +3,7 @@ import { buildContentMeta, buildContentJsonLd } from "@/lib/content-seo";
 import { getAllHreflangLinks } from "@/locales";
 
 const PATH = "/tarot/three-card";
-const TITLE = "Free 3 Card Tarot Reading Online (Past, Present & Future)";
+const TITLE = "Free 3 Card Tarot Reading: Past, Present & Future";
 const DESCRIPTION =
   "Draw a free 3 card tarot spread online right now. Explore Past, Present & Future or Situation, Challenge & Advice cards with instant meanings and AI guidance.";
 

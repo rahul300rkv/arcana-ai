@@ -6,11 +6,11 @@ import { getAllHreflangLinks } from "@/locales";
 export const Route = createFileRoute("/guide/numerology")({
   head: () => ({
     meta: [
-      { title: "Mulank Numerology Guide | How Personal Year & Month Are Calculated | AstroFree" },
+      { title: "Mulank Numerology Guide: Personal Year & Month | AstroFree" },
       {
         name: "description",
         content:
-          "A free guide to Mulank numerology: how to calculate your root number, Personal Year, and Personal Month from your birth date, worked examples, and what each of the nine numbers means.",
+          "Learn Mulank numerology: how to calculate your root number, Personal Year, and Personal Month from your birth date with worked examples 1–9.",
       },
       {
         name: "keywords",
@@ -19,7 +19,7 @@ export const Route = createFileRoute("/guide/numerology")({
       },
       {
         property: "og:title",
-        content: "Mulank Numerology Guide: How Personal Year & Month Are Calculated",
+        content: "Mulank Numerology Guide: Personal Year & Month",
       },
       { property: "og:url", content: `${SITE_URL}/guide/numerology` },
     ],

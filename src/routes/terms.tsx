@@ -10,7 +10,7 @@ export const Route = createFileRoute("/terms")({
       {
         name: "description",
         content:
-          "The terms governing your use of AstroFree, India's first free AI tarot card reading app.",
+          "Terms of Service governing your use of AstroFree's free AI tarot card readings, Vedic numerology calculators, and private journal.",
       },
     ],
     links: [

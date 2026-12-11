@@ -4,9 +4,9 @@ import { buildContentJsonLd, buildContentMeta } from "@/lib/content-seo";
 import { getAllHreflangLinks } from "@/locales";
 
 const PATH = "/what-do-reversed-tarot-cards-mean";
-const TITLE = "What Do Reversed Tarot Cards Mean? How to Interpret Upside-Down Cards";
+const TITLE = "What Do Reversed Tarot Cards Mean? Full Guide | AstroFree";
 const DESCRIPTION =
-  "What do reversed tarot cards mean? Learn how to read upside-down cards using the four practical lenses: blocked energy, internalized meaning, delay, and shadow aspect.";
+  "What do reversed tarot cards mean? Learn to read upside-down cards using four practical lenses: blocked energy, inner work, delay, and shadow.";
 const UPDATED = "2026-11-18";
 
 const FAQS = [

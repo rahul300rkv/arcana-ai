@@ -6,7 +6,7 @@ import { getAllHreflangLinks } from "@/locales";
 const PATH = "/major-arcana-tarot-cards-meanings";
 const TITLE = "Major Arcana Tarot Cards & Meanings: All 22 Cards Explained";
 const DESCRIPTION =
-  "Complete guide to all 22 Major Arcana tarot cards (0 The Fool to XXI The World): archetypes, upright and reversed keywords, The Fool's Journey, and real reading examples.";
+  "Complete guide to all 22 Major Arcana tarot cards (0 The Fool to XXI The World): archetypes, upright and reversed meanings, and reading examples.";
 const UPDATED = "2026-11-18";
 
 const FAQS = [

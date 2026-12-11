@@ -583,10 +583,21 @@ export function synthesizeTarotCombination(
 ): TarotCombinationProfile {
   const slug = `${cardA.slug}-and-${cardB.slug}`;
   const headline = `${cardA.name} and ${cardB.name} Tarot Combination`;
-  const title = `${cardA.name} + ${cardB.name} Meaning: Love, Career & Yes/No`;
-  const description =
+  const cTitle1 = `${cardA.name} + ${cardB.name} Meaning: Love & Yes/No`;
+  const cTitle2 = `${cardA.name} + ${cardB.name} Tarot Meaning`;
+  const cTitle3 = `${cardA.name} + ${cardB.name}`;
+  const title = cTitle1.length <= 52 ? cTitle1 : cTitle2.length <= 52 ? cTitle2 : cTitle3;
+  const rawDescription =
     seed?.quickSummary ??
     `Discover what ${cardA.name} and ${cardB.name} mean together in Tarot: combined symbolism, love and relationship cues, career guidance, and Yes or No answer.`;
+  const description = (() => {
+    if (rawDescription.length <= 158) return rawDescription;
+    const sub = rawDescription.slice(0, 158);
+    const period = sub.lastIndexOf(". ");
+    if (period >= 110) return sub.slice(0, period + 1).trim();
+    const sp = sub.lastIndexOf(" ");
+    return `${(sp > 105 ? sub.slice(0, sp) : sub.slice(0, 155)).replace(/[,;:\-—\s]+$/, "")}…`;
+  })();
 
   const elementalDynamic = getElementalDynamic(cardA, cardB);
   const yesNoCombined = combineYesNo(cardA, cardB);

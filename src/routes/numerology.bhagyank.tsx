@@ -4,9 +4,9 @@ import { SITE_URL } from "@/lib/site";
 import { getAllHreflangLinks } from "@/locales";
 
 const PATH = "/numerology/bhagyank";
-const TITLE = "Bhagyank (Destiny Number) in Numerology: Complete Guide 1–33";
+const TITLE = "Bhagyank (Destiny Number) Guide 1–33";
 const DESCRIPTION =
-  "What Bhagyank (Destiny Number) means in Indian numerology, how to calculate it from your complete date of birth, and detailed guides to numbers 1-9 and Master Numbers 11, 22, 33.";
+  "What Bhagyank (Destiny Number) means in Indian numerology, how to calculate it from your birth date, plus full guides to 1–9 and 11, 22, 33.";
 
 export const Route = createFileRoute("/numerology/bhagyank")({
   loader: async () => {

@@ -5,7 +5,7 @@ import { getAllHreflangLinks } from "@/locales";
 const PATH = "/career-tarot-reading";
 const TITLE = "Free Career Tarot Reading Online: Job, Money & Future Spread";
 const DESCRIPTION =
-  "Get a free career tarot reading online: draw cards for your current role, career obstacle, strategic action, and job or financial outlook: instant guidance, no signup.";
+  "Get a free career tarot reading online: draw cards for your role, obstacles, action steps, and job or money outlook with instant AI guidance.";
 
 export const Route = createFileRoute("/career-tarot-reading")({
   loader: async () => {

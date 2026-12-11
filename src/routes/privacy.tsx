@@ -10,7 +10,7 @@ export const Route = createFileRoute("/privacy")({
       {
         name: "description",
         content:
-          "How AstroFree collects, uses, and protects your data, including our use of cookies and advertising.",
+          "How AstroFree collects, uses, and protects your data—what stays local on your device, plus details on cookies and advertising.",
       },
     ],
     links: [

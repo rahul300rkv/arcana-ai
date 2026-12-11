@@ -1077,7 +1077,7 @@ export const hinglishLocale = {
     "contact.badge": "Secure Support Desk",
     "contact.title1": "Get in",
     "contact.title2": "Touch",
-    "contact.sub": "Tarot reading, numerology calculators ya feedback se juda koi sawaal ho toh neeche message bhejein.",
+    "contact.sub": "Free AI tarot reading, Mulank-Bhagyank calculators, ya feedback se juda koi sawaal ho toh neeche form se message bhejein.",
     "contact.sentTitle": "Message Mil Gaya",
     "contact.sentBodyPrefix": "Shukriya,",
     "contact.sentBodySuffix": "Aapka message hamari support team ko bhej diya gaya hai. Hum aam taur par 24 se 48 business hours mein reply karte hain.",

@@ -460,48 +460,62 @@ function normalizeSplat(raw: string | undefined): string {
   return (raw ?? "").replace(/^\/+|\/+$/g, "");
 }
 
+function clampMetaDesc(raw: string, max = 158): string {
+  const clean = raw.replace(/\s+/g, " ").trim();
+  if (clean.length <= max) return clean;
+  const sub = clean.slice(0, max);
+  const lastPeriod = Math.max(sub.lastIndexOf(". "), sub.lastIndexOf("। "));
+  if (lastPeriod >= 105) {
+    return sub.slice(0, lastPeriod + 1).trim();
+  }
+  const lastSpace = sub.lastIndexOf(" ");
+  const cut = (lastSpace >= 95 ? sub.slice(0, lastSpace) : sub.slice(0, max - 1)).replace(/[,;:\-—\s]+$/, "");
+  return `${cut}…`;
+}
+
 function getAppOrLegalSeo(sub: string, lang: LocaleCode) {
   switch (sub) {
     case "privacy":
       return {
         title: `${t("lfooter.w6", lang)} | AstroFree`,
-        description: t("seo.about.desc", lang),
+        description: clampMetaDesc(t("privacy.infoBody", lang)),
         section: t("lfooter.w6", lang),
         crumbTitle: t("lfooter.w6", lang),
       };
     case "terms":
       return {
         title: `${t("lfooter.w7", lang)} | AstroFree`,
-        description: t("seo.about.desc", lang),
+        description: clampMetaDesc(t("terms.entertainmentBody", lang)),
         section: t("lfooter.w7", lang),
         crumbTitle: t("lfooter.w7", lang),
       };
     case "disclaimer":
       return {
         title: `${t("disclaimer.title", lang)} | AstroFree`,
-        description: t("disclaimer.s1Body", lang),
+        description: clampMetaDesc(t("disclaimer.s1Body", lang)),
         section: t("disclaimer.title", lang),
         crumbTitle: t("disclaimer.title", lang),
       };
     case "editorial-policy":
       return {
         title: `${t("editorial.title", lang)} | AstroFree`,
-        description: t("editorial.s1Body", lang),
+        description: clampMetaDesc(t("editorial.s1Body", lang)),
         section: t("editorial.title", lang),
         crumbTitle: t("editorial.title", lang),
       };
     case "cookie-policy":
       return {
         title: `${t("cookies.title", lang)} | AstroFree`,
-        description: t("cookies.s1Body", lang),
+        description: clampMetaDesc(t("cookies.s1Body", lang)),
         section: t("cookies.title", lang),
         crumbTitle: t("cookies.title", lang),
       };
     case "contact": {
       const label = `${t("contact.title1", lang)} ${t("contact.title2", lang)}`.trim();
+      const fullTitle = `${label} | AstroFree`;
       return {
-        title: `${label} | AstroFree`,
-        description: t("contact.sub", lang),
+        title: fullTitle.length < 25 ? `${t("contact.crumb", lang)} — ${label} | AstroFree` : fullTitle,
+        description: clampMetaDesc(t("contact.sub", lang)),
         crumbTitle: t("contact.crumb", lang),
       };
     }

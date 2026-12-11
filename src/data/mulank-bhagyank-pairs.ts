@@ -281,8 +281,8 @@ export function buildMulankBhagyankPair(mulank: number, bhagyank: number): Mulan
     ? `Double ${m.shortPlanet} Concentration`
     : `${m.shortPlanet} Driver on ${b.shortPlanet} Path`;
 
-  const title = `Mulank ${mulank} and Bhagyank ${bhagyank} (Moolank ${mulank} Bhagyank ${bhagyank})`;
-  const description = `Mulank ${mulank} and Bhagyank ${bhagyank} (Moolank ${mulank} Bhagyank ${bhagyank}): ${m.shortPlanet} × ${b.shortPlanet} career, love, marriage & remedies.`;
+  const title = `Mulank ${mulank} and Bhagyank ${bhagyank}: Career, Love & Remedies`;
+  const description = `Mulank ${mulank} and Bhagyank ${bhagyank} (Moolank ${mulank} Bhagyank ${bhagyank}): ${m.shortPlanet} × ${b.shortPlanet} career, love, score (${score}/100) & Vedic remedies.`;
 
   const summary = isSame
     ? `Mulank ${mulank} and Bhagyank ${bhagyank} (also spelled Moolank ${mulank} Bhagyank ${bhagyank}) unite your inner nature and destiny under ${m.planet}. Strengths double quickly, so managing ${m.blindSpot} becomes the single biggest lever for lasting peace.`
