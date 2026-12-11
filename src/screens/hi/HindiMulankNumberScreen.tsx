@@ -67,6 +67,7 @@ export function HindiMulankNumberScreen() {
           <Link
             to="/numerology/$slug"
             params={{ slug: page.enSlug }}
+            localize={false}
             onClick={() => setLanguage("en")}
             className="inline-flex items-center gap-1.5 font-semibold text-[var(--gold)] hover:underline"
           >

@@ -50,6 +50,7 @@ export function HindiHomeScreen() {
             </span>
             <Link
               to="/"
+              localize={false}
               onClick={() => setLanguage("en")}
               className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-1.5 text-xs text-muted-foreground transition-colors hover:border-[var(--gold)]/45 hover:text-foreground"
             >

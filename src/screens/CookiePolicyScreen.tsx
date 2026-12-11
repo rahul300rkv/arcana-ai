@@ -59,7 +59,7 @@ export function CookiePolicyScreen() {
               To keep your tarot readings and reflections private without forcing account sign-ups,
               AstroFree stores essential app data inside your browser's local storage. This includes
               your reading history log, daily card streak counter, personal journal notes, selected
-              visual theme, and preferred display language (across English and 13 Indian languages).
+              visual theme, and preferred display language (across 13 languages: English, Hinglish, and 11 Indian languages).
               Unlike third-party tracking cookies, local storage entries never leave your device to
               power cross-site profiling, and you can export or wipe them anytime from your{" "}
               <Link to={localizePath("/settings", language) as any} className="underline underline-offset-4 hover:text-foreground">

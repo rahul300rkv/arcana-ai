@@ -37,6 +37,7 @@ export function HindiMulankHubScreen() {
           </span>
           <Link
             to="/numerology/mulank"
+            localize={false}
             onClick={() => setLanguage("en")}
             className="inline-flex items-center gap-1.5 font-semibold text-[var(--gold)] hover:underline"
           >

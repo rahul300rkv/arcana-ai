@@ -95,6 +95,7 @@ export function Footer() {
                   key={loc.meta.code}
                   to={target as any}
                   hrefLang={loc.meta.bcp47}
+                  localize={false}
                   onClick={() => setLanguage(loc.meta.code)}
                   className={`inline-flex items-center rounded-full border px-3 py-1 text-xs transition-colors ${
                     isActive
@@ -114,7 +115,7 @@ export function Footer() {
             © {t("lfooter.copyright")}
           </div>
           <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-4">
-            <Link to="/hi" onClick={() => setLanguage("hi")} className="inline-flex min-h-12 min-w-12 sm:min-h-0 sm:min-w-0 items-center justify-center px-2 hover:text-[#fffaf0] transition-colors">
+            <Link to="/hi" localize={false} onClick={() => setLanguage("hi")} className="inline-flex min-h-12 min-w-12 sm:min-h-0 sm:min-w-0 items-center justify-center px-2 hover:text-[#fffaf0] transition-colors">
               {t("lnav.hindiHub")}
             </Link>
             <span aria-hidden="true">·</span>

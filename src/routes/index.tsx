@@ -129,7 +129,7 @@ export const Route = createFileRoute("/")({
               name: SITE_NAME,
               description: "Free AI Tarot Card Readings & Vedic Numerology Calculators",
               datePublished: "2026-07-15",
-              dateModified: "2026-11-19",
+              dateModified: "2026-12-11",
               inLanguage: "en",
               publisher: { "@id": `${SITE_URL}/#organization` },
             },
@@ -139,13 +139,13 @@ export const Route = createFileRoute("/")({
               name: SITE_NAME,
               url: SITE_URL,
               datePublished: "2026-07-15",
-              dateModified: "2026-11-19",
+              dateModified: "2026-12-11",
               applicationCategory: "LifestyleApplication",
               operatingSystem: "All",
               description:
                 "Free AI tarot card reading platform with 8 spreads including Celtic Cross, Card of the Day insights, Yes/No oracle, and Mulank, Bhagyank & Namank Vedic numerology calculators.",
               featureList: [
-                "AI-powered tarot card readings in 13 Indian languages",
+                "AI-powered tarot card readings in 13 languages (English, Hinglish & 11 Indian languages)",
                 "8 tarot spreads including 10-card Celtic Cross & Yes/No oracle",
                 "78-card Major & Minor Arcana interpretations with Card of the Day",
                 "Mulank, Bhagyank, Namank & Personal Year calculators",
@@ -640,8 +640,12 @@ export function HomeScreen() {
                     </button>
                     <div
                       id={panelId}
-                      hidden={!isOpen}
-                      className="px-5 pb-5 text-base sm:text-[15px] text-[#e3cfb6]/95 leading-relaxed border-t border-[#f5e7d0]/15 pt-3"
+                      aria-hidden={!isOpen}
+                      className={
+                        isOpen
+                          ? "px-5 pb-5 text-base sm:text-[15px] text-[#e3cfb6]/95 leading-relaxed border-t border-[#f5e7d0]/15 pt-3"
+                          : "max-h-0 overflow-hidden opacity-0 pointer-events-none px-5 text-base sm:text-[15px] text-[#e3cfb6]/95 leading-relaxed"
+                      }
                     >
                       {faq.answer}
                     </div>
@@ -656,7 +660,7 @@ export function HomeScreen() {
         <section className="relative mx-auto max-w-4xl px-4 sm:px-6 py-16">
           <AuthorCard
             published="2026-07-15"
-            lastUpdated="2026-11-19"
+            lastUpdated="2026-12-11"
             category={t("lhome.authorCat")}
             readingTime={t("lhome.authorReadTime")}
           />

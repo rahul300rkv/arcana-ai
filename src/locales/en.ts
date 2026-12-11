@@ -548,7 +548,7 @@ export const enLocale = {
     "lhome.tSec4P2": "Frame questions openly ('What clarity helps me move forward here?') and keep short notes in a private journal to spot repeating themes over weeks and months.",
     "lhome.tSec5Title": "5. Conclusion: Empowering Free Will Through Clear Reflection",
     "lhome.tSec5P1": "Neither tarot cards nor birth numbers dictate human destiny. They operate like a quiet compass, highlighting terrain and overlooked options while leaving choices firmly in your hands.",
-    "lhome.tSec5P2": "AstroFree stays completely free, private on your device, and accessible in 13 Indian languages and English.",
+    "lhome.tSec5P2": "AstroFree stays completely free, private on your device, and accessible in 13 languages across English, Hinglish, and 11 Indian languages.",
     "lhome.authorCat": "Esoteric Research & Methodology",
     "lhome.authorReadTime": "12 min read",
     "lfooter.s1": "Celtic Cross (10 Cards)",

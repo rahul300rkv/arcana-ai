@@ -89,6 +89,7 @@ export function MulankArticle({ page }: { page: MulankPage }) {
               <Link
                 to="/hi/numerology/$slug"
                 params={{ slug: page.slug }}
+                localize={false}
                 onClick={() => setLanguage("hi")}
                 className="inline-flex items-center gap-1.5 font-semibold text-[var(--gold)] hover:underline"
               >
@@ -99,6 +100,7 @@ export function MulankArticle({ page }: { page: MulankPage }) {
               <Link
                 to="/numerology/$slug"
                 params={{ slug: page.slug }}
+                localize={false}
                 onClick={() => setLanguage("en")}
                 className="inline-flex items-center gap-1.5 font-semibold text-[var(--gold)] hover:underline"
               >

@@ -1,8 +1,13 @@
 import { Link } from "@tanstack/react-router";
 import { useLanguage } from "@/lib/language";
-import { isMirroredLocalizedPath, localizePath } from "@/locales";
+import { LOCALES_BY_PREFIX, isMirroredLocalizedPath, localizePath } from "@/locales";
 
-export function LocalizedLink({ to, params, ...props }: any) {
+function hasLocalePrefix(path: string): boolean {
+  const seg = path.split("/")[1];
+  return Boolean(seg && LOCALES_BY_PREFIX[seg]);
+}
+
+export function LocalizedLink({ to, params, localize = true, ...props }: any) {
   const [language] = useLanguage();
 
   if (typeof to !== "string") {
@@ -12,7 +17,10 @@ export function LocalizedLink({ to, params, ...props }: any) {
   let targetTo = to;
   let targetParams = params;
 
-  if (isMirroredLocalizedPath(to)) {
+  const shouldLocalize =
+    localize !== false && !props.hrefLang && !hasLocalePrefix(to) && isMirroredLocalizedPath(to);
+
+  if (shouldLocalize) {
     let interpolated = to;
     if (params && typeof params === "object" && to.includes("$")) {
       interpolated = to.replace(/\$([A-Za-z0-9_]+)/g, (match, key) => {
