@@ -98,6 +98,7 @@ export const Route = createFileRoute("/")({
         content:
           "astrofree, free tarot reading, AI tarot, card of the day, celtic cross tarot, yes or no tarot, major arcana tarot meanings, mulank calculator, bhagyank calculator, namank name numerology, vedic numerology",
       },
+      { name: "robots", content: "index, follow, max-image-preview:large" },
       {
         property: "og:title",
         content: "AstroFree — Free Tarot Reading & Vedic Numerology Calculator",
@@ -122,6 +123,20 @@ export const Route = createFileRoute("/")({
         "script:ld+json": {
           "@context": "https://schema.org",
           "@graph": [
+            {
+              "@type": "Organization",
+              "@id": `${SITE_URL}/#organization`,
+              name: SITE_NAME,
+              url: SITE_URL,
+              logo: {
+                "@type": "ImageObject",
+                url: `${SITE_URL}/logo.webp`,
+                width: 192,
+                height: 192,
+              },
+              description:
+                "Free AI tarot card readings in 13 languages and Vedic numerology calculators (Mulank, Bhagyank, Namank, Lo Shu Grid).",
+            },
             {
               "@type": "WebSite",
               "@id": `${SITE_URL}/#website`,

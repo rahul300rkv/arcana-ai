@@ -72,6 +72,8 @@ export function getLocalizedTarotCardFaqs(page: TarotPage, lang: LocaleCode): Lo
   const element = getLocalizedElement(page.element, lang);
   const planet = getLocalizedPlanet(page.planet, lang);
   const verdict = YES_NO_VERDICT_LABEL[page.yesNo][lang];
+  const revVerdict = YES_NO_VERDICT_LABEL[page.yesNoReversed][lang];
+  const enRef = page.altName ?? page.name;
   const group = suit ? `${arcana} · ${suit}` : arcana;
 
   const builders: Record<NonEnLocale, () => LocalizedFaqItem[]> = {
@@ -92,6 +94,10 @@ export function getLocalizedTarotCardFaqs(page: TarotPage, lang: LocaleCode): Lo
         question: `${name} कार्ड का तत्व और ग्रह संबंध क्या है?`,
         answer: `${name} का संबंध ${element} तत्व और ${planet} से है, जो इसकी ऊर्जा, गति और मुख्य जीवन पाठ को दर्शाता है।`,
       },
+      {
+        question: `${name} (${enRef}) उल्टा (Reversed) आने पर हां या ना व मुख्य कीवर्ड क्या हैं?`,
+        answer: `${enRef} उल्टा आने पर हां/ना रीडिंग में "${revVerdict}" संकेत देता है। प्रमुख कीवर्ड: ${page.reversedKeywords.slice(0, 4).join(", ")} (सीधा: ${page.uprightKeywords.slice(0, 3).join(", ")})।`,
+      },
     ],
     hinglish: () => [
       {
@@ -109,6 +115,10 @@ export function getLocalizedTarotCardFaqs(page: TarotPage, lang: LocaleCode): Lo
       {
         question: `${name} kis element aur planet se juda hai?`,
         answer: `${name} ${element} element aur ${planet} energy se juda card hai, jo iski speed aur core guidance dikhata hai.`,
+      },
+      {
+        question: `${name} (${enRef}) reversed keywords aur Yes/No verdict kya hai?`,
+        answer: `Reversed ${enRef} Yes or No mein "${revVerdict}" lean karta hai. Reversed card keywords: ${page.reversedKeywords.slice(0, 4).join(", ")} (Upright: ${page.uprightKeywords.slice(0, 3).join(", ")}).`,
       },
     ],
     bn: () => [
@@ -181,6 +191,10 @@ export function getLocalizedTarotCardFaqs(page: TarotPage, lang: LocaleCode): Lo
       {
         question: `${name} அட்டையின் பூதம் மற்றும் கிரகம் எது?`,
         answer: `${name} அட்டை ${element} தத்துவம் மற்றும் ${planet} உடன் தொடர்புடையது.`,
+      },
+      {
+        question: `${name} (${enRef}) தலைகீழ் (Reversed) ஆம் அல்லது இல்லை அர்த்தம் என்ன?`,
+        answer: `தலைகீழ் ${enRef} ஆம்/இல்லை வாசிப்பில் "${revVerdict}" என உணர்த்துகிறது (${page.reversedKeywords.slice(0, 3).join(", ")}).`,
       },
     ],
     gu: () => [

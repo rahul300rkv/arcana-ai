@@ -474,38 +474,39 @@ function clampMetaDesc(raw: string, max = 158): string {
 }
 
 function getAppOrLegalSeo(sub: string, lang: LocaleCode) {
+  const tag = lang === "hinglish" ? " (Hinglish)" : "";
   switch (sub) {
     case "privacy":
       return {
-        title: `${t("lfooter.w6", lang)} | AstroFree`,
+        title: `${t("lfooter.w6", lang)}${tag} | AstroFree`,
         description: clampMetaDesc(t("privacy.infoBody", lang)),
         section: t("lfooter.w6", lang),
         crumbTitle: t("lfooter.w6", lang),
       };
     case "terms":
       return {
-        title: `${t("lfooter.w7", lang)} | AstroFree`,
+        title: `${t("lfooter.w7", lang)}${tag} | AstroFree`,
         description: clampMetaDesc(t("terms.entertainmentBody", lang)),
         section: t("lfooter.w7", lang),
         crumbTitle: t("lfooter.w7", lang),
       };
     case "disclaimer":
       return {
-        title: `${t("disclaimer.title", lang)} | AstroFree`,
+        title: `${lang === "mr" ? "अस्वीकरण व मर्यादा" : t("disclaimer.title", lang)}${tag} | AstroFree`,
         description: clampMetaDesc(t("disclaimer.s1Body", lang)),
         section: t("disclaimer.title", lang),
         crumbTitle: t("disclaimer.title", lang),
       };
     case "editorial-policy":
       return {
-        title: `${t("editorial.title", lang)} | AstroFree`,
+        title: `${t("editorial.title", lang)}${tag} | AstroFree`,
         description: clampMetaDesc(t("editorial.s1Body", lang)),
         section: t("editorial.title", lang),
         crumbTitle: t("editorial.title", lang),
       };
     case "cookie-policy":
       return {
-        title: `${t("cookies.title", lang)} | AstroFree`,
+        title: `${lang === "as" ? "কুকি নীতি ও তথ্য" : t("cookies.title", lang)}${tag} | AstroFree`,
         description: clampMetaDesc(t("cookies.s1Body", lang)),
         section: t("cookies.title", lang),
         crumbTitle: t("cookies.title", lang),

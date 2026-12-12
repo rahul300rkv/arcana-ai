@@ -290,17 +290,25 @@ function buildPage(card: TarotCard, all: TarotCard[]): TarotPage {
   const outcomeUpright = `${unique.timeline[2]} In an upright future position, ${card.name} channels ${uprightKeywords.slice(0, 3).join(", ").toLowerCase()} into forward momentum.`;
   const outcomeReversed = `When ${card.name} lands reversed in a future or outcome slot, the trajectory turns inward or slows down: expect themes of ${reversedKeywords.slice(0, 3).join(", ").toLowerCase()} until the underlying block is addressed cleanly.`;
 
+  const yesNoReversedText = getYesNoExplanation(card, true, yesNoRevValue);
   const displayPair = altName ? `${card.name} (${altName})` : card.name;
-  let title: string;
-  if (altName) {
-    const tAlt = `${card.name} (${altName}) Tarot Meaning`;
-    title = tAlt.length <= 52 ? tAlt : `${card.name} (${altName}) Meaning`;
-  } else {
-    const tFull = `${card.name} Tarot Meaning: Upright & Reversed`;
-    title = tFull.length <= 52 ? tFull : `${card.name} Tarot Meaning: Love & Yes/No`;
-  }
-  const candidate1 = `${displayPair} tarot card meaning: upright (${card.uprightMeaning.toLowerCase()}) vs. reversed (${card.reversedMeaning.toLowerCase()}). Love, career & Yes/No.`;
-  const candidate2 = `${displayPair} tarot meaning — Upright: ${card.uprightMeaning.toLowerCase()}; Reversed: ${card.reversedMeaning.toLowerCase()}. Love & Yes/No.`;
+  const pickCardTitle = (candidates: string[]) =>
+    candidates.find((c) => c.length <= 52) ?? candidates[candidates.length - 1];
+  const title = altName
+    ? pickCardTitle([
+        `${card.name} (${altName}): Keywords & Yes/No`,
+        `${card.name} (${altName}) Meaning & Yes/No`,
+        `${card.name} (${altName}) Meaning`,
+      ])
+    : pickCardTitle([
+        `${card.name} Tarot: Upright, Reversed Keywords & Yes/No`,
+        `${card.name}: Reversed Keywords, Meaning & Yes/No`,
+        `${card.name}: Reversed Keywords & Yes/No`,
+        `${card.name} Meaning: Keywords & Yes/No`,
+        `${card.name} Meaning: Reversed & Yes/No`,
+      ]);
+  const candidate1 = `${displayPair} tarot meaning: upright (${card.uprightMeaning.toLowerCase()}) & reversed (${card.reversedMeaning.toLowerCase()}) keywords, love & Yes/No.`;
+  const candidate2 = `${displayPair} tarot meaning: upright & reversed keywords (${card.reversedMeaning.toLowerCase()}), love, career & Yes/No.`;
   let description = candidate1.length <= 158 ? candidate1 : candidate2;
   if (description.length > 158) {
     const cut = description.slice(0, 157);
@@ -313,16 +321,27 @@ function buildPage(card: TarotCard, all: TarotCard[]): TarotPage {
     ? `${altName} (also known as ${card.name}) brings themes of ${card.keywords.join(", ").toLowerCase()} through Rider–Waite–Smith symbolism, ${a.element} energy, and ${a.planet} in ${a.zodiac}.`
     : `${card.name} (${card.keywords.join(", ").toLowerCase()}) explored through Rider–Waite–Smith symbolism, ${a.element} dynamics, and ${a.planet} in ${a.zodiac}.`;
 
-  const hasDailyFaq = unique.faqs.some((f) => /card of the day/i.test(f.question));
-  const faqs = hasDailyFaq
-    ? unique.faqs
-    : [
-        ...unique.faqs,
-        {
-          question: `What does ${card.name} mean as Card of the Day?`,
-          answer: `${cardOfTheDay.energy} Focus on this today: ${cardOfTheDay.leanInto}`,
-        },
-      ];
+  const faqs = [...unique.faqs];
+  if (!faqs.some((f) => /card of the day/i.test(f.question))) {
+    faqs.push({
+      question: `What does ${card.name} mean as Card of the Day?`,
+      answer: `${cardOfTheDay.energy} Focus on this today: ${cardOfTheDay.leanInto}`,
+    });
+  }
+  if (!faqs.some((f) => /keywords/i.test(f.question))) {
+    faqs.push({
+      question: `What are ${card.name}'s upright and reversed card keywords?`,
+      answer: `Upright card keywords for ${card.name} include ${uprightKeywords.join(", ").toLowerCase()}. Reversed card keywords include ${reversedKeywords.join(", ").toLowerCase()}.`,
+    });
+  }
+  if (!faqs.some((f) => /as a person|reversed.*yes or no/i.test(f.question))) {
+    const revVerdict =
+      yesNoRevValue === "yes" ? "Yes" : yesNoRevValue === "no" ? "No" : "Maybe";
+    faqs.push({
+      question: `What does ${card.name} reversed mean for Yes or No and as a person?`,
+      answer: `In a Yes or No spread, ${card.name} reversed leans ${revVerdict}. ${yesNoReversedText} As a person or in how someone sees you, reversed ${card.name} highlights ${reversedKeywords.slice(0, 3).join(", ").toLowerCase()}.`,
+    });
+  }
 
   const base: Omit<TarotPage, "wordCount" | "readingMinutes"> = {
     id: card.id,
@@ -342,10 +361,14 @@ function buildPage(card: TarotCard, all: TarotCard[]): TarotPage {
             `${altName.toLowerCase()} tarot`,
             `${altName.toLowerCase()} card of the day`,
             `${altName.toLowerCase()} meaning`,
+            `${altName.toLowerCase()} yes or no`,
           ]
         : []),
       `${card.name.toLowerCase()} meaning`,
-      `${card.name.toLowerCase()} reversed`,
+      `${card.name.toLowerCase()} upright card keywords`,
+      `${card.name.toLowerCase()} reversed card keywords`,
+      `${card.name.toLowerCase()} reversed yes or no`,
+      `${card.name.toLowerCase()} reversed as a person`,
       `${card.name.toLowerCase()} love meaning`,
       `${card.name.toLowerCase()} yes or no`,
       ...card.keywords.map((k) => k.toLowerCase()),
@@ -374,7 +397,7 @@ function buildPage(card: TarotCard, all: TarotCard[]): TarotPage {
     yesNo: yesNoValue,
     yesNoText: unique.yesNoText,
     yesNoReversed: yesNoRevValue,
-    yesNoReversedText: getYesNoExplanation(card, true, yesNoRevValue),
+    yesNoReversedText,
     outcomeUpright,
     outcomeReversed,
     timeline: [

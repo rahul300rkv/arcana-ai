@@ -824,11 +824,13 @@ export function getLocalizedCardSummaryLead(
   lang: LocaleCode,
 ): string {
   const cardName = getLocalizedCardNameBySlug(args.slug, args.name, lang);
+  const displayCardName =
+    lang !== "en" && cardName !== args.name ? `${cardName} (${args.name})` : cardName;
   const arcana = getLocalizedArcana(args.arcana, lang);
   const element = getLocalizedElement(args.element, lang);
   const planet = getLocalizedPlanet(args.planet, lang);
   return CARD_SUMMARY_TEMPLATES[lang]({
-    cardName,
+    cardName: displayCardName,
     arcana,
     element,
     planet,

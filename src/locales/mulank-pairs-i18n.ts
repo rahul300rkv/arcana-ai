@@ -1599,11 +1599,11 @@ export function getLocalizedMulankBhagyankPair(
       ? `Double ${mShort} Energy`
       : `${mShort} Driver · ${bShort} Path`;
     const title = `Mulank ${mulank} Bhagyank ${bhagyank} Combination in Hindi`;
-    const description = `Mulank ${mulank} Bhagyank ${bhagyank} in Hindi: ${mWord} ${mulank} aur ${bWord} ${bhagyank} combination (${mPlanet} × ${bPlanet}) nature, career, shadi aur upay.`;
+    const description = `Mulank ${mulank} aur Bhagyank ${bhagyank} wale log kaise hote hain? ${mPlanet} × ${bPlanet} combination in Hindi — nature, career, shadi & upay.`;
     const headline = `Mulank ${mulank} Bhagyank ${bhagyank} Combination in Hindi (${archetypeTitle})`;
     const summary = isSame
-      ? `Mulank ${mulank} Bhagyank ${bhagyank} in Hindi: jab aapka ${mWord} ${mulank} aur ${bWord} ${bhagyank} (Moolank ${mulank} Bhagyank ${bhagyank}) dono ${mPlanet} se jude hon, toh inner nature aur destiny ek hi direction mein chalte hain. ${m.blindSpot} ko control rakhna sabse badi key hai.`
-      : `Mulank ${mulank} Bhagyank ${bhagyank} in Hindi (${mWord} ${mulank} aur ${bWord} ${bhagyank} combination): ${mPlanet} aur ${bPlanet} ka ye yog "${harmonyLabel}" (${base.score}/100) banata hai. Aapka daily style (${m.innerDrive}) dheere-dheere aapke bade goal (${b.destinyPull}) ko support karta hai.`;
+      ? `Mulank ${mulank} aur Bhagyank ${bhagyank} wale log kaise hote hain: jab aapka ${mWord} ${mulank} aur ${bWord} ${bhagyank} (Moolank ${mulank} or Bhagyank ${bhagyank}) dono ${mPlanet} se jude hon, toh inner nature aur destiny ek hi direction mein chalte hain. ${m.blindSpot} ko control rakhna sabse badi key hai.`
+      : `Mulank ${mulank} aur Bhagyank ${bhagyank} wale log kaise hote hain (${mWord} ${mulank} or ${bWord} ${bhagyank} combination in Hindi): ${mPlanet} aur ${bPlanet} ka ye yog "${harmonyLabel}" (${base.score}/100) banata hai. Aapka daily style (${m.innerDrive}) dheere-dheere aapke bade goal (${b.destinyPull}) ko support karta hai.`;
     const innerVsOuter = [
       `Mulank ${mulank} Bhagyank ${bhagyank} combination mein aapka ${mWord} ${mulank} (${mPlanet}) daily habits mein ${m.innerDrive} dikhata hai aur aapki sabse badi strength ${m.gift} hai.`,
       `Age 28–34 ke aaspaas ${bWord} ${bhagyank} (${bPlanet}) strong hota hai aur life ko ${b.destinyPull} ki taraf le jaata hai.`,
@@ -1632,24 +1632,24 @@ export function getLocalizedMulankBhagyankPair(
       : `${mCard} (${mWord} ${mulank}) aapki instant energy hai, aur ${bCard} (${bWord} ${bhagyank}) aapke long-term path ko dikhata hai.`;
     const faqs = [
       {
-        question: `Mulank ${mulank} Bhagyank ${bhagyank} combination in Hindi mein kaisa hota hai?`,
-        answer: `Mulank ${mulank} Bhagyank ${bhagyank} in Hindi ke anusaar ye ${harmonyLabel} (${base.score}/100) yog hai. ${mPlanet} aur ${bPlanet} ko balance karke aap career aur relationships mein badi safalta paa sakte hain.`,
+        question: `Mulank ${mulank} aur Bhagyank ${bhagyank} wale log kaise hote hain (combination in Hindi)?`,
+        answer: `Mulank ${mulank} or Bhagyank ${bhagyank} in Hindi ke anusaar ye ${harmonyLabel} (${base.score}/100) yog hai. ${mPlanet} aur ${bPlanet} ko balance karke aap career, shadi aur relationships mein badi safalta paa sakte hain.`,
       },
       {
         question: `${mWord} ${mulank} aur ${bWord} ${bhagyank} ke liye best career kaunsa hai?`,
         answer: `${careerRoles.slice(0, 4).join(", ")} jaise fields mein aapki ${m.gift} khoob chalti hai.`,
       },
       {
-        question: `${mWord} ${mulank} + ${bWord} ${bhagyank} ke lucky colours aur days kya hain?`,
-        answer: `Favorable days ${localDays.join(", ")} hain, aur lucky colours ${localColours.join(", ")} hain.`,
+        question: `${mWord} ${mulank} or ${bWord} ${bhagyank} ki jodi, shadi aur lucky days kya hain?`,
+        answer: `Compatibility score ${base.score}/100 (${harmonyLabel}) hai. Favorable days ${localDays.join(", ")} aur lucky colours ${localColours.join(", ")} hain.`,
       },
     ];
     const hinglishKeywords = [
       `mulank ${mulank} bhagyank ${bhagyank} combination in hindi`,
-      `mulank ${mulank} bhagyank ${bhagyank} in hindi`,
+      `mulank ${mulank} aur bhagyank ${bhagyank} wale log kaise hote hain`,
+      `mulank ${mulank} or bhagyank ${bhagyank} in hindi`,
       `moolank ${mulank} bhagyank ${bhagyank} in hindi`,
       `mulank ${mulank} and bhagyank ${bhagyank} in hindi`,
-      `mulank ${mulank} aur bhagyank ${bhagyank}`,
     ];
     return {
       ...base,

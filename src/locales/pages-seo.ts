@@ -249,7 +249,7 @@ const STATIC_LOCALIZED_SEO: Record<string, StaticMetaInput> = {
     title: {
       en: "Free Love & Relationship Tarot Reading | AstroFree",
       hi: "मुफ्त लव टैरो रीडिंग: प्रेम और रिश्तों की स्पष्टता | AstroFree",
-      hinglish: "Free Love & Relationship Tarot Reading | AstroFree",
+      hinglish: "Free Love Tarot Reading in Hindi (Hinglish) | AstroFree",
       bn: "ফ্রি লাভ ট্যারো রিডিং: প্রেম ও সম্পর্কের স্পষ্টতা | AstroFree",
       te: "ఉచిత లవ్ టారో రీడింగ్: ప్రేమ & సంబంధాల స్పష్టత | AstroFree",
       mr: "मोफत लव्ह टॅरो वाचन: प्रेम आणि नातेसंबंध | AstroFree",
@@ -447,7 +447,7 @@ const STATIC_LOCALIZED_SEO: Record<string, StaticMetaInput> = {
     title: {
       en: "Free Lo Shu Grid Calculator (Kua & Raj Yoga) | AstroFree",
       hi: "मुफ्त लो शू ग्रिड कैलकुलेटर: राजयोग व उपाय | AstroFree",
-      hinglish: "Free Lo Shu Grid Calculator (Kua & Raj Yoga) | AstroFree",
+      hinglish: "Free Lo Shu Grid Calculator in Hindi (Kua & Yoga) | AstroFree",
       bn: "ফ্রি লো শু গ্রিড ক্যালকুলেটর: রাজযোগ ও কুয়া | AstroFree",
       te: "ఉచిత లో షు గ్రిడ్ క్యాలిక్యులేటర్ (రాజయోగం) | AstroFree",
       mr: "मोफत लो शू ग्रिड कॅल्क्युलेटर: राजयोग व उपाय | AstroFree",
@@ -857,6 +857,7 @@ export function getLocalizedCardSeo(
   page: {
     slug: string;
     name: string;
+    altName?: string;
     title: string;
     description: string;
     arcana: "major" | "minor";
@@ -882,12 +883,13 @@ export function getLocalizedCardSeo(
   const el = stripParensForTitle(getLocalizedElement(page.element, lang));
   const pl = stripParensForTitle(getLocalizedPlanet(page.planet, lang));
   const shortCard = stripParensForTitle(cardName);
+  const enRef = page.altName ?? page.name;
 
   const buildTitle = (name: string): string => {
     const rich: LocaleMap = {
       en: page.title,
       hi: `${name} टैरो कार्ड का अर्थ: सीधा, उल्टा व हां/ना | AstroFree`,
-      hinglish: `${name} Tarot Meaning: Upright, Reversed & Love | AstroFree`,
+      hinglish: `${name} Tarot Meaning: Upright, Reversed Keywords & Yes/No | AstroFree`,
       bn: `${name} ট্যারো কার্ডের অর্থ: সোজা, উল্টো ও হ্যাঁ/না | AstroFree`,
       te: `${name} టారో కార్డ్ అర్థం: నిలువు, రివర్స్ & ప్రేమ | AstroFree`,
       mr: `${name} टॅरो कार्डचा अर्थ: सरळ, उलटे व होय/नाही | AstroFree`,
@@ -902,7 +904,7 @@ export function getLocalizedCardSeo(
     const compact: LocaleMap = {
       en: page.title,
       hi: `${name} टैरो कार्ड: अर्थ, प्रेम व हां/ना | AstroFree`,
-      hinglish: `${name} Tarot Card Meaning & Yes/No | AstroFree`,
+      hinglish: `${name} Meaning in Hindi: Keywords & Yes/No | AstroFree`,
       bn: `${name} ট্যারো কার্ড: অর্থ, প্রেম ও হ্যাঁ/না | AstroFree`,
       te: `${name} టారో కార్డ్: అర్థం, ప్రేమ & అవును/కాదు | AstroFree`,
       mr: `${name} टॅरो कार्ड: अर्थ, प्रेम व होय/नाही | AstroFree`,
@@ -917,7 +919,7 @@ export function getLocalizedCardSeo(
     const minimal: LocaleMap = {
       en: page.title,
       hi: `${name}: टैरो अर्थ व हां/ना | AstroFree`,
-      hinglish: `${name} Tarot Meaning | AstroFree`,
+      hinglish: `${name} Tarot Meaning in Hindi | AstroFree`,
       bn: `${name}: ট্যারো অর্থ | AstroFree`,
       te: `${name}: టారో కార్డ్ అర్థం | AstroFree`,
       mr: `${name}: टॅरो अर्थ व उपाय | AstroFree`,
@@ -929,19 +931,37 @@ export function getLocalizedCardSeo(
       or: `${name}: ଟ୍ୟାରୋ କାର୍ଡ ଅର୍ଥ | AstroFree`,
       as: `${name}: টেৰো কাৰ্ড অৰ্থ | AstroFree`,
     };
-    return pickTitle([rich[lang], compact[lang], minimal[lang]]);
+    const bilingualPreferred: string[] = [];
+    if (lang === "hi" && shortCard !== enRef) {
+      bilingualPreferred.push(
+        `${shortCard} (${enRef}): टैरो अर्थ व हां/ना | AstroFree`,
+        `${shortCard} (${enRef}): टैरो अर्थ | AstroFree`,
+      );
+    } else if (lang === "ta" && shortCard !== enRef) {
+      bilingualPreferred.push(
+        `${shortCard} (${enRef}) டாரோட் அர்த்தம் | AstroFree`,
+        `${shortCard} (${enRef}) | AstroFree`,
+      );
+    } else if (lang === "hinglish" && page.altName) {
+      bilingualPreferred.push(
+        `${page.name} (${page.altName}) Meaning in Hindi | AstroFree`,
+        `${page.altName} Tarot Meaning in Hindi: Keywords & Yes/No | AstroFree`,
+        `${page.altName} Tarot Meaning in Hindi | AstroFree`,
+      );
+    }
+    return pickTitle([...bilingualPreferred, rich[lang], compact[lang], minimal[lang]]);
   };
 
   const title = pickTitle([buildTitle(cardName), buildTitle(shortCard)]);
 
   const descMap: LocaleMap = {
     en: page.description,
-    hi: `${cardName} (${arcanaLabel}) — ${el} तत्व व ${pl} कार्ड। सीधा और उल्टा अर्थ, प्रेम, करियर, धन व हां/ना निर्णय पढ़ें।`,
-    hinglish: `${cardName} (${arcanaLabel}) — ${el} element aur ${pl} card. Upright, reversed, love, career aur Yes/No verdict Hinglish mein padhein.`,
+    hi: `${cardName} (${enRef}) — ${el} तत्व व ${pl} कार्ड। सीधा और उल्टा अर्थ, मुख्य कीवर्ड, प्रेम, करियर व हां/ना निर्णय पढ़ें।`,
+    hinglish: `${cardName}${page.altName ? ` (${page.altName})` : ""} — ${el} element aur ${pl} card. Upright & reversed keywords, love, career aur Yes/No padhein.`,
     bn: `${cardName} (${arcanaLabel}) — ${el} ও ${pl}-এর কার্ড। সোজা ও উল্টো অর্থ, প্রেম, ক্যারিয়ার, অর্থ ও হ্যাঁ/না নির্দেশনা জানুন।`,
     te: `${cardName} (${arcanaLabel}) — ${el}, ${pl} శక్తులతో కూడిన కార్డ్. నిలువు, తలకిందుల, ప్రేమ, కెరీర్ & అవును/కాదు అర్థాలు చదవండి.`,
     mr: `${cardName} (${arcanaLabel}) — ${el} व ${pl} तत्त्वाचे कार्ड. सरळ, उलटे, प्रेम, करिअर, धन व होय/नाही अर्थ सविस्तर वाचा.`,
-    ta: `${cardName} (${arcanaLabel}) — ${el} பூதம் & ${pl}. நேரான, தலைகீழ், காதல், தொழில் மற்றும் ஆம்/இல்லை அர்த்தத்தை அறியுங்கள்.`,
+    ta: `${cardName} (${enRef}) — ${el} பூதம் & ${pl}. நேரான, தலைகீழ், காதல், தொழில் மற்றும் ஆம்/இல்லை அர்த்தத்தை அறியுங்கள்.`,
     gu: `${cardName} (${arcanaLabel}) — ${el} તત્વ અને ${pl} ગ્રહ. સીધું, ઊંધું, પ્રેમ, કારકિર્દી, નાણાં અને હા/ના અર્થ જાણો.`,
     kn: `${cardName} (${arcanaLabel}) — ${el} ಮತ್ತು ${pl} ಅಧಿಪತಿ. ನೇರ, ತಲೆಕೆಳಗಾದ, ಪ್ರೀತಿ, ವೃತ್ತಿ ಹಾಗೂ ಹೌದು/ಇಲ್ಲ ಅರ್ಥಗಳನ್ನು ಓದಿ.`,
     ml: `${cardName} (${arcanaLabel}) — ${el}, ${pl} ഘടകങ്ങൾ. നേരെയും തലതിരിഞ്ഞതുമായ പ്രണയ, തൊഴിൽ, അതെ/ഇല്ല അർത്ഥങ്ങൾ വായിക്കൂ.`,
@@ -951,12 +971,12 @@ export function getLocalizedCardSeo(
   };
   const compactDescMap: LocaleMap = {
     en: page.description,
-    hi: `${shortCard} (${arcanaLabel}) — ${el} तत्व व ${pl}। सीधा और उल्टा अर्थ, प्रेम, करियर, धन व हां/ना निर्णय जानें।`,
-    hinglish: `${shortCard} (${arcanaLabel}) — ${el} aur ${pl}. Upright, reversed, love, career aur Yes/No verdict padhein.`,
+    hi: `${shortCard} (${enRef}) — ${el} तत्व व ${pl}। सीधा और उल्टा अर्थ, प्रेम, करियर, धन व हां/ना निर्णय जानें।`,
+    hinglish: `${shortCard}${page.altName ? ` (${page.altName})` : ""} — ${el} aur ${pl}. Upright, reversed keywords, love, career & Yes/No.`,
     bn: `${shortCard} (${arcanaLabel}) — ${el} ও ${pl}। সোজা ও উল্টো অর্থ, প্রেম, ক্যারিয়ার ও হ্যাঁ/না জানুন।`,
     te: `${shortCard} (${arcanaLabel}) — ${el}, ${pl}. నిలువు, తలకిందుల, ప్రేమ, కెరీర్ & అవును/కాదు అర్థాలు.`,
     mr: `${shortCard} (${arcanaLabel}) — ${el} व ${pl}. सरळ, उलटे, प्रेम, करिअर व होय/नाही अर्थ वाचा.`,
-    ta: `${shortCard} (${arcanaLabel}) — ${el} & ${pl}. நேரான, தலைகீழ், காதல், தொழில் மற்றும் ஆம்/இல்லை அர்த்தம்.`,
+    ta: `${shortCard} (${enRef}) — ${el} & ${pl}. நேரான, தலைகீழ், காதல், தொழில் மற்றும் ஆம்/இல்லை அர்த்தம்.`,
     gu: `${shortCard} (${arcanaLabel}) — ${el} અને ${pl}. સીધું, ઊંધું, પ્રેમ, કારકિર્દી અને હા/ના અર્થ જાણો.`,
     kn: `${shortCard} (${arcanaLabel}) — ${el}, ${pl}. ನೇರ, ತಲೆಕೆಳಗಾದ, ಪ್ರೀತಿ, ವೃತ್ತಿ ಹಾಗೂ ಹೌದು/ಇಲ್ಲ ಅರ್ಥಗಳು.`,
     ml: `${shortCard} (${arcanaLabel}) — ${el}, ${pl}. നേരെയും തലതിരിഞ്ഞതുമായ പ്രണയ, തൊഴിൽ, അതെ/ഇല്ല അർത്ഥങ്ങൾ.`,
