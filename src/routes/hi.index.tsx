@@ -8,19 +8,6 @@ import { HomeScreen } from "./index";
 
 const PATH = "/hi";
 
-const HI_FAQS = [
-  {
-    question: "क्या AstroFree पर टैरो रीडिंग और मूलांक कैलकुलेटर पूरी तरह मुफ्त है?",
-    answer:
-      "हां। AstroFree पर सभी टैरो स्प्रेड, कार्ड ऑफ द डे, और मूलांक-भाग्यांक-नामांक कैलकुलेटर पूरी तरह मुफ्त हैं। कोई साइनअप या भुगतान अनिवार्य नहीं है।",
-  },
-  {
-    question: "क्या मैं हिंदी भाषा में AI टैरो रीडिंग प्राप्त कर सकता हूं?",
-    answer:
-      "हां। AstroFree पर आप रीडिंग शुरू करते समय हिंदी सहित 13 भारतीय भाषाओं में से किसी भी भाषा में पूरा विश्लेषण पढ़ सकते हैं।",
-  },
-];
-
 export const Route = createFileRoute("/hi/")({
   head: () => {
     const title = t("seo.home.title", "hi");
@@ -55,7 +42,15 @@ export const Route = createFileRoute("/hi/")({
               inLanguage: "hi",
               homeLabel: t("nav.home", "hi"),
               crumbs: [{ name: "हिन्दी", path: PATH }],
-              faqs: HI_FAQS,
+              faqs: [
+                { question: t("faq.q1", "hi"), answer: t("faq.a1", "hi") },
+                { question: t("faq.q6", "hi"), answer: t("faq.a6", "hi") },
+                { question: t("faq.q7", "hi"), answer: t("faq.a7", "hi") },
+                { question: t("faq.q2", "hi"), answer: t("faq.a2", "hi") },
+                { question: t("faq.q3", "hi"), answer: t("faq.a3", "hi") },
+                { question: t("faq.q4", "hi"), answer: t("faq.a4", "hi") },
+                { question: t("faq.q5", "hi"), answer: t("faq.a5", "hi") },
+              ],
               article: {
                 published: "2026-11-19",
                 updated: "2026-11-19",

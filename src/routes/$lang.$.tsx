@@ -626,9 +626,15 @@ export const Route = createFileRoute("/$lang/$" as any)({
       } else if (sub === "tarot/combinations") {
         const { getLocalizedComboHubFaqs } = await import("@/locales/tarot-combos-i18n");
         staticFaqs = getLocalizedComboHubFaqs(code);
+      } else if (sub === "bhagyank-calculator") {
+        const { BHAGYANK_FAQS } = await import("@/data/bhagyank");
+        staticFaqs = BHAGYANK_FAQS;
       } else if (sub === "numerology/bhagyank") {
         const { BHAGYANK_HUB_FAQS } = await import("@/data/bhagyank");
         staticFaqs = getLocalizedBhagyankHubFaqs(code, BHAGYANK_HUB_FAQS);
+      } else if (sub === "namank-calculator") {
+        const { NAMANK_FAQS } = await import("@/data/namank");
+        staticFaqs = NAMANK_FAQS;
       } else if (sub === "numerology/namank") {
         const { NAMANK_HUB_FAQS } = await import("@/data/namank");
         staticFaqs = getLocalizedNamankHubFaqs(code, NAMANK_HUB_FAQS);
