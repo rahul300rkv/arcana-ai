@@ -4,6 +4,7 @@ import { ArrowRight, Layers, RotateCcw, Sparkles } from "@/components/icons";
 import { GlassCard } from "@/components/arcana/GlassCard";
 import { GoldButton } from "@/components/arcana/GoldButton";
 import { TarotCard } from "@/components/tarot/TarotCard";
+import { DisplayAd } from "@/components/ads/DisplayAd";
 import { useLanguage, useTranslate } from "@/lib/i18n";
 import {
   getCardMeaning,
@@ -98,65 +99,69 @@ export function InteractiveOneCardSpread() {
       </div>
 
       {drawn && card && (
-        <div className="mt-8 grid items-center gap-6 rounded-2xl border border-white/10 bg-white/[0.03] p-5 sm:grid-cols-[200px_1fr] sm:p-6">
-          <div className="mx-auto w-full max-w-[190px]">
-            <TarotCard
-              card={card}
-              reversed={drawn.reversed}
-              revealed={revealed}
-              onReveal={() => setRevealed(true)}
-            />
-          </div>
-
-          <div className="space-y-4">
-            {question.trim() && (
-              <p className="text-sm italic text-muted-foreground">“{question.trim()}”</p>
-            )}
-
-            <div className="flex flex-wrap items-center gap-3">
-              <span className="font-display text-2xl text-foreground">{locName}</span>
-              <span
-                className={`inline-flex items-center rounded-full border px-3 py-1 text-xs font-semibold uppercase tracking-widest ${
-                  drawn.reversed
-                    ? "border-[color-mix(in_oklab,var(--aurora-1)_50%,transparent)] text-[color:var(--aurora-1)]"
-                    : "border-[color-mix(in_oklab,var(--gold)_45%,transparent)] text-[color:var(--gold)]"
-                }`}
-              >
-                {drawn.reversed ? t("tarotUi.reversed") : t("tarotUi.upright")} · {locSuit}
-              </span>
+        <div className="mt-8 space-y-6">
+          <div className="grid items-center gap-6 rounded-2xl border border-white/10 bg-white/[0.03] p-5 sm:grid-cols-[200px_1fr] sm:p-6">
+            <div className="mx-auto w-full max-w-[190px]">
+              <TarotCard
+                card={card}
+                reversed={drawn.reversed}
+                revealed={revealed}
+                onReveal={() => setRevealed(true)}
+              />
             </div>
 
-            <p className="text-base leading-relaxed text-foreground/95">
-              {getCardMeaning(card, drawn.reversed, language)}
-            </p>
+            <div className="space-y-4">
+              {question.trim() && (
+                <p className="text-sm italic text-muted-foreground">“{question.trim()}”</p>
+              )}
 
-            <div className="flex flex-wrap items-center gap-4 pt-2 text-xs">
-              <Link
-                to="/reading/question"
-                search={{ spread: "single", q: question.trim() || undefined }}
-              >
-                <GoldButton size="md">
-                  <Sparkles className="h-4 w-4" aria-hidden />
-                  {bofu.getDeepAiReading}
-                </GoldButton>
-              </Link>
-              <Link
-                to="/tarot/$slug"
-                params={{ slug }}
-                className="font-semibold text-[color:var(--gold)] underline underline-offset-4 hover:opacity-85"
-              >
-                {bofu.viewCardMeaning}
-              </Link>
-              <button
-                type="button"
-                onClick={handleReset}
-                className="inline-flex min-h-[40px] items-center gap-1.5 text-muted-foreground underline underline-offset-4 hover:text-foreground"
-              >
-                <RotateCcw className="h-3.5 w-3.5" aria-hidden />
-                {bofu.clearDrawBtn}
-              </button>
+              <div className="flex flex-wrap items-center gap-3">
+                <span className="font-display text-2xl text-foreground">{locName}</span>
+                <span
+                  className={`inline-flex items-center rounded-full border px-3 py-1 text-xs font-semibold uppercase tracking-widest ${
+                    drawn.reversed
+                      ? "border-[color-mix(in_oklab,var(--aurora-1)_50%,transparent)] text-[color:var(--aurora-1)]"
+                      : "border-[color-mix(in_oklab,var(--gold)_45%,transparent)] text-[color:var(--gold)]"
+                  }`}
+                >
+                  {drawn.reversed ? t("tarotUi.reversed") : t("tarotUi.upright")} · {locSuit}
+                </span>
+              </div>
+
+              <p className="text-base leading-relaxed text-foreground/95">
+                {getCardMeaning(card, drawn.reversed, language)}
+              </p>
+
+              <div className="flex flex-wrap items-center gap-4 pt-2 text-xs">
+                <Link
+                  to="/reading/question"
+                  search={{ spread: "single", q: question.trim() || undefined }}
+                >
+                  <GoldButton size="md">
+                    <Sparkles className="h-4 w-4" aria-hidden />
+                    {bofu.getDeepAiReading}
+                  </GoldButton>
+                </Link>
+                <Link
+                  to="/tarot/$slug"
+                  params={{ slug }}
+                  className="font-semibold text-[color:var(--gold)] underline underline-offset-4 hover:opacity-85"
+                >
+                  {bofu.viewCardMeaning}
+                </Link>
+                <button
+                  type="button"
+                  onClick={handleReset}
+                  className="inline-flex min-h-[40px] items-center gap-1.5 text-muted-foreground underline underline-offset-4 hover:text-foreground"
+                >
+                  <RotateCcw className="h-3.5 w-3.5" aria-hidden />
+                  {bofu.clearDrawBtn}
+                </button>
+              </div>
             </div>
           </div>
+
+          {revealed && <DisplayAd variant="result" />}
         </div>
       )}
     </GlassCard>
@@ -333,6 +338,8 @@ export function InteractiveLoveSpread() {
               {bofu.clearDrawBtn}
             </button>
           </div>
+
+          {revealed.some(Boolean) && <DisplayAd variant="result" />}
         </div>
       )}
     </GlassCard>
@@ -506,6 +513,8 @@ export function InteractiveCelticPreviewSpread() {
               {bofu.clearDrawBtn}
             </button>
           </div>
+
+          {revealed.some(Boolean) && <DisplayAd variant="result" />}
         </div>
       )}
     </GlassCard>

@@ -17,6 +17,7 @@ import { KeepExploring } from "@/components/content/KeepExploring";
 import { CTASection } from "@/components/content/CTASection";
 import { GlassCard } from "@/components/arcana/GlassCard";
 import { CardFront } from "@/components/tarot/CardFront";
+import { InArticleAd } from "@/components/ads/InArticleAd";
 import {
   getCombinationsForCard,
   type TarotCombinationProfile,
@@ -181,6 +182,8 @@ export function TarotCombinationScreen() {
         icon={Briefcase}
         paragraphs={locCombo.careerMeaning}
       />
+
+      <InArticleAd />
 
       <ContentSection
         id="yes-no"

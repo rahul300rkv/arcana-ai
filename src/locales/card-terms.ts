@@ -444,6 +444,26 @@ export const ARCANA_NAMES: Record<"major" | "minor", LocaleMap> = {
   },
 };
 
+export const TAROT_CARD_PHRASE: LocaleMap = {
+  en: "Tarot Card",
+  hi: "टैरो कार्ड",
+  hinglish: "Tarot Card",
+  bn: "ট্যারো কার্ড",
+  te: "టారో కార్డ్",
+  mr: "टॅरो कार्ड",
+  ta: "டாரோட் கார்டு",
+  gu: "ટેરો કાર્ડ",
+  kn: "ಟ್ಯಾರೋ ಕಾರ್ಡ್",
+  ml: "ടാരോ കാർഡ്",
+  pa: "ਟੈਰੋ ਕਾਰਡ",
+  or: "ଟ୍ୟାରୋ କାର୍ଡ",
+  as: "টেৰো কাৰ্ড",
+};
+
+export function getLocalizedTarotCardWord(lang: LocaleCode): string {
+  return TAROT_CARD_PHRASE[lang] ?? "Tarot Card";
+}
+
 export const ELEMENT_NAMES: Record<string, LocaleMap> = {
   Fire: {
     en: "Fire", hi: "अग्नि (Fire)", hinglish: "Fire (Agni)", bn: "অগ্নি (Fire)", te: "అగ్ని (Fire)",

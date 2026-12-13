@@ -5,7 +5,6 @@ import { Footer } from "@/components/landing/Footer";
 import { GlassCard } from "@/components/arcana/GlassCard";
 import { Breadcrumb } from "@/components/content/Breadcrumb";
 import { PrimarySourcesBlock } from "@/components/content/PrimarySourcesBlock";
-import { InArticleAd } from "@/components/ads/InArticleAd";
 import { getBcp47, useLanguage, useTranslate } from "@/lib/i18n";
 import { localizePath } from "@/locales";
 import { getBofuUi } from "@/locales/bofu-i18n";
@@ -200,7 +199,6 @@ export function EditorialPolicyScreen() {
             {t("privacy.back")}
           </Link>
         </div>
-        <InArticleAd />
       </main>
       <Footer />
     </div>

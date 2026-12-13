@@ -14,6 +14,7 @@ import {
 import { useLanguage } from "@/lib/i18n";
 import { getLoShuLocale } from "@/locales/loshu";
 import { Link } from "@/components/LocalizedLink";
+import { DisplayAd } from "@/components/ads/DisplayAd";
 
 const SAMPLE_DOBS = [
   { iso: "1995-08-15", label: "15/08/1995" },
@@ -366,6 +367,8 @@ export function LoShuCalculator() {
               />
             </div>
           )}
+
+          <DisplayAd variant="result" />
         </div>
       )}
     </GlassCard>

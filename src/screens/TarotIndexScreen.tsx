@@ -10,6 +10,7 @@ import { Breadcrumb } from "@/components/content/Breadcrumb";
 import { ContentSection } from "@/components/content/ContentSection";
 import { FAQAccordion } from "@/components/content/FAQAccordion";
 import { InArticleAd } from "@/components/ads/InArticleAd";
+import { DisplayAd } from "@/components/ads/DisplayAd";
 import { AuthorCard } from "@/components/AuthorCard";
 import { Input } from "@/components/ui/input";
 import { TAROT_PAGES } from "@/data/tarot";
@@ -22,6 +23,7 @@ import {
   getLocalizedArcana,
   getLocalizedCardNameBySlug,
   getLocalizedSuit,
+  getLocalizedTarotCardWord,
 } from "@/locales/card-terms";
 import { getLocalizedNumerologyArchetype, getNumerologyNumUi } from "@/locales/guides-num-i18n";
 import { cn } from "@/lib/utils";
@@ -311,7 +313,7 @@ export function TarotIndexScreen() {
                   <GlassCard className="h-full p-3">
                     <img
                       src={p.image}
-                      alt={`${locName} (${locCategory})`}
+                      alt={`${locName} — ${getLocalizedTarotCardWord(language)} (${locCategory})`}
                       loading="lazy"
                       decoding="async"
                       width={200}
@@ -334,6 +336,8 @@ export function TarotIndexScreen() {
             {t("tarotHub.noMatch")}
           </p>
         )}
+
+        <InArticleAd />
 
         <section aria-labelledby="numbers-heading" className="mt-16">
           <h2 id="numbers-heading" className="font-display text-2xl aurora-text sm:text-3xl">
@@ -412,7 +416,7 @@ export function TarotIndexScreen() {
           />
         </div>
 
-        <InArticleAd />
+        <DisplayAd />
       </main>
       <Footer />
     </div>

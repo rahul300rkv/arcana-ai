@@ -6,6 +6,7 @@ import { FAQAccordion } from "@/components/content/FAQAccordion";
 import { KeepExploring } from "@/components/content/KeepExploring";
 import { CTASection } from "@/components/content/CTASection";
 import { GlassCard } from "@/components/arcana/GlassCard";
+import { InArticleAd } from "@/components/ads/InArticleAd";
 import { HI_MULANK_PAGES, HI_MULANK_HUB_FAQS, HI_MULANK_UPDATED } from "@/data/hi-mulank";
 import { LocaleProvider, setLanguage } from "@/lib/language";
 import { SITE_URL } from "@/lib/site";
@@ -106,6 +107,8 @@ export function HindiMulankHubScreen() {
           ))}
         </ul>
       </ContentSection>
+
+      <InArticleAd />
 
       <ContentSection
         id="practical-use"

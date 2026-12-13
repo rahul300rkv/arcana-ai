@@ -22,6 +22,8 @@ import { GlassCard } from "@/components/arcana/GlassCard";
 import { GoldButton } from "@/components/arcana/GoldButton";
 import { ShareButtons } from "@/components/content/ShareButtons";
 import { AuthorCard } from "@/components/AuthorCard";
+import { DisplayAd } from "@/components/ads/DisplayAd";
+import { InArticleAd } from "@/components/ads/InArticleAd";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
@@ -1292,6 +1294,8 @@ export function NumerologyIndexScreen() {
         )}
       </AnimatePresence>
 
+      {result && <DisplayAd variant="result" className="mt-8 max-w-5xl" />}
+
       <section className="mt-12 max-w-5xl space-y-12">
         <div id="birth-date-lookup">
           <h2 className="font-display text-3xl sm:text-4xl">
@@ -1422,6 +1426,8 @@ export function NumerologyIndexScreen() {
             </Link>
           </div>
         </div>
+
+        <InArticleAd />
 
         <div>
           <h2 className="font-display text-3xl sm:text-4xl">{t("numHub.whatTitle")}</h2>

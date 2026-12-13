@@ -7,6 +7,7 @@ import { FAQAccordion } from "@/components/content/FAQAccordion";
 import { KeepExploring } from "@/components/content/KeepExploring";
 import { CTASection } from "@/components/content/CTASection";
 import { GlassCard } from "@/components/arcana/GlassCard";
+import { InArticleAd } from "@/components/ads/InArticleAd";
 import { SITE_URL } from "@/lib/site";
 import { useLanguage, useTranslate } from "@/lib/i18n";
 import { BREADCRUMB_LABELS } from "@/locales/pages-seo";
@@ -133,6 +134,8 @@ export function GuideCelticCrossScreen() {
           ))}
         </div>
       </ContentSection>
+
+      <InArticleAd />
 
       <ContentSection id="how-to-read" title={loc.secHowToRead} icon={ListChecks}>
         <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">

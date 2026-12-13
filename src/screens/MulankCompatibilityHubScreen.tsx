@@ -7,6 +7,7 @@ import { FAQAccordion } from "@/components/content/FAQAccordion";
 import { KeepExploring } from "@/components/content/KeepExploring";
 import { CTASection } from "@/components/content/CTASection";
 import { GlassCard } from "@/components/arcana/GlassCard";
+import { InArticleAd } from "@/components/ads/InArticleAd";
 import {
   buildMulankBhagyankPair,
   PAIRS_UPDATED,
@@ -227,6 +228,8 @@ export function MulankCompatibilityHubScreen() {
           ))}
         </div>
       </ContentSection>
+
+      <InArticleAd />
 
       <ContentSection
         id="how-planetary-friendship-works"

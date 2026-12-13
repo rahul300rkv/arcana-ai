@@ -275,7 +275,7 @@ export function NamankCalculator({ onViewMeaning }: Props) {
             </motion.div>
 
             <div className="mt-8">
-              <DisplayAd />
+              <DisplayAd variant="result" />
             </div>
           </motion.div>
         )}

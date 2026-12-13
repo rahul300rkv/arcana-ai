@@ -21,6 +21,7 @@ import { Breadcrumb } from "@/components/content/Breadcrumb";
 import { FAQAccordion } from "@/components/content/FAQAccordion";
 import { AuthorCard } from "@/components/AuthorCard";
 import { InArticleAd } from "@/components/ads/InArticleAd";
+import { DisplayAd } from "@/components/ads/DisplayAd";
 import { getBcp47, useLanguage, useTranslate } from "@/lib/i18n";
 import { localizePath } from "@/locales";
 
@@ -265,6 +266,8 @@ export function GuideIndexScreen() {
             </p>
           </GlassCard>
 
+          <InArticleAd />
+
           <GlassCard className="p-6 sm:p-8 space-y-5">
             <h2 className="font-display text-2xl sm:text-3xl text-foreground">
               {t("guideHub.glossaryTitle")}
@@ -379,7 +382,7 @@ export function GuideIndexScreen() {
             {t("privacy.back")}
           </Link>
         </div>
-        <InArticleAd />
+        <DisplayAd />
       </main>
       <Footer />
     </div>

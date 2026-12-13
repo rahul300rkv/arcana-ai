@@ -8,6 +8,7 @@ import { KeepExploring } from "@/components/content/KeepExploring";
 import { CTASection } from "@/components/content/CTASection";
 import { GlassCard } from "@/components/arcana/GlassCard";
 import { CardFront } from "@/components/tarot/CardFront";
+import { InArticleAd } from "@/components/ads/InArticleAd";
 import {
   COMBINATIONS_UPDATED,
   CURATED_TAROT_COMBINATIONS,
@@ -239,6 +240,8 @@ export function TarotCombinationsHubScreen() {
           })}
         </ul>
       </ContentSection>
+
+      <InArticleAd />
 
       <ContentSection
         id="how-combinations-work"

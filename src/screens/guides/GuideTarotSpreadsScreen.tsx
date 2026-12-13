@@ -11,6 +11,7 @@ import { FAQAccordion } from "@/components/content/FAQAccordion";
 import { KeepExploring } from "@/components/content/KeepExploring";
 import { AuthorCard } from "@/components/AuthorCard";
 import { InArticleAd } from "@/components/ads/InArticleAd";
+import { DisplayAd } from "@/components/ads/DisplayAd";
 import { getBcp47, useLanguage, useTranslate } from "@/lib/i18n";
 import { BREADCRUMB_LABELS } from "@/locales/pages-seo";
 import { GUIDE_COMMON, SPREADS_GUIDE_I18N } from "@/locales/guides-tarot-i18n";
@@ -173,6 +174,8 @@ export function GuideTarotSpreadsScreen() {
             <p className="text-sm leading-relaxed text-muted-foreground">{prose.exampleP2}</p>
           </GlassCard>
 
+          <InArticleAd />
+
           <GlassCard className="p-6 sm:p-8 space-y-4">
             <h2 className="font-display text-2xl sm:text-3xl">{ui.secSynthTitle}</h2>
             <p className="text-sm leading-relaxed text-muted-foreground">{prose.synthPara}</p>
@@ -238,7 +241,7 @@ export function GuideTarotSpreadsScreen() {
             {GUIDE_COMMON.backHome[language]}
           </Link>
         </div>
-        <InArticleAd />
+        <DisplayAd />
       </main>
       <Footer />
     </div>

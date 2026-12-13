@@ -17,6 +17,7 @@ import { KeepExploring } from "@/components/content/KeepExploring";
 import { CTASection } from "@/components/content/CTASection";
 import { GlassCard } from "@/components/arcana/GlassCard";
 import { VedicRemedyTable } from "@/components/numerology/VedicRemedyTable";
+import { InArticleAd } from "@/components/ads/InArticleAd";
 import {
   buildMulankBhagyankPair,
   type MulankBhagyankProfile,
@@ -243,6 +244,8 @@ export function MulankBhagyankPairScreen({ pair }: { pair: MulankBhagyankProfile
         icon={Coins}
         paragraphs={p.moneyAndTiming}
       />
+
+      <InArticleAd />
 
       <ContentSection id="tarot-bridge" title={ui.pairTarotBridge} icon={Sparkles}>
         <GlassCard className="p-6">

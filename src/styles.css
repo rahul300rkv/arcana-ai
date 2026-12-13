@@ -143,6 +143,10 @@
   }
 }
 
+.astro-ad-slot:has(ins[data-ad-status="unfilled"]) {
+  display: none;
+}
+
 /*
  * Belt-and-suspenders reduced-motion support.
  */

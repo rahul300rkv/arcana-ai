@@ -7,6 +7,7 @@ import { FAQAccordion } from "@/components/content/FAQAccordion";
 import { KeepExploring } from "@/components/content/KeepExploring";
 import { CTASection } from "@/components/content/CTASection";
 import { GlassCard } from "@/components/arcana/GlassCard";
+import { InArticleAd } from "@/components/ads/InArticleAd";
 import { SITE_URL } from "@/lib/site";
 import { useLanguage, useTranslate } from "@/lib/i18n";
 import { BREADCRUMB_LABELS } from "@/locales/pages-seo";
@@ -443,6 +444,8 @@ export function GuideMajorArcanaMeaningsScreen() {
           </p>
         ))}
       </ContentSection>
+
+      <InArticleAd />
 
       <ContentSection id="cards" title={loc.secAll22} icon={Layers}>
         <div className="grid gap-4 sm:grid-cols-2">

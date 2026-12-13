@@ -18,6 +18,7 @@ import { CTASection } from "@/components/content/CTASection";
 import { GlassCard } from "@/components/arcana/GlassCard";
 import { BhagyankCalculator } from "@/components/bhagyank/BhagyankCalculator";
 import { BhagyankMeaningsAccordion } from "@/components/bhagyank/BhagyankMeaningsAccordion";
+import { InArticleAd } from "@/components/ads/InArticleAd";
 import { BHAGYANK_EXAMPLES, BHAGYANK_FAQS, BHAGYANK_UPDATED } from "@/data/bhagyank";
 import { SITE_URL } from "@/lib/site";
 import { useLanguage, useTranslate } from "@/lib/i18n";
@@ -104,6 +105,8 @@ export function BhagyankCalculatorScreen() {
       <ContentSection id="meanings" title={loc.secMeanings} icon={Sparkles}>
         <BhagyankMeaningsAccordion openValue={openMeaning} onOpenValueChange={setOpenMeaning} />
       </ContentSection>
+
+      <InArticleAd />
 
       <ContentSection
         id="bhagyank-vs-mulank"

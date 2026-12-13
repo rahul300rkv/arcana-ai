@@ -21,6 +21,7 @@ import { KeepExploring } from "@/components/content/KeepExploring";
 import { CTASection } from "@/components/content/CTASection";
 import { GlassCard } from "@/components/arcana/GlassCard";
 import { VedicRemedyTable } from "@/components/numerology/VedicRemedyTable";
+import { InArticleAd } from "@/components/ads/InArticleAd";
 import { HI_MULANK_PAGES, type HindiMulankPage } from "@/data/hi-mulank";
 import { LocaleProvider, setLanguage } from "@/lib/language";
 import { SITE_URL } from "@/lib/site";
@@ -166,6 +167,8 @@ export function HindiMulankNumberScreen() {
 
       <ContentSection id="health" title="स्वास्थ्य और दिनचर्या" icon={HeartPulse} paragraphs={page.health} />
       <ContentSection id="money" title="आर्थिक स्थिति और धन" icon={Coins} paragraphs={page.money} />
+
+      <InArticleAd />
 
       <ContentSection id="remedies" title="सरल और प्रभावी उपाय" icon={Wand2}>
         <VedicRemedyTable

@@ -4,7 +4,6 @@ import { LandingNav } from "@/components/arcana/LandingNav";
 import { Footer } from "@/components/landing/Footer";
 import { GlassCard } from "@/components/arcana/GlassCard";
 import { Breadcrumb } from "@/components/content/Breadcrumb";
-import { InArticleAd } from "@/components/ads/InArticleAd";
 import { getBcp47, useLanguage, useTranslate } from "@/lib/i18n";
 import { localizePath } from "@/locales";
 
@@ -180,7 +179,6 @@ export function DisclaimerScreen() {
             </>
           )}
         </div>
-        <InArticleAd />
       </main>
       <Footer />
     </div>

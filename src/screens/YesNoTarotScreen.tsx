@@ -5,6 +5,7 @@ import { GlassCard } from "@/components/arcana/GlassCard";
 import { GoldButton } from "@/components/arcana/GoldButton";
 import { TarotCard } from "@/components/tarot/TarotCard";
 import { ReadingLanding } from "@/components/tarot/ReadingLanding";
+import { DisplayAd } from "@/components/ads/DisplayAd";
 import { YES_NO_CONFIG } from "@/data/tarot-landings";
 import { useLanguage, useTranslate } from "@/lib/i18n";
 import { getCardAstroAttribution } from "@/lib/tarot/astro";
@@ -410,6 +411,10 @@ function InteractiveYesNoOracle() {
             </button>
           </div>
         </div>
+      )}
+
+      {(singleItem || (mode === "three" && resolvedItems.length === 3)) && revealed && (
+        <DisplayAd variant="result" className="mt-6" />
       )}
     </GlassCard>
   );

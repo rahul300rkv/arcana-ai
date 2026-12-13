@@ -5,6 +5,7 @@ import { GlassCard } from "@/components/arcana/GlassCard";
 import { GoldButton } from "@/components/arcana/GoldButton";
 import { TarotCard } from "@/components/tarot/TarotCard";
 import { ReadingLanding } from "@/components/tarot/ReadingLanding";
+import { DisplayAd } from "@/components/ads/DisplayAd";
 import { THREE_CARD_CONFIG } from "@/data/tarot-landings";
 import { useLanguage, useTranslate } from "@/lib/i18n";
 import { useQuickDeck } from "@/lib/tarot/card-i18n";
@@ -266,6 +267,8 @@ function InteractiveThreeCardSpread() {
               {t("tarotUi.clearTable")}
             </button>
           </div>
+
+          {revealed.some(Boolean) && <DisplayAd variant="result" />}
         </div>
       )}
     </GlassCard>

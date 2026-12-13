@@ -1,7 +1,12 @@
 import { cn } from "@/lib/utils";
 import type { TarotCard } from "@/lib/tarot/types";
 import { useLanguage, useTranslate } from "@/lib/i18n";
-import { getLocalizedArcana, getLocalizedCardName, getLocalizedSuit } from "@/locales/card-terms";
+import {
+  getLocalizedArcana,
+  getLocalizedCardName,
+  getLocalizedSuit,
+  getLocalizedTarotCardWord,
+} from "@/locales/card-terms";
 import { getLocalizedQuickCard } from "@/locales/tarot-quick";
 
 export type CardFrontCard = Pick<TarotCard, "id" | "name" | "arcana" | "image" | "keywords"> & {
@@ -24,13 +29,18 @@ export function CardFront({
   const [lang] = useLanguage();
   const t = useTranslate();
   const localName = getLocalizedCardName(card.name, lang);
+  const tarotWord = getLocalizedTarotCardWord(lang);
   const arcanaLabel = getLocalizedArcana(card.arcana, lang);
   const suitLabel =
     card.arcana === "major" ? arcanaLabel : `${getLocalizedSuit(card.suit, lang)} · ${arcanaLabel}`;
   const orientation = reversed ? ` (${t("tarotUi.reversed")})` : "";
   const quick = lang === "en" ? undefined : getLocalizedQuickCard(card.id, lang);
   const themes = (quick?.keywords?.length ? quick.keywords : card.keywords).slice(0, 3).join(", ");
-  const altText = `${localName}${orientation} (${suitLabel})${themes ? ` — ${themes}` : ""}`;
+  const canonicalRef =
+    lang === "en" || localName.includes(card.name)
+      ? `${localName}${orientation} — Rider–Waite–Smith ${tarotWord}`
+      : `${localName} (${card.name})${orientation} — ${tarotWord}`;
+  const altText = `${canonicalRef} (${suitLabel})${themes ? ` · ${themes}` : ""}`;
 
   return (
     <div

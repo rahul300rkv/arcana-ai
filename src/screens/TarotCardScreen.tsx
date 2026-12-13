@@ -25,6 +25,7 @@ import { KeepExploring } from "@/components/content/KeepExploring";
 import { CTASection } from "@/components/content/CTASection";
 import { GlassCard } from "@/components/arcana/GlassCard";
 import { CardFront } from "@/components/tarot/CardFront";
+import { InArticleAd } from "@/components/ads/InArticleAd";
 import { getCardById } from "@/lib/tarot/engine";
 import { getCardKeywords, useQuickDeck } from "@/lib/tarot/card-i18n";
 import { getTarotPage, TAROT_PAGES, type TarotPage, type YesNo } from "@/data/tarot";
@@ -419,6 +420,8 @@ export function TarotCardScreen() {
             ))}
         </div>
       </ContentSection>
+
+      <InArticleAd />
 
       <ContentSection
         id="love"

@@ -14,6 +14,7 @@ import { KeepExploring, type HubLink } from "@/components/content/KeepExploring"
 import { CTASection } from "@/components/content/CTASection";
 import { AuthorCard } from "@/components/AuthorCard";
 import { InArticleAd } from "@/components/ads/InArticleAd";
+import { DisplayAd } from "@/components/ads/DisplayAd";
 import type { TarotLandingKey } from "@/data/tarot-landings";
 import type { SpreadId } from "@/lib/tarot/types";
 import { getLocalizedSpread, getSpread } from "@/lib/tarot/spreads";
@@ -200,6 +201,8 @@ export function ReadingLanding({
             <ContentSection key={s.id} id={s.id} title={s.title} paragraphs={s.paragraphs} />
           ))}
 
+          <InArticleAd />
+
           {localized.samplePull && (
             <ContentSection id="worked-example" title={t("tarotUi.workedExample")}>
               <GlassCard className="space-y-5 p-6">
@@ -270,9 +273,10 @@ export function ReadingLanding({
           />
           <KeepExploring links={localized.relatedLinks} />
         </article>
-
-        <InArticleAd />
       </main>
+      <div className="relative mx-auto w-full max-w-4xl px-4 sm:px-6">
+        <DisplayAd />
+      </div>
       <Footer />
     </div>
   );

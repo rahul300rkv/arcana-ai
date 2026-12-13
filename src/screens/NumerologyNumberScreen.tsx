@@ -23,6 +23,7 @@ import { PrevNextNav } from "@/components/content/PrevNextNav";
 import { KeepExploring } from "@/components/content/KeepExploring";
 import { CTASection } from "@/components/content/CTASection";
 import { GlassCard } from "@/components/arcana/GlassCard";
+import { InArticleAd } from "@/components/ads/InArticleAd";
 import { getNumerologyPage, NUMEROLOGY_PAGES, type NumerologyPage } from "@/data/numerology";
 import type { MulankPage } from "@/data/mulank";
 import type { MulankBhagyankProfile } from "@/data/mulank-bhagyank-pairs";
@@ -248,6 +249,8 @@ export function NumerologyNumberScreen() {
         icon={MoonStar}
         paragraphs={page.spiritual}
       />
+
+      <InArticleAd />
 
       <ContentSection
         id="compatibility"

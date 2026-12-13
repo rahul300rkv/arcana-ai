@@ -7,6 +7,7 @@ import { FAQAccordion } from "@/components/content/FAQAccordion";
 import { KeepExploring } from "@/components/content/KeepExploring";
 import { CTASection } from "@/components/content/CTASection";
 import { GlassCard } from "@/components/arcana/GlassCard";
+import { InArticleAd } from "@/components/ads/InArticleAd";
 import { MULANK_PAGES, MULANK_UPDATED } from "@/data/mulank";
 import { setLanguage, useLanguage, useTranslate } from "@/lib/i18n";
 import { localizePath } from "@/locales";
@@ -126,6 +127,8 @@ export function MulankHubScreen() {
           ))}
         </ul>
       </ContentSection>
+
+      <InArticleAd />
 
       <ContentSection
         id="how-to-use"

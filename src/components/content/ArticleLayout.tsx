@@ -6,7 +6,6 @@ import { Footer } from "@/components/landing/Footer";
 import { AuthorCard } from "@/components/AuthorCard";
 import { Breadcrumb, type Crumb } from "./Breadcrumb";
 import { ShareButtons } from "./ShareButtons";
-import { InArticleAd } from "@/components/ads/InArticleAd";
 import { DisplayAd } from "@/components/ads/DisplayAd";
 import { useLanguage, useTranslate } from "@/lib/i18n";
 import { getBcp47 } from "@/lib/language";
@@ -107,8 +106,6 @@ export function ArticleLayout({
         {afterHeader && <div className="mt-8">{afterHeader}</div>}
 
         <article className="mt-14 space-y-14">{children}</article>
-
-        <InArticleAd />
 
         <div className="mt-14">
           <AuthorCard

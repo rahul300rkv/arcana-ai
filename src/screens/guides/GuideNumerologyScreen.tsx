@@ -23,6 +23,7 @@ import { Breadcrumb } from "@/components/content/Breadcrumb";
 import { KeepExploring } from "@/components/content/KeepExploring";
 import { AuthorCard } from "@/components/AuthorCard";
 import { InArticleAd } from "@/components/ads/InArticleAd";
+import { DisplayAd } from "@/components/ads/DisplayAd";
 import { getBcp47, useLanguage, useTranslate } from "@/lib/i18n";
 import { BREADCRUMB_LABELS } from "@/locales/pages-seo";
 import { getGuideNumerologyLocale, type GuideNumLocale } from "@/locales/guides-num-i18n";
@@ -536,6 +537,8 @@ export function GuideNumerologyScreen() {
           </div>
         </section>
 
+        <InArticleAd />
+
         <section className="mt-16">
           <div className="flex items-center gap-3">
             <div className="h-px w-8 bg-[linear-gradient(to_right,transparent,color-mix(in_oklab,var(--gold)_60%,transparent))]" />
@@ -691,7 +694,7 @@ export function GuideNumerologyScreen() {
             {loc.vsLink}
           </Link>
         </div>
-        <InArticleAd />
+        <DisplayAd />
       </main>
       <Footer />
     </div>

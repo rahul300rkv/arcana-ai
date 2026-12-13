@@ -72,8 +72,23 @@ export function buildContentJsonLd({
   const homeUrl = resolveHomeUrl(path, homePath);
   const publishedDate = published ?? updated;
   const aboutNodes = buildAboutNodes(about, section);
+  const imageId = image ? `${url}#primaryimage` : undefined;
+  const imageUrl = image ? `${SITE_URL}${image}` : undefined;
 
   const graph: Record<string, unknown>[] = [
+    ...(imageId && imageUrl
+      ? [
+          {
+            "@type": "ImageObject",
+            "@id": imageId,
+            url: imageUrl,
+            contentUrl: imageUrl,
+            caption: title,
+            inLanguage,
+            representativeOfPage: true,
+          },
+        ]
+      : []),
     {
       "@type": "WebPage",
       "@id": url,
@@ -85,6 +100,7 @@ export function buildContentJsonLd({
       inLanguage,
       publishingPrinciples: `${SITE_URL}/editorial-policy`,
       isPartOf: { "@type": "WebSite", "@id": `${SITE_URL}/#website`, name: SITE_NAME, url: SITE_URL },
+      ...(imageId ? { primaryImageOfPage: { "@id": imageId } } : {}),
       ...(aboutNodes.length > 0 ? { about: aboutNodes } : {}),
     },
     {
@@ -93,7 +109,7 @@ export function buildContentJsonLd({
       headline: title,
       description,
       inLanguage,
-      ...(image ? { image: `${SITE_URL}${image}` } : {}),
+      ...(imageId ? { image: { "@id": imageId } } : {}),
       dateModified: updated,
       datePublished: publishedDate,
       mainEntityOfPage: { "@type": "WebPage", "@id": url },

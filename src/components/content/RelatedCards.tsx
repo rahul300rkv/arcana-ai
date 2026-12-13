@@ -26,7 +26,7 @@ export function RelatedCards({ title, items }: { title: string; items: RelatedIt
                 {item.image && (
                   <img
                     src={item.image}
-                    alt={`${item.name} Rider–Waite–Smith tarot card illustration: ${item.subtitle}`}
+                    alt={item.subtitle ? `${item.name} — ${item.subtitle}` : item.name}
                     loading="lazy"
                     decoding="async"
                     width={64}

@@ -16,6 +16,7 @@ import { FAQAccordion } from "@/components/content/FAQAccordion";
 import { KeepExploring } from "@/components/content/KeepExploring";
 import { CTASection } from "@/components/content/CTASection";
 import { GlassCard } from "@/components/arcana/GlassCard";
+import { InArticleAd } from "@/components/ads/InArticleAd";
 import { SITE_URL } from "@/lib/site";
 import { useLanguage, useTranslate } from "@/lib/i18n";
 import { BREADCRUMB_LABELS } from "@/locales/pages-seo";
@@ -137,6 +138,8 @@ export function GuideTarotForBeginnersScreen() {
           </Link>
         </p>
       </ContentSection>
+
+      <InArticleAd />
 
       <ContentSection id="common-mistakes" title={loc.secMistakes} icon={ShieldQuestion}>
         <ul className="mt-2 space-y-3">

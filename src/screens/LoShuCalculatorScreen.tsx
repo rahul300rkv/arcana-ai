@@ -7,6 +7,7 @@ import { CTASection } from "@/components/content/CTASection";
 import { GlassCard } from "@/components/arcana/GlassCard";
 import { LoShuCalculator } from "@/components/numerology/LoShuCalculator";
 import { VedicRemedyTable } from "@/components/numerology/VedicRemedyTable";
+import { InArticleAd } from "@/components/ads/InArticleAd";
 import { LOSHU_PLANES } from "@/lib/numerology/loshu";
 import { SITE_URL } from "@/lib/site";
 import { useLanguage, useTranslate } from "@/lib/i18n";
@@ -110,6 +111,8 @@ export function LoShuCalculatorScreen() {
           })}
         </div>
       </ContentSection>
+
+      <InArticleAd />
 
       <ContentSection id="loshu-remedies" title={ui.secAllRemediesTitle} icon={Wand2}>
         <VedicRemedyTable numbers={[1, 2, 3, 4, 5, 6, 7, 8, 9]} showLoShuLink={false} />

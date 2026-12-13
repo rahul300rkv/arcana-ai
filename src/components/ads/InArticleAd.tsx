@@ -1,15 +1,12 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouterState } from "@tanstack/react-router";
-import { loadAdsenseScript } from "@/lib/adsense";
+import { ADSENSE_CLIENT_ID, loadAdsenseScript } from "@/lib/adsense";
 
 declare global {
   interface Window {
     adsbygoogle?: Record<string, unknown>[];
   }
 }
-
-const ADSENSE_CLIENT_ID =
-  (import.meta.env.VITE_ADSENSE_CLIENT_ID as string | undefined) || undefined;
 
 const DEFAULT_SLOT = "7537093674";
 
@@ -43,25 +40,67 @@ function AdSlot({
   slot: string;
   className: string;
 }) {
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const insRef = useRef<HTMLModElement | null>(null);
   const pushedRef = useRef(false);
+  const [unfilled, setUnfilled] = useState(false);
 
   useEffect(() => {
-    if (pushedRef.current) return;
-    void loadAdsenseScript();
+    const ins = insRef.current;
+    if (!ins) return;
 
-    try {
-      (window.adsbygoogle = window.adsbygoogle || []).push({});
+    const mo = new MutationObserver(() => {
+      if (ins.getAttribute("data-ad-status") === "unfilled") {
+        setUnfilled(true);
+      }
+    });
+    mo.observe(ins, { attributes: true, attributeFilter: ["data-ad-status"] });
+
+    const pushAd = () => {
+      if (pushedRef.current) return;
       pushedRef.current = true;
-    } catch {
-      // Ad blocker or delayed script fill: gracefully ignore.
+      void loadAdsenseScript();
+      try {
+        (window.adsbygoogle = window.adsbygoogle || []).push({});
+      } catch {
+        // Ad blocker or delayed script fill: gracefully ignore.
+      }
+    };
+
+    const el = containerRef.current;
+    if (el && typeof IntersectionObserver !== "undefined") {
+      const io = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) {
+            pushAd();
+            io.disconnect();
+          }
+        },
+        { rootMargin: "350px 0px" },
+      );
+      io.observe(el);
+      return () => {
+        io.disconnect();
+        mo.disconnect();
+      };
     }
+
+    pushAd();
+    return () => mo.disconnect();
   }, []);
+
+  if (unfilled) return null;
 
   return (
     <div
-      className={`my-8 w-full min-h-[280px] rounded-xl overflow-hidden bg-[#1e070d] border border-[#f5e7d0]/15 flex items-center justify-center ${className}`}
+      ref={containerRef}
+      className={`astro-ad-slot my-8 w-full overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.015] px-4 py-4 text-center ${className}`}
     >
+      <p className="mb-2 text-[10px] font-medium uppercase tracking-[0.22em] text-muted-foreground/55">
+        Advertisement
+      </p>
       <ins
+        ref={insRef}
         className="adsbygoogle"
         style={{ display: "block", width: "100%", textAlign: "center" }}
         data-ad-layout="in-article"

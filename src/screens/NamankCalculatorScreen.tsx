@@ -18,6 +18,7 @@ import { CTASection } from "@/components/content/CTASection";
 import { GlassCard } from "@/components/arcana/GlassCard";
 import { NamankCalculator } from "@/components/namank/NamankCalculator";
 import { NamankMeaningsAccordion } from "@/components/namank/NamankMeaningsAccordion";
+import { InArticleAd } from "@/components/ads/InArticleAd";
 import { NAMANK_EXAMPLES, NAMANK_FAQS, NAMANK_UPDATED } from "@/data/namank";
 import { SITE_URL } from "@/lib/site";
 import { useLanguage, useTranslate } from "@/lib/i18n";
@@ -103,6 +104,8 @@ export function NamankCalculatorScreen() {
       <ContentSection id="meanings" title={loc.secMeanings} icon={Sparkles}>
         <NamankMeaningsAccordion openValue={openMeaning} onOpenValueChange={setOpenMeaning} />
       </ContentSection>
+
+      <InArticleAd />
 
       <ContentSection
         id="namank-vs-mulank-bhagyank"

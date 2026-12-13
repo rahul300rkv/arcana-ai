@@ -6,6 +6,7 @@ import { FAQAccordion } from "@/components/content/FAQAccordion";
 import { KeepExploring } from "@/components/content/KeepExploring";
 import { CTASection } from "@/components/content/CTASection";
 import { GlassCard } from "@/components/arcana/GlassCard";
+import { InArticleAd } from "@/components/ads/InArticleAd";
 import { NAMANK_MEANINGS, NAMANK_HUB_FAQS, NAMANK_UPDATED } from "@/data/namank";
 import { SITE_URL } from "@/lib/site";
 import { useLanguage, useTranslate } from "@/lib/i18n";
@@ -113,6 +114,8 @@ export function NamankHubScreen() {
           })}
         </ul>
       </ContentSection>
+
+      <InArticleAd />
 
       <ContentSection
         id="how-to-use"

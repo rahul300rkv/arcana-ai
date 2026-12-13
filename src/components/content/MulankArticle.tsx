@@ -22,6 +22,7 @@ import { KeepExploring } from "@/components/content/KeepExploring";
 import { CTASection } from "@/components/content/CTASection";
 import { GlassCard } from "@/components/arcana/GlassCard";
 import { VedicRemedyTable } from "@/components/numerology/VedicRemedyTable";
+import { InArticleAd } from "@/components/ads/InArticleAd";
 import { MULANK_PAGES, getMulankPage, type MulankPage } from "@/data/mulank";
 import { setLanguage } from "@/lib/language";
 import { useLanguage, useTranslate } from "@/lib/i18n";
@@ -250,6 +251,8 @@ export function MulankArticle({ page }: { page: MulankPage }) {
         paragraphs={page.health}
       />
       <ContentSection id="money" title={t("calcUi.moneyFin")} icon={Coins} paragraphs={page.money} />
+
+      <InArticleAd />
 
       <ContentSection id="remedies" title={t("calcUi.remediesTitle")} icon={Wand2}>
         <VedicRemedyTable

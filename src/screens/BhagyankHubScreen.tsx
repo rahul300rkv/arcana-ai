@@ -6,6 +6,7 @@ import { FAQAccordion } from "@/components/content/FAQAccordion";
 import { KeepExploring } from "@/components/content/KeepExploring";
 import { CTASection } from "@/components/content/CTASection";
 import { GlassCard } from "@/components/arcana/GlassCard";
+import { InArticleAd } from "@/components/ads/InArticleAd";
 import { BHAGYANK_MEANINGS, BHAGYANK_HUB_FAQS, BHAGYANK_UPDATED } from "@/data/bhagyank";
 import { SITE_URL } from "@/lib/site";
 import { useLanguage, useTranslate } from "@/lib/i18n";
@@ -118,6 +119,8 @@ export function BhagyankHubScreen() {
           })}
         </ul>
       </ContentSection>
+
+      <InArticleAd />
 
       <ContentSection
         id="how-to-use"

@@ -14,6 +14,7 @@ import { FAQAccordion } from "@/components/content/FAQAccordion";
 import { KeepExploring } from "@/components/content/KeepExploring";
 import { AuthorCard } from "@/components/AuthorCard";
 import { InArticleAd } from "@/components/ads/InArticleAd";
+import { DisplayAd } from "@/components/ads/DisplayAd";
 import { slugify } from "@/data/tarot";
 import { getBcp47, useLanguage, useTranslate } from "@/lib/i18n";
 import type { LocaleCode } from "@/locales";
@@ -302,6 +303,8 @@ export function GuideTarotCardMeaningsScreen() {
           </div>
         </section>
 
+        <InArticleAd />
+
         {SUIT_ORDER.map((suit) => (
           <section key={suit} id={suit} className="mt-16 scroll-mt-24">
             <SectionHeader
@@ -371,7 +374,7 @@ export function GuideTarotCardMeaningsScreen() {
             {GUIDE_COMMON.backHome[language]}
           </Link>
         </div>
-        <InArticleAd />
+        <DisplayAd />
       </main>
       <Footer />
     </div>

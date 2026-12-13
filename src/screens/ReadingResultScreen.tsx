@@ -17,6 +17,7 @@ import { localizePath } from "@/locales";
 import { getBofuUi } from "@/locales/bofu-i18n";
 import { getLocalizedCardNameBySlug } from "@/locales/card-terms";
 import type { SavedReading } from "@/lib/tarot/types";
+import { DisplayAd } from "@/components/ads/DisplayAd";
 import { cn } from "@/lib/utils";
 
 function cardSlug(name: string): string {
@@ -296,6 +297,8 @@ export function ReadingResultScreen() {
           </GlassCard>
         </div>
       </div>
+
+      <DisplayAd variant="result" className="mt-8" />
     </AppShell>
   );
 }
