@@ -40,7 +40,10 @@
     { "source": "/sitemap.xml", "destination": "/sitemap.xml" },
     { "source": "/ads.txt", "destination": "/ads.txt" },
     { "source": "/llms.txt", "destination": "/llms.txt" },
-    { "source": "/(.*)", "destination": "/index.html" }
+    {
+      "source": "/((?!assets/|cards/|images/|api/|.*\\.(js|mjs|css|map|json|xml|txt|webp|png|jpg|jpeg|gif|svg|ico|woff|woff2|ttf|otf)$).*)",
+      "destination": "/index.html"
+    }
   ],
   "headers": [
     {
