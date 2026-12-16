@@ -7,6 +7,7 @@ import { FAQAccordion } from "@/components/content/FAQAccordion";
 import { KeepExploring } from "@/components/content/KeepExploring";
 import { CTASection } from "@/components/content/CTASection";
 import { GlassCard } from "@/components/arcana/GlassCard";
+import { MulankBhagyankInsights } from "@/components/content/MulankBhagyankInsights";
 import { InArticleAd } from "@/components/ads/InArticleAd";
 import {
   buildMulankBhagyankPair,
@@ -244,6 +245,8 @@ export function MulankCompatibilityHubScreen() {
               ]
         }
       />
+
+      <MulankBhagyankInsights showMatrixLink={false} showNamankBridge />
 
       <ContentSection id="faq" title={t("common.faqHeading")} icon={HelpCircle}>
         <FAQAccordion items={compatContent ? compatContent.faqs : COMPATIBILITY_HUB_FAQS} />

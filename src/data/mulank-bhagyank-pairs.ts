@@ -422,3 +422,18 @@ export function getMulankBhagyankPair(slug: string): MulankBhagyankProfile | und
   if (!parsed) return undefined;
   return buildMulankBhagyankPair(parsed.mulank, parsed.bhagyank);
 }
+
+export function getMulankNumberRelations(num: number): {
+  number: number;
+  planet: string;
+  friends: number[];
+  challenges: number[];
+} {
+  const e = ESSENCE[num] ?? ESSENCE[1];
+  return {
+    number: e.number,
+    planet: e.planet,
+    friends: e.friends,
+    challenges: e.challenges,
+  };
+}

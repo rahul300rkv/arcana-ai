@@ -6,6 +6,7 @@ import { FAQAccordion } from "@/components/content/FAQAccordion";
 import { KeepExploring } from "@/components/content/KeepExploring";
 import { CTASection } from "@/components/content/CTASection";
 import { GlassCard } from "@/components/arcana/GlassCard";
+import { MulankBhagyankInsights } from "@/components/content/MulankBhagyankInsights";
 import { InArticleAd } from "@/components/ads/InArticleAd";
 import { SITE_URL } from "@/lib/site";
 import { useLanguage, useTranslate } from "@/lib/i18n";
@@ -133,6 +134,8 @@ export function GuideMulankVsBhagyankScreen() {
           </Link>
         </p>
       </ContentSection>
+
+      <MulankBhagyankInsights showMatrixLink showNamankBridge />
 
       <ContentSection id="faq" title={t("common.faqHeading")} icon={HelpCircle}>
         <FAQAccordion items={prose.faqs} />
