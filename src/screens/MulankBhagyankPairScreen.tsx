@@ -23,6 +23,7 @@ import {
   type MulankBhagyankProfile,
 } from "@/data/mulank-bhagyank-pairs";
 import { SITE_URL } from "@/lib/site";
+import { localizePath } from "@/locales";
 import { useLanguage, useTranslate, setLanguage } from "@/lib/i18n";
 import { BREADCRUMB_LABELS } from "@/locales/pages-seo";
 import { getNumerologyNumUi } from "@/locales/guides-num-i18n";
@@ -90,7 +91,7 @@ export function MulankBhagyankPairScreen({ pair }: { pair: MulankBhagyankProfile
       eyebrow={`${mulankPlanet} × ${bhagyankPlanet}`}
       title={p.headline}
       intro={p.summary}
-      url={`${SITE_URL}${path}`}
+      url={`${SITE_URL}${localizePath(path, language)}`}
       updated={p.updated}
       readingMinutes={readingMinutes}
       wordCount={dynamicWordCount}

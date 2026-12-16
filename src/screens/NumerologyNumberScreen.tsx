@@ -30,6 +30,7 @@ import type { MulankBhagyankProfile } from "@/data/mulank-bhagyank-pairs";
 import { MulankArticle } from "@/components/content/MulankArticle";
 import { MulankBhagyankPairScreen } from "@/screens/MulankBhagyankPairScreen";
 import { SITE_URL } from "@/lib/site";
+import { localizePath } from "@/locales";
 import { useLanguage, useTranslate } from "@/lib/i18n";
 import { BREADCRUMB_LABELS } from "@/locales/pages-seo";
 import { getLocalizedNumerologyArchetype, getNumerologyNumUi } from "@/locales/guides-num-i18n";
@@ -86,7 +87,7 @@ export function NumerologyNumberScreen() {
       eyebrow={localizedLabel}
       title={headingTitle}
       intro={page.hero}
-      url={`${SITE_URL}${path}`}
+      url={`${SITE_URL}${localizePath(path, language)}`}
       updated={page.updated}
       readingMinutes={page.readingMinutes}
       wordCount={page.wordCount}
