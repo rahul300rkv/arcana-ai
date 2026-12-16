@@ -51,6 +51,8 @@ export interface LoShuOptions {
   includeMulank?: boolean;
   includeBhagyank?: boolean;
   includeKua?: boolean;
+  namankNumber?: number;
+  includeNamank?: boolean;
 }
 
 export interface LoShuResult {
@@ -58,6 +60,8 @@ export interface LoShuResult {
   mulank: number;
   bhagyank: number;
   kua: number;
+  namank?: number;
+  namankFilledMissing: boolean;
   counts: Record<number, number>;
   cells: Record<number, string>;
   presentNumbers: number[];
@@ -99,6 +103,11 @@ export function calculateLoShuGrid(
   const includeMulank = options.includeMulank ?? true;
   const includeBhagyank = options.includeBhagyank ?? true;
   const includeKua = options.includeKua ?? true;
+  const includeNamank = options.includeNamank ?? true;
+  const namankSingle =
+    options.namankNumber && options.namankNumber > 0
+      ? reduceToSingleDigit(options.namankNumber)
+      : undefined;
 
   const rawDobStr = `${String(day).padStart(2, "0")}${String(month).padStart(2, "0")}${year}`;
   const dobDigits = rawDobStr
@@ -137,6 +146,12 @@ export function calculateLoShuGrid(
     counts[kua] += 1;
   }
 
+  let namankFilledMissing = false;
+  if (includeNamank && namankSingle && namankSingle >= 1 && namankSingle <= 9) {
+    namankFilledMissing = counts[namankSingle] === 0;
+    counts[namankSingle] += 1;
+  }
+
   const cells: Record<number, string> = {};
   const presentNumbers: number[] = [];
   const missingNumbers: number[] = [];
@@ -170,6 +185,8 @@ export function calculateLoShuGrid(
     mulank,
     bhagyank,
     kua,
+    namank: namankSingle,
+    namankFilledMissing,
     counts,
     cells,
     presentNumbers,

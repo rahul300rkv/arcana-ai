@@ -10,6 +10,7 @@ import {
   InteractiveLoveSpread,
   InteractiveOneCardSpread,
 } from "@/components/tarot/InlineSpreadWidgets";
+import { CelticCrossDiagram } from "@/components/tarot/CelticCrossDiagram";
 import { CareerTarotReadingScreen } from "./CareerTarotReadingScreen";
 import { ThreeCardTarotScreen } from "./ThreeCardTarotScreen";
 import { YesNoTarotScreen } from "./YesNoTarotScreen";
@@ -39,6 +40,7 @@ export function CelticCrossReadingScreen() {
     <ReadingLanding
       config={CELTIC_CROSS_CONFIG}
       interactiveSlot={<InteractiveCelticPreviewSpread />}
+      afterInteractiveSlot={<CelticCrossDiagram />}
     />
   );
 }

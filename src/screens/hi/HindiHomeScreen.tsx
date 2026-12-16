@@ -141,7 +141,19 @@ export function HindiHomeScreen() {
           <h2 id="hi-tools-heading" className="font-display text-2xl aurora-text sm:text-3xl">
             प्रमुख टूल्स और गहन अध्ययन
           </h2>
-          <div className="mt-6 grid gap-5 md:grid-cols-3">
+          <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            <Link to="/hi/tarot" localize={false} className="block h-full">
+              <GlassCard className="h-full p-6">
+                <Sparkles className="h-5 w-5 text-[var(--gold)]" aria-hidden />
+                <h3 className="mt-3 font-display text-xl text-foreground">
+                  टैरो कार्ड रीडिंग व 78 कार्ड अर्थ
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                  हिंदी में ऑनलाइन टैरो कार्ड निकालें और सभी 78 राइडर-वेट-स्मिथ कार्ड्स के सीधे व उलटे अर्थ पढ़ें।
+                </p>
+              </GlassCard>
+            </Link>
+
             <Link to="/numerology/compatibility" className="block h-full">
               <GlassCard className="h-full p-6">
                 <Compass className="h-5 w-5 text-[var(--gold)]" aria-hidden />

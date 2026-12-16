@@ -12,6 +12,7 @@ import { FAQAccordion } from "@/components/content/FAQAccordion";
 import { InArticleAd } from "@/components/ads/InArticleAd";
 import { DisplayAd } from "@/components/ads/DisplayAd";
 import { AuthorCard } from "@/components/AuthorCard";
+import { InstantOnlineTarotReader } from "@/components/tarot/InstantOnlineTarotReader";
 import { Input } from "@/components/ui/input";
 import { TAROT_PAGES } from "@/data/tarot";
 import { NUMEROLOGY_PAGES } from "@/data/numerology";
@@ -190,6 +191,8 @@ export function TarotIndexScreen() {
             </Link>
           </div>
         </header>
+
+        <InstantOnlineTarotReader />
 
         <section aria-labelledby="reading-types-heading" className="mt-12">
           <h2

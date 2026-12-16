@@ -1,0 +1,193 @@
+import type { LocaleCode } from "./types";
+
+export interface CelticOnlineUi {
+  modeFull10: string;
+  modeQuick3: string;
+  draw10Btn: string;
+  draw3Btn: string;
+  crossGroupTitle: string;
+  staffGroupTitle: string;
+  diagramEyebrow: string;
+  diagramTitle: string;
+  diagramSub: string;
+  crossLabel: string;
+  staffLabel: string;
+}
+
+const DEFAULT_UI: CelticOnlineUi = {
+  modeFull10: "Full 10-Card Spread (Online)",
+  modeQuick3: "Quick 3-Card Core (1 · 2 · 10)",
+  draw10Btn: "Draw 10 Celtic Cross Cards",
+  draw3Btn: "Draw 3 Preview Cards",
+  crossGroupTitle: "Part I · The Cross (Positions 1–6)",
+  staffGroupTitle: "Part II · The Staff (Positions 7–10)",
+  diagramEyebrow: "Visual Spread Map",
+  diagramTitle: "Celtic Cross 10-Card Layout Diagram",
+  diagramSub: "Positions 1–6 form the central Cross (with Card 2 crossing Card 1); Positions 7–10 rise bottom-to-top in the Staff on the right.",
+  crossLabel: "The Central Cross (1–6)",
+  staffLabel: "The Staff (7–10)",
+};
+
+const DATA: Record<LocaleCode, CelticOnlineUi> = {
+  en: DEFAULT_UI,
+  hi: {
+    modeFull10: "पूर्ण 10-कार्ड स्प्रेड (ऑनलाइन)",
+    modeQuick3: "त्वरित 3-कार्ड सार (1 · 2 · 10)",
+    draw10Btn: "10 सेल्टिक क्रॉस कार्ड निकालें",
+    draw3Btn: "3 मुख्य कार्ड निकालें",
+    crossGroupTitle: "भाग 1 · क्रॉस (स्थान 1–6)",
+    staffGroupTitle: "भाग 2 · स्टाफ (स्थान 7–10)",
+    diagramEyebrow: "विज़ुअल स्प्रेड मानचित्र",
+    diagramTitle: "सेल्टिक क्रॉस 10-कार्ड लेआउट आरेख",
+    diagramSub: "स्थान 1–6 मध्य क्रॉस बनाते हैं (कार्ड 2, कार्ड 1 को क्रॉस करता है); स्थान 7–10 दाईं ओर नीचे से ऊपर स्तंभ बनाते हैं।",
+    crossLabel: "मध्य क्रॉस (1–6)",
+    staffLabel: "स्टाफ स्तंभ (7–10)",
+  },
+  hinglish: {
+    modeFull10: "Full 10-Card Spread (Online)",
+    modeQuick3: "Quick 3-Card Core (1 · 2 · 10)",
+    draw10Btn: "10 Celtic Cross Cards Draw Karein",
+    draw3Btn: "3 Core Cards Draw Karein",
+    crossGroupTitle: "Part I · The Cross (Positions 1–6)",
+    staffGroupTitle: "Part II · The Staff (Positions 7–10)",
+    diagramEyebrow: "Visual Spread Map",
+    diagramTitle: "Celtic Cross 10-Card Layout Diagram",
+    diagramSub: "Positions 1–6 central Cross banate hain (Card 2, Card 1 ko cross karta hai); Positions 7–10 right side par neeche se upar Staff banate hain.",
+    crossLabel: "Central Cross (1–6)",
+    staffLabel: "The Staff (7–10)",
+  },
+  bn: {
+    modeFull10: "সম্পূর্ণ ১০-কার্ড স্প্রেড (অনলাইন)",
+    modeQuick3: "দ্রুত ৩-কার্ড প্রিভিউ (১ · ২ · ১০)",
+    draw10Btn: "১০টি সেল্টিক ক্রস কার্ড তুলুন",
+    draw3Btn: "৩টি কার্ড তুলুন",
+    crossGroupTitle: "অংশ ১ · ক্রস (অবস্থান ১–৬)",
+    staffGroupTitle: "অংশ ২ · স্টাফ (অবস্থান ৭–১০)",
+    diagramEyebrow: "স্প্রেড লেআউট মানচিত্র",
+    diagramTitle: "সেল্টিক ক্রস ১০-কার্ড লেআউট ডায়াগ্রাম",
+    diagramSub: "অবস্থান ১–৬ কেন্দ্রীয় ক্রস তৈরি করে (কার্ড ২, কার্ড ১-কে অতিক্রম করে); অবস্থান ৭–১০ ডানদিকে নিচ থেকে ওপরে স্টাফ তৈরি করে।",
+    crossLabel: "কেন্দ্রীয় ক্রস (১–৬)",
+    staffLabel: "স্টাফ স্তম্ভ (৭–১০)",
+  },
+  te: {
+    modeFull10: "పూర్తి 10-కార్డ్ స్ప్రెడ్ (ఆన్‌లైన్)",
+    modeQuick3: "త్వరిత 3-కార్డ్ ప్రివ్యూ (1 · 2 · 10)",
+    draw10Btn: "10 సెల్టిక్ క్రాస్ కార్డులు తీయండి",
+    draw3Btn: "3 కార్డులు తీయండి",
+    crossGroupTitle: "భాగం I · క్రాస్ (స్థానాలు 1–6)",
+    staffGroupTitle: "భాగం II · స్టాఫ్ (స్థానాలు 7–10)",
+    diagramEyebrow: "విజువల్ స్ప్రెడ్ మ్యాప్",
+    diagramTitle: "సెల్టిక్ క్రాస్ 10-కార్డ్ లేఅవుట్ రేఖాచిత్రం",
+    diagramSub: "స్థానాలు 1–6 మధ్య క్రాస్‌ను ఏర్పరుస్తాయి (కార్డ్ 2 కార్డ్ 1ని దాటుతుంది); స్థానాలు 7–10 కుడి వైపున కింద నుండి పైకి ఉంటాయి.",
+    crossLabel: "మధ్య క్రాస్ (1–6)",
+    staffLabel: "స్టాఫ్ (7–10)",
+  },
+  mr: {
+    modeFull10: "पूर्ण १०-कार्ड स्प्रेड (ऑनलाइन)",
+    modeQuick3: "जलद ३-कार्ड सारांश (१ · २ · १०)",
+    draw10Btn: "१० सेल्टिक क्रॉस कार्ड काढा",
+    draw3Btn: "३ मुख्य कार्ड काढा",
+    crossGroupTitle: "भाग १ · क्रॉस (स्थाने १–६)",
+    staffGroupTitle: "भाग २ · स्टाफ (स्थाने ७–१०)",
+    diagramEyebrow: "स्प्रेड लेआउट नकाशा",
+    diagramTitle: "सेल्टिक क्रॉस १०-कार्ड मांडणी आकृती",
+    diagramSub: "स्थाने १–६ मध्य क्रॉस तयार करतात (कार्ड २, कार्ड १ ला ओलांडते); स्थाने ७–१० उजवीकडे खालून वर स्टाफ तयार करतात.",
+    crossLabel: "मध्य क्रॉस (१–६)",
+    staffLabel: "स्टाफ (७–१०)",
+  },
+  ta: {
+    modeFull10: "முழு 10-கார்டு விரிப்பு (ஆன்லைன்)",
+    modeQuick3: "விரைவு 3-கார்டு முன்னோட்டம் (1 · 2 · 10)",
+    draw10Btn: "10 செல்டிக் கிராஸ் கார்டுகளை எடுங்கள்",
+    draw3Btn: "3 கார்டுகளை எடுங்கள்",
+    crossGroupTitle: "பகுதி I · சிலுவை (நிலைகள் 1–6)",
+    staffGroupTitle: "பகுதி II · தண்டு (நிலைகள் 7–10)",
+    diagramEyebrow: "விரிப்பு வரைபடம்",
+    diagramTitle: "செல்டிக் கிராஸ் 10-கார்டு அமைப்பு வரைபடம்",
+    diagramSub: "நிலைகள் 1–6 மைய சிலுவையை உருவாக்குகின்றன (கார்டு 2, கார்டு 1-ஐ குறுக்கிடுகிறது); நிலைகள் 7–10 வலதுபுறம் கீழிருந்து மேலாக அமைகின்றன.",
+    crossLabel: "மைய சிலுவை (1–6)",
+    staffLabel: "தண்டு வரிசை (7–10)",
+  },
+  gu: {
+    modeFull10: "સંપૂર્ણ 10-કાર્ડ સ્પ્રેડ (ઓનલાઈન)",
+    modeQuick3: "ઝડપી 3-કાર્ડ સાર (1 · 2 · 10)",
+    draw10Btn: "10 સેલ્ટિક ક્રોસ કાર્ડ કાઢો",
+    draw3Btn: "3 કાર્ડ કાઢો",
+    crossGroupTitle: "ભાગ I · ક્રોસ (સ્થાન 1–6)",
+    staffGroupTitle: "ભાગ II · સ્ટાફ (સ્થાન 7–10)",
+    diagramEyebrow: "સ્પ્રેડ લેઆઉટ નકશો",
+    diagramTitle: "સેલ્ટિક ક્રોસ 10-કાર્ડ લેઆઉટ ડાયાગ્રામ",
+    diagramSub: "સ્થાન 1–6 મધ્ય ક્રોસ બનાવે છે (કાર્ડ 2, કાર્ડ 1 ને ક્રોસ કરે છે); સ્થાન 7–10 જમણી બાજુ નીચેથી ઉપર ગોઠવાય છે.",
+    crossLabel: "મધ્ય ક્રોસ (1–6)",
+    staffLabel: "સ્ટાફ સ્તંભ (7–10)",
+  },
+  kn: {
+    modeFull10: "ಪೂರ್ಣ 10-ಕಾರ್ಡ್ ಸ್ಪ್ರೆಡ್ (ಆನ್‌ಲೈನ್)",
+    modeQuick3: "ತ್ವರಿತ 3-ಕಾರ್ಡ್ ಮುನ್ನೋಟ (1 · 2 · 10)",
+    draw10Btn: "10 ಸೆಲ್ಟಿಕ್ ಕ್ರಾಸ್ ಕಾರ್ಡ್ ಎಳೆಯಿರಿ",
+    draw3Btn: "3 ಕಾರ್ಡ್ ಎಳೆಯಿರಿ",
+    crossGroupTitle: "ಭಾಗ I · ಕ್ರಾಸ್ (ಸ್ಥಾನ 1–6)",
+    staffGroupTitle: "ಭಾಗ II · ಸ್ಟಾಫ್ (ಸ್ಥಾನ 7–10)",
+    diagramEyebrow: "ಸ್ಪ್ರೆಡ್ ವಿನ್ಯಾಸ ನಕ್ಷೆ",
+    diagramTitle: "ಸೆಲ್ಟಿಕ್ ಕ್ರಾಸ್ 10-ಕಾರ್ಡ್ ವಿನ್ಯಾಸ ರೇಖಾಚಿತ್ರ",
+    diagramSub: "ಸ್ಥಾನ 1–6 ಕೇಂದ್ರ ಕ್ರಾಸ್ ರಚಿಸುತ್ತವೆ (ಕಾರ್ಡ್ 2 ಕಾರ್ಡ್ 1 ಅನ್ನು ದಾಟುತ್ತದೆ); ಸ್ಥಾನ 7–10 ಬಲಭಾಗದಲ್ಲಿ ಕೆಳಗಿನಿಂದ ಮೇಲಕ್ಕೆ ಇರುತ್ತವೆ.",
+    crossLabel: "ಕೇಂದ್ರ ಕ್ರಾಸ್ (1–6)",
+    staffLabel: "ಸ್ಟಾಫ್ ಸಾಲು (7–10)",
+  },
+  ml: {
+    modeFull10: "പൂർണ്ണ 10-കാർഡ് സ്പ്രെഡ് (ഓൺലൈൻ)",
+    modeQuick3: "വേഗത്തിലുള്ള 3-കാർഡ് (1 · 2 · 10)",
+    draw10Btn: "10 സെൽറ്റിക് ക്രോസ് കാർഡുകൾ എടുക്കുക",
+    draw3Btn: "3 കാർഡുകൾ എടുക്കുക",
+    crossGroupTitle: "ഭാഗം I · ക്രോസ് (സ്ഥാനങ്ങൾ 1–6)",
+    staffGroupTitle: "ഭാഗം II · സ്റ്റാഫ് (സ്ഥാനങ്ങൾ 7–10)",
+    diagramEyebrow: "സ്പ്രെഡ് ലേഔട്ട് മാപ്പ്",
+    diagramTitle: "സെൽറ്റിക് ക്രോസ് 10-കാർഡ് ഘടന",
+    diagramSub: "1–6 സ്ഥാനങ്ങൾ നടുവിലുള്ള ക്രോസ് സൃഷ്ടിക്കുന്നു (കാർഡ് 2, കാർഡ് 1-നെ കുറുകെ കടക്കുന്നു); 7–10 വലതുവശത്ത് താഴെ നിന്ന് മുകളിലേക്ക്.",
+    crossLabel: "ക്രോസ് ഭാഗം (1–6)",
+    staffLabel: "സ്റ്റാഫ് നിര (7–10)",
+  },
+  pa: {
+    modeFull10: "ਪੂਰਾ 10-ਕਾਰਡ ਸਪ੍ਰੈਡ (ਆਨਲਾਈਨ)",
+    modeQuick3: "ਤੇਜ਼ 3-ਕਾਰਡ ਝਲਕ (1 · 2 · 10)",
+    draw10Btn: "10 ਸੇਲਟਿਕ ਕਰਾਸ ਕਾਰਡ ਕੱਢੋ",
+    draw3Btn: "3 ਕਾਰਡ ਕੱਢੋ",
+    crossGroupTitle: "ਭਾਗ I · ਕਰਾਸ (ਸਥਾਨ 1–6)",
+    staffGroupTitle: "ਭਾਗ II · ਸਟਾਫ (ਸਥਾਨ 7–10)",
+    diagramEyebrow: "ਸਪ੍ਰੈਡ ਨਕਸ਼ਾ",
+    diagramTitle: "ਸੇਲਟਿਕ ਕਰਾਸ 10-ਕਾਰਡ ਖਾਕਾ",
+    diagramSub: "ਸਥਾਨ 1–6 ਕੇਂਦਰੀ ਕਰਾਸ ਬਣਾਉਂਦੇ ਹਨ (ਕਾਰਡ 2, ਕਾਰਡ 1 ਨੂੰ ਪਾਰ ਕਰਦਾ ਹੈ); ਸਥਾਨ 7–10 ਸੱਜੇ ਪਾਸੇ ਹੇਠਾਂ ਤੋਂ ਉੱਪਰ ਹੁੰਦੇ ਹਨ।",
+    crossLabel: "ਕੇਂਦਰੀ ਕਰਾਸ (1–6)",
+    staffLabel: "ਸਟਾਫ ਕਤਾਰ (7–10)",
+  },
+  or: {
+    modeFull10: "ସମ୍ପୂର୍ଣ୍ଣ 10-କାର୍ଡ ସ୍ପ୍ରେଡ୍ (ଅନଲାଇନ୍)",
+    modeQuick3: "ତ୍ୱରିତ 3-କାର୍ଡ (1 · 2 · 10)",
+    draw10Btn: "10ଟି ସେଲ୍ଟିକ୍ କ୍ରସ୍ କାର୍ଡ ବାହାର କରନ୍ତୁ",
+    draw3Btn: "3ଟି କାର୍ଡ ବାହାର କରନ୍ତୁ",
+    crossGroupTitle: "ଭାଗ I · କ୍ରସ୍ (ସ୍ଥାନ 1–6)",
+    staffGroupTitle: "ଭାଗ II · ଷ୍ଟାଫ୍ (ସ୍ଥାନ 7–10)",
+    diagramEyebrow: "ସ୍ପ୍ରେଡ୍ ଲେଆଉଟ୍ ଚିତ୍ର",
+    diagramTitle: "ସେଲ୍ଟିକ୍ କ୍ରସ୍ 10-କାର୍ଡ ସ୍ପ୍ରେଡ୍ ଲେଆଉଟ୍",
+    diagramSub: "ସ୍ଥାନ 1–6 ମଧ୍ୟ କ୍ରସ୍ ଗଠନ କରେ (କାର୍ଡ 2, କାର୍ଡ 1 କୁ ଅତିକ୍ରମ କରେ); ସ୍ଥାନ 7–10 ଡାହାଣ ପଟେ ତଳୁ ଉପରକୁ ରହେ।",
+    crossLabel: "ମଧ୍ୟ କ୍ରସ୍ (1–6)",
+    staffLabel: "ଷ୍ଟାଫ୍ ସ୍ତମ୍ଭ (7–10)",
+  },
+  as: {
+    modeFull10: "সম্পূৰ্ণ ১০-কাৰ্ড স্প্ৰেড (অনলাইন)",
+    modeQuick3: "দ্ৰুত ৩-কাৰ্ড (১ · ২ · ১০)",
+    draw10Btn: "১০খন চেল্টিক ক্ৰছ কাৰ্ড তোলক",
+    draw3Btn: "৩খন কাৰ্ড তোলক",
+    crossGroupTitle: "অংশ I · ক্ৰছ (স্থান ১–৬)",
+    staffGroupTitle: "অংশ II · ষ্টাফ (স্থান ৭–১০)",
+    diagramEyebrow: "স্প্ৰেড লেআউট চিত্ৰ",
+    diagramTitle: "চেল্টিক ক্ৰছ ১০-কাৰ্ড বিন্যাস",
+    diagramSub: "১–৬ স্থানে কেন্দ্ৰীয় ক্ৰছ গঠন কৰে (কাৰ্ড ২, কাৰ্ড ১-ৰ ওপৰেদি পাৰ হয়); ৭–১০ সোঁফালে তলৰ পৰা ওপৰলৈ থাকে।",
+    crossLabel: "কেন্দ্ৰীয় ক্ৰছ (১–৬)",
+    staffLabel: "ষ্টাফ শাৰী (৭–১০)",
+  },
+};
+
+export function getCelticOnlineUi(lang: LocaleCode): CelticOnlineUi {
+  return DATA[lang] ?? DEFAULT_UI;
+}

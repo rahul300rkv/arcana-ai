@@ -33,7 +33,10 @@ import { getLoShuLocale } from "@/locales/loshu";
 import { generateNumerologyReading } from "@/lib/numerology/ai.server";
 import { reduceToSingleDigit } from "@/lib/numerology/engine";
 import { calculateBhagyank, type BhagyankValue } from "@/lib/numerology/bhagyank";
+import { calculateNamank, type NamankResult } from "@/lib/numerology/namank";
 import { findCardSynergy } from "@/lib/numerology/synergy";
+import { getCombinedCalcUi } from "@/locales/mulank-bhagyank-insights-i18n";
+import { BREADCRUMB_LABELS } from "@/locales/pages-seo";
 import { SITE_URL } from "@/lib/site";
 import type { NumerologyResult, Pacing, RootNumber } from "@/lib/numerology/types";
 
@@ -245,8 +248,10 @@ function MathTrail({ value, className = "" }: { value: number; className?: strin
   );
 }
 
-function LivePreview({ dob }: { dob: string }) {
+function LivePreview({ dob, fullName }: { dob: string; fullName: string }) {
+  const [language] = useLanguage();
   const t = useTranslate();
+  const calcUi = getCombinedCalcUi(language);
   const preview = useMemo(() => {
     const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dob.trim());
     if (!m) return null;
@@ -256,18 +261,32 @@ function LivePreview({ dob }: { dob: string }) {
     if (!day || !month || !year) return null;
     const mulankValue = reduceToSingleDigit(day);
     const bhagyank = calculateBhagyank(day, month, year);
+    const bhagyankRoot = reduceToSingleDigit(bhagyank.value);
     return {
       day,
       mulankValue,
       mulankMeta: getMulankMeta(mulankValue),
       bhagyank,
+      bhagyankRoot,
       bhagyankMeta: getBhagyankMeta(bhagyank.value, t),
     };
   }, [dob, t]);
 
+  const namank = useMemo<NamankResult | null>(() => {
+    if (!/[A-Za-z]/.test(fullName)) return null;
+    try {
+      return calculateNamank(fullName);
+    } catch {
+      return null;
+    }
+  }, [fullName]);
+
+  const namankRoot = namank ? reduceToSingleDigit(namank.value) : null;
+  const namankMeta = namankRoot ? getMulankMeta(namankRoot) : null;
+
   return (
     <AnimatePresence>
-      {preview && (
+      {(preview || namank) && (
         <motion.div
           initial={{ opacity: 0, height: 0 }}
           animate={{ opacity: 1, height: "auto" }}
@@ -275,83 +294,131 @@ function LivePreview({ dob }: { dob: string }) {
           className="overflow-hidden"
         >
           <div
-            className="mt-3 grid gap-3 rounded-xl border p-3.5 sm:grid-cols-2"
+            className={`mt-3 grid gap-3 rounded-xl border p-3.5 ${preview && namank ? "sm:grid-cols-3" : preview ? "sm:grid-cols-2" : ""}`}
             style={{
               borderColor: "color-mix(in oklab, var(--gold) 35%, transparent)",
               background:
                 "linear-gradient(135deg, color-mix(in oklab, var(--gold) 10%, transparent), transparent 70%)",
             }}
           >
-            <div>
-              <div className="flex items-center gap-2">
-                <span className="text-[10px] uppercase tracking-[0.22em] text-muted-foreground">
-                  {t("numHub.mulankLabel")}
-                </span>
-                <span className="font-display text-xl text-[color:var(--gold)]">
-                  {preview.mulankValue}
-                </span>
-              </div>
-              <p className="mt-0.5 text-xs text-muted-foreground">
-                {t("numHub.planetPrefix")}{" "}
-                <span className="text-foreground">
-                  {t(`lnum.p${preview.mulankValue}.planet` as TranslationKey)}
-                </span>
-              </p>
-              <p className="text-xs text-muted-foreground">
-                {t("numHub.friendlyLabel")}{" "}
-                <span className="text-foreground">{preview.mulankMeta.friendly.join(", ")}</span>
-              </p>
-              <MathTrail value={preview.day} className="mt-1.5" />
-              <Link
-                to="/numerology/$slug"
-                params={{ slug: `mulank-${preview.mulankValue}` }}
-                className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-[color:var(--gold)] hover:underline"
-              >
-                {t("numHub.readLinkPrefix")} {preview.mulankValue} <ArrowRight className="h-3 w-3" />
-              </Link>
-            </div>
-
-            <div className="border-t border-white/10 pt-3 sm:border-l sm:border-t-0 sm:pl-3 sm:pt-0">
-              <div className="flex items-center gap-2">
-                <span className="text-[10px] uppercase tracking-[0.22em] text-muted-foreground">
-                  {t("numHub.bhagyankLabel")}
-                </span>
-                <span className="font-display text-xl text-[color:var(--gold)]">
-                  {preview.bhagyank.value}
-                </span>
-              </div>
-              <p className="mt-0.5 text-xs text-muted-foreground">
-                {t("numHub.planetPrefix")}{" "}
-                <span className="text-foreground">{preview.bhagyankMeta.planet}</span>
-              </p>
-              <p className="text-xs text-muted-foreground">
-                {t("numHub.friendlyLabel")}{" "}
-                <span className="text-foreground">
-                  {preview.bhagyankMeta.friendly.join(", ")}
-                </span>
-              </p>
-              <p className="mt-1.5 font-mono text-[11px] text-muted-foreground">
-                {preview.bhagyank.steps
-                  .map((s) => `${s.expression} = ${s.sum}`)
-                  .join(" → ")}
-              </p>
-              {preview.bhagyankMeta.guideSlug ? (
+            {preview && (
+              <div>
+                <div className="flex items-center gap-2">
+                  <span className="text-[10px] uppercase tracking-[0.22em] text-muted-foreground">
+                    {t("numHub.mulankLabel")}
+                  </span>
+                  <span className="font-display text-xl text-[color:var(--gold)]">
+                    {preview.mulankValue}
+                  </span>
+                </div>
+                <p className="mt-0.5 text-xs text-muted-foreground">
+                  {t("numHub.planetPrefix")}{" "}
+                  <span className="text-foreground">
+                    {t(`lnum.p${preview.mulankValue}.planet` as TranslationKey)}
+                  </span>
+                </p>
+                <p className="text-xs text-muted-foreground">
+                  {t("numHub.friendlyLabel")}{" "}
+                  <span className="text-foreground">{preview.mulankMeta.friendly.join(", ")}</span>
+                </p>
+                <MathTrail value={preview.day} className="mt-1.5" />
                 <Link
                   to="/numerology/$slug"
-                  params={{ slug: preview.bhagyankMeta.guideSlug }}
+                  params={{ slug: `mulank-${preview.mulankValue}` }}
                   className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-[color:var(--gold)] hover:underline"
                 >
-                  {preview.bhagyankMeta.guideLabel} <ArrowRight className="h-3 w-3" />
+                  {t("numHub.readLinkPrefix")} {preview.mulankValue} <ArrowRight className="h-3 w-3" />
                 </Link>
-              ) : (
+              </div>
+            )}
+
+            {preview && (
+              <div className="border-t border-white/10 pt-3 sm:border-l sm:border-t-0 sm:pl-3 sm:pt-0">
+                <div className="flex items-center gap-2">
+                  <span className="text-[10px] uppercase tracking-[0.22em] text-muted-foreground">
+                    {t("numHub.bhagyankLabel")}
+                  </span>
+                  <span className="font-display text-xl text-[color:var(--gold)]">
+                    {preview.bhagyank.value}
+                  </span>
+                </div>
+                <p className="mt-0.5 text-xs text-muted-foreground">
+                  {t("numHub.planetPrefix")}{" "}
+                  <span className="text-foreground">{preview.bhagyankMeta.planet}</span>
+                </p>
+                <p className="text-xs text-muted-foreground">
+                  {t("numHub.friendlyLabel")}{" "}
+                  <span className="text-foreground">
+                    {preview.bhagyankMeta.friendly.join(", ")}
+                  </span>
+                </p>
+                <p className="mt-1.5 font-mono text-[11px] text-muted-foreground">
+                  {preview.bhagyank.steps
+                    .map((s) => `${s.expression} = ${s.sum}`)
+                    .join(" → ")}
+                </p>
+                {preview.bhagyankMeta.guideSlug ? (
+                  <Link
+                    to="/numerology/$slug"
+                    params={{ slug: preview.bhagyankMeta.guideSlug }}
+                    className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-[color:var(--gold)] hover:underline"
+                  >
+                    {preview.bhagyankMeta.guideLabel} <ArrowRight className="h-3 w-3" />
+                  </Link>
+                ) : (
+                  <Link
+                    to="/bhagyank-calculator"
+                    className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-[color:var(--gold)] hover:underline"
+                  >
+                    {preview.bhagyankMeta.guideLabel} <ArrowRight className="h-3 w-3" />
+                  </Link>
+                )}
+              </div>
+            )}
+
+            {namank && namankRoot && namankMeta && (
+              <div className={preview ? "border-t border-white/10 pt-3 sm:border-l sm:border-t-0 sm:pl-3 sm:pt-0" : ""}>
+                <div className="flex items-center gap-2">
+                  <span className="text-[10px] uppercase tracking-[0.22em] text-muted-foreground">
+                    {calcUi.namankLabel}
+                  </span>
+                  <span className="font-display text-xl text-[color:var(--gold)]">
+                    {namank.value}
+                  </span>
+                </div>
+                <p className="mt-0.5 text-xs text-muted-foreground">
+                  {t("numHub.planetPrefix")}{" "}
+                  <span className="text-foreground">
+                    {t(`lnum.p${namankRoot}.planet` as TranslationKey)}
+                  </span>
+                </p>
+                <p className="text-xs text-muted-foreground">
+                  {t("numHub.friendlyLabel")}{" "}
+                  <span className="text-foreground">{namankMeta.friendly.join(", ")}</span>
+                </p>
+                <p className="mt-1.5 font-mono text-[11px] text-muted-foreground">
+                  {namank.steps.map((s) => `${s.expression} = ${s.sum}`).join(" → ")}
+                </p>
                 <Link
-                  to="/bhagyank-calculator"
+                  to="/namank-calculator"
                   className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-[color:var(--gold)] hover:underline"
                 >
-                  {preview.bhagyankMeta.guideLabel} <ArrowRight className="h-3 w-3" />
+                  {calcUi.namankCta} <ArrowRight className="h-3 w-3" />
                 </Link>
-              )}
-            </div>
+              </div>
+            )}
+
+            {preview && (
+              <div className="col-span-full border-t border-white/10 pt-2.5">
+                <Link
+                  to="/numerology/$slug"
+                  params={{ slug: `mulank-${preview.mulankValue}-bhagyank-${preview.bhagyankRoot}` }}
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[color:var(--gold)] hover:underline"
+                >
+                  {calcUi.pairCta} ({preview.mulankValue}×{preview.bhagyankRoot}) <ArrowRight className="h-3 w-3" />
+                </Link>
+              </div>
+            )}
           </div>
         </motion.div>
       )}
@@ -495,6 +562,8 @@ export function NumerologyIndexScreen() {
     }).format(new Date(`${iso}T00:00:00Z`));
 
   const [dob, setDob] = useState(search.dob ?? "");
+  const [fullName, setFullName] = useState("");
+  const calcUi = getCombinedCalcUi(language);
   const [periodType, setPeriodType] = useState<"year" | "month">(
     linkedPeriod?.includes("-") ? "month" : "year",
   );
@@ -534,6 +603,15 @@ export function NumerologyIndexScreen() {
     if (!dobParts) return null;
     return calculateBhagyank(dobParts.day, dobParts.month, dobParts.year);
   }, [dobParts]);
+
+  const namankResult = useMemo<NamankResult | null>(() => {
+    if (!/[A-Za-z]/.test(fullName)) return null;
+    try {
+      return calculateNamank(fullName);
+    } catch {
+      return null;
+    }
+  }, [fullName]);
 
   const synergyMatches = useMemo(() => {
     const personalMonth = result?.calculations.personal_month;
@@ -723,7 +801,23 @@ export function NumerologyIndexScreen() {
                   onChange={(e) => setDob(e.target.value)}
                   className="mt-2 min-h-12 transition-all focus-visible:ring-[color:var(--gold)]"
                 />
-                <LivePreview dob={dob} />
+
+                <div className="mt-4">
+                  <Label htmlFor="namank-name" className="text-sm">
+                    {calcUi.nameLabel}
+                  </Label>
+                  <Input
+                    id="namank-name"
+                    type="text"
+                    value={fullName}
+                    onChange={(e) => setFullName(e.target.value)}
+                    placeholder={calcUi.namePlaceholder}
+                    className="mt-2 min-h-12 transition-all focus-visible:ring-[color:var(--gold)]"
+                  />
+                  <p className="mt-1 text-xs text-muted-foreground">{calcUi.nameHint}</p>
+                </div>
+
+                <LivePreview dob={dob} fullName={fullName} />
               </div>
 
               <div>
@@ -923,59 +1017,26 @@ export function NumerologyIndexScreen() {
                     const bhagyankMeta = bhagyankResult
                       ? getBhagyankMeta(bhagyankResult.value, t)
                       : null;
+                    const bhagyankRoot = bhagyankResult
+                      ? reduceToSingleDigit(bhagyankResult.value)
+                      : null;
+                    const namankRoot = namankResult
+                      ? reduceToSingleDigit(namankResult.value)
+                      : null;
+                    const namankMeta = namankRoot ? getMulankMeta(namankRoot) : null;
                     return (
-                      <div className="grid gap-4 sm:grid-cols-2">
-                        <div className="rounded-xl border border-[color:var(--gold)]/30 bg-[color:var(--gold)]/[0.06] p-4">
-                          <p className="text-[11px] uppercase tracking-[0.22em] text-muted-foreground">
-                            {t("numHub.mulankSub")}
-                          </p>
-                          <div className="mt-2.5">
-                            <NumberSigil
-                              value={result.calculations.mulank.value}
-                              card={result.calculations.mulank.card}
-                              delay={0}
-                              href={`/numerology/mulank-${result.calculations.mulank.value}`}
-                            />
-                          </div>
-                          <div className="mt-3 space-y-1 text-xs text-muted-foreground">
-                            <p>
-                              <span className="font-medium text-foreground">
-                                {t("numHub.planetLabel")}
-                              </span>{" "}
-                              {t(`lnum.p${mulankNum}.planet` as TranslationKey)}
-                            </p>
-                            <p>
-                              <span className="font-medium text-foreground">
-                                {t("numHub.friendlyLabel")}
-                              </span>{" "}
-                              {mulankMeta.friendly.join(", ")}
-                            </p>
-                          </div>
-                          <Link
-                            to="/numerology/$slug"
-                            params={{ slug: `mulank-${result.calculations.mulank.value}` }}
-                            className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-[color:var(--gold)] hover:underline"
-                          >
-                            {t("numHub.readMulankPrefix")} {result.calculations.mulank.value}{" "}
-                            {t("numHub.readMulankSuffix")} <ArrowRight className="h-3.5 w-3.5" />
-                          </Link>
-                        </div>
-
-                        {bhagyankResult && bhagyankMeta && (
-                          <div className="rounded-xl border border-white/15 bg-white/[0.03] p-4">
+                      <div className="space-y-4">
+                        <div className={`grid gap-4 ${namankResult ? "sm:grid-cols-3" : "sm:grid-cols-2"}`}>
+                          <div className="rounded-xl border border-[color:var(--gold)]/30 bg-[color:var(--gold)]/[0.06] p-4">
                             <p className="text-[11px] uppercase tracking-[0.22em] text-muted-foreground">
-                              {t("numHub.bhagyankSub")}
+                              {t("numHub.mulankSub")}
                             </p>
                             <div className="mt-2.5">
                               <NumberSigil
-                                value={bhagyankResult.value}
-                                card={bhagyankMeta.archetype}
-                                delay={0.08}
-                                href={
-                                  bhagyankMeta.guideSlug
-                                    ? `/numerology/${bhagyankMeta.guideSlug}`
-                                    : "/bhagyank-calculator"
-                                }
+                                value={result.calculations.mulank.value}
+                                card={result.calculations.mulank.card}
+                                delay={0}
+                                href={`/numerology/mulank-${result.calculations.mulank.value}`}
                               />
                             </div>
                             <div className="mt-3 space-y-1 text-xs text-muted-foreground">
@@ -983,31 +1044,121 @@ export function NumerologyIndexScreen() {
                                 <span className="font-medium text-foreground">
                                   {t("numHub.planetLabel")}
                                 </span>{" "}
-                                {bhagyankMeta.planet}
+                                {t(`lnum.p${mulankNum}.planet` as TranslationKey)}
                               </p>
                               <p>
                                 <span className="font-medium text-foreground">
                                   {t("numHub.friendlyLabel")}
                                 </span>{" "}
-                                {bhagyankMeta.friendly.join(", ")}
+                                {mulankMeta.friendly.join(", ")}
                               </p>
                             </div>
-                            {bhagyankMeta.guideSlug ? (
+                            <Link
+                              to="/numerology/$slug"
+                              params={{ slug: `mulank-${result.calculations.mulank.value}` }}
+                              className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-[color:var(--gold)] hover:underline"
+                            >
+                              {t("numHub.readMulankPrefix")} {result.calculations.mulank.value}{" "}
+                              {t("numHub.readMulankSuffix")} <ArrowRight className="h-3.5 w-3.5" />
+                            </Link>
+                          </div>
+
+                          {bhagyankResult && bhagyankMeta && (
+                            <div className="rounded-xl border border-white/15 bg-white/[0.03] p-4">
+                              <p className="text-[11px] uppercase tracking-[0.22em] text-muted-foreground">
+                                {t("numHub.bhagyankSub")}
+                              </p>
+                              <div className="mt-2.5">
+                                <NumberSigil
+                                  value={bhagyankResult.value}
+                                  card={bhagyankMeta.archetype}
+                                  delay={0.08}
+                                  href={
+                                    bhagyankMeta.guideSlug
+                                      ? `/numerology/${bhagyankMeta.guideSlug}`
+                                      : "/bhagyank-calculator"
+                                  }
+                                />
+                              </div>
+                              <div className="mt-3 space-y-1 text-xs text-muted-foreground">
+                                <p>
+                                  <span className="font-medium text-foreground">
+                                    {t("numHub.planetLabel")}
+                                  </span>{" "}
+                                  {bhagyankMeta.planet}
+                                </p>
+                                <p>
+                                  <span className="font-medium text-foreground">
+                                    {t("numHub.friendlyLabel")}
+                                  </span>{" "}
+                                  {bhagyankMeta.friendly.join(", ")}
+                                </p>
+                              </div>
+                              {bhagyankMeta.guideSlug ? (
+                                <Link
+                                  to="/numerology/$slug"
+                                  params={{ slug: bhagyankMeta.guideSlug }}
+                                  className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-[color:var(--gold)] hover:underline"
+                                >
+                                  {bhagyankMeta.guideLabel} <ArrowRight className="h-3.5 w-3.5" />
+                                </Link>
+                              ) : (
+                                <Link
+                                  to="/bhagyank-calculator"
+                                  className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-[color:var(--gold)] hover:underline"
+                                >
+                                  {bhagyankMeta.guideLabel} <ArrowRight className="h-3.5 w-3.5" />
+                                </Link>
+                              )}
+                            </div>
+                          )}
+
+                          {namankResult && namankRoot && namankMeta && (
+                            <div className="rounded-xl border border-white/15 bg-white/[0.03] p-4">
+                              <p className="text-[11px] uppercase tracking-[0.22em] text-muted-foreground">
+                                {calcUi.namankSub}
+                              </p>
+                              <div className="mt-2.5">
+                                <NumberSigil
+                                  value={namankResult.value}
+                                  card={t(`lnum.p${namankRoot}.tarot` as TranslationKey)}
+                                  delay={0.14}
+                                  href="/namank-calculator"
+                                />
+                              </div>
+                              <div className="mt-3 space-y-1 text-xs text-muted-foreground">
+                                <p>
+                                  <span className="font-medium text-foreground">
+                                    {t("numHub.planetLabel")}
+                                  </span>{" "}
+                                  {t(`lnum.p${namankRoot}.planet` as TranslationKey)}
+                                </p>
+                                <p>
+                                  <span className="font-medium text-foreground">
+                                    {t("numHub.friendlyLabel")}
+                                  </span>{" "}
+                                  {namankMeta.friendly.join(", ")}
+                                </p>
+                              </div>
                               <Link
-                                to="/numerology/$slug"
-                                params={{ slug: bhagyankMeta.guideSlug }}
+                                to="/namank-calculator"
                                 className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-[color:var(--gold)] hover:underline"
                               >
-                                {bhagyankMeta.guideLabel} <ArrowRight className="h-3.5 w-3.5" />
+                                {calcUi.namankCta} <ArrowRight className="h-3.5 w-3.5" />
                               </Link>
-                            ) : (
-                              <Link
-                                to="/bhagyank-calculator"
-                                className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-[color:var(--gold)] hover:underline"
-                              >
-                                {bhagyankMeta.guideLabel} <ArrowRight className="h-3.5 w-3.5" />
-                              </Link>
-                            )}
+                            </div>
+                          )}
+                        </div>
+
+                        {bhagyankRoot && (
+                          <div className="rounded-xl border border-white/10 bg-white/[0.02] px-4 py-2.5">
+                            <Link
+                              to="/numerology/$slug"
+                              params={{ slug: `mulank-${mulankNum}-bhagyank-${bhagyankRoot}` }}
+                              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[color:var(--gold)] hover:underline"
+                            >
+                              {calcUi.pairCta} ({mulankNum}×{bhagyankRoot}) <ArrowRight className="h-3.5 w-3.5" />
+                            </Link>
                           </div>
                         )}
                       </div>
@@ -1528,6 +1679,48 @@ export function NumerologyIndexScreen() {
                 ))}
               </tbody>
             </table>
+          </div>
+        </div>
+
+        <div id="mulank-bhagyank-namank">
+          <h2 className="font-display text-3xl sm:text-4xl">{calcUi.triadTitle}</h2>
+          <p className="mt-4 text-base leading-relaxed text-muted-foreground">
+            {calcUi.triadIntro}
+          </p>
+          <div className="mt-6 grid gap-4 md:grid-cols-3">
+            <Link
+              to="/numerology/mulank"
+              className="block rounded-2xl border border-white/10 bg-white/[0.02] p-5 transition-colors hover:border-[color:var(--gold)]/40"
+            >
+              <h3 className="font-display text-xl text-[color:var(--gold)]">
+                {BREADCRUMB_LABELS.mulank[language]}
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                {calcUi.triadMulankBody}
+              </p>
+            </Link>
+            <Link
+              to="/bhagyank-calculator"
+              className="block rounded-2xl border border-white/10 bg-white/[0.02] p-5 transition-colors hover:border-[color:var(--gold)]/40"
+            >
+              <h3 className="font-display text-xl text-[color:var(--gold)]">
+                {BREADCRUMB_LABELS.bhagyank[language]}
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                {calcUi.triadBhagyankBody}
+              </p>
+            </Link>
+            <Link
+              to="/namank-calculator"
+              className="block rounded-2xl border border-white/10 bg-white/[0.02] p-5 transition-colors hover:border-[color:var(--gold)]/40"
+            >
+              <h3 className="font-display text-xl text-[color:var(--gold)]">
+                {calcUi.namankLabel}
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                {calcUi.triadNamankBody}
+              </p>
+            </Link>
           </div>
         </div>
 

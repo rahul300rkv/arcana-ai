@@ -592,3 +592,260 @@ const INSIGHTS_COPY: Record<LocaleCode, InsightsCopy> = {
 export function getMulankBhagyankInsightsCopy(lang: LocaleCode): InsightsCopy {
   return INSIGHTS_COPY[lang] ?? INSIGHTS_COPY.en;
 }
+
+export interface CombinedCalcUi {
+  nameLabel: string;
+  namePlaceholder: string;
+  nameHint: string;
+  namankLabel: string;
+  namankSub: string;
+  namankCta: string;
+  pairCta: string;
+  triadTitle: string;
+  triadIntro: string;
+  triadMulankBody: string;
+  triadBhagyankBody: string;
+  triadNamankBody: string;
+}
+
+const COMBINED_CALC_UI: Record<LocaleCode, CombinedCalcUi> = {
+  en: {
+    nameLabel: "Full Name for Namank (optional)",
+    namePlaceholder: "e.g. Rahul Verma (A–Z letters)",
+    nameHint: "Add your name to calculate Chaldean Namank alongside Mulank & Bhagyank.",
+    namankLabel: "Namank",
+    namankSub: "Name Number · Chaldean",
+    namankCta: "Open Full Namank Guide",
+    pairCta: "Read this Mulank × Bhagyank combination",
+    triadTitle: "What Are Mulank, Bhagyank, and Namank?",
+    triadIntro:
+      "Traditional Vedic numerology reads three core numbers together—how you act instinctively (Mulank), where your life path leads (Bhagyank), and how your name supports both (Namank).",
+    triadMulankBody:
+      "Calculated from your day of birth (1–31) reduced to 1–9. Governs temperament, reflexes, and daily style.",
+    triadBhagyankBody:
+      "Calculated from your full date of birth (DD+MM+YYYY). Reveals destiny, career arc, and major life lessons.",
+    triadNamankBody:
+      "Calculated from the Chaldean letter values of your name. Acts as a tunable bridge balancing Mulank and Bhagyank.",
+  },
+  hi: {
+    nameLabel: "पूरा नाम — नामांक के लिए (वैकल्पिक)",
+    namePlaceholder: "जैसे: Rahul Verma (अंग्रेज़ी अक्षर)",
+    nameHint: "मूलांक और भाग्यांक के साथ अपना कैल्डियन नामांक भी तुरंत जानने के लिए नाम लिखें।",
+    namankLabel: "नामांक",
+    namankSub: "Name Number · कैल्डियन",
+    namankCta: "पूरा नामांक विश्लेषण पढ़ें",
+    pairCta: "यह मूलांक × भाग्यांक कॉम्बिनेशन पढ़ें",
+    triadTitle: "मूलांक, भाग्यांक और नामांक क्या हैं?",
+    triadIntro:
+      "भारतीय वैदिक अंक ज्योतिष में जीवन का पूरा चित्र समझने के लिए ये तीनों अंक एक साथ देखे जाते हैं—मूलांक (जन्म दिन), भाग्यांक (पूरी जन्मतिथि) और नामांक (नाम के अक्षर)।",
+    triadMulankBody:
+      "जन्म की तारीख (1–31) को जोड़कर 1–9 में निकाला जाता है। यह आपका मूल स्वभाव, आदतें और सोच दर्शाता है।",
+    triadBhagyankBody:
+      "पूरी जन्मतिथि (दिन+माह+वर्ष) से निकलता है। यह आपके जीवन-पथ, करियर और बड़े अवसरों की दिशा बताता है।",
+    triadNamankBody:
+      "नाम के अंग्रेज़ी अक्षरों के कैल्डियन मान से निकलता है। यह मूलांक और भाग्यांक के बीच संतुलन बनाने का सेतु है।",
+  },
+  hinglish: {
+    nameLabel: "Full Name — Namank ke liye (optional)",
+    namePlaceholder: "Jaise: Rahul Verma (A–Z letters)",
+    nameHint: "Mulank aur Bhagyank ke saath apna Chaldean Namank check karne ke liye name likhein.",
+    namankLabel: "Namank",
+    namankSub: "Name Number · Chaldean",
+    namankCta: "Poora Namank Guide Padhein",
+    pairCta: "Yeh Mulank × Bhagyank combination padhein",
+    triadTitle: "Mulank, Bhagyank aur Namank Kya Hote Hain?",
+    triadIntro:
+      "Vedic numerology mein complete chart samajhne ke liye yeh teenon numbers saath dekhe jaate hain—Mulank (birth day), Bhagyank (poori birth date) aur Namank (name vibration).",
+    triadMulankBody:
+      "Birth day (1–31) se 1–9 mein nikalta hai. Yeh aapka natural behavior aur daily style batata hai.",
+    triadBhagyankBody:
+      "Poori birth date (DD+MM+YYYY) ke total se banta hai. Yeh life path aur long-term career direction dikhata hai.",
+    triadNamankBody:
+      "Name ke letters ke Chaldean value se banta hai. Yeh Mulank aur Bhagyank ke beech balance banane ka kaam karta hai.",
+  },
+  bn: {
+    nameLabel: "পুরো নাম — নামাঙ্কের জন্য (ঐচ্ছিক)",
+    namePlaceholder: "যেমন: Rahul Verma (A–Z অক্ষর)",
+    nameHint: "মূলাঙ্ক ও ভাগ্যাঙ্কের সাথে নামাঙ্ক হিসাব করতে নাম লিখুন।",
+    namankLabel: "নামাঙ্ক",
+    namankSub: "নাম সংখ্যা · ক্যালডিয়ান",
+    namankCta: "নামাঙ্ক গাইড পড়ুন",
+    pairCta: "এই মূলাঙ্ক × ভাগ্যাঙ্ক জুটি পড়ুন",
+    triadTitle: "মূলাঙ্ক, ভাগ্যাঙ্ক ও নামাঙ্ক কী?",
+    triadIntro:
+      "বৈদিক সংখ্যাতত্ত্বে পূর্ণাঙ্গ বিশ্লেষণের জন্য এই তিনটি সংখ্যা একসাথে দেখা হয়—মূলাঙ্ক, ভাগ্যাঙ্ক ও নামাঙ্ক।",
+    triadMulankBody:
+      "জন্মদিনের তারিখ (১–৩১) থেকে ১–৯ সংখ্যায় নির্ণয় করা হয়; এটি সহজাত স্বভাব প্রকাশ করে।",
+    triadBhagyankBody:
+      "সম্পূর্ণ জন্মতারিখ যোগ করে বের করা হয়; এটি জীবনপথ ও দীর্ঘমেয়াদী ভাগ্য নির্দেশ করে।",
+    triadNamankBody:
+      "নামের অক্ষরের ক্যালডিয়ান মান থেকে নির্ণীত হয়; এটি মূলাঙ্ক ও ভাগ্যাঙ্কের মধ্যে সামঞ্জস্য আনে।",
+  },
+  te: {
+    nameLabel: "పూర్తి పేరు — నామాంకం కోసం (ఐచ్ఛికం)",
+    namePlaceholder: "ఉదా: Rahul Verma (A–Z అక్షరాలు)",
+    nameHint: "మూలాంకం మరియు భాగ్యాంకంతో పాటు నామాంకాన్ని లెక్కించడానికి పేరు నమోదు చేయండి.",
+    namankLabel: "నామాంకం",
+    namankSub: "పేరు సంఖ్య · కాల్డియన్",
+    namankCta: "పూర్తి నామాంక గైడ్ చదవండి",
+    pairCta: "ఈ మూలాంకం × భాగ్యాంకం ఫలితం చదవండి",
+    triadTitle: "మూలాంకం, భాగ్యాంకం మరియు నామాంకం అంటే ఏమిటి?",
+    triadIntro:
+      "వైదిక సంఖ్యాశాస్త్రంలో పూర్తి ఫలితం కోసం మూలాంకం, భాగ్యాంకం మరియు నామాంకం అనే మూడు సంఖ్యలను కలిపి చూస్తారు.",
+    triadMulankBody:
+      "పుట్టిన తేదీ (1–31) నుండి 1–9 కి తగ్గించి లెక్కిస్తారు; ఇది మీ సహజ స్వభావాన్ని చూపుతుంది.",
+    triadBhagyankBody:
+      "పూర్తి పుట్టిన తేదీ మొత్తం నుండి వస్తుంది; ఇది జీవిత గమ్యాన్ని మరియు కెరీర్ దిశను సూచిస్తుంది.",
+    triadNamankBody:
+      "పేరు అక్షరాల కాల్డియన్ విలువల నుండి వస్తుంది; ఇది మూలాంకం, భాగ్యాంకం మధ్య సమతుల్యం చేస్తుంది.",
+  },
+  mr: {
+    nameLabel: "पूर्ण नाव — नामांकासाठी (ऐच्छिक)",
+    namePlaceholder: "उदा. Rahul Verma (A–Z अक्षरे)",
+    nameHint: "मूलांक आणि भाग्यांकासोबत कॅल्डियन नामांक मोजण्यासाठी नाव लिहा.",
+    namankLabel: "नामांक",
+    namankSub: "नाव अंक · कॅल्डियन",
+    namankCta: "संपूर्ण नामांक मार्गदर्शक वाचा",
+    pairCta: "ही मूलांक × भाग्यांक जोडी वाचा",
+    triadTitle: "मूलांक, भाग्यांक आणि नामांक म्हणजे काय?",
+    triadIntro:
+      "वैदिक अंकशास्त्रात अचूक मार्गदर्शनासाठी मूलांक (जन्म तारीख), भाग्यांक (संपूर्ण जन्मतारीख) आणि नामांक (नावाचा अंक) हे तिन्ही एकत्र पाहिले जातात.",
+    triadMulankBody:
+      "जन्माच्या तारखेवरून (1–31) 1–9 मध्ये काढला जातो; हा तुमचा मूळ स्वभाव दाखवतो.",
+    triadBhagyankBody:
+      "संपूर्ण जन्मतारखेच्या बेरजेतून येतो; हा जीवनाचा मार्ग आणि करिअरची दिशा दर्शवतो.",
+    triadNamankBody:
+      "नावातील अक्षरांच्या कॅल्डियन मूल्यांवरून निघतो; हा मूलांक आणि भाग्यांक यांच्यात समतोल साधतो.",
+  },
+  ta: {
+    nameLabel: "முழுப் பெயர் — நாம எண்ணிற்கு (விருப்பம்)",
+    namePlaceholder: "எ.கா: Rahul Verma (A–Z எழுத்துகள்)",
+    nameHint: "மூல எண் மற்றும் விதி எண்ணுடன் நாம எண்ணையும் கணக்கிடப் பெயரை உள்ளிடவும்.",
+    namankLabel: "நாம எண்",
+    namankSub: "பெயர் எண் · சால்டியன்",
+    namankCta: "முழு நாம எண் வழிகாட்டியைப் படிக்கவும்",
+    pairCta: "இந்த மூல எண் × விதி எண் இணையைப் படிக்கவும்",
+    triadTitle: "மூல எண், விதி எண் மற்றும் நாம எண் என்றால் என்ன?",
+    triadIntro:
+      "வேத எண் கணிதத்தில் முழுமையான பலனை அறிய மூல எண், விதி எண் மற்றும் நாம எண் ஆகிய மூன்றும் ஒன்றாகப் பார்க்கப்படுகின்றன.",
+    triadMulankBody:
+      "பிறந்த நாளிலிருந்து (1–31) கணக்கிடப்படுகிறது; இது உங்கள் இயல்பான குணத்தைக் காட்டுகிறது.",
+    triadBhagyankBody:
+      "முழுப் பிறந்த தேதியின் கூட்டுத்தொகையிலிருந்து வருகிறது; இது வாழ்க்கைப் பாதையைக் காட்டுகிறது.",
+    triadNamankBody:
+      "பெயர் எழுத்துகளின் சால்டியன் மதிப்பிலிருந்து கணக்கிடப்பட்டு மற்ற இரண்டையும் சமநிலைப்படுத்துகிறது.",
+  },
+  gu: {
+    nameLabel: "પૂરું નામ — નામાંક માટે (વૈકલ્પિક)",
+    namePlaceholder: "દા.ત. Rahul Verma (A–Z અક્ષરો)",
+    nameHint: "મૂળાંક અને ભાગ્યાંક સાથે નામાંક ગણવા માટે તમારું નામ લખો.",
+    namankLabel: "નામાંક",
+    namankSub: "નામ અંક · કેલ્ડિયન",
+    namankCta: "સંપૂર્ણ નામાંક માર્ગદર્શિકા વાંચો",
+    pairCta: "આ મૂળાંક × ભાગ્યાંક જોડી વાંચો",
+    triadTitle: "મૂળાંક, ભાગ્યાંક અને નામાંક શું છે?",
+    triadIntro:
+      "વૈદિક અંકશાસ્ત્રમાં સંપૂર્ણ વિશ્લેષણ માટે મૂળાંક, ભાગ્યાંક અને નામાંક ત્રણેય અંકો સાથે જોવામાં આવે છે.",
+    triadMulankBody:
+      "જન્મ તારીખ (1–31) પરથી 1–9 માં કાઢવામાં આવે છે; તે તમારો મૂળ સ્વભાવ બતાવે છે.",
+    triadBhagyankBody:
+      "સંપૂર્ણ જન્મતારીખના સરવાળાથી બને છે; તે જીવનની દિશા અને કારકિર્દી દર્શાવે છે.",
+    triadNamankBody:
+      "નામના અક્ષરોના કેલ્ડિયન મૂલ્ય પરથી ગણાય છે અને મૂળાંક-ભાગ્યાંક વચ્ચે સંતુલન લાવે છે.",
+  },
+  kn: {
+    nameLabel: "ಪೂರ್ಣ ಹೆಸರು — ನಾಮಾಂಕಕ್ಕಾಗಿ (ಐಚ್ಛಿಕ)",
+    namePlaceholder: "ಉದಾ: Rahul Verma (A–Z ಅಕ್ಷರಗಳು)",
+    nameHint: "ಮೂಲಾಂಕ ಮತ್ತು ಭಾಗ್ಯಾಂಕದ ಜೊತೆ ನಾಮಾಂಕವನ್ನು ಲೆಕ್ಕಹಾಕಲು ಹೆಸರನ್ನು ನಮೂದಿಸಿ.",
+    namankLabel: "ನಾಮಾಂಕ",
+    namankSub: "ಹೆಸರಿನ ಸಂಖ್ಯೆ · ಕ್ಯಾಲ್ಡಿಯನ್",
+    namankCta: "ಪೂರ್ಣ ನಾಮಾಂಕ ಮಾರ್ಗದರ್ಶಿ ಓದಿ",
+    pairCta: "ಈ ಮೂಲಾಂಕ × ಭಾಗ್ಯಾಂಕ ಜೋಡಿಯನ್ನು ಓದಿ",
+    triadTitle: "ಮೂಲಾಂಕ, ಭಾಗ್ಯಾಂಕ ಮತ್ತು ನಾಮಾಂಕ ಎಂದರೇನು?",
+    triadIntro:
+      "ವೈದಿಕ ಸಂಖ್ಯಾಶಾಸ್ತ್ರದಲ್ಲಿ ಸಂಪೂರ್ಣ ಫಲಿತಾಂಶಕ್ಕಾಗಿ ಮೂಲಾಂಕ, ಭಾಗ್ಯಾಂಕ ಮತ್ತು ನಾಮಾಂಕಗಳನ್ನು ಒಟ್ಟಿಗೆ ನೋಡಲಾಗುತ್ತದೆ.",
+    triadMulankBody:
+      "ಹುಟ್ಟಿದ ದಿನಾಂಕದಿಂದ (1–31) ಲೆಕ್ಕಹಾಕಲಾಗುತ್ತದೆ; ಇದು ನಿಮ್ಮ ಸಹಜ ಸ್ವಭಾವವನ್ನು ತೋರಿಸುತ್ತದೆ.",
+    triadBhagyankBody:
+      "ಸಂಪೂರ್ಣ ಜನ್ಮದಿನಾಂಕದ ಮೊತ್ತದಿಂದ ಬರುತ್ತದೆ; ಇದು ಜೀವನದ ದಿಕ್ಕನ್ನು ಸೂಚಿಸುತ್ತದೆ.",
+    triadNamankBody:
+      "ಹೆಸರಿನ ಅಕ್ಷರಗಳ ಕ್ಯಾಲ್ಡಿಯನ್ ಮೌಲ್ಯದಿಂದ ಲೆಕ್ಕಹಾಕಿ ಮೂಲಾಂಕ-ಭಾಗ್ಯಾಂಕದ ನಡುವೆ ಸಮತೋಲನ ತರುತ್ತದೆ.",
+  },
+  ml: {
+    nameLabel: "പൂർണ്ണമായ പേര് — നാമാങ്കത്തിന് (ഓപ്ഷണൽ)",
+    namePlaceholder: "ഉദാ: Rahul Verma (A–Z അക്ഷരങ്ങൾ)",
+    nameHint: "മൂലാംഗത്തിനും ഭാഗ്യാങ്കത്തിനും ഒപ്പം നാമാങ്കവും കണക്കാക്കാൻ പേര് നൽകുക.",
+    namankLabel: "നാമാങ്കം",
+    namankSub: "പേര് സംഖ്യ · കാൽഡിയൻ",
+    namankCta: "നാമാങ്കം ഗൈഡ് വായിക്കുക",
+    pairCta: "ഈ മൂലാംഗം × ഭാഗ്യാങ്കം ജോഡി വായിക്കുക",
+    triadTitle: "മൂലാംഗം, ഭാഗ്യാങ്കം, നാമാങ്കം എന്നിവ എന്താണ്?",
+    triadIntro:
+      "വേദ സംഖ്യാശാസ്ത്രത്തിൽ പൂർണ്ണമായ ഫലത്തിനായി മൂലാംഗം, ഭാഗ്യാങ്കം, നാമാങ്കം എന്നിവ ഒരുമിച്ച് പരിശോധിക്കുന്നു.",
+    triadMulankBody:
+      "ജനിച്ച തീയതിയിൽ (1–31) നിന്ന് കണക്കാക്കുന്നു; ഇത് നിങ്ങളുടെ സഹജമായ സ്വഭാവം കാണിക്കുന്നു.",
+    triadBhagyankBody:
+      "മുഴുവൻ ജനനത്തീയതിയും കൂട്ടി ലഭിക്കുന്നു; ഇത് ജീവിതലക്ഷ്യവും കരിയർ ഗതിയും കാണിക്കുന്നു.",
+    triadNamankBody:
+      "പേരിലെ അക്ഷരങ്ങളുടെ കാൽഡിയൻ മൂല്യത്തിൽ നിന്ന് കണക്കാക്കി ബാക്കി രണ്ടിനെയും സമന്വയിപ്പിക്കുന്നു.",
+  },
+  pa: {
+    nameLabel: "ਪੂਰਾ ਨਾਮ — ਨਾਮਾਂਕ ਲਈ (ਵਿਕਲਪਿਕ)",
+    namePlaceholder: "ਜਿਵੇਂ: Rahul Verma (A–Z ਅੱਖਰ)",
+    nameHint: "ਮੂਲਾਂਕ ਅਤੇ ਭਾਗਾਂਕ ਦੇ ਨਾਲ ਨਾਮਾਂਕ ਗਿਣਨ ਲਈ ਆਪਣਾ ਨਾਮ ਲਿਖੋ।",
+    namankLabel: "ਨਾਮਾਂਕ",
+    namankSub: "ਨਾਮ ਅੰਕ · ਕੈਲਡੀਅਨ",
+    namankCta: "ਪੂਰਾ ਨਾਮਾਂਕ ਗਾਈਡ ਪੜ੍ਹੋ",
+    pairCta: "ਇਹ ਮੂਲਾਂਕ × ਭਾਗਾਂਕ ਜੋੜੀ ਪੜ੍ਹੋ",
+    triadTitle: "ਮੂਲਾਂਕ, ਭਾਗਾਂਕ ਅਤੇ ਨਾਮਾਂਕ ਕੀ ਹਨ?",
+    triadIntro:
+      "ਵੈਦਿਕ ਅੰਕ ਜੋਤਿਸ਼ ਵਿੱਚ ਪੂਰੀ ਜਾਣਕਾਰੀ ਲਈ ਮੂਲਾਂਕ, ਭਾਗਾਂਕ ਅਤੇ ਨਾਮਾਂਕ ਤਿੰਨਾਂ ਨੂੰ ਇਕੱਠੇ ਦੇਖਿਆ ਜਾਂਦਾ ਹੈ।",
+    triadMulankBody:
+      "ਜਨਮ ਤਰੀਕ (1–31) ਤੋਂ 1–9 ਵਿੱਚ ਕੱਢਿਆ ਜਾਂਦਾ ਹੈ; ਇਹ ਤੁਹਾਡੇ ਕੁਦਰਤੀ ਸੁਭਾਅ ਨੂੰ ਦਰਸਾਉਂਦਾ ਹੈ।",
+    triadBhagyankBody:
+      "ਪੂਰੀ ਜਨਮ ਮਿਤੀ ਦੇ ਜੋੜ ਤੋਂ ਬਣਦਾ ਹੈ; ਇਹ ਜੀਵਨ ਦੀ ਦਿਸ਼ਾ ਅਤੇ ਕਰੀਅਰ ਦੱਸਦਾ ਹੈ।",
+    triadNamankBody:
+      "ਨਾਮ ਦੇ ਅੱਖਰਾਂ ਦੇ ਕੈਲਡੀਅਨ ਮੁੱਲ ਤੋਂ ਨਿਕਲਦਾ ਹੈ ਅਤੇ ਦੋਵਾਂ ਵਿੱਚ ਸੰਤੁਲਨ ਬਣਾਉਂਦਾ ਹੈ।",
+  },
+  or: {
+    nameLabel: "ସମ୍ପୂର୍ଣ୍ଣ ନାମ — ନାମାଙ୍କ ପାଇଁ (ବୈକଳ୍ପିକ)",
+    namePlaceholder: "ଉଦା: Rahul Verma (A–Z ଅକ୍ଷର)",
+    nameHint: "ମୂଳାଙ୍କ ଓ ଭାଗ୍ୟାଙ୍କ ସହ ନାମାଙ୍କ ଗଣନା କରିବାକୁ ନାମ ଲେଖନ୍ତୁ।",
+    namankLabel: "ନାମାଙ୍କ",
+    namankSub: "ନାମ ସଂଖ୍ୟା · କାଲଡିଆନ୍",
+    namankCta: "ସମ୍ପୂର୍ଣ୍ଣ ନାମାଙ୍କ ଗାଇଡ୍ ପଢ଼ନ୍ତୁ",
+    pairCta: "ଏହି ମୂଳାଙ୍କ × ଭାଗ୍ୟାଙ୍କ ଯୋଡ଼ି ପଢ଼ନ୍ତୁ",
+    triadTitle: "ମୂଳାଙ୍କ, ଭାଗ୍ୟାଙ୍କ ଓ ନାମାଙ୍କ କଣ?",
+    triadIntro:
+      "ବୈଦିକ ସଂଖ୍ୟାଶାସ୍ତ୍ରରେ ସମ୍ପୂର୍ଣ୍ଣ ବିଶ୍ଳେଷଣ ପାଇଁ ମୂଳାଙ୍କ, ଭାଗ୍ୟାଙ୍କ ଓ ନାମାଙ୍କ ତିନୋଟିକୁ ଏକତ୍ର ଦେଖାଯାଏ।",
+    triadMulankBody:
+      "ଜନ୍ମ ତାରିଖ (1–31) ରୁ 1–9 ମଧ୍ୟରେ ଗଣନା କରାଯାଏ; ଏହା ଆପଣଙ୍କ ସ୍ୱଭାବ ଦର୍ଶାଏ।",
+    triadBhagyankBody:
+      "ସମ୍ପୂର୍ଣ୍ଣ ଜନ୍ମ ତାରିଖର ଯୋଗଫଳରୁ ମିଳେ; ଏହା ଜୀବନର ଦିଗ ଓ କର୍ମକ୍ଷେତ୍ର ଦର୍ଶାଏ।",
+    triadNamankBody:
+      "ନାମର ଅକ୍ଷରରୁ କାଲଡିଆନ୍ ପଦ୍ଧତିରେ ମିଳେ ଏବଂ ଅନ୍ୟ ଦୁଇଟି ମଧ୍ୟରେ ସମନ୍ୱୟ ରକ୍ଷା କରେ।",
+  },
+  as: {
+    nameLabel: "সম্পূৰ্ণ নাম — নামাংকৰ বাবে (বৈকল্পিক)",
+    namePlaceholder: "যেনে: Rahul Verma (A–Z আখৰ)",
+    nameHint: "মূলাংক আৰু ভাগ্যাংকৰ সৈতে নামাংক গণনা কৰিবলৈ নাম লিখক।",
+    namankLabel: "নামাংক",
+    namankSub: "নাম সংখ্যা · কেলডিয়ান",
+    namankCta: "সম্পূৰ্ণ নামাংক গাইড পঢ়ক",
+    pairCta: "এই মূলাংক × ভাগ্যাংক যুটি পঢ়ক",
+    triadTitle: "মূলাংক, ভাগ্যাংক আৰু নামাংক কি?",
+    triadIntro:
+      "বৈদিক সংখ্যাতত্ত্বত সম্পূৰ্ণ ফলাফল জানিবলৈ মূলাংক, ভাগ্যাংক আৰু নামাংক এই তিনিওটা একেলগে চোৱা হয়।",
+    triadMulankBody:
+      "জন্মদিনৰ তাৰিখ (১–৩১) ৰ পৰা ১–৯ লৈ গণনা কৰা হয়; ই আপোনাৰ স্বভাৱ প্ৰকাশ কৰে।",
+    triadBhagyankBody:
+      "সম্পূৰ্ণ জন্মতাৰিখৰ যোগফলৰ পৰা পোৱা যায়; ই জীৱনৰ পথ আৰু কেৰিয়াৰ নিৰ্দেশ কৰে।",
+    triadNamankBody:
+      "নামৰ আখৰৰ কেলডিয়ান মানৰ পৰা পোৱা যায় আৰু আন দুটাৰ মাজত ভাৰসাম্য আনে।",
+  },
+};
+
+export function getCombinedCalcUi(lang: LocaleCode): CombinedCalcUi {
+  return COMBINED_CALC_UI[lang] ?? COMBINED_CALC_UI.en;
+}
+

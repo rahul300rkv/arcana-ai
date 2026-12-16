@@ -15,6 +15,7 @@ import { drawCards, getCardById } from "@/lib/tarot/engine";
 import { getLocalizedSpread, getSpread } from "@/lib/tarot/spreads";
 import type { DrawnCard } from "@/lib/tarot/types";
 import { getBofuUi } from "@/locales/bofu-i18n";
+import { getCelticOnlineUi } from "@/locales/celtic-cross-online-i18n";
 import {
   getLocalizedArcana,
   getLocalizedCardNameBySlug,
@@ -351,15 +352,33 @@ export function InteractiveCelticPreviewSpread() {
   useQuickDeck(language);
   const t = useTranslate();
   const bofu = getBofuUi(language);
+  const celticUi = getCelticOnlineUi(language);
   const spread = getLocalizedSpread(getSpread("celtic-cross"), t);
-  const previewPositions = [spread.positions[0], spread.positions[1], spread.positions[9]];
+  const [mode, setMode] = useState<"full10" | "quick3">("full10");
   const [question, setQuestion] = useState("");
   const [drawn, setDrawn] = useState<DrawnCard[] | null>(null);
-  const [revealed, setRevealed] = useState<boolean[]>([false, false, false]);
+  const [revealed, setRevealed] = useState<boolean[]>([]);
 
-  function handleDraw() {
-    setDrawn(drawCards(3));
-    setRevealed([false, false, false]);
+  const activePositions =
+    mode === "full10"
+      ? spread.positions.map((p, idx) => ({ num: idx + 1, ...p }))
+      : [
+          { num: 1, ...spread.positions[0] },
+          { num: 2, ...spread.positions[1] },
+          { num: 10, ...spread.positions[9] },
+        ];
+
+  function handleDraw(targetMode: "full10" | "quick3" = mode) {
+    const count = targetMode === "full10" ? 10 : 3;
+    setDrawn(drawCards(count));
+    setRevealed(Array(count).fill(false));
+  }
+
+  function handleModeChange(next: "full10" | "quick3") {
+    if (next === mode) return;
+    setMode(next);
+    setDrawn(null);
+    setRevealed([]);
   }
 
   function handleRevealCard(index: number) {
@@ -367,15 +386,66 @@ export function InteractiveCelticPreviewSpread() {
   }
 
   function handleRevealAll() {
-    setRevealed([true, true, true]);
+    setRevealed((prev) => prev.map(() => true));
   }
 
   function handleReset() {
     setDrawn(null);
-    setRevealed([false, false, false]);
+    setRevealed([]);
   }
 
-  const allRevealed = drawn !== null && revealed.every(Boolean);
+  const allRevealed = drawn !== null && revealed.length === drawn.length && revealed.every(Boolean);
+
+  function renderDrawnCardTile(draw: DrawnCard, i: number) {
+    const card = getCardById(draw.cardId);
+    const pos = activePositions[i];
+    if (!card || !pos) return null;
+    const isRevealed = Boolean(revealed[i]);
+    const slug = cardSlug(card.name);
+    const locName = getLocalizedCardNameBySlug(slug, card.name, language);
+
+    return (
+      <div
+        key={`${draw.cardId}-${i}`}
+        className="flex flex-col rounded-2xl border border-white/10 bg-white/[0.02] p-4"
+      >
+        <p className="text-center text-[11px] font-semibold uppercase tracking-[0.18em] text-[color:var(--gold)]">
+          {pos.num}. {pos.name}
+        </p>
+        <p className="mt-1 text-center text-xs text-muted-foreground">{pos.meaning}</p>
+        <div className="mx-auto mt-4 w-full max-w-[165px]">
+          <TarotCard
+            card={card}
+            reversed={draw.reversed}
+            revealed={isRevealed}
+            onReveal={() => handleRevealCard(i)}
+          />
+        </div>
+        {isRevealed ? (
+          <div className="mt-4 flex flex-1 flex-col justify-between space-y-3 text-center">
+            <div>
+              <p className="font-display text-lg text-foreground">{locName}</p>
+              <p className="mt-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-[color:var(--gold)]">
+                {draw.reversed ? t("tarotUi.reversed") : t("tarotUi.upright")}
+              </p>
+              <p className="mt-2.5 text-left text-xs leading-relaxed text-muted-foreground sm:text-sm">
+                {getCardMeaning(card, draw.reversed, language)}
+              </p>
+            </div>
+            <Link
+              to="/tarot/$slug"
+              params={{ slug }}
+              className="inline-block text-xs font-medium text-[color:var(--gold)] underline underline-offset-4 hover:opacity-80"
+            >
+              {bofu.viewCardMeaning}
+            </Link>
+          </div>
+        ) : (
+          <p className="mt-4 text-center text-xs text-muted-foreground">{t("tarotUi.tapReveal")}</p>
+        )}
+      </div>
+    );
+  }
 
   return (
     <GlassCard className="p-6 sm:p-8">
@@ -388,6 +458,39 @@ export function InteractiveCelticPreviewSpread() {
           <h2 className="mt-1 font-display text-2xl text-foreground sm:text-3xl">
             {bofu.quickDrawTitleCeltic}
           </h2>
+        </div>
+
+        <div
+          className="inline-flex rounded-xl border border-white/10 bg-white/[0.03] p-1"
+          role="tablist"
+          aria-label={spread.name}
+        >
+          <button
+            type="button"
+            role="tab"
+            aria-selected={mode === "full10"}
+            onClick={() => handleModeChange("full10")}
+            className={`min-h-[36px] rounded-lg px-3 text-xs font-semibold transition ${
+              mode === "full10"
+                ? "bg-[color:var(--gold)] text-[#24060e]"
+                : "text-muted-foreground hover:text-foreground"
+            }`}
+          >
+            {celticUi.modeFull10}
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={mode === "quick3"}
+            onClick={() => handleModeChange("quick3")}
+            className={`min-h-[36px] rounded-lg px-3 text-xs font-semibold transition ${
+              mode === "quick3"
+                ? "bg-[color:var(--gold)] text-[#24060e]"
+                : "text-muted-foreground hover:text-foreground"
+            }`}
+          >
+            {celticUi.modeQuick3}
+          </button>
         </div>
       </div>
 
@@ -402,26 +505,30 @@ export function InteractiveCelticPreviewSpread() {
           type="text"
           value={question}
           onChange={(e) => setQuestion(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === "Enter") {
+              e.preventDefault();
+              handleDraw(mode);
+            }
+          }}
           placeholder={bofu.heroQuickQuestionPlaceholder}
-          className="min-h-[48px] flex-1 rounded-full border border-white/15 bg-white/[0.04] px-5 text-base sm:text-sm text-foreground placeholder:text-muted-foreground focus:border-[color:var(--gold)] focus:outline-none focus:ring-2 focus:ring-[color:var(--gold)]/30"
+          className="min-h-[48px] flex-1 rounded-full border border-white/15 bg-white/[0.04] px-5 text-base text-foreground placeholder:text-muted-foreground focus:border-[color:var(--gold)] focus:outline-none focus:ring-2 focus:ring-[color:var(--gold)]/30 sm:text-sm"
         />
+        <GoldButton
+          size="lg"
+          onClick={() => handleDraw(mode)}
+          className="min-h-[48px] shrink-0"
+        >
+          <Sparkles className="h-4 w-4" aria-hidden />
+          {drawn ? bofu.clearDrawBtn : mode === "full10" ? celticUi.draw10Btn : celticUi.draw3Btn}
+        </GoldButton>
         <Link
           to="/reading/question"
           search={{ spread: "celtic-cross", q: question.trim() || undefined }}
-          className="shrink-0"
-        >
-          <GoldButton size="lg" className="min-h-[48px] w-full sm:w-auto">
-            <Sparkles className="h-4 w-4" aria-hidden />
-            {spread.name} (10) <ArrowRight className="h-4 w-4" aria-hidden />
-          </GoldButton>
-        </Link>
-        <button
-          type="button"
-          onClick={handleDraw}
           className="inline-flex min-h-[48px] shrink-0 items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.05] px-5 text-xs font-semibold text-foreground transition-colors hover:border-[color:var(--gold)]/50 hover:bg-white/[0.08]"
         >
-          {drawn ? bofu.clearDrawBtn : bofu.drawCardsBtn}
-        </button>
+          {spread.name} AI <ArrowRight className="h-4 w-4" aria-hidden />
+        </Link>
       </div>
 
       {drawn && (
@@ -439,60 +546,31 @@ export function InteractiveCelticPreviewSpread() {
             </div>
           )}
 
-          <div className="grid gap-6 sm:grid-cols-3">
-            {drawn.map((draw, i) => {
-              const card = getCardById(draw.cardId);
-              const pos = previewPositions[i];
-              if (!card || !pos) return null;
-              const isRevealed = revealed[i];
-              const slug = cardSlug(card.name);
-              const locName = getLocalizedCardNameBySlug(slug, card.name, language);
-
-              return (
-                <div
-                  key={`${draw.cardId}-${i}`}
-                  className="flex flex-col rounded-2xl border border-white/10 bg-white/[0.02] p-4"
-                >
-                  <p className="text-center text-[11px] font-semibold uppercase tracking-[0.18em] text-[color:var(--gold)]">
-                    {pos.name}
-                  </p>
-                  <p className="mt-1 text-center text-xs text-muted-foreground">{pos.meaning}</p>
-                  <div className="mx-auto mt-4 w-full max-w-[175px]">
-                    <TarotCard
-                      card={card}
-                      reversed={draw.reversed}
-                      revealed={isRevealed}
-                      onReveal={() => handleRevealCard(i)}
-                    />
-                  </div>
-                  {isRevealed ? (
-                    <div className="mt-4 flex flex-1 flex-col justify-between space-y-3 text-center">
-                      <div>
-                        <p className="font-display text-lg text-foreground">{locName}</p>
-                        <p className="mt-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-[color:var(--gold)]">
-                          {draw.reversed ? t("tarotUi.reversed") : t("tarotUi.upright")}
-                        </p>
-                        <p className="mt-2.5 text-left text-sm leading-relaxed text-muted-foreground">
-                          {getCardMeaning(card, draw.reversed, language)}
-                        </p>
-                      </div>
-                      <Link
-                        to="/tarot/$slug"
-                        params={{ slug }}
-                        className="inline-block text-xs font-medium text-[color:var(--gold)] underline underline-offset-4 hover:opacity-80"
-                      >
-                        {bofu.viewCardMeaning}
-                      </Link>
-                    </div>
-                  ) : (
-                    <p className="mt-4 text-center text-xs text-muted-foreground">
-                      {t("tarotUi.tapReveal")}
-                    </p>
-                  )}
+          {mode === "full10" && drawn.length === 10 ? (
+            <div className="space-y-8">
+              <div>
+                <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-[color:var(--gold)]">
+                  {celticUi.crossGroupTitle}
+                </p>
+                <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                  {drawn.slice(0, 6).map((draw, idx) => renderDrawnCardTile(draw, idx))}
                 </div>
-              );
-            })}
-          </div>
+              </div>
+
+              <div>
+                <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-[color:var(--gold)]">
+                  {celticUi.staffGroupTitle}
+                </p>
+                <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+                  {drawn.slice(6, 10).map((draw, idx) => renderDrawnCardTile(draw, idx + 6))}
+                </div>
+              </div>
+            </div>
+          ) : (
+            <div className="grid gap-6 sm:grid-cols-3">
+              {drawn.map((draw, i) => renderDrawnCardTile(draw, i))}
+            </div>
+          )}
 
           <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-4">
             <Link

@@ -7,6 +7,7 @@ import { FAQAccordion } from "@/components/content/FAQAccordion";
 import { KeepExploring } from "@/components/content/KeepExploring";
 import { CTASection } from "@/components/content/CTASection";
 import { GlassCard } from "@/components/arcana/GlassCard";
+import { CelticCrossDiagram } from "@/components/tarot/CelticCrossDiagram";
 import { InArticleAd } from "@/components/ads/InArticleAd";
 import { SITE_URL } from "@/lib/site";
 import { useLanguage, useTranslate } from "@/lib/i18n";
@@ -114,6 +115,9 @@ export function GuideCelticCrossScreen() {
               {loc.staffDesc}
             </p>
           </GlassCard>
+        </div>
+        <div className="mt-6">
+          <CelticCrossDiagram />
         </div>
       </ContentSection>
 
