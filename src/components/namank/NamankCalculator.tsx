@@ -1,6 +1,6 @@
 import { useId, useMemo, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { AlertTriangle, Calculator, RotateCcw, Sparkles, Star } from "@/components/icons";
+import { AlertTriangle, CalendarDays, Calculator, RotateCcw, Sparkles, Star } from "@/components/icons";
 import { GlassCard } from "@/components/arcana/GlassCard";
 import { GoldButton } from "@/components/arcana/GoldButton";
 import { StepTrail } from "@/components/arcana/StepTrail";
@@ -8,13 +8,27 @@ import { DisplayAd } from "@/components/ads/DisplayAd";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { calculateNamank, parseNameInput, type NamankResult } from "@/lib/numerology/namank";
+import { calculateBhagyank, parseDob } from "@/lib/numerology/bhagyank";
+import { reduceToSingleDigit } from "@/lib/numerology/engine";
+import { getMulankNumberRelations } from "@/data/mulank-bhagyank-pairs";
 import { NAMANK_MEANINGS } from "@/data/namank";
 import { useLanguage, useTranslate } from "@/lib/i18n";
 import { getNamankLocale } from "@/locales/guides-num-i18n";
+import {
+  evaluateNumberHarmony,
+  getNumerologyExtrasUi,
+  type CompatVerdict,
+} from "@/locales/numerology-extras-i18n";
 
 interface Props {
   onViewMeaning?: (value: number) => void;
 }
+
+const VERDICT_BADGE: Record<CompatVerdict, string> = {
+  friendly: "border-emerald-400/50 bg-emerald-500/15 text-emerald-200",
+  neutral: "border-white/20 bg-white/[0.06] text-foreground/90",
+  challenge: "border-amber-400/50 bg-amber-500/15 text-amber-200",
+};
 
 /** Live "your Namank would be…" preview shown the moment a valid name is typed. */
 function LivePreview({ name }: { name: string }) {
@@ -73,13 +87,57 @@ function LivePreview({ name }: { name: string }) {
 
 export function NamankCalculator({ onViewMeaning }: Props) {
   const inputId = useId();
+  const dobId = useId();
   const [lang] = useLanguage();
   const t = useTranslate();
   const nmUi = getNamankLocale(lang);
+  const extrasUi = getNumerologyExtrasUi(lang);
   const [nameInput, setNameInput] = useState("");
+  const [dobInput, setDobInput] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<NamankResult | null>(null);
   const [submittedName, setSubmittedName] = useState<string | null>(null);
+
+  const dobAnalysis = useMemo(() => {
+    if (!dobInput.trim()) return null;
+    try {
+      const parsed = parseDob(dobInput);
+      const mulank = reduceToSingleDigit(parsed.day);
+      const bhagyank = calculateBhagyank(parsed.day, parsed.month, parsed.year);
+      const bhagyankRoot = reduceToSingleDigit(bhagyank.value);
+      return { mulank, bhagyank: bhagyank.value, bhagyankRoot };
+    } catch {
+      return null;
+    }
+  }, [dobInput]);
+
+  const dobHarmony = useMemo(() => {
+    if (!result || !dobAnalysis) return null;
+    const namankRoot = reduceToSingleDigit(result.value);
+    const mulankRel = getMulankNumberRelations(dobAnalysis.mulank);
+    const bhagyankRel = getMulankNumberRelations(dobAnalysis.bhagyankRoot);
+    return {
+      mulankVerdict: evaluateNumberHarmony(
+        dobAnalysis.mulank,
+        namankRoot,
+        mulankRel.friends,
+        mulankRel.challenges,
+      ),
+      bhagyankVerdict: evaluateNumberHarmony(
+        dobAnalysis.bhagyankRoot,
+        namankRoot,
+        bhagyankRel.friends,
+        bhagyankRel.challenges,
+      ),
+    };
+  }, [result, dobAnalysis]);
+
+  const verdictLabel = (v: CompatVerdict) =>
+    v === "friendly"
+      ? extrasUi.compatFriendly
+      : v === "challenge"
+        ? extrasUi.compatChallenge
+        : extrasUi.compatNeutral;
 
   function onCalculate(e: React.FormEvent) {
     e.preventDefault();
@@ -98,6 +156,7 @@ export function NamankCalculator({ onViewMeaning }: Props) {
 
   function onReset() {
     setNameInput("");
+    setDobInput("");
     setError(null);
     setResult(null);
     setSubmittedName(null);
@@ -110,33 +169,50 @@ export function NamankCalculator({ onViewMeaning }: Props) {
       <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[color:var(--gold)] to-transparent opacity-60" />
 
       <form onSubmit={onCalculate} className="grid gap-5" noValidate>
-        <div>
-          <Label htmlFor={inputId}>{t("calcUi.yourFullName")}</Label>
-          <Input
-            id={inputId}
-            type="text"
-            value={nameInput}
-            onChange={(e) => setNameInput(e.target.value)}
-            placeholder={t("calcUi.namePlaceholder")}
-            autoComplete="name"
-            className="mt-2 transition-all focus-visible:ring-[color:var(--gold)]"
-            aria-describedby={error ? `${inputId}-error` : undefined}
-            aria-invalid={error ? true : undefined}
-          />
-          <LivePreview name={nameInput} />
-          {error && (
-            <motion.p
-              initial={{ opacity: 0, y: -4 }}
-              animate={{ opacity: 1, y: 0 }}
-              id={`${inputId}-error`}
-              role="alert"
-              className="mt-2 flex items-center gap-1.5 text-xs text-red-400"
-            >
-              <AlertTriangle className="h-3.5 w-3.5 shrink-0" aria-hidden />
-              {error}
-            </motion.p>
-          )}
+        <div className="grid gap-4 sm:grid-cols-[1.2fr_0.8fr]">
+          <div>
+            <Label htmlFor={inputId}>{t("calcUi.yourFullName")}</Label>
+            <Input
+              id={inputId}
+              type="text"
+              value={nameInput}
+              onChange={(e) => setNameInput(e.target.value)}
+              placeholder={t("calcUi.namePlaceholder")}
+              autoComplete="name"
+              className="mt-2 transition-all focus-visible:ring-[color:var(--gold)]"
+              aria-describedby={error ? `${inputId}-error` : undefined}
+              aria-invalid={error ? true : undefined}
+            />
+          </div>
+          <div>
+            <Label htmlFor={dobId} className="flex items-center gap-1.5">
+              <CalendarDays className="h-3.5 w-3.5 text-[color:var(--gold)]" aria-hidden />
+              <span>{extrasUi.dobOptionalLabel}</span>
+            </Label>
+            <Input
+              id={dobId}
+              type="date"
+              value={dobInput}
+              onChange={(e) => setDobInput(e.target.value)}
+              className="mt-2 transition-all focus-visible:ring-[color:var(--gold)]"
+            />
+            <p className="mt-1 text-[11px] text-muted-foreground">{extrasUi.dobOptionalHint}</p>
+          </div>
         </div>
+
+        <LivePreview name={nameInput} />
+        {error && (
+          <motion.p
+            initial={{ opacity: 0, y: -4 }}
+            animate={{ opacity: 1, y: 0 }}
+            id={`${inputId}-error`}
+            role="alert"
+            className="flex items-center gap-1.5 text-xs text-red-400"
+          >
+            <AlertTriangle className="h-3.5 w-3.5 shrink-0" aria-hidden />
+            {error}
+          </motion.p>
+        )}
 
         <div className="flex flex-col gap-3 sm:flex-row">
           <GoldButton type="submit" className="flex-1">
@@ -249,6 +325,47 @@ export function NamankCalculator({ onViewMeaning }: Props) {
                 {t("calcUi.yourNamankIs")} {result.value}
               </p>
             </motion.div>
+
+            {dobAnalysis && dobHarmony && (
+              <motion.div
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.18 }}
+                className="mx-auto mt-4 max-w-lg rounded-xl border border-[color-mix(in_oklab,var(--gold)_30%,transparent)] bg-white/[0.03] p-4"
+              >
+                <p className="text-center text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--gold)]">
+                  {extrasUi.compatEyebrow}
+                </p>
+                <div className="mt-3 grid gap-3 sm:grid-cols-2">
+                  <div className="rounded-lg border border-white/10 bg-white/[0.02] p-3">
+                    <p className="text-xs text-muted-foreground">
+                      {extrasUi.compatWithMulank}{" "}
+                      <span className="font-display text-sm text-foreground">
+                        {dobAnalysis.mulank}
+                      </span>
+                    </p>
+                    <span
+                      className={`mt-2 inline-flex items-center rounded-md border px-2.5 py-0.5 text-xs font-semibold ${VERDICT_BADGE[dobHarmony.mulankVerdict]}`}
+                    >
+                      {verdictLabel(dobHarmony.mulankVerdict)}
+                    </span>
+                  </div>
+                  <div className="rounded-lg border border-white/10 bg-white/[0.02] p-3">
+                    <p className="text-xs text-muted-foreground">
+                      {extrasUi.compatWithBhagyank}{" "}
+                      <span className="font-display text-sm text-foreground">
+                        {dobAnalysis.bhagyank}
+                      </span>
+                    </p>
+                    <span
+                      className={`mt-2 inline-flex items-center rounded-md border px-2.5 py-0.5 text-xs font-semibold ${VERDICT_BADGE[dobHarmony.bhagyankVerdict]}`}
+                    >
+                      {verdictLabel(dobHarmony.bhagyankVerdict)}
+                    </span>
+                  </div>
+                </div>
+              </motion.div>
+            )}
 
             <motion.p
               initial={{ opacity: 0, y: 8 }}

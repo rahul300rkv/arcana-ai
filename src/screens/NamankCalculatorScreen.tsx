@@ -18,6 +18,7 @@ import { CTASection } from "@/components/content/CTASection";
 import { GlassCard } from "@/components/arcana/GlassCard";
 import { NamankCalculator } from "@/components/namank/NamankCalculator";
 import { NamankMeaningsAccordion } from "@/components/namank/NamankMeaningsAccordion";
+import { NumerologyAlphabetChart } from "@/components/numerology/NumerologyAlphabetChart";
 import { InArticleAd } from "@/components/ads/InArticleAd";
 import { NAMANK_EXAMPLES, NAMANK_FAQS, NAMANK_UPDATED } from "@/data/namank";
 import { SITE_URL } from "@/lib/site";
@@ -80,6 +81,9 @@ export function NamankCalculatorScreen() {
           "The method: write out the full name, look up each letter's Chaldean value, and add every value together. If the result is more than one digit, add those digits together again, and repeat, until a single digit remains. The one exception is if an intermediate sum lands on 11 or 22: tradition holds that these Master Numbers are preserved rather than reduced further. Note that in the Chaldean system, no letter is assigned the value 9: it can only appear as a reduced total.",
         ]}
       >
+        <div className="mb-6">
+          <NumerologyAlphabetChart />
+        </div>
         <div className="grid gap-4 sm:grid-cols-2">
           {NAMANK_EXAMPLES.map((ex) => (
             <GlassCard key={ex.name} className="p-5">

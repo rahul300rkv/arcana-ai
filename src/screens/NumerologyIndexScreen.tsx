@@ -28,6 +28,7 @@ import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { getBcp47, useLanguage, useTranslate, type TranslationKey } from "@/lib/i18n";
+import { setLanguage } from "@/lib/language";
 import { localizePath } from "@/locales";
 import { getLoShuLocale } from "@/locales/loshu";
 import { generateNumerologyReading } from "@/lib/numerology/ai.server";
@@ -35,10 +36,24 @@ import { reduceToSingleDigit } from "@/lib/numerology/engine";
 import { calculateBhagyank, type BhagyankValue } from "@/lib/numerology/bhagyank";
 import { calculateNamank, type NamankResult } from "@/lib/numerology/namank";
 import { findCardSynergy } from "@/lib/numerology/synergy";
+import { getMulankNumberRelations } from "@/data/mulank-bhagyank-pairs";
 import { getCombinedCalcUi } from "@/locales/mulank-bhagyank-insights-i18n";
+import {
+  evaluateNumberHarmony,
+  getNumerologyExtrasUi,
+  type CompatVerdict,
+} from "@/locales/numerology-extras-i18n";
+import { MobileNumberCalculator } from "@/components/numerology/MobileNumberCalculator";
+import { NumerologyAlphabetChart } from "@/components/numerology/NumerologyAlphabetChart";
 import { BREADCRUMB_LABELS } from "@/locales/pages-seo";
 import { SITE_URL } from "@/lib/site";
 import type { NumerologyResult, Pacing, RootNumber } from "@/lib/numerology/types";
+
+const VERDICT_STYLE: Record<CompatVerdict, string> = {
+  friendly: "border-emerald-400/50 bg-emerald-500/15 text-emerald-200",
+  neutral: "border-white/20 bg-white/[0.06] text-foreground/90",
+  challenge: "border-amber-400/50 bg-amber-500/15 text-amber-200",
+};
 
 const DEFAULT_SSR_YEAR = 2026;
 const DEFAULT_SSR_MONTH = "2026-11";
@@ -252,6 +267,7 @@ function LivePreview({ dob, fullName }: { dob: string; fullName: string }) {
   const [language] = useLanguage();
   const t = useTranslate();
   const calcUi = getCombinedCalcUi(language);
+  const extrasUi = getNumerologyExtrasUi(language);
   const preview = useMemo(() => {
     const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dob.trim());
     if (!m) return null;
@@ -407,6 +423,58 @@ function LivePreview({ dob, fullName }: { dob: string; fullName: string }) {
                 </Link>
               </div>
             )}
+
+            {preview && namankRoot && (() => {
+              const mulankRel = getMulankNumberRelations(preview.mulankValue);
+              const bhagyankRel = getMulankNumberRelations(preview.bhagyankRoot);
+              const mulankVerdict = evaluateNumberHarmony(
+                preview.mulankValue,
+                namankRoot,
+                mulankRel.friends,
+                mulankRel.challenges,
+              );
+              const bhagyankVerdict = evaluateNumberHarmony(
+                preview.bhagyankRoot,
+                namankRoot,
+                bhagyankRel.friends,
+                bhagyankRel.challenges,
+              );
+              const labelFor = (v: CompatVerdict) =>
+                v === "friendly"
+                  ? extrasUi.compatFriendly
+                  : v === "challenge"
+                    ? extrasUi.compatChallenge
+                    : extrasUi.compatNeutral;
+              return (
+                <div className="col-span-full border-t border-white/10 pt-2.5 text-xs">
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[color:var(--gold)]">
+                    {extrasUi.compatEyebrow}
+                  </p>
+                  <div className="mt-1.5 flex flex-wrap items-center gap-3">
+                    <span className="inline-flex items-center gap-1.5">
+                      <span className="text-muted-foreground">
+                        {extrasUi.compatWithMulank} {preview.mulankValue}:
+                      </span>
+                      <span
+                        className={`inline-flex items-center rounded border px-1.5 py-0.5 text-[11px] font-semibold ${VERDICT_STYLE[mulankVerdict]}`}
+                      >
+                        {labelFor(mulankVerdict)}
+                      </span>
+                    </span>
+                    <span className="inline-flex items-center gap-1.5">
+                      <span className="text-muted-foreground">
+                        {extrasUi.compatWithBhagyank} {preview.bhagyank.value}:
+                      </span>
+                      <span
+                        className={`inline-flex items-center rounded border px-1.5 py-0.5 text-[11px] font-semibold ${VERDICT_STYLE[bhagyankVerdict]}`}
+                      >
+                        {labelFor(bhagyankVerdict)}
+                      </span>
+                    </span>
+                  </div>
+                </div>
+              );
+            })()}
 
             {preview && (
               <div className="col-span-full border-t border-white/10 pt-2.5">
@@ -564,6 +632,7 @@ export function NumerologyIndexScreen() {
   const [dob, setDob] = useState(search.dob ?? "");
   const [fullName, setFullName] = useState("");
   const calcUi = getCombinedCalcUi(language);
+  const extrasUi = getNumerologyExtrasUi(language);
   const [periodType, setPeriodType] = useState<"year" | "month">(
     linkedPeriod?.includes("-") ? "month" : "year",
   );
@@ -1161,6 +1230,65 @@ export function NumerologyIndexScreen() {
                             </Link>
                           </div>
                         )}
+
+                        {namankRoot && (() => {
+                          const mulankRel = getMulankNumberRelations(mulankNum);
+                          const mulankVerdict = evaluateNumberHarmony(
+                            mulankNum,
+                            namankRoot,
+                            mulankRel.friends,
+                            mulankRel.challenges,
+                          );
+                          const bhagyankRel = bhagyankRoot
+                            ? getMulankNumberRelations(bhagyankRoot)
+                            : null;
+                          const bhagyankVerdict =
+                            bhagyankRoot && bhagyankRel
+                              ? evaluateNumberHarmony(
+                                  bhagyankRoot,
+                                  namankRoot,
+                                  bhagyankRel.friends,
+                                  bhagyankRel.challenges,
+                                )
+                              : null;
+                          const labelFor = (v: CompatVerdict) =>
+                            v === "friendly"
+                              ? extrasUi.compatFriendly
+                              : v === "challenge"
+                                ? extrasUi.compatChallenge
+                                : extrasUi.compatNeutral;
+                          return (
+                            <div className="rounded-xl border border-[color:var(--gold)]/30 bg-white/[0.03] p-3.5">
+                              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[color:var(--gold)]">
+                                {extrasUi.compatEyebrow}
+                              </p>
+                              <div className="mt-2.5 flex flex-wrap items-center gap-3 text-xs">
+                                <span className="inline-flex items-center gap-2">
+                                  <span className="text-muted-foreground">
+                                    {extrasUi.compatWithMulank} {mulankNum}:
+                                  </span>
+                                  <span
+                                    className={`inline-flex items-center rounded-md border px-2 py-0.5 font-semibold ${VERDICT_STYLE[mulankVerdict]}`}
+                                  >
+                                    {labelFor(mulankVerdict)}
+                                  </span>
+                                </span>
+                                {bhagyankRoot && bhagyankVerdict && (
+                                  <span className="inline-flex items-center gap-2">
+                                    <span className="text-muted-foreground">
+                                      {extrasUi.compatWithBhagyank} {bhagyankResult?.value}:
+                                    </span>
+                                    <span
+                                      className={`inline-flex items-center rounded-md border px-2 py-0.5 font-semibold ${VERDICT_STYLE[bhagyankVerdict]}`}
+                                    >
+                                      {labelFor(bhagyankVerdict)}
+                                    </span>
+                                  </span>
+                                )}
+                              </div>
+                            </div>
+                          );
+                        })()}
                       </div>
                     );
                   })()}
@@ -1722,6 +1850,48 @@ export function NumerologyIndexScreen() {
               </p>
             </Link>
           </div>
+        </div>
+
+        <MobileNumberCalculator
+          defaultMulank={dobParts ? reduceToSingleDigit(dobParts.day) : undefined}
+        />
+
+        <NumerologyAlphabetChart />
+
+        <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.02] px-5 py-4 text-sm">
+          <span className="text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+            {extrasUi.langBarLabel}
+          </span>
+          {language !== "hi" && (
+            <Link
+              to="/hi/numerology"
+              localize={false}
+              onClick={() => setLanguage("hi")}
+              className="inline-flex items-center gap-1.5 rounded-full border border-[color:var(--gold)]/40 bg-[color:var(--gold)]/10 px-4 py-1.5 text-xs font-semibold text-[color:var(--gold)] hover:bg-[color:var(--gold)]/20"
+            >
+              {extrasUi.hindiNumLink} <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          )}
+          {language === "hi" && (
+            <Link
+              to="/numerology"
+              localize={false}
+              onClick={() => setLanguage("en")}
+              className="inline-flex items-center gap-1.5 rounded-full border border-[color:var(--gold)]/40 bg-[color:var(--gold)]/10 px-4 py-1.5 text-xs font-semibold text-[color:var(--gold)] hover:bg-[color:var(--gold)]/20"
+            >
+              {extrasUi.englishNumLink} <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          )}
+          {language !== "hinglish" && (
+            <Link
+              to="/hinglish/numerology"
+              localize={false}
+              onClick={() => setLanguage("hinglish")}
+              className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.04] px-4 py-1.5 text-xs font-medium text-foreground/90 hover:border-[color:var(--gold)]/40 hover:text-[color:var(--gold)]"
+            >
+              {extrasUi.hinglishNumLink} <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          )}
         </div>
 
         <div>

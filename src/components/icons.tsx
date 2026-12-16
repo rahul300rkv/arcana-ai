@@ -71,6 +71,7 @@ import {
   ShieldEnergyIcon,
   ShuffleIcon,
   SidebarLeftIcon,
+  SmartPhone01Icon,
   SparkleIcon,
   SparklesIcon,
   SquareLock01Icon,
@@ -183,6 +184,7 @@ export const Shield = wrapIcon(Shield01Icon, "Shield");
 export const ShieldCheck = wrapIcon(ShieldEnergyIcon, "ShieldCheck");
 export const ShieldQuestion = wrapIcon(SecurityCheckIcon, "ShieldQuestion");
 export const Shuffle = wrapIcon(ShuffleIcon, "Shuffle");
+export const Smartphone = wrapIcon(SmartPhone01Icon, "Smartphone");
 export const Sparkle = wrapIcon(SparkleIcon, "Sparkle");
 export const Sparkles = wrapIcon(SparklesIcon, "Sparkles");
 export const Star = wrapIcon(StarIcon, "Star");
