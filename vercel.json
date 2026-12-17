@@ -40,9 +40,15 @@
     { "source": "/sitemap.xml", "destination": "/sitemap.xml" },
     { "source": "/ads.txt", "destination": "/ads.txt" },
     { "source": "/llms.txt", "destination": "/llms.txt" },
+    { "source": "/(reading|dashboard|journal|profile|settings)(/.*)?", "destination": "/app-shell.html" },
     {
-      "source": "/((?!assets/|cards/|images/|api/|.*\\.).*)",
-      "destination": "/index.html"
+      "source": "/:lang(hi|hinglish|bn|te|mr|ta|gu|kn|ml|pa|or|as)/(reading|dashboard|journal|profile|settings)(/.*)?",
+      "destination": "/app-shell.html"
+    },
+    { "source": "/tarot/combinations/:slug", "destination": "/app-shell.html" },
+    {
+      "source": "/:lang(hi|hinglish|bn|te|mr|ta|gu|kn|ml|pa|or|as)/tarot/combinations/:slug",
+      "destination": "/app-shell.html"
     }
   ],
   "headers": [
