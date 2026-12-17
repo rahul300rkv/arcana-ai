@@ -98,6 +98,26 @@ async function main() {
     fs.writeFileSync(outFile, finalHtml, "utf8");
   }
 
+  // Real 404 page: Vercel serves dist/404.html with HTTP 404 for any path that
+  // has no file and no matching rewrite. noindex, no canonical, no homepage content.
+  const notFoundHead =
+    "<!--HEAD_META_START-->\n    <title>Page not found | AstroFree</title>\n" +
+    '    <meta name="robots" content="noindex, nofollow" />\n    <!--HEAD_META_END-->';
+  const notFoundHtml = templateHtml
+    .replace(HEAD_META_RE, notFoundHead)
+    .replace(ROOT_PLACEHOLDER, '<div id="root"></div>');
+  fs.writeFileSync(path.join(DIST_DIR, "404.html"), notFoundHtml, "utf8");
+
+  // Neutral SPA shell for valid client-rendered routes that are not prerendered
+  // (private pages, synthesized tarot combinations). dist/index.html is the homepage,
+  // so reusing it would give those URLs the homepage title and canonical.
+  const shellHead =
+    "<!--HEAD_META_START-->\n    <title>AstroFree</title>\n    <!--HEAD_META_END-->";
+  const shellHtml = templateHtml
+    .replace(HEAD_META_RE, shellHead)
+    .replace(ROOT_PLACEHOLDER, '<div id="root"></div>');
+  fs.writeFileSync(path.join(DIST_DIR, "app-shell.html"), shellHtml, "utf8");
+
   if (failures.length > 0) {
     throw new Error(`Prerender failed for ${failures.length} route(s): ${failures.join(", ")}`);
   }
