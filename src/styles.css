@@ -579,3 +579,52 @@
 .light select {
   color-scheme: light;
 }
+
+/* Status badges & verdict pills (Yes/No, Compatibility, Lo Shu, Alerts) */
+.light :is(.text-emerald-200, .text-emerald-300):not(.keep-dark):not(.keep-dark *) {
+  color: #065f46;
+}
+
+.light :is(.text-rose-200, .text-rose-300):not(.keep-dark):not(.keep-dark *) {
+  color: #9f1239;
+}
+
+.light .text-amber-200:not(.keep-dark):not(.keep-dark *) {
+  color: #92400e;
+}
+
+.light .text-red-400:not(.keep-dark):not(.keep-dark *) {
+  color: #b91c1c;
+}
+
+.light :is(.border-emerald-400\/30, .border-emerald-400\/40, .border-emerald-400\/45, .border-emerald-400\/50, .border-emerald-400\/60):not(.keep-dark):not(.keep-dark *) {
+  border-color: rgba(6, 95, 70, 0.38);
+}
+
+.light :is(.bg-emerald-500\/10, .bg-emerald-500\/15, .bg-emerald-500\/20):not(.keep-dark):not(.keep-dark *) {
+  background-color: rgba(16, 185, 129, 0.14);
+}
+
+.light .hover\:border-emerald-300:hover:not(.keep-dark):not(.keep-dark *) {
+  border-color: rgba(6, 95, 70, 0.65);
+}
+
+.light :is(.border-rose-400\/30, .border-rose-400\/35, .border-rose-400\/40, .border-rose-400\/45, .border-rose-400\/50, .border-rose-400\/60):not(.keep-dark):not(.keep-dark *) {
+  border-color: rgba(159, 18, 57, 0.38);
+}
+
+.light :is(.bg-rose-500\/10, .bg-rose-500\/15, .bg-rose-500\/20):not(.keep-dark):not(.keep-dark *) {
+  background-color: rgba(225, 29, 72, 0.12);
+}
+
+.light .hover\:border-rose-300:hover:not(.keep-dark):not(.keep-dark *) {
+  border-color: rgba(159, 18, 57, 0.65);
+}
+
+.light :is(.border-amber-400\/40, .border-amber-400\/50):not(.keep-dark):not(.keep-dark *) {
+  border-color: rgba(146, 64, 14, 0.4);
+}
+
+.light .bg-amber-500\/15:not(.keep-dark):not(.keep-dark *) {
+  background-color: rgba(217, 119, 6, 0.15);
+}
