@@ -287,7 +287,7 @@ export function TarotIndexScreen() {
                 className={cn(
                   "inline-flex min-h-12 sm:min-h-9 items-center rounded-full px-4 py-2 sm:py-1.5 text-sm sm:text-xs transition",
                   filter === f.key
-                    ? "bg-[linear-gradient(135deg,var(--gold-soft),var(--gold)_55%,#cbb38b)] text-primary-foreground shadow-glow-gold"
+                    ? "bg-[linear-gradient(135deg,var(--gold-btn-start),var(--gold-btn-mid)_55%,var(--gold-btn-end))] text-primary-foreground shadow-glow-gold"
                     : "glass text-muted-foreground hover:text-foreground",
                 )}
               >

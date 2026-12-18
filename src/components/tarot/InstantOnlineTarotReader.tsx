@@ -85,7 +85,7 @@ export function InstantOnlineTarotReader() {
             onClick={() => handleModeSwitch("single")}
             className={`min-h-[36px] rounded-lg px-3 text-xs font-semibold transition ${
               mode === "single"
-                ? "bg-[color:var(--gold)] text-[#24060e]"
+                ? "bg-primary text-primary-foreground"
                 : "text-muted-foreground hover:text-foreground"
             }`}
           >
@@ -98,7 +98,7 @@ export function InstantOnlineTarotReader() {
             onClick={() => handleModeSwitch("three-card")}
             className={`min-h-[36px] rounded-lg px-3 text-xs font-semibold transition ${
               mode === "three-card"
-                ? "bg-[color:var(--gold)] text-[#24060e]"
+                ? "bg-primary text-primary-foreground"
                 : "text-muted-foreground hover:text-foreground"
             }`}
           >

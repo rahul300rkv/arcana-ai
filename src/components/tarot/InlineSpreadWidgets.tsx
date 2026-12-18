@@ -472,7 +472,7 @@ export function InteractiveCelticPreviewSpread() {
             onClick={() => handleModeChange("full10")}
             className={`min-h-[36px] rounded-lg px-3 text-xs font-semibold transition ${
               mode === "full10"
-                ? "bg-[color:var(--gold)] text-[#24060e]"
+                ? "bg-primary text-primary-foreground"
                 : "text-muted-foreground hover:text-foreground"
             }`}
           >
@@ -485,7 +485,7 @@ export function InteractiveCelticPreviewSpread() {
             onClick={() => handleModeChange("quick3")}
             className={`min-h-[36px] rounded-lg px-3 text-xs font-semibold transition ${
               mode === "quick3"
-                ? "bg-[color:var(--gold)] text-[#24060e]"
+                ? "bg-primary text-primary-foreground"
                 : "text-muted-foreground hover:text-foreground"
             }`}
           >

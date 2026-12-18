@@ -166,7 +166,7 @@ function InteractiveYesNoOracle() {
           onClick={() => handleModeSwitch("single")}
           className={`min-h-[38px] rounded-lg px-3.5 text-xs font-semibold transition ${
             mode === "single"
-              ? "bg-[color:var(--gold)] text-[#24060e]"
+              ? "bg-primary text-primary-foreground"
               : "text-muted-foreground hover:text-foreground"
           }`}
         >
@@ -179,7 +179,7 @@ function InteractiveYesNoOracle() {
           onClick={() => handleModeSwitch("three")}
           className={`min-h-[38px] rounded-lg px-3.5 text-xs font-semibold transition ${
             mode === "three"
-              ? "bg-[color:var(--gold)] text-[#24060e]"
+              ? "bg-primary text-primary-foreground"
               : "text-muted-foreground hover:text-foreground"
           }`}
         >
@@ -506,7 +506,7 @@ function YesNoReferenceTable() {
             onClick={() => setFilter(btn.key)}
             className={`min-h-[38px] rounded-lg border px-3.5 py-1.5 text-xs font-semibold transition ${
               filter === btn.key
-                ? "border-[color:var(--gold)] bg-[color:var(--gold)] text-[#24060e]"
+                ? "border-primary bg-primary text-primary-foreground"
                 : "border-white/15 bg-white/[0.03] text-muted-foreground hover:border-white/30 hover:text-foreground"
             }`}
           >
