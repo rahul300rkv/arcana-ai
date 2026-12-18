@@ -35,9 +35,9 @@ export function Features() {
                 decoding="async"
                 width={640}
                 height={358}
-                className="h-full w-full object-cover object-center opacity-30 transition-transform duration-700 ease-out group-hover:scale-105"
+                className="h-full w-full object-cover object-center opacity-30 [.light_&]:opacity-15 transition-transform duration-700 ease-out group-hover:scale-105"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#18050a] via-[#1f060d]/85 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#18050a] via-[#1f060d]/85 to-transparent [.light_&]:from-[#fbf6ec] [.light_&]:via-[#f8f1e4]/92 [.light_&]:to-[#f8f1e4]/55" />
             </div>
 
             <div className="relative z-10">
@@ -103,9 +103,9 @@ export function Features() {
                 decoding="async"
                 width={480}
                 height={358}
-                className="h-full w-full object-cover object-center opacity-25 transition-transform duration-700 ease-out group-hover:scale-105"
+                className="h-full w-full object-cover object-center opacity-25 [.light_&]:opacity-15 transition-transform duration-700 ease-out group-hover:scale-105"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#18050a] via-[#1f060d]/88 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#18050a] via-[#1f060d]/88 to-transparent [.light_&]:from-[#fbf6ec] [.light_&]:via-[#f8f1e4]/92 [.light_&]:to-[#f8f1e4]/55" />
             </div>
 
             <div className="relative z-10">
@@ -142,9 +142,9 @@ export function Features() {
                 decoding="async"
                 width={480}
                 height={358}
-                className="h-full w-full object-cover object-center opacity-25 transition-transform duration-700 ease-out group-hover:scale-105"
+                className="h-full w-full object-cover object-center opacity-25 [.light_&]:opacity-15 transition-transform duration-700 ease-out group-hover:scale-105"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#18050a] via-[#1f060d]/88 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#18050a] via-[#1f060d]/88 to-transparent [.light_&]:from-[#fbf6ec] [.light_&]:via-[#f8f1e4]/92 [.light_&]:to-[#f8f1e4]/55" />
             </div>
 
             <div className="relative z-10">

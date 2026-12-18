@@ -45,7 +45,7 @@ export function CardFront({
   return (
     <div
       className={cn(
-        "relative h-full w-full overflow-hidden rounded-2xl border border-[color-mix(in_oklab,var(--gold)_35%,transparent)]",
+        "keep-dark relative h-full w-full overflow-hidden rounded-2xl border border-[color-mix(in_oklab,var(--gold)_35%,transparent)]",
         "bg-[linear-gradient(160deg,#3b0d19,#18050b)] shadow-elegant",
         className,
       )}
@@ -57,7 +57,7 @@ export function CardFront({
           reversed && "rotate-180",
         )}
       >
-        <div className="text-center text-xs uppercase tracking-[0.2em] text-muted-foreground">
+        <div className="text-center text-xs uppercase tracking-[0.2em] text-[#ead9c3]">
           {card.arcana === "major" ? arcanaLabel : getLocalizedSuit(card.suit, lang)}
         </div>
         <div className="relative overflow-hidden rounded-lg bg-[radial-gradient(80%_60%_at_50%_40%,color-mix(in_oklab,var(--aurora-1)_50%,transparent),transparent_70%)]">
@@ -73,7 +73,7 @@ export function CardFront({
           />
           <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_bottom,transparent_55%,rgba(26,5,11,0.8))] mix-blend-multiply" />
         </div>
-        <div className="text-center font-display text-sm tracking-wide">{localName}</div>
+        <div className="text-center font-display text-sm tracking-wide text-[#faf2e4]">{localName}</div>
       </div>
 
     </div>

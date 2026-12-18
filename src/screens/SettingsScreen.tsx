@@ -54,7 +54,7 @@ export function SettingsScreen() {
         >
           <Row label={t("settings.language")} hint={t("settings.languageDesc")}>
             <Select value={selectValue} onValueChange={(v) => handleLanguageChange(v as Language)}>
-              <SelectTrigger className="min-h-12 sm:min-h-9 w-48 bg-white/5 border-white/10">
+              <SelectTrigger className="min-h-12 sm:min-h-9 w-48 bg-secondary/40 border-border">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -121,9 +121,9 @@ function SettingsSection({
   return (
     <GlassCard>
       <div className="flex items-start gap-3">
-        <div className="grid h-10 w-10 place-items-center rounded-xl bg-[linear-gradient(135deg,color-mix(in_oklab,var(--gold)_25%,transparent),transparent)] border border-white/10">
+        <div className="grid h-10 w-10 place-items-center rounded-xl bg-[linear-gradient(135deg,color-mix(in_oklab,var(--gold)_18%,transparent),transparent)] border border-border">
           <Icon
-            className="h-4 w-4 text-[color-mix(in_oklab,var(--gold)_85%,white)]"
+            className="h-4 w-4 text-gold"
             strokeWidth={1.5}
           />
         </div>
@@ -132,7 +132,7 @@ function SettingsSection({
           <p className="text-xs text-muted-foreground">{desc}</p>
         </div>
       </div>
-      <div className="mt-5 divide-y divide-white/5">{children}</div>
+      <div className="mt-5 divide-y divide-border">{children}</div>
     </GlassCard>
   );
 }

@@ -67,7 +67,7 @@ export function Hero() {
           <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link
               to={readingTo as any}
-              className="liquid-chrome-btn w-full sm:w-auto inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full px-8 py-3.5 text-sm font-bold uppercase tracking-wider text-[#24060e]"
+              className="liquid-chrome-btn w-full sm:w-auto inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full px-8 py-3.5 text-sm font-bold uppercase tracking-wider"
             >
               <Compass className="h-4 w-4" aria-hidden="true" />
               <span>{t("lhero.ctaTarot")}</span>
@@ -101,7 +101,7 @@ export function Hero() {
             />
             <button
               type="submit"
-              className="inline-flex min-h-11 shrink-0 items-center justify-center gap-1.5 rounded-full bg-[linear-gradient(135deg,var(--gold-soft),var(--gold)_55%,#cbb38b)] px-5 py-2 text-xs font-bold uppercase tracking-wider text-[#24060e] transition hover:brightness-110"
+              className="inline-flex min-h-11 shrink-0 items-center justify-center gap-1.5 rounded-full bg-[linear-gradient(135deg,var(--gold-btn-start),var(--gold-btn-mid)_55%,var(--gold-btn-end))] px-5 py-2 text-xs font-bold uppercase tracking-wider text-primary-foreground transition hover:brightness-110"
             >
               <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
               <span>{bofu.heroQuickAskBtn}</span>

@@ -568,16 +568,15 @@ export function GuideNumerologyScreen() {
                   />
                   <div className="relative">
                     <div
-                      className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-1 text-[10px] uppercase tracking-widest"
-                      style={{ color: `color-mix(in oklab, ${meta.tint} 85%, white)` }}
+                      className="inline-flex items-center gap-1.5 rounded-full border border-border bg-secondary/50 px-2.5 py-1 text-[10px] uppercase tracking-widest text-foreground"
                     >
-                      <Icon className="h-3 w-3" /> {loc.pacingLabels[p]}
+                      <Icon className="h-3 w-3 text-gold" /> {loc.pacingLabels[p]}
                     </div>
                     <div className="mt-3 flex flex-wrap gap-1.5">
                       {nums.map((n) => (
                         <span
                           key={n}
-                          className="grid h-7 w-7 place-items-center rounded-full border border-[color-mix(in_oklab,var(--gold)_35%,transparent)] bg-[linear-gradient(160deg,#3b0d19,#18050b)] font-display text-sm gold-text"
+                          className="keep-dark grid h-7 w-7 place-items-center rounded-full border border-[color-mix(in_oklab,var(--gold)_35%,transparent)] bg-[linear-gradient(160deg,#3b0d19,#18050b)] font-display text-sm gold-text"
                         >
                           {n}
                         </span>

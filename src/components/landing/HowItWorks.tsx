@@ -51,7 +51,7 @@ export function HowItWorks() {
               className="group relative rounded-3xl liquid-chrome-card liquid-chrome-card-hover p-8 text-center"
             >
               {/* Crimson & Warm Ivory Icon Emblem */}
-              <div className="relative mx-auto mb-6 flex h-14 w-14 items-center justify-center rounded-2xl border border-[#f5e7d0]/30 bg-gradient-to-br from-[#f5e7d0]/20 via-[#5a1224]/65 to-[#1c050b]/90 shadow-[inset_0_1px_1px_rgba(255,248,235,0.45),0_0_25px_rgba(165,30,58,0.28)]">
+              <div className="keep-dark relative mx-auto mb-6 flex h-14 w-14 items-center justify-center rounded-2xl border border-[#f5e7d0]/30 bg-gradient-to-br from-[#f5e7d0]/20 via-[#5a1224]/65 to-[#1c050b]/90 shadow-[inset_0_1px_1px_rgba(255,248,235,0.45),0_0_25px_rgba(165,30,58,0.28)]">
                 <s.icon className="h-6 w-6 text-[#faf2e4]" strokeWidth={1.75} aria-hidden="true" />
                 <span className="absolute -top-2 -right-2 flex h-6 w-6 items-center justify-center rounded-full bg-[#24070e] border border-[#f5e7d0]/45 text-xs font-bold text-[#faf2e4] shadow-[0_2px_8px_rgba(10,1,4,0.85)]">
                   {s.n}
@@ -71,7 +71,7 @@ export function HowItWorks() {
         <div className="mt-12 text-center">
           <Link
             to={localizePath("/reading", language) as any}
-            className="liquid-chrome-btn inline-flex min-h-12 items-center gap-2 rounded-full px-7 py-3 text-sm font-bold uppercase tracking-wider text-[#24060e]"
+            className="liquid-chrome-btn inline-flex min-h-12 items-center gap-2 rounded-full px-7 py-3 text-sm font-bold uppercase tracking-wider"
           >
             <span>{t("lhow.cta")}</span>
             <ArrowRight className="h-4 w-4" aria-hidden="true" />

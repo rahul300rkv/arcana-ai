@@ -262,7 +262,7 @@ export function HomeScreen() {
                 >
                   <div>
                     <div className="flex items-center justify-between">
-                      <div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-[#f5e7d0]/30 bg-gradient-to-br from-[#f5e7d0]/20 via-[#5a1224]/65 to-[#1c050b]/90 text-[#faf2e4] shadow-[inset_0_1px_1px_rgba(255,248,235,0.45)] transition-transform duration-300 group-hover:scale-110">
+                      <div className="keep-dark flex h-11 w-11 items-center justify-center rounded-2xl border border-[#f5e7d0]/30 bg-gradient-to-br from-[#f5e7d0]/20 via-[#5a1224]/65 to-[#1c050b]/90 text-[#faf2e4] shadow-[inset_0_1px_1px_rgba(255,248,235,0.45)] transition-transform duration-300 group-hover:scale-110">
                         <s.icon className="h-5 w-5" aria-hidden="true" />
                       </div>
                       <span className="text-xs font-semibold text-[#ead9c3]">
@@ -289,7 +289,7 @@ export function HomeScreen() {
             <div className="mt-10 flex flex-wrap items-center justify-center gap-4 text-center">
               <Link
                 to={localizePath("/tarot", language) as any}
-                className="liquid-chrome-btn inline-flex min-h-12 items-center gap-2 rounded-full px-6 py-3 text-sm sm:text-xs font-bold uppercase tracking-wider text-[#24060e]"
+                className="liquid-chrome-btn inline-flex min-h-12 items-center gap-2 rounded-full px-6 py-3 text-sm sm:text-xs font-bold uppercase tracking-wider"
               >
                 <span>{t("lhome.browseSpreads")}</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />

@@ -168,7 +168,7 @@ export function Numerology() {
             <div className="lg:col-span-7">
               <div
                 key={`${day}-${month}-${year}`}
-                className="relative overflow-hidden rounded-2xl border border-[#f5e7d0]/25 bg-gradient-to-br from-[#470f1d]/75 via-[#2a0811]/85 to-[#160409]/95 p-6 sm:p-8 shadow-[inset_0_1px_1px_rgba(255,248,235,0.35),0_15px_35px_rgba(10,1,4,0.85)] transition-opacity duration-200"
+                className="relative overflow-hidden rounded-2xl border border-[#f5e7d0]/25 bg-gradient-to-br from-[#470f1d]/75 via-[#2a0811]/85 to-[#160409]/95 [.light_&]:from-[#fffdf8] [.light_&]:via-[#f7efe0] [.light_&]:to-[#efe4cf] p-6 sm:p-8 shadow-[inset_0_1px_1px_rgba(255,248,235,0.35),0_15px_35px_rgba(10,1,4,0.85)] [.light_&]:border-[#4a1220]/15 [.light_&]:shadow-[0_14px_30px_-14px_rgba(59,11,23,0.16)] transition-opacity duration-200"
               >
                 {/* Result header badges */}
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
@@ -239,7 +239,7 @@ export function Numerology() {
                   </Link>
                   <Link
                     to={numerologyTo as any}
-                    className="liquid-chrome-btn inline-flex min-h-12 items-center gap-1.5 rounded-full px-5 py-3 text-sm sm:text-xs font-bold uppercase tracking-wider text-[#24060e]"
+                    className="liquid-chrome-btn inline-flex min-h-12 items-center gap-1.5 rounded-full px-5 py-3 text-sm sm:text-xs font-bold uppercase tracking-wider"
                   >
                     <span>{t("lnum.cta")}</span>
                     <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />

@@ -88,7 +88,7 @@ export function ContactScreen() {
                     setSubmitted(false);
                     setMessage("");
                   }}
-                  className="min-h-12 rounded-full liquid-chrome-btn px-6 py-3 text-sm sm:text-xs font-bold uppercase tracking-wider text-[#24060e]"
+                  className="min-h-12 rounded-full liquid-chrome-btn px-6 py-3 text-sm sm:text-xs font-bold uppercase tracking-wider"
                 >
                   {t("contact.sendAnother")}
                 </button>
@@ -168,7 +168,7 @@ export function ContactScreen() {
                   <button
                     type="submit"
                     disabled={loading}
-                    className="liquid-chrome-btn inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-8 py-3 text-sm sm:text-xs font-bold uppercase tracking-wider text-[#24060e] disabled:opacity-60 cursor-pointer"
+                    className="liquid-chrome-btn inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-8 py-3 text-sm sm:text-xs font-bold uppercase tracking-wider disabled:opacity-60 cursor-pointer"
                   >
                     {loading ? (
                       <span>{t("contact.transmitting")}</span>

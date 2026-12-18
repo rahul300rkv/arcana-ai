@@ -41,7 +41,7 @@ export function AuthorCard({
       )}
     >
       <div className="flex items-center gap-3.5">
-        <div className="grid h-12 w-12 place-items-center rounded-full border border-[#f5e7d0]/30 bg-gradient-to-br from-[#f5e7d0]/20 via-[#5a1224]/65 to-[#1c050b]/90 shadow-[inset_0_1px_1px_rgba(255,248,235,0.45)]">
+        <div className="keep-dark grid h-12 w-12 place-items-center rounded-full border border-[#f5e7d0]/30 bg-gradient-to-br from-[#f5e7d0]/20 via-[#5a1224]/65 to-[#1c050b]/90 shadow-[inset_0_1px_1px_rgba(255,248,235,0.45)]">
           <UserRound className="h-5 w-5 text-[#faf2e4]" aria-hidden="true" />
         </div>
 

@@ -80,6 +80,9 @@
 
   --gold: oklch(0.915 0.042 82);
   --gold-soft: oklch(0.975 0.018 85);
+  --gold-btn-start: var(--gold-soft);
+  --gold-btn-mid: var(--gold);
+  --gold-btn-end: #cbb38b;
   --aurora-1: oklch(0.42 0.17 16);
   --aurora-2: oklch(0.35 0.14 358);
   --aurora-3: oklch(0.76 0.065 78);
@@ -87,28 +90,31 @@
 
 .light {
   --background: oklch(0.968 0.018 84);
-  --foreground: oklch(0.19 0.068 15);
-  --card: oklch(0.99 0.012 85 / 0.88);
-  --card-foreground: oklch(0.19 0.068 15);
-  --popover: oklch(0.99 0.012 85);
-  --popover-foreground: oklch(0.19 0.068 15);
-  --primary: oklch(0.35 0.14 16);
-  --primary-foreground: oklch(0.968 0.018 84);
-  --secondary: oklch(0.92 0.024 80);
-  --secondary-foreground: oklch(0.19 0.068 15);
-  --muted: oklch(0.92 0.024 80);
-  --muted-foreground: oklch(0.36 0.075 16);
-  --accent: oklch(0.88 0.032 76);
-  --accent-foreground: oklch(0.19 0.068 15);
-  --border: oklch(0.32 0.1 16 / 0.15);
-  --input: oklch(0.32 0.1 16 / 0.18);
-  --ring: oklch(0.35 0.14 16 / 0.55);
+  --foreground: oklch(0.185 0.068 15);
+  --card: oklch(0.992 0.009 85 / 0.94);
+  --card-foreground: oklch(0.185 0.068 15);
+  --popover: oklch(0.992 0.009 85);
+  --popover-foreground: oklch(0.185 0.068 15);
+  --primary: oklch(0.31 0.13 16);
+  --primary-foreground: oklch(0.975 0.014 85);
+  --secondary: oklch(0.922 0.024 80);
+  --secondary-foreground: oklch(0.185 0.068 15);
+  --muted: oklch(0.928 0.024 80);
+  --muted-foreground: oklch(0.32 0.075 16);
+  --accent: oklch(0.885 0.032 76);
+  --accent-foreground: oklch(0.185 0.068 15);
+  --border: oklch(0.28 0.09 16 / 0.16);
+  --input: oklch(0.28 0.09 16 / 0.2);
+  --ring: oklch(0.31 0.13 16 / 0.55);
 
-  --gold: oklch(0.35 0.14 16);
-  --gold-soft: oklch(0.45 0.15 16);
-  --aurora-1: oklch(0.55 0.14 16);
-  --aurora-2: oklch(0.65 0.08 75);
-  --aurora-3: oklch(0.78 0.05 82);
+  --gold: oklch(0.33 0.12 16);
+  --gold-soft: oklch(0.42 0.13 16);
+  --gold-btn-start: #571324;
+  --gold-btn-mid: #440e1c;
+  --gold-btn-end: #681a2e;
+  --aurora-1: oklch(0.55 0.11 16);
+  --aurora-2: oklch(0.68 0.06 75);
+  --aurora-3: oklch(0.82 0.04 82);
 }
 
 @layer base {
@@ -291,42 +297,285 @@
   box-shadow: 0 0 35px -4px rgba(248, 236, 214, 0.3), 0 0 15px -2px rgba(165, 32, 58, 0.3);
 }
 
-/* Light (Day) mode overrides for satin text gradients & surfaces */
-.light .gold-text,
-.light .aurora-text,
-.light .chrome-text,
-.light .chrome-gold-text,
-.light .chrome-liquid-text {
-  background: linear-gradient(135deg, #2b0a12 0%, #64192b 52%, #8b2840 100%);
+/* =====================================================================
+ * Light (Day) Theme — Warm Ivory Parchment & Royal Burgundy System
+ * Scoped with :not(.keep-dark):not(.keep-dark *) so cosmic hero,
+ * tarot card frames, and dark jewel icon seals preserve night contrast.
+ * ===================================================================== */
+
+.light #storm-intro {
+  background-color: #f8f2e6;
+}
+
+.light :is(.gold-text, .aurora-text, .chrome-text, .chrome-gold-text, .chrome-liquid-text):not(.keep-dark):not(.keep-dark *) {
+  background: linear-gradient(135deg, #26080f 0%, #5e1526 52%, #852339 100%);
   -webkit-background-clip: text;
   background-clip: text;
-  color: #2b0a12;
+  color: #26080f;
   -webkit-text-fill-color: transparent;
   filter: none;
 }
 
-.light .liquid-chrome-card {
-  background: radial-gradient(130% 120% at 50% 0%, rgba(255, 255, 255, 0.94) 0%, rgba(248, 240, 226, 0.96) 100%);
-  border-color: rgba(74, 18, 32, 0.14);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.9),
-    0 14px 30px -14px rgba(59, 11, 23, 0.16);
+.light .keep-dark :is(.gold-text, .aurora-text, .chrome-text, .chrome-gold-text, .chrome-liquid-text) {
+  background: linear-gradient(135deg, #fffdf8 0%, #eadac1 25%, #fffaf0 50%, #cbb494 75%, #fffdf8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: #faf2e4;
+  -webkit-text-fill-color: transparent;
 }
 
-.light .liquid-chrome-pill {
-  background: rgba(252, 247, 238, 0.92);
+.light .glass:not(.keep-dark):not(.keep-dark *) {
+  background: rgba(253, 249, 241, 0.92);
+  border-color: rgba(74, 18, 32, 0.14);
+  box-shadow: 0 12px 30px -16px rgba(59, 11, 23, 0.16);
+}
+
+.light .liquid-chrome-card:not(.keep-dark):not(.keep-dark *) {
+  background: radial-gradient(130% 120% at 50% 0%, #fffdf9 0%, #f8f1e4 100%);
+  border-color: rgba(74, 18, 32, 0.14);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    0 12px 28px -14px rgba(59, 11, 23, 0.16);
+}
+
+.light .liquid-chrome-card-hover:not(.keep-dark):not(.keep-dark *):hover {
+  border-color: rgba(74, 18, 32, 0.3);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 18px 36px -14px rgba(59, 11, 23, 0.24);
+}
+
+.light .liquid-chrome-pill:not(.keep-dark):not(.keep-dark *) {
+  background: rgba(252, 247, 238, 0.94);
   border-color: rgba(74, 18, 32, 0.16);
   box-shadow: 0 8px 22px -10px rgba(59, 11, 23, 0.16);
 }
 
-.light .liquid-chrome-btn {
-  background: linear-gradient(135deg, #4f1222 0%, #340a16 55%, #5c1626 100%);
+.light .liquid-chrome-btn:not(.keep-dark):not(.keep-dark *) {
+  background: linear-gradient(135deg, #571324 0%, #3d0c19 55%, #66192c 100%);
   color: #fcf7ee;
-  border-color: rgba(74, 18, 32, 0.65);
-  box-shadow: 0 8px 22px -6px rgba(59, 11, 23, 0.35);
+  border-color: rgba(68, 14, 28, 0.72);
+  box-shadow: 0 8px 22px -6px rgba(59, 11, 23, 0.34);
 }
 
-.light .liquid-chrome-btn:hover {
-  background: linear-gradient(135deg, #64192b 0%, #3d0c19 55%, #6e1c30 100%);
-  box-shadow: 0 10px 26px -6px rgba(59, 11, 23, 0.45);
+.light .liquid-chrome-btn:not(.keep-dark):not(.keep-dark *):hover {
+  background: linear-gradient(135deg, #68182c 0%, #480e1e 55%, #751d33 100%);
+  color: #ffffff;
+  box-shadow: 0 10px 26px -6px rgba(59, 11, 23, 0.44);
+}
+
+.light .keep-dark .liquid-chrome-btn {
+  background: linear-gradient(135deg, #fffdf8 0%, #f1e3cc 24%, #fffaf0 48%, #dec7a6 74%, #faf1e2 100%);
+  color: #24060e;
+  border-color: rgba(255, 250, 240, 0.9);
+  box-shadow:
+    0 0 26px -4px rgba(248, 236, 214, 0.42),
+    inset 0 1px 2px rgba(255, 253, 248, 0.95),
+    inset 0 -2px 3px rgba(70, 14, 28, 0.25);
+}
+
+/* Primary light-theme ink remap (14.5:1 on #f7f1e6) */
+.light :is(
+  .text-\[\#faf2e4\],
+  .text-\[\#faf2e4\]\/95,
+  .text-\[\#fffaf0\],
+  .text-\[\#fffdf8\],
+  .text-\[\#f5e7d0\],
+  .text-\[\#f5e7d0\]\/95
+):not(.keep-dark):not(.keep-dark *) {
+  color: #24060e;
+}
+
+/* Secondary & body ink remap (8.5:1–9.5:1 on #f7f1e6) */
+.light :is(
+  .text-\[\#ead9c3\],
+  .text-\[\#ead9c3\]\/90,
+  .text-\[\#ead9c3\]\/75,
+  .text-\[\#eadac1\],
+  .text-\[\#e8d7c0\],
+  .text-\[\#e6d3ba\],
+  .text-\[\#e5d2ba\]\/95,
+  .text-\[\#e3cfb6\],
+  .text-\[\#e3cfb6\]\/95,
+  .text-\[\#e3cfb6\]\/90,
+  .text-\[\#dfd0bc\],
+  .text-\[\#dfd0bc\]\/90,
+  .text-\[\#dcc8b2\],
+  .text-\[\#d6bfa3\],
+  .text-\[\#d6bfa3\]\/90,
+  .text-\[\#d6bfa3\]\/80,
+  .text-\[\#e9cea4\],
+  .text-\[\#f2d6c3\],
+  .text-\[\#f6c49f\],
+  .text-\[\#ffd36b\]\/75,
+  .text-\[color-mix\(in_oklab\,var\(--gold\)_90\%\,white\)\],
+  .text-\[color-mix\(in_oklab\,var\(--gold\)_85\%\,white\)\],
+  .text-\[color-mix\(in_oklab\,var\(--gold\)_80\%\,white\)\],
+  .text-\[color-mix\(in_oklab\,var\(--gold\)_75\%\,white\)\],
+  .text-\[color-mix\(in_oklab\,var\(--aurora-2\)_75\%\,white\)\]
+):not(.keep-dark):not(.keep-dark *) {
+  color: #541f2c;
+}
+
+/* Subtle punctuation & muted separators */
+.light :is(
+  .text-\[\#f5e7d0\]\/40,
+  .text-\[\#f5e7d0\]\/30,
+  .text-\[\#f5e7d0\]\/25,
+  .text-white\/20
+):not(.keep-dark):not(.keep-dark *) {
+  color: rgba(74, 18, 32, 0.42);
+}
+
+/* Placeholder ink */
+.light .placeholder\:text-\[\#d6bfa3\]\/75:not(.keep-dark):not(.keep-dark *)::placeholder {
+  color: rgba(84, 31, 44, 0.62);
+}
+
+/* Hover text colors */
+.light :is(
+  .hover\:text-\[\#faf2e4\]:hover,
+  .hover\:text-\[\#fffaf0\]:hover,
+  .hover\:text-\[\#fffdf8\]:hover
+):not(.keep-dark):not(.keep-dark *),
+.light .group:hover :is(
+  .group-hover\:text-\[\#fffdf8\],
+  .group-hover\:text-\[color-mix\(in_oklab\,var\(--gold\)_90\%\,white\)\],
+  .group-hover\:text-\[color-mix\(in_oklab\,var\(--gold\)_80\%\,white\)\],
+  .group-hover\:text-\[color-mix\(in_oklab\,var\(--gold\)_75\%\,white\)\]
+):not(.keep-dark):not(.keep-dark *) {
+  color: #24060e;
+}
+
+/* Alternating dark band surfaces → warm layered parchment */
+.light :is(
+  .bg-\[\#120307\],
+  .bg-\[\#120307\]\/55,
+  .bg-\[\#17040a\]\/80,
+  .bg-\[\#18040a\]\/75,
+  .bg-\[\#1a0418\],
+  .bg-\[\#1b060d\]
+):not(.keep-dark):not(.keep-dark *) {
+  background-color: #efe5d3;
+}
+
+/* Elevated card / form / chip dark burgundy surfaces → crisp warm vellum */
+.light :is(
+  .bg-\[\#1f060d\]\/95,
+  .bg-\[\#23070f\],
+  .bg-\[\#23080f\],
+  .bg-\[\#24060e\]\/70,
+  .bg-\[\#24070e\],
+  .bg-\[\#2d0713\]\/90,
+  .bg-\[\#2d0913\]\/55,
+  .bg-\[\#2d0913\]\/65,
+  .bg-\[\#2d0913\]\/70,
+  .bg-\[\#2e0913\]\/80,
+  .bg-\[\#3a0c18\]\/55,
+  .bg-\[\#3a0c18\]\/65,
+  .bg-\[\#3a0c18\]\/75,
+  .bg-\[\#3f0e1b\]\/85,
+  .md\:bg-\[\#3f0e1b\]\/55
+):not(.keep-dark):not(.keep-dark *) {
+  background-color: #fcf7ee;
+}
+
+/* Cream indicator dots & active pills on parchment */
+.light .bg-\[\#faf2e4\]:not(.keep-dark):not(.keep-dark *) {
+  background-color: #541f2c;
+}
+
+.light :is(
+  .bg-\[\#f5e7d0\]\/15,
+  .bg-\[\#f5e7d0\]\/\[0\.06\],
+  .bg-\[\#f5e7d0\]\/\[0\.05\]
+):not(.keep-dark):not(.keep-dark *) {
+  background-color: rgba(87, 19, 36, 0.1);
+}
+
+/* Translucent white fills → soft warm burgundy tint */
+.light :is(
+  .bg-white\/15,
+  .bg-white\/10,
+  .bg-white\/\[0\.06\],
+  .bg-white\/5,
+  .bg-white\/\[0\.05\],
+  .bg-white\/\[0\.04\],
+  .bg-white\/\[0\.03\],
+  .bg-white\/\[0\.02\],
+  .bg-white\/\[0\.015\]
+):not(.keep-dark):not(.keep-dark *) {
+  background-color: rgba(74, 18, 32, 0.055);
+}
+
+.light :is(
+  .hover\:bg-white\/5:hover,
+  .hover\:bg-white\/\[0\.02\]:hover,
+  .hover\:bg-white\/\[0\.08\]:hover,
+  .hover\:bg-\[\#f5e7d0\]\/\[0\.08\]:hover,
+  .hover\:bg-\[\#f5e7d0\]\/\[0\.14\]:hover,
+  .hover\:bg-\[\#f5e7d0\]\/25:hover,
+  .hover\:bg-\[\#3f0d1b\]\/80:hover,
+  .hover\:bg-\[\#490d20\]\/90:hover,
+  .hover\:bg-\[\#521222\]\/80:hover,
+  .hover\:bg-\[\#571324\]\/75:hover
+):not(.keep-dark):not(.keep-dark *),
+.light .group:hover .group-hover\:bg-white\/\[0\.04\]:not(.keep-dark):not(.keep-dark *) {
+  background-color: rgba(87, 19, 36, 0.11);
+}
+
+/* Elevated dark dialog/popover fallback */
+.light .bg-\[color-mix\(in_oklab\,var\(--bg-elevated\,\#14111d\)_88\%\,transparent\)\]:not(.keep-dark):not(.keep-dark *) {
+  background-color: rgba(252, 247, 238, 0.96);
+}
+
+/* Hardcoded light borders & dividers → crisp burgundy hairlines */
+.light :is(
+  .border-\[\#f5e7d0\]\/10,
+  .border-\[\#f5e7d0\]\/15,
+  .border-\[\#f5e7d0\]\/20,
+  .border-\[\#f5e7d0\]\/25,
+  .border-\[\#f5e7d0\]\/30,
+  .border-\[\#f5e7d0\]\/35,
+  .border-\[\#f5e7d0\]\/45,
+  .border-\[\#f5e7d0\]\/55,
+  .border-white\/5,
+  .border-white\/\[0\.08\],
+  .border-white\/10,
+  .border-white\/12,
+  .border-white\/15,
+  .border-white\/20
+):not(.keep-dark):not(.keep-dark *) {
+  border-color: rgba(74, 18, 32, 0.16);
+}
+
+.light :is(.divide-white\/5, .divide-white\/10) > :not(:last-child) {
+  border-color: rgba(74, 18, 32, 0.13);
+}
+
+.light :is(
+  .hover\:border-\[\#f5e7d0\]\/40:hover,
+  .hover\:border-\[\#f5e7d0\]\/45:hover,
+  .hover\:border-\[\#f5e7d0\]\/55:hover,
+  .hover\:border-\[\#f5e7d0\]\/60:hover,
+  .hover\:border-\[\#f5e7d0\]\/65:hover,
+  .hover\:border-white\/30:hover
+):not(.keep-dark):not(.keep-dark *) {
+  border-color: rgba(74, 18, 32, 0.36);
+}
+
+.light .focus\:border-\[\#f5e7d0\]:focus:not(.keep-dark):not(.keep-dark *) {
+  border-color: #571324;
+}
+
+.light select option {
+  background-color: #fcf7ee;
+  color: #24060e;
+}
+
+/* Native date/number inputs in light mode */
+.light input,
+.light textarea,
+.light select {
+  color-scheme: light;
 }

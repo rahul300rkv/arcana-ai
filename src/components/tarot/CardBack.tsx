@@ -19,7 +19,7 @@ export function CardBack({
   return (
     <div
       className={cn(
-        "relative h-full w-full overflow-hidden rounded-2xl border border-[color-mix(in_oklab,var(--gold)_35%,transparent)]",
+        "keep-dark relative h-full w-full overflow-hidden rounded-2xl border border-[color-mix(in_oklab,var(--gold)_35%,transparent)]",
         "bg-[linear-gradient(160deg,#3a0c18,#19050b)] shadow-glow-gold",
         className,
       )}
