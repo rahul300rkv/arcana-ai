@@ -181,9 +181,9 @@ const STATIC_LOCALIZED_SEO: Record<string, StaticMetaInput> = {
   "tarot/one-card": {
     sectionKey: "tarotSpreads",
     title: {
-      en: "1 Card Tarot Reading: Free One-Card Daily Pull | AstroFree",
+      en: "Free One Card Tarot Reading (1-Card Daily Pull) | AstroFree",
       hi: "वन कार्ड टैरो रीडिंग: आज का मुफ्त दैनिक कार्ड | AstroFree",
-      hinglish: "1 Card Tarot Reading (One Card): Free Daily Pull | AstroFree",
+      hinglish: "Free One Card Tarot Reading (1-Card Daily Pull) | AstroFree",
       bn: "ওয়ান কার্ড ট্যারো রিডিং: ফ্রি দৈনিক কার্ড | AstroFree",
       te: "వన్ కార్డ్ టారో రీడింగ్: ఉచిత రోజువారీ కార్డు | AstroFree",
       mr: "एक कार्ड टॅरो वाचन: आजचे मोफत कार्ड | AstroFree",
@@ -214,9 +214,9 @@ const STATIC_LOCALIZED_SEO: Record<string, StaticMetaInput> = {
   "tarot/three-card": {
     sectionKey: "tarotSpreads",
     title: {
-      en: "Three Card Tarot Reading: Past, Present & Future | AstroFree",
+      en: "Free 3 Card Tarot Reading: Past, Present & Future | AstroFree",
       hi: "तीन कार्ड टैरो रीडिंग: भूत, वर्तमान और भविष्य | AstroFree",
-      hinglish: "Three Card Tarot Reading: Past, Present & Future | AstroFree",
+      hinglish: "Free 3 Card Tarot Reading: Past, Present & Future | AstroFree",
       bn: "থ্রি কার্ড ট্যারো রিডিং: অতীত, বর্তমান ও ভবিষ্যৎ | AstroFree",
       te: "త్రీ కార్డ్ టారో రీడింగ్: గతం, వర్తమానం & భవిష్యత్తు | AstroFree",
       mr: "तीन कार्ड टॅरो वाचन: भूतकाळ, वर्तमान आणि भविष्य | AstroFree",
@@ -229,7 +229,7 @@ const STATIC_LOCALIZED_SEO: Record<string, StaticMetaInput> = {
       as: "থ্ৰী কাৰ্ড টেৰো ৰিডিং: অতীত, বৰ্তমান আৰু ভৱিষ্যত | AstroFree",
     },
     description: {
-      en: "Draw a free 3-card tarot spread for Past, Present & Future or Situation, Challenge & Advice with upright and reversed meanings.",
+      en: "Free 3 card tarot reading online: draw Past, Present & Future or Situation, Challenge & Advice cards for instant love, angel-style clarity & guidance.",
       hi: "भूत, वर्तमान, भविष्य या स्थिति, चुनौती और सलाह देखने के लिए मुफ्त 3-कार्ड टैरो स्प्रेड निकालें और पूरी व्याख्या पढ़ें।",
       hinglish: "Past, Present, Future ya Situation, Challenge, Advice ke liye free 3-card tarot spread pull karein aur apna complete outlook dekhein.",
       bn: "অতীত, বর্তমান ও ভবিষ্যৎ বা পরিস্থিতি, বাধা ও পরামর্শ জানতে ফ্রি ৩-কার্ড ট্যারো স্প্রেড তুলুন এবং সোজা ও উল্টো অর্থ পড়ুন।",
@@ -247,7 +247,7 @@ const STATIC_LOCALIZED_SEO: Record<string, StaticMetaInput> = {
   "tarot/love": {
     sectionKey: "tarotSpreads",
     title: {
-      en: "Free Love & Relationship Tarot Reading | AstroFree",
+      en: "Free Love & Relationship Tarot Reading Online | AstroFree",
       hi: "मुफ्त लव टैरो रीडिंग: प्रेम और रिश्तों की स्पष्टता | AstroFree",
       hinglish: "Free Love Tarot Reading in Hindi (Hinglish) | AstroFree",
       bn: "ফ্রি লাভ ট্যারো রিডিং: প্রেম ও সম্পর্কের স্পষ্টতা | AstroFree",
@@ -262,7 +262,7 @@ const STATIC_LOCALIZED_SEO: Record<string, StaticMetaInput> = {
       as: "বিনামূলীয়া লাভ টেৰো ৰিডিং: প্ৰেম আৰু সম্পৰ্ক | AstroFree",
     },
     description: {
-      en: "Pull a free love & relationship tarot spread to explore mutual feelings, relationship dynamics, and emotional clarity.",
+      en: "Free tarot for love and relationships: draw 4 cards for mutual feelings, future of your relationship & emotional clarity—100% free, no signup.",
       hi: "आपसी भावनाओं, रिश्ते की स्थिति, आकर्षण और प्रेम भविष्य को समझने के लिए 4-कार्ड लव टैरो रीडिंग मुफ्त पाएं।",
       hinglish: "Relationship dynamics, mutual feelings, emotional blocks aur love clarity samajhne ke liye free 4-card love tarot spread draw karein.",
       bn: "সম্পর্কের অনুভূতি, পারস্পরিক টান, বাধা ও প্রেমের গতিপথ বুঝতে ফ্রি ৪-কার্ড লাভ ট্যারো স্প্রেড তুলুন এবং স্পষ্ট ব্যাখ্যা জানুন।",
@@ -280,9 +280,9 @@ const STATIC_LOCALIZED_SEO: Record<string, StaticMetaInput> = {
   "yes-no-tarot": {
     sectionKey: "tarotSpreads",
     title: {
-      en: "Free Yes or No Tarot Reading Online — Instant Oracle | AstroFree",
+      en: "Yes or No Tarot Oracle — Instant Free Answer | AstroFree",
       hi: "हां या ना टैरो रीडिंग: मुफ्त तुरंत उत्तर ओरेकल | AstroFree",
-      hinglish: "Free Yes or No Tarot Reading Online — Instant Oracle | AstroFree",
+      hinglish: "Yes or No Tarot Oracle in Hindi — Instant Answer | AstroFree",
       bn: "হ্যাঁ বা না ট্যারো রিডিং: ফ্রি তাৎক্ষণিক উত্তর | AstroFree",
       te: "అవును లేదా కాదు టారో రీడింగ్: ఉచిత తక్షణ సమాధానం | AstroFree",
       mr: "होय किंवा नाही टॅरो वाचन: मोफत झटपट उत्तर | AstroFree",
@@ -295,7 +295,7 @@ const STATIC_LOCALIZED_SEO: Record<string, StaticMetaInput> = {
       as: "হয় নে নহয় টেৰো ৰিডিং: বিনামূলীয়া তাৎক্ষণিক উত্তৰ | AstroFree",
     },
     description: {
-      en: "Free online yes or no tarot reading: draw an instant card for clear Yes, No, or Maybe predictions & astrology oracle insights—no signup.",
+      en: "Ask the Yes or No Tarot Oracle: pull an instant card for accurate Yes, No, or Maybe answers & astrology insights—100% free, no signup.",
       hi: "प्रेम, करियर और जीवन के जरूरी फैसलों पर तुरंत हां, ना या शायद उत्तर पाने के लिए एक मुफ्त टैरो कार्ड निकालें और सलाह पढ़ें।",
       hinglish: "Love, career aur important decisions par instant Yes, No ya Maybe clarity aur upright/reversed insight ke liye ek free tarot card pull karein.",
       bn: "প্রেম, ক্যারিয়ার ও জরুরি সিদ্ধান্তের জন্য হ্যাঁ, না বা হয়তো তাৎক্ষণিক উত্তর এবং কার্ডের গভীর ব্যাখ্যা পেতে ফ্রি ট্যারো কার্ড তুলুন।",
@@ -314,7 +314,7 @@ const STATIC_LOCALIZED_SEO: Record<string, StaticMetaInput> = {
     sectionKey: "tarotSpreads",
     title: {
       en: "Free Career Tarot Reading & Work Guidance | AstroFree",
-      hi: "मुफ्त करियर टैरो रीडिंग और नौकरी मार्गदर्शन | AstroFree",
+      hi: "करियर, नौकरी और पढ़ाई के विकल्प: मुफ्त टैरो | AstroFree",
       hinglish: "Free Career Tarot Reading & Work Guidance | AstroFree",
       bn: "ফ্রি ক্যারিয়ার ট্যারো রিডিং ও কর্মজীবন নির্দেশনা | AstroFree",
       te: "ఉచిత కెరీర్ టారో రీడింగ్ & ఉద్యోగ మార్గదర్శకం | AstroFree",
@@ -329,7 +329,7 @@ const STATIC_LOCALIZED_SEO: Record<string, StaticMetaInput> = {
     },
     description: {
       en: "Draw a 3-card Career Tarot spread for guidance on job changes, promotions, finances, and vocational purpose.",
-      hi: "नौकरी बदलाव, प्रमोशन, व्यवसाय, धन और कार्य दिशा की स्पष्टता के लिए 3-कार्ड करियर टैरो स्प्रेड मुफ्त निकालें।",
+      hi: "करियर और पढ़ाई के सही विकल्प, नौकरी बदलाव, प्रमोशन, व्यवसाय और धन की स्पष्टता के लिए 3-कार्ड करियर टैरो स्प्रेड मुफ्त निकालें।",
       hinglish: "Job change, promotion, business aur finance clarity ke liye free 3-card Career Tarot spread pull karein aur next steps samjhein.",
       bn: "চাকরি পরিবর্তন, পদোন্নতি, ব্যবসা ও অর্থের স্পষ্টতার জন্য ফ্রি ৩-কার্ড ক্যারিয়ার ট্যারো স্প্রেড তুলুন এবং সঠিক দিক জানুন।",
       te: "ఉద్యోగ మార్పు, పదోన్నతి, వ్యాపారం మరియు ఆర్థిక స్పష్టత కోసం ఉచిత 3-కార్డుల కెరీర్ టారో స్ప్రెడ్ తీసి మార్గదర్శకం పొందండి.",
@@ -412,8 +412,8 @@ const STATIC_LOCALIZED_SEO: Record<string, StaticMetaInput> = {
   "namank-calculator": {
     sectionKey: "numerology",
     title: {
-      en: "Namank Calculator: Chaldean Name Number | AstroFree",
-      hi: "नामांक कैलकुलेटर: नाम से अपना नामांक जानें | AstroFree",
+      en: "Free Namank Calculator: Name Number by DOB | AstroFree",
+      hi: "नामांक कैलकुलेटर: नाम और जन्मतिथि से नामांक | AstroFree",
       hinglish: "Namank Calculator: Apne Naam Ka Number Nikalein | AstroFree",
       bn: "নামাঙ্ক ক্যালকুলেটর: নাম থেকে আপনার নামাঙ্ক জানুন | AstroFree",
       te: "నామాంకం క్యాలిక్యులేటర్: పేరు సంఖ్యాశాస్త్రం | AstroFree",
@@ -427,8 +427,8 @@ const STATIC_LOCALIZED_SEO: Record<string, StaticMetaInput> = {
       as: "নামাংক কেলকুলেটৰ: নামৰ পৰা আপোনাৰ নামাংক জানক | AstroFree",
     },
     description: {
-      en: "Calculate your Namank (Name Number) using Vedic & Chaldean numerology to check letter vibrations and compatibility with Mulank.",
-      hi: "कैल्डियन और वैदिक अंक ज्योतिष से अपने नाम के अक्षरों का नामांक निकालें, ग्रह प्रभाव और मूलांक से तालमेल तुरंत जांचें।",
+      en: "Free Namank calculator: see how to calculate Namank step-by-step using the Chaldean alphabet chart (A–Z) and check Name × Date of Birth harmony.",
+      hi: "नाम और जन्मतिथि से अपना नामांक कैसे निकालें: कैल्डियन अक्षर चार्ट (A–Z), ग्रह प्रभाव और मूलांक-भाग्यांक से तालमेल मुफ्त जांचें।",
       hinglish: "Chaldean aur Vedic numerology se apne naam ka Namank, compound number aur Mulank-Bhagyank compatibility turant check karein.",
       bn: "বৈদিক ও ক্যালডিয়ান সংখ্যাতত্ত্ব অনুযায়ী আপনার নামের নামাঙ্ক, প্রতিটি অক্ষরের মান এবং মূলাঙ্কের সঙ্গে সামঞ্জস্য বিনামূল্যে যাচাই করুন।",
       te: "కాల్డియన్ మరియు వేద సంఖ్యాశాస్త్రం ద్వారా మీ పేరు నామాంకం, అక్షరాల విలువలు మరియు మూలాంక అనుకూలతను వెంటనే తనిఖీ చేయండి.",
@@ -577,22 +577,22 @@ const STATIC_LOCALIZED_SEO: Record<string, StaticMetaInput> = {
   "major-arcana-tarot-cards-meanings": {
     sectionKey: "tarotGuides",
     title: {
-      en: "Major Arcana Tarot Cards Meanings (0–XXI) | AstroFree",
-      hi: "मेजर आर्काना टैरो कार्ड्स के अर्थ (0–XXI) | AstroFree",
-      hinglish: "Major Arcana Tarot Cards Meanings (0–XXI) | AstroFree",
-      bn: "মেজর আর্কানা ট্যারো কার্ডের অর্থ (০–XXI) | AstroFree",
-      te: "మేజర్ ఆర్కానా టారో కార్డుల అర్థాలు (0–XXI) | AstroFree",
-      mr: "मेजर आर्काना टॅरो कार्ड्सचे अर्थ (०–XXI) | AstroFree",
-      ta: "மேஜர் ஆர்கானா டாரோட் அர்த்தங்கள் (0–XXI) | AstroFree",
-      gu: "મેજર આર્કાના ટેરો કાર્ડ્સના અર્થ (૦–XXI) | AstroFree",
-      kn: "ಮೇಜರ್ ಆರ್ಕಾನಾ ಟ್ಯಾರೋ ಅರ್ಥಗಳು (0–XXI) | AstroFree",
-      ml: "മേജർ അർക്കാന ടാരോ അർത്ഥങ്ങൾ (0–XXI) | AstroFree",
-      pa: "ਮੇਜਰ ਆਰਕਾਨਾ ਟੈਰੋ ਕਾਰਡਾਂ ਦੇ ਅਰਥ (0–XXI) | AstroFree",
-      or: "ମେଜର୍ ଆର୍କାନା ଟ୍ୟାରୋ କାର୍ଡ ଅର୍ଥ (୦–XXI) | AstroFree",
-      as: "মেজৰ আৰ্কানা টেৰো কাৰ্ডৰ অৰ্থ (০–XXI) | AstroFree",
+      en: "All 22 Major Arcana Tarot Cards Meanings (0–21) | AstroFree",
+      hi: "सभी 22 मेजर आर्काना टैरो कार्ड्स के अर्थ (0–21) | AstroFree",
+      hinglish: "All 22 Major Arcana Tarot Cards Meanings (0–21) | AstroFree",
+      bn: "২২টি মেজর আর্কানা ট্যারো কার্ডের অর্থ (০–XXI) | AstroFree",
+      te: "22 మేజర్ ఆర్కానా టారో కార్డుల అర్థాలు (0–21) | AstroFree",
+      mr: "२२ मेजर आर्काना टॅरो कार्ड्सचे अर्थ (०–२१) | AstroFree",
+      ta: "22 மேஜர் ஆர்கானா டாரோட் அர்த்தங்கள் (0–21) | AstroFree",
+      gu: "૨૨ મેજર આર્કાના ટેરો કાર્ડ્સના અર્થ (૦–૨૧) | AstroFree",
+      kn: "22 ಮೇಜರ್ ಆರ್ಕಾನಾ ಟ್ಯಾರೋ ಅರ್ಥಗಳು (0–21) | AstroFree",
+      ml: "22 മേജർ അർക്കാന ടാരോ അർത്ഥങ്ങൾ (0–21) | AstroFree",
+      pa: "22 ਮੇਜਰ ਆਰਕਾਨਾ ਟੈਰੋ ਕਾਰਡਾਂ ਦੇ ਅਰਥ (0–21) | AstroFree",
+      or: "୨୨ ମେଜର୍ ଆର୍କାନା ଟ୍ୟାରୋ କାର୍ଡ ଅର୍ଥ (୦–୨୧) | AstroFree",
+      as: "২২টা মেজৰ আৰ্কানা টেৰো কাৰ্ডৰ অৰ্থ (০–২১) | AstroFree",
     },
     description: {
-      en: "Complete guide to all 22 Major Arcana tarot cards from The Fool to The World, including upright and reversed interpretations.",
+      en: "Complete guide to all 22 Major Arcana tarot cards from The Fool (0) to The World (21), including upright, reversed, love & Yes/No meanings.",
       hi: "द फूल (0) से द वर्ल्ड (21) तक सभी 22 मेजर आर्काना टैरो कार्ड्स की सीधी और उल्टी व्याख्या, प्रेम, करियर व उदाहरण पढ़ें।",
       hinglish: "The Fool (0) se The World (21) tak sabhi 22 Major Arcana tarot cards ke upright, reversed, love aur career meanings Hinglish mein padhein.",
       bn: "দ্য ফুল (০) থেকে দ্য ওয়ার্ল্ড (২১) পর্যন্ত ২২টি মেজর আর্কানা ট্যারো কার্ডের সোজা, উল্টো, প্রেম ও ক্যারিয়ার ব্যাখ্যা বিনামূল্যে জানুন।",
@@ -931,22 +931,44 @@ export function getLocalizedCardSeo(
       or: `${name}: ଟ୍ୟାରୋ କାର୍ଡ ଅର୍ଥ | AstroFree`,
       as: `${name}: টেৰো কাৰ্ড অৰ্থ | AstroFree`,
     };
+    const langEnMap: LocaleMap = {
+      en: "English", hi: "Hindi", hinglish: "Hindi", bn: "Bengali", te: "Telugu",
+      mr: "Marathi", ta: "Tamil", gu: "Gujarati", kn: "Kannada", ml: "Malayalam",
+      pa: "Punjabi", or: "Odia", as: "Assamese",
+    };
+    const nativeMeaningWord: LocaleMap = {
+      en: "Tarot Meaning", hi: "टैरो अर्थ", hinglish: "Meaning in Hindi", bn: "ট্যারো অর্থ",
+      te: "టారో అర్థం", mr: "टॅरो अर्थ", ta: "டாரோட் அர்த்தம்", gu: "ટેરો અર્થ",
+      kn: "ಟ್ಯಾರೋ ಅರ್ಥ", ml: "ടാരോ അർത്ഥം", pa: "ਟੈਰੋ ਅਰਥ", or: "ଟ୍ୟାରୋ ଅର୍ଥ", as: "টেৰো অৰ্থ",
+    };
     const bilingualPreferred: string[] = [];
     if (lang === "hi" && shortCard !== enRef) {
       bilingualPreferred.push(
-        `${shortCard} (${enRef}): टैरो अर्थ व हां/ना | AstroFree`,
-        `${shortCard} (${enRef}): टैरो अर्थ | AstroFree`,
+        `${enRef} Meaning in Hindi (${shortCard}) | AstroFree`,
+        `${enRef} (${shortCard}) टैरो अर्थ व हां/ना | AstroFree`,
+        `${enRef} (${shortCard}) टैरो अर्थ | AstroFree`,
+        `${enRef} Tarot Meaning in Hindi | AstroFree`,
       );
-    } else if (lang === "ta" && shortCard !== enRef) {
+    } else if (lang === "hinglish") {
+      if (page.altName) {
+        bilingualPreferred.push(
+          `${page.name} (${page.altName}) Meaning in Hindi | AstroFree`,
+          `${page.altName} Tarot Meaning in Hindi | AstroFree`,
+        );
+      }
       bilingualPreferred.push(
-        `${shortCard} (${enRef}) டாரோட் அர்த்தம் | AstroFree`,
-        `${shortCard} (${enRef}) | AstroFree`,
+        `${page.name} Tarot Card Meaning in Hindi | AstroFree`,
+        `${page.name} Tarot Meaning in Hindi | AstroFree`,
+        `${page.name} Meaning in Hindi | AstroFree`,
       );
-    } else if (lang === "hinglish" && page.altName) {
+    } else if (shortCard !== enRef) {
+      const langEn = langEnMap[lang];
+      const nativeWord = nativeMeaningWord[lang];
       bilingualPreferred.push(
-        `${page.name} (${page.altName}) Meaning in Hindi | AstroFree`,
-        `${page.altName} Tarot Meaning in Hindi: Keywords & Yes/No | AstroFree`,
-        `${page.altName} Tarot Meaning in Hindi | AstroFree`,
+        `${enRef} Meaning in ${langEn} (${shortCard}) | AstroFree`,
+        `${enRef} (${shortCard}) ${nativeWord} | AstroFree`,
+        `${shortCard} (${enRef}) ${nativeWord} | AstroFree`,
+        `${enRef} Meaning in ${langEn} | AstroFree`,
       );
     }
     return pickTitle([...bilingualPreferred, rich[lang], compact[lang], minimal[lang]]);
@@ -956,33 +978,33 @@ export function getLocalizedCardSeo(
 
   const descMap: LocaleMap = {
     en: page.description,
-    hi: `${cardName} (${enRef}) — ${el} तत्व व ${pl} कार्ड। सीधा और उल्टा अर्थ, मुख्य कीवर्ड, प्रेम, करियर व हां/ना निर्णय पढ़ें।`,
-    hinglish: `${cardName}${page.altName ? ` (${page.altName})` : ""} — ${el} element aur ${pl} card. Upright & reversed keywords, love, career aur Yes/No padhein.`,
-    bn: `${cardName} (${arcanaLabel}) — ${el} ও ${pl}-এর কার্ড। সোজা ও উল্টো অর্থ, প্রেম, ক্যারিয়ার, অর্থ ও হ্যাঁ/না নির্দেশনা জানুন।`,
-    te: `${cardName} (${arcanaLabel}) — ${el}, ${pl} శక్తులతో కూడిన కార్డ్. నిలువు, తలకిందుల, ప్రేమ, కెరీర్ & అవును/కాదు అర్థాలు చదవండి.`,
-    mr: `${cardName} (${arcanaLabel}) — ${el} व ${pl} तत्त्वाचे कार्ड. सरळ, उलटे, प्रेम, करिअर, धन व होय/नाही अर्थ सविस्तर वाचा.`,
-    ta: `${cardName} (${enRef}) — ${el} பூதம் & ${pl}. நேரான, தலைகீழ், காதல், தொழில் மற்றும் ஆம்/இல்லை அர்த்தத்தை அறியுங்கள்.`,
-    gu: `${cardName} (${arcanaLabel}) — ${el} તત્વ અને ${pl} ગ્રહ. સીધું, ઊંધું, પ્રેમ, કારકિર્દી, નાણાં અને હા/ના અર્થ જાણો.`,
-    kn: `${cardName} (${arcanaLabel}) — ${el} ಮತ್ತು ${pl} ಅಧಿಪತಿ. ನೇರ, ತಲೆಕೆಳಗಾದ, ಪ್ರೀತಿ, ವೃತ್ತಿ ಹಾಗೂ ಹೌದು/ಇಲ್ಲ ಅರ್ಥಗಳನ್ನು ಓದಿ.`,
-    ml: `${cardName} (${arcanaLabel}) — ${el}, ${pl} ഘടകങ്ങൾ. നേരെയും തലതിരിഞ്ഞതുമായ പ്രണയ, തൊഴിൽ, അതെ/ഇല്ല അർത്ഥങ്ങൾ വായിക്കൂ.`,
-    pa: `${cardName} (${arcanaLabel}) — ${el} ਅਤੇ ${pl} ਨਾਲ ਜੁੜਿਆ ਕਾਰਡ। ਸਿੱਧਾ, ਉਲਟਾ, ਪਿਆਰ, ਕਰੀਅਰ ਤੇ ਹਾਂ/ਨਾਂਹ ਅਰਥ ਪੜ੍ਹੋ।`,
-    or: `${cardName} (${arcanaLabel}) — ${el} ଓ ${pl} ସହିତ ଜଡ଼ିତ। ସିଧା, ଓଲଟା, ପ୍ରେମ, କ୍ୟାରିଅର ଓ ହଁ/ନା ଅର୍ଥ ବିସ୍ତୃତ ଭାବେ ପଢ଼ନ୍ତୁ।`,
-    as: `${cardName} (${arcanaLabel}) — ${el} আৰু ${pl}। পোন, ওলোটা, প্ৰেম, কেৰিয়াৰ আৰু হয়/নহয় অৰ্থ বিতংকৈ জানক।`,
+    hi: `${enRef} (${shortCard}) Meaning in Hindi — ${el} तत्व व ${pl}। सीधा, उल्टा अर्थ, प्रेम, करियर व हां/ना निर्णय पढ़ें।`,
+    hinglish: `${enRef}${page.altName ? ` (${page.altName})` : ""} tarot card meaning in Hindi — upright & reversed, love, career & Yes/No padhein.`,
+    bn: `${enRef} Meaning in Bengali (${shortCard}) — ${el} ও ${pl}। সোজা ও উল্টো অর্থ, প্রেম, ক্যারিয়ার ও হ্যাঁ/না নির্দেশনা।`,
+    te: `${enRef} Meaning in Telugu (${shortCard}) — ${el}, ${pl}. నిలువు, రివర్స్, ప్రేమ, కెరీర్ & అవును/కాదు అర్థాలు చదవండి.`,
+    mr: `${enRef} Meaning in Marathi (${shortCard}) — ${el} व ${pl}. सरळ, उलटे, प्रेम, करिअर व होय/नाही अर्थ सविस्तर वाचा.`,
+    ta: `${enRef} Meaning in Tamil (${shortCard}) — ${el} & ${pl}. நேரான, தலைகீழ், காதல், தொழில் மற்றும் ஆம்/இல்லை அர்த்தம்.`,
+    gu: `${enRef} Meaning in Gujarati (${shortCard}) — ${el} અને ${pl}. સીધું, ઊંધું, પ્રેમ, કારકિર્દી અને હા/ના અર્થ જાણો.`,
+    kn: `${enRef} Meaning in Kannada (${shortCard}) — ${el}, ${pl}. ನೇರ, ತಲೆಕೆಳಗಾದ, ಪ್ರೀತಿ, ವೃತ್ತಿ ಹಾಗೂ ಹೌದು/ಇಲ್ಲ ಅರ್ಥಗಳು.`,
+    ml: `${enRef} Meaning in Malayalam (${shortCard}) — ${el}, ${pl}. നേരെയും തലതിരിഞ്ഞതുമായ പ്രണയ, തൊഴിൽ, അതെ/ഇല്ല അർത്ഥങ്ങൾ.`,
+    pa: `${enRef} Meaning in Punjabi (${shortCard}) — ${el} ਤੇ ${pl}। ਸਿੱਧਾ, ਉਲਟਾ, ਪਿਆਰ, ਕਰੀਅਰ ਤੇ ਹਾਂ/ਨਾਂਹ ਅਰਥ ਪੜ੍ਹੋ।`,
+    or: `${enRef} Meaning in Odia (${shortCard}) — ${el} ଓ ${pl}। ସିଧା, ଓଲଟା, ପ୍ରେମ, କ୍ୟାରିଅର ଓ ହଁ/ନା ଅର୍ଥ ପଢ଼ନ୍ତୁ।`,
+    as: `${enRef} Meaning in Assamese (${shortCard}) — ${el} আৰু ${pl}। পোন, ওলোটা, প্ৰেম, কেৰিয়াৰ আৰু হয়/নহয় অৰ্থ জানক।`,
   };
   const compactDescMap: LocaleMap = {
     en: page.description,
-    hi: `${shortCard} (${enRef}) — ${el} तत्व व ${pl}। सीधा और उल्टा अर्थ, प्रेम, करियर, धन व हां/ना निर्णय जानें।`,
-    hinglish: `${shortCard}${page.altName ? ` (${page.altName})` : ""} — ${el} aur ${pl}. Upright, reversed keywords, love, career & Yes/No.`,
-    bn: `${shortCard} (${arcanaLabel}) — ${el} ও ${pl}। সোজা ও উল্টো অর্থ, প্রেম, ক্যারিয়ার ও হ্যাঁ/না জানুন।`,
-    te: `${shortCard} (${arcanaLabel}) — ${el}, ${pl}. నిలువు, తలకిందుల, ప్రేమ, కెరీర్ & అవును/కాదు అర్థాలు.`,
-    mr: `${shortCard} (${arcanaLabel}) — ${el} व ${pl}. सरळ, उलटे, प्रेम, करिअर व होय/नाही अर्थ वाचा.`,
-    ta: `${shortCard} (${enRef}) — ${el} & ${pl}. நேரான, தலைகீழ், காதல், தொழில் மற்றும் ஆம்/இல்லை அர்த்தம்.`,
-    gu: `${shortCard} (${arcanaLabel}) — ${el} અને ${pl}. સીધું, ઊંધું, પ્રેમ, કારકિર્દી અને હા/ના અર્થ જાણો.`,
-    kn: `${shortCard} (${arcanaLabel}) — ${el}, ${pl}. ನೇರ, ತಲೆಕೆಳಗಾದ, ಪ್ರೀತಿ, ವೃತ್ತಿ ಹಾಗೂ ಹೌದು/ಇಲ್ಲ ಅರ್ಥಗಳು.`,
-    ml: `${shortCard} (${arcanaLabel}) — ${el}, ${pl}. നേരെയും തലതിരിഞ്ഞതുമായ പ്രണയ, തൊഴിൽ, അതെ/ഇല്ല അർത്ഥങ്ങൾ.`,
-    pa: `${shortCard} (${arcanaLabel}) — ${el} ਤੇ ${pl}. ਸਿੱਧਾ, ਉਲਟਾ, ਪਿਆਰ, ਕਰੀਅਰ ਤੇ ਹਾਂ/ਨਾਂਹ ਅਰਥ ਪੜ੍ਹੋ।`,
-    or: `${shortCard} (${arcanaLabel}) — ${el} ଓ ${pl}. ସିଧା, ଓଲଟା, ପ୍ରେମ, କ୍ୟାରିଅର ଓ ହଁ/ନା ଅର୍ଥ ପଢ଼ନ୍ତୁ।`,
-    as: `${shortCard} (${arcanaLabel}) — ${el} আৰু ${pl}. পোন, ওলোটা, প্ৰেম, কেৰিয়াৰ আৰু হয়/নহয় অৰ্থ জানক।`,
+    hi: `${enRef} (${shortCard}) Meaning in Hindi — सीधा, उल्टा अर्थ, प्रेम, करियर व हां/ना निर्णय पढ़ें।`,
+    hinglish: `${enRef}${page.altName ? ` (${page.altName})` : ""} tarot meaning in Hindi: upright, reversed, love, career & Yes/No.`,
+    bn: `${enRef} (${shortCard}) Bengali Meaning — সোজা ও উল্টো অর্থ, প্রেম, ক্যারিয়ার ও হ্যাঁ/না জানুন।`,
+    te: `${enRef} (${shortCard}) Telugu Meaning — నిలువు, రివర్స్, ప్రేమ, కెరీర్ & అవును/కాదు అర్థాలు.`,
+    mr: `${enRef} (${shortCard}) Marathi Meaning — सरळ, उलटे, प्रेम, करिअर व होय/नाही अर्थ वाचा.`,
+    ta: `${enRef} (${shortCard}) Tamil Meaning — நேரான, தலைகீழ், காதல், தொழில் மற்றும் ஆம்/இல்லை அர்த்தம்.`,
+    gu: `${enRef} (${shortCard}) Gujarati Meaning — સીધું, ઊંધું, પ્રેમ, કારકિર્દી અને હા/ના અર્થ જાણો.`,
+    kn: `${enRef} (${shortCard}) Kannada Meaning — ನೇರ, ತಲೆಕೆಳಗಾದ, ಪ್ರೀತಿ, ವೃತ್ತಿ ಹಾಗೂ ಹೌದು/ಇಲ್ಲ ಅರ್ಥ.`,
+    ml: `${enRef} (${shortCard}) Malayalam Meaning — പ്രണയം, തൊഴിൽ, അതെ/ഇല്ല അർത്ഥങ്ങൾ.`,
+    pa: `${enRef} (${shortCard}) Punjabi Meaning — ਸਿੱਧਾ, ਉਲਟਾ, ਪਿਆਰ, ਕਰੀਅਰ ਤੇ ਹਾਂ/ਨਾਂਹ ਅਰਥ।`,
+    or: `${enRef} (${shortCard}) Odia Meaning — ସିଧା, ଓଲଟା, ପ୍ରେମ, କ୍ୟାରିଅର ଓ ହଁ/ନା ଅର୍ଥ।`,
+    as: `${enRef} (${shortCard}) Assamese Meaning — পোন, ওলোটা, প্ৰেম, কেৰিয়াৰ ও হয়/নহয় অৰ্থ।`,
   };
   const chosenDesc = descMap[lang].length <= 158 ? descMap[lang] : compactDescMap[lang];
   return {
@@ -1132,33 +1154,61 @@ export function getLocalizedNumerologySeo(
     const dates = [item.number, item.number + 9, item.number + 18, ...(item.number <= 4 ? [item.number + 27] : [])].join(", ");
     const mulankTitleMap: LocaleMap = {
       en: item.title,
-      hi: `मूलांक ${item.number}: स्वभाव, करियर, प्रेम व उपाय | AstroFree`,
-      hinglish: `Mulank ${item.number}: Nature, Career, Love & Upay | AstroFree`,
-      bn: `মূলাঙ্ক ${item.number}: স্বভাব, ক্যারিয়ার, প্রেম ও প্রতিকার | AstroFree`,
-      te: `మూలాంకం ${item.number}: స్వభావం, కెరీర్, ప్రేమ & పరిహారం | AstroFree`,
-      mr: `मूलांक ${item.number}: स्वभाव, करिअर, प्रेम व उपाय | AstroFree`,
-      ta: `மூல எண் ${item.number}: குணம், தொழில், காதல் & பரிகாரம் | AstroFree`,
-      gu: `મૂળાંક ${item.number}: સ્વભાવ, કારકિર્દી, પ્રેમ અને ઉપાય | AstroFree`,
-      kn: `ಮೂಲಾಂಕ ${item.number}: ಸ್ವಭಾವ, ವೃತ್ತಿ, ಪ್ರೀತಿ ಮತ್ತು ಪರಿಹಾರ | AstroFree`,
-      ml: `മൂലാംഗം ${item.number}: സ്വഭാവം, തൊഴിൽ, പ്രണയം | AstroFree`,
-      pa: `ਮੂਲਾਂਕ ${item.number}: ਸੁਭਾਅ, ਕਰੀਅਰ, ਪਿਆਰ ਅਤੇ ਉਪਾਅ | AstroFree`,
-      or: `ମୂଳାଙ୍କ ${item.number}: ସ୍ୱଭାବ, କ୍ୟାରିଅର, ପ୍ରେମ ଓ ଉପାୟ | AstroFree`,
-      as: `মূলাংক ${item.number}: স্বভাৱ, কেৰিয়াৰ, প্ৰেম ও প্ৰতিকাৰ | AstroFree`,
+      hi: `मूलांक ${item.number}: भविष्यफल, ग्रह, प्रेम व करियर | AstroFree`,
+      hinglish: `Mulank ${item.number}: Planet, Love Life, Career & Upay | AstroFree`,
+      bn: pickTitle([
+        `Mulank ${item.number} Love Life in Bengali (মূলাঙ্ক ${item.number}) | AstroFree`,
+        `মূলাঙ্ক ${item.number} (Mulank ${item.number}): প্রেম, ক্যারিয়ার ও প্রতিকার | AstroFree`,
+        `মূলাঙ্ক ${item.number}: স্বভাব, ক্যারিয়ার, প্রেম ও প্রতিকার | AstroFree`,
+      ]),
+      te: `మూలాంకం ${item.number} (Mulank ${item.number}): గ్రహం, కెరీర్ & ప్రేమ | AstroFree`,
+      mr: pickTitle([
+        `मूलांक ${item.number} (Mulank ${item.number} in Marathi): स्वभाव व करिअर | AstroFree`,
+        `मूलांक ${item.number}: स्वभाव, करिअर, प्रेम व उपाय | AstroFree`,
+      ]),
+      ta: pickTitle([
+        `மூல எண் ${item.number} (Mulank ${item.number} in Tamil): காதல் & தொழில் | AstroFree`,
+        `Mulank ${item.number} in Tamil (மூல எண் ${item.number}): காதல் | AstroFree`,
+      ]),
+      gu: pickTitle([
+        `મૂળાંક ${item.number} (Mulank ${item.number} in Gujarati): પ્રેમ, કારકિર્દી | AstroFree`,
+        `Mulank ${item.number} in Gujarati (મૂળાંક ${item.number}) | AstroFree`,
+      ]),
+      kn: pickTitle([
+        `ಮೂಲಾಂಕ ${item.number} (Mulank ${item.number} in Kannada): ಪ್ರೀತಿ, ವೃತ್ತಿ | AstroFree`,
+        `Mulank ${item.number} in Kannada (ಮೂಲಾಂಕ ${item.number}) | AstroFree`,
+      ]),
+      ml: pickTitle([
+        `മൂലാംഗം ${item.number} (Mulank ${item.number} in Malayalam): പ്രണയം | AstroFree`,
+        `Mulank ${item.number} in Malayalam (മൂലാംഗം ${item.number}) | AstroFree`,
+      ]),
+      pa: pickTitle([
+        `ਮੂਲਾਂਕ ${item.number} (Mulank ${item.number} in Punjabi): ਪਿਆਰ ਤੇ ਕਰੀਅਰ | AstroFree`,
+        `Mulank ${item.number} in Punjabi (ਮੂਲਾਂਕ ${item.number}) | AstroFree`,
+      ]),
+      or: pickTitle([
+        `ମୂଳାଙ୍କ ${item.number} (Mulank ${item.number} in Odia): ପ୍ରେମ ଓ କ୍ୟାରିଅର | AstroFree`,
+        `Mulank ${item.number} in Odia (ମୂଳାଙ୍କ ${item.number}) | AstroFree`,
+      ]),
+      as: pickTitle([
+        `মূলাংক ${item.number} (Mulank ${item.number} in Assamese): প্ৰেম ও কেৰিয়াৰ | AstroFree`,
+        `Mulank ${item.number} in Assamese (মূলাংক ${item.number}) | AstroFree`,
+      ]),
     };
     const mulankDescMap: LocaleMap = {
       en: item.description,
-      hi: `मूलांक ${item.number} (जन्म तारीख ${dates}): व्यक्तित्व, करियर, विवाह, शुभ दिन-रंग, संगति और आसान वैदिक उपाय सविस्तार पढ़ें।`,
-      hinglish: `Mulank ${item.number} (birth date ${dates}): swabhav, career, pyar, lucky din, shubh rang, compatibility aur upay Hinglish mein padhein.`,
-      bn: `মূলাঙ্ক ${item.number} (জন্ম তারিখ ${dates}): ব্যক্তিত্ব, ক্যারিয়ার, প্রেম, শুভ রঙ, দিন, সঙ্গতি ও বৈদিক প্রতিকার বিস্তারিত জানুন।`,
-      te: `మూలాంకం ${item.number} (పుట్టిన తేదీలు ${dates}): వ్యక్తిత్వం, కెరీర్, ప్రేమ, అనుకూల సంఖ్యలు, శుభ రంగులు మరియు పరిహారాలు చూడండి.`,
-      mr: `मूलांक ${item.number} (जन्मतारीख ${dates}): व्यक्तिमत्त्व, करिअर, प्रेम, सुसंगतता, शुभ रंग-वार आणि सोपे वैदिक उपाय सविस्तर वाचा.`,
-      ta: `மூல எண் ${item.number} (பிறந்த தேதி ${dates}): குணாதிசயம், தொழில், திருமணம், அதிர்ஷ்ட நிறம்-நாள் மற்றும் பரிகாரங்களை அறியுங்கள்.`,
-      gu: `મૂળાંક ${item.number} (જન્મ તારીખ ${dates}): વ્યક્તિત્વ, કારકિર્દી, પ્રેમ, સુસંગતતા, શુભ રંગ અને સરળ વૈદિક ઉપાયો વિગતવાર જાણો.`,
-      kn: `ಮೂಲಾಂಕ ${item.number} (ಜನ್ಮ ದಿನಾಂಕ ${dates}): ವ್ಯಕ್ತಿತ್ವ, ವೃತ್ತಿ, ಪ್ರೀತಿ, ಹೊಂದಾಣಿಕೆ, ಶುಭ ಬಣ್ಣ ಹಾಗೂ ವೈದಿಕ ಪರಿಹಾರಗಳನ್ನು ವಿವರವಾಗಿ ಓದಿ.`,
-      ml: `മൂലാംഗം ${item.number} (ജനനത്തീയതി ${dates}): സ്വഭാവം, തൊഴിൽ, പ്രണയം, ശുഭദിനങ്ങൾ, നിറങ്ങൾ, പരിഹാരങ്ങൾ എന്നിവ വായിക്കൂ.`,
-      pa: `ਮੂਲਾਂਕ ${item.number} (ਜਨਮ ਮਿਤੀ ${dates}): ਸ਼ਖ਼ਸੀਅਤ, ਕਰੀਅਰ, ਵਿਆਹ, ਅਨੁਕੂਲਤਾ, ਸ਼ੁਭ ਰੰਗ, ਦਿਨ ਅਤੇ ਆਸਾਨ ਵੈਦਿਕ ਉਪਾਅ ਵਿਸਥਾਰ ਨਾਲ ਪੜ੍ਹੋ।`,
-      or: `ମୂଳାଙ୍କ ${item.number} (ଜନ୍ମ ତାରିଖ ${dates}): ବ୍ୟକ୍ତିତ୍ୱ, କ୍ୟାରିଅର, ପ୍ରେମ, ଶୁଭ ରଙ୍ଗ-ଦିନ, ସଙ୍ଗତି ଓ ବୈଦିକ ଉପାୟ ବିସ୍ତୃତ ଭାବେ ଜାଣନ୍ତୁ।`,
-      as: `মূলাংক ${item.number} (জন্ম তাৰিখ ${dates}): ব্যক্তিত্ব, কেৰিয়াৰ, প্ৰেম, শুভ ৰং-দিন, সংগতি আৰু বৈদিক প্ৰতিকাৰ বিতংকৈ পঢ়ক।`,
+      hi: `मूलांक ${item.number} (तारीख ${dates}) किस ग्रह का होता है? संपूर्ण भविष्यफल, स्वभाव, करियर, प्रेम जीवन, शुभ रंग और वैदिक उपाय पढ़ें।`,
+      hinglish: `Mulank ${item.number} (birth date ${dates}) kis grah (planet) ka hota hai? Nature, love life, marriage, career, compatibility & upay in Hindi.`,
+      bn: `Mulank ${item.number} love life in Bengali (মূলাঙ্ক ${item.number}, তারিখ ${dates}): প্রেম জীবন, ব্যক্তিত্ব, ক্যারিয়ার, শুভ রঙ ও প্রতিকার বিস্তারিত জানুন।`,
+      te: `Mulank ${item.number} in Telugu (మూలాంకం ${item.number}, తేదీలు ${dates}): గ్రహ అధిపతి, ప్రేమ జీవితం, కెరీర్, శుభ రంగులు మరియు పరిహారాలు చూడండి.`,
+      mr: `Mulank ${item.number} in Marathi (जन्मतारीख ${dates}): स्वभाव, करिअर, प्रेम, सुसंगतता, शुभ रंग-वार आणि सोपे वैदिक उपाय सविस्तर वाचा.`,
+      ta: `Mulank ${item.number} in Tamil (பிறந்த தேதி ${dates}): கிரக அதிபதி, காதல் வாழ்க்கை, தொழில், அதிர்ஷ்ட நிறம்-நாள் மற்றும் பரிகாரங்களை அறியுங்கள்.`,
+      gu: `Mulank ${item.number} in Gujarati (જન્મ તારીખ ${dates}): ગ્રહ સ્વામી, પ્રેમ જીવન, કારકિર્દી, શુભ રંગ અને સરળ વૈદિક ઉપાયો વિગતવાર જાણો.`,
+      kn: `Mulank ${item.number} in Kannada (ಜನ್ಮ ದಿನಾಂಕ ${dates}): ಗ್ರಹ ಅಧಿಪತಿ, ಪ್ರೀತಿ, ವೃತ್ತಿ, ಹೊಂದಾಣಿಕೆ, ಶುಭ ಬಣ್ಣ ಹಾಗೂ ಪರಿಹಾರಗಳನ್ನು ವಿವರವಾಗಿ ಓದಿ.`,
+      ml: `Mulank ${item.number} in Malayalam (ജനനത്തീയതി ${dates}): ഗ്രഹം, പ്രണയം, തൊഴിൽ, ശുഭദിനങ്ങൾ, നിറങ്ങൾ, പരിഹാരങ്ങൾ എന്നിവ വായിക്കൂ.`,
+      pa: `Mulank ${item.number} in Punjabi (ਜਨਮ ਮਿਤੀ ${dates}): ਗ੍ਰਹਿ, ਪਿਆਰ, ਵਿਆਹ, ਕਰੀਅਰ, ਸ਼ੁਭ ਰੰਗ, ਦਿਨ ਅਤੇ ਆਸਾਨ ਵੈਦਿਕ ਉਪਾਅ ਵਿਸਥਾਰ ਨਾਲ ਪੜ੍ਹੋ।`,
+      or: `Mulank ${item.number} in Odia (ଜନ୍ମ ତାରିଖ ${dates}): ଗ୍ରହ, ପ୍ରେମ, କ୍ୟାରିଅର, ଶୁଭ ରଙ୍ଗ-ଦିନ, ସଙ୍ଗତି ଓ ବୈଦିକ ଉପାୟ ବିସ୍ତୃତ ଭାବେ ଜାଣନ୍ତୁ।`,
+      as: `Mulank ${item.number} in Assamese (জন্ম তাৰিখ ${dates}): গ্ৰহ, প্ৰেম, কেৰিয়াৰ, শুভ ৰং-দিন, সংগতি আৰু বৈদিক প্ৰতিকাৰ বিতংকৈ পঢ়ক।`,
     };
     return {
       title: mulankTitleMap[lang],

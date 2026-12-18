@@ -3,9 +3,9 @@ import { buildContentMeta, buildContentJsonLd } from "@/lib/content-seo";
 import { getAllHreflangLinks } from "@/locales";
 
 const CANONICAL_PATH = "/yes-no-tarot";
-const TITLE = "Free Yes or No Tarot Reading Online — Instant Oracle";
+const TITLE = "Yes or No Tarot Oracle — Instant Free Answer | AstroFree";
 const DESCRIPTION =
-  "Free online yes or no tarot reading: ask a question and pull an instant card for accurate Yes, No, or Maybe predictions & astrology oracle insights—no signup.";
+  "Ask the Yes or No Tarot Oracle: pull an instant card for accurate Yes, No, or Maybe answers & astrology insights—100% free, no signup.";
 
 export const Route = createFileRoute("/tarot/yes-no")({
   loader: async () => {

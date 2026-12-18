@@ -3,9 +3,9 @@ import { buildContentMeta, buildContentJsonLd } from "@/lib/content-seo";
 import { getAllHreflangLinks } from "@/locales";
 
 const PATH = "/tarot/love";
-const TITLE = "Free Love & Relationship Tarot Reading";
+const TITLE = "Free Love & Relationship Tarot Reading Online";
 const DESCRIPTION =
-  "Free love & relationship tarot reading: draw 4 cards (You, Partner, The Relationship & Future) to explore mutual feelings, dynamics & clarity—no signup.";
+  "Free tarot for love and relationships: draw 4 cards for mutual feelings, future of your relationship & emotional clarity—100% free, no signup.";
 
 export const Route = createFileRoute("/tarot/love")({
   loader: async () => {
@@ -22,12 +22,13 @@ export const Route = createFileRoute("/tarot/love")({
       title: TITLE,
       description: DESCRIPTION,
       keywords: [
+        "tarot for love and relationships",
+        "future of relationship tarot spread free",
+        "free love tarot reading",
         "free relationship tarot",
         "free relationship tarot reading",
         "love tarot reading",
         "relationship tarot reading",
-        "free love tarot",
-        "tarot for relationships",
       ],
     }),
     links: [

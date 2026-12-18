@@ -1425,8 +1425,8 @@ export function getLocalizedMulankBhagyankPair(
     const archetypeTitle = isSame
       ? `दुहेरी ${mShort} प्रभाव`
       : `${mShort} चालक · ${bShort} जीवनमार्ग`;
-    const title = `${mWord} ${mulank} आणि ${bWord} ${bhagyank} युती: अर्थ, करिअर व प्रेम`;
-    const description = `${mWord} ${mulank} (${mPlanet}) आणि ${bWord} ${bhagyank} (${bPlanet}) यांचे संपूर्ण वैदिक विश्लेषण: व्यक्तिमत्त्व, करिअर, विवाह, टॅरो संबंध आणि उपाय.`;
+    const title = `${mWord} ${mulank} ${bWord} ${bhagyank}: योग, विवाह व करिअर (${base.score}/100)`;
+    const description = `${mWord} ${mulank} आणि ${bWord} ${bhagyank} (${mPlanet} × ${bPlanet}, ${base.score}/100): व्यक्तिमत्त्व, करिअर, विवाह, टॅरो संबंध आणि उपाय.`;
     const summary = isSame
       ? `जेव्हा तुमचा ${mWord} (${mulank}) आणि ${bWord} (${bhagyank}) दोन्ही एकाच ${mPlanet} ऊर्जेशी जोडलेले असतात, तेव्हा तुमची आंतरिक प्रवृत्ती आणि बाह्य दिशा एकाच दिशेने काम करतात. क्षमता दुप्पट वेगाने वाढतात, त्यामुळे ${m.blindSpot} यावर नियंत्रण ठेवणे शांततेसाठी सर्वात महत्त्वाचे ठरते.`
       : `${mWord} ${mulank} (${mPlanet}) आणि ${bWord} ${bhagyank} (${bPlanet}) यांचा संयोग "${harmonyLabel}" (${base.score}/100) दर्शवतो. तुमची दैनंदिन कार्यशैली (${m.innerDrive}) हळूहळू तुमच्या दीर्घकालीन ध्येयाशी (${b.destinyPull}) जुळते.`;
@@ -1510,8 +1510,8 @@ export function getLocalizedMulankBhagyankPair(
     const archetypeTitle = isSame
       ? `दोहरा ${mShort} प्रभाव`
       : `${mShort} चालक · ${bShort} जीवन पथ`;
-    const title = `${mWord} ${mulank} ${bWord} ${bhagyank} (${mWord} ${mulank} और ${bWord} ${bhagyank})`;
-    const description = `${mWord} ${mulank} ${bWord} ${bhagyank} (${mWord} ${mulank} और ${bWord} ${bhagyank}) का संपूर्ण वैदिक विश्लेषण: ${mPlanet} व ${bPlanet} स्वभाव, करियर, विवाह, टैरो और उपाय।`;
+    const title = `${mWord} ${mulank} ${bWord} ${bhagyank}: योग, विवाह व करियर (${base.score}/100)`;
+    const description = `${mWord} ${mulank} और ${bWord} ${bhagyank} (${mPlanet} × ${bPlanet}): ${harmonyLabel} (${base.score}/100)। स्वभाव, प्रेम-विवाह, करियर, शुभ दिन और उपाय हिंदी में पढ़ें।`;
     const headline = `${mWord} ${mulank} और ${bWord} ${bhagyank} (${mWord} ${mulank} ${bWord} ${bhagyank}): ${archetypeTitle}`;
     const summary = isSame
       ? `${mWord} ${mulank} ${bWord} ${bhagyank}: जब आपका ${mWord} ${mulank} और ${bWord} ${bhagyank} दोनों ${mPlanet} से जुड़े होते हैं, तो आपका आंतरिक स्वभाव और जीवन दिशा एक ही धारा में बहते हैं। इसलिए ${m.blindSpot} पर नियंत्रण रखना सबसे बड़ा लाभ देता है।`
@@ -1598,8 +1598,8 @@ export function getLocalizedMulankBhagyankPair(
     const archetypeTitle = isSame
       ? `Double ${mShort} Energy`
       : `${mShort} Driver · ${bShort} Path`;
-    const title = `Mulank ${mulank} Bhagyank ${bhagyank} Combination in Hindi`;
-    const description = `Mulank ${mulank} aur Bhagyank ${bhagyank} wale log kaise hote hain? ${mPlanet} × ${bPlanet} combination in Hindi — nature, career, shadi & upay.`;
+    const title = `Mulank ${mulank} Bhagyank ${bhagyank} in Hindi (${base.score}% Match)`;
+    const description = `Mulank ${mulank} aur Bhagyank ${bhagyank} combination in Hindi (${base.score}/100): ${mPlanet} × ${bPlanet} nature, love life, shadi, career & best upay.`;
     const headline = `Mulank ${mulank} Bhagyank ${bhagyank} Combination in Hindi (${archetypeTitle})`;
     const summary = isSame
       ? `Mulank ${mulank} aur Bhagyank ${bhagyank} wale log kaise hote hain: jab aapka ${mWord} ${mulank} aur ${bWord} ${bhagyank} (Moolank ${mulank} or Bhagyank ${bhagyank}) dono ${mPlanet} se jude hon, toh inner nature aur destiny ek hi direction mein chalte hain. ${m.blindSpot} ko control rakhna sabse badi key hai.`
@@ -1680,22 +1680,34 @@ export function getLocalizedMulankBhagyankPair(
   // Compose cleanly from 100% localized planets, innerDrive, destinyPull, gift, blindSpot,
   // careers, loveNeed, remedies, days, colours, and Tarot card names — zero raw English leaks!
   const archetypeTitle = isSame ? `${mShort} × ${mShort}` : `${mShort} × ${bShort}`;
-  const rawTitle = `${mWord} ${mulank} × ${bWord} ${bhagyank}: ${harmonyLabel}`;
+  const pairTitleTail: Record<string, { full: string; short: string; meta: string }> = {
+    bn: { full: "প্রেম, বিবাহ ও ক্যারিয়ার", short: "প্রেম ও ক্যারিয়ার", meta: "স্বভাব, প্রেম, বিবাহ, ক্যারিয়ার ও প্রতিকার জানুন" },
+    te: { full: "ప్రేమ, వివాహం & కెరీర్", short: "ప్రేమ & కెరీర్", meta: "స్వభావం, ప్రేమ, వివాహం, కెరీర్ & పరిహారాలు చూడండి" },
+    ta: { full: "காதல், திருமணம் & தொழில்", short: "காதல் & தொழில்", meta: "குணம், காதல், திருமணம், தொழில் & பரிகாரம் அறிக" },
+    gu: { full: "પ્રેમ, લગ્ન અને કારકિર્દી", short: "પ્રેમ, કારકિર્દી", meta: "સ્વભાવ, પ્રેમ, લગ્ન, કારકિર્દી અને ઉપાય જાણો" },
+    kn: { full: "ಪ್ರೀತಿ, ಮದುವೆ ಮತ್ತು ವೃತ್ತಿ", short: "ಪ್ರೀತಿ & ವೃತ್ತಿ", meta: "ಸ್ವಭಾವ, ಪ್ರೀತಿ, ಮದುವೆ, ವೃತ್ತಿ ಹಾಗೂ ಪರಿಹಾರ ಓದಿ" },
+    ml: { full: "പ്രണയം, വിവാഹം & തൊഴിൽ", short: "പ്രണയം, തൊഴിൽ", meta: "സ്വഭാവം, പ്രണയം, വിവാഹം, തൊഴിൽ & പരിഹാരങ്ങൾ" },
+    pa: { full: "ਪਿਆਰ, ਵਿਆਹ ਤੇ ਕਰੀਅਰ", short: "ਪਿਆਰ ਤੇ ਕਰੀਅਰ", meta: "ਸੁਭਾਅ, ਪਿਆਰ, ਵਿਆਹ, ਕਰੀਅਰ ਤੇ ਉਪਾਅ ਪੜ੍ਹੋ" },
+    or: { full: "ପ୍ରେମ, ବିବାହ ଓ କ୍ୟାରିଅର", short: "ପ୍ରେମ ଓ କ୍ୟାରିଅର", meta: "ସ୍ୱଭାବ, ପ୍ରେମ, ବିବାହ, କ୍ୟାରିଅର ଓ ଉପାୟ ପଢ଼ନ୍ତୁ" },
+    as: { full: "প্ৰেম, বিবাহ ও কেৰিয়াৰ", short: "প্ৰেম ও কেৰিয়াৰ", meta: "স্বভাৱ, প্ৰেম, বিবাহ, কেৰিয়াৰ ও প্ৰতিকাৰ জানক" },
+  };
+  const tail = pairTitleTail[lang] ?? pairTitleTail.bn;
+  const fullPairTitle = `${mWord} ${mulank} ${bWord} ${bhagyank}: ${tail.full} (${base.score}/100)`;
+  const midPairTitle = `${mWord} ${mulank} × ${bWord} ${bhagyank}: ${tail.short} (${base.score}%)`;
   const title =
-    rawTitle.length <= 52
-      ? rawTitle
-      : `${mWord} ${mulank} × ${bWord} ${bhagyank}: ${mShort} · ${bShort}`;
+    fullPairTitle.length <= 52
+      ? fullPairTitle
+      : midPairTitle.length <= 52
+        ? midPairTitle
+        : `${mWord} ${mulank} × ${bWord} ${bhagyank} (${base.score}/100): ${mShort} · ${bShort}`;
   const baseDesc = `${mWord} ${mulank} (${mPlanet}) × ${bWord} ${bhagyank} (${bPlanet}) — ${harmonyLabel} (${base.score}/100).`;
   const careerHint = careerRoles.slice(0, 2).join(", ");
-  let description = `${baseDesc} ${careerHint} · ${m.gift}.`;
+  let description = `${baseDesc} ${tail.meta} (${localDays[0]}, ${localColours[0]}).`;
   if (description.length < 112) {
-    description = `${description} ${localDays[0]}, ${localColours[0]}.`;
-  }
-  if (description.length < 112) {
-    description = `${baseDesc} ${m.innerDrive}; ${b.destinyPull} (${careerHint}, ${localDays[0]}).`;
+    description = `${baseDesc} ${tail.meta}: ${careerHint} · ${localDays[0]}.`;
   }
   if (description.length > 158) {
-    const shorter = `${baseDesc} ${careerHint} (${localDays[0]}).`;
+    const shorter = `${baseDesc} ${tail.meta}.`;
     if (shorter.length <= 158) {
       description = shorter;
     } else {

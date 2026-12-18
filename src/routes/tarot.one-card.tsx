@@ -3,7 +3,7 @@ import { buildContentMeta, buildContentJsonLd } from "@/lib/content-seo";
 import { getAllHreflangLinks } from "@/locales";
 
 const PATH = "/tarot/one-card";
-const TITLE = "1 Card Tarot Reading: Free One-Card Daily Pull";
+const TITLE = "Free One Card Tarot Reading (1-Card Daily Pull)";
 const DESCRIPTION =
   "Draw a free 1 card tarot reading (one-card daily pull) for focused clarity. Instant AI-guided interpretation for daily check-ins, yes/no questions & reflection.";
 

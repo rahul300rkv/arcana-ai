@@ -4,9 +4,9 @@ import { SITE_URL } from "@/lib/site";
 import { getAllHreflangLinks } from "@/locales";
 
 const PATH = "/namank-calculator";
-const META_TITLE = "Namank Calculator: Find Your Name Number";
+const META_TITLE = "Free Namank Calculator: Name Number by DOB";
 const DESCRIPTION =
-  "Calculate your Namank (Name Number) using Chaldean numerology for an instant letter breakdown, planet ruler, and full guide to what it means.";
+  "Free Namank calculator: see how to calculate Namank step-by-step using the Chaldean alphabet chart (A–Z) and check Name × Date of Birth harmony.";
 
 export const Route = createFileRoute("/namank-calculator")({
   loader: async () => {
@@ -20,6 +20,7 @@ export const Route = createFileRoute("/namank-calculator")({
       description: DESCRIPTION,
       keywords: [
         "namank calculator",
+        "how to calculate namank",
         "name number calculator",
         "chaldean numerology",
         "namank number",

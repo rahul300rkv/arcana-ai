@@ -45,6 +45,7 @@ import {
 } from "@/locales/numerology-extras-i18n";
 import { MobileNumberCalculator } from "@/components/numerology/MobileNumberCalculator";
 import { NumerologyAlphabetChart } from "@/components/numerology/NumerologyAlphabetChart";
+import { MulankBhagyankTarotBridge } from "@/components/numerology/MulankBhagyankTarotBridge";
 import { BREADCRUMB_LABELS } from "@/locales/pages-seo";
 import { SITE_URL } from "@/lib/site";
 import type { NumerologyResult, Pacing, RootNumber } from "@/lib/numerology/types";
@@ -1911,11 +1912,20 @@ export function NumerologyIndexScreen() {
           </p>
         </div>
 
-        <div>
-          <h2 className="font-display text-3xl sm:text-4xl">{t("numHub.tarotComboTitle")}</h2>
-          <p className="mt-4 text-base leading-relaxed text-muted-foreground">
-            {t("numHub.tarotComboBody")}
-          </p>
+        <div id="tarot-numerology-bridge" className="space-y-6">
+          <div>
+            <h2 className="font-display text-3xl sm:text-4xl">{t("numHub.tarotComboTitle")}</h2>
+            <p className="mt-4 text-base leading-relaxed text-muted-foreground">
+              {t("numHub.tarotComboBody")}
+            </p>
+          </div>
+          <MulankBhagyankTarotBridge
+            mode="calculator"
+            initialDay={dobParts?.day ?? 29}
+            initialMonth={dobParts?.month ?? 3}
+            initialYear={dobParts?.year ?? 1988}
+            targetYear={submittedPeriod?.year ?? Number(targetYear)}
+          />
         </div>
 
         <div>

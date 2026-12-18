@@ -294,22 +294,34 @@ function buildPage(card: TarotCard, all: TarotCard[]): TarotPage {
   const displayPair = altName ? `${card.name} (${altName})` : card.name;
   const pickCardTitle = (candidates: string[]) =>
     candidates.find((c) => c.length <= 52) ?? candidates[candidates.length - 1];
-  const title = altName
-    ? pickCardTitle([
-        `${card.name} (${altName}): Keywords & Yes/No`,
-        `${card.name} (${altName}) Meaning & Yes/No`,
-        `${card.name} (${altName}) Meaning`,
-      ])
-    : pickCardTitle([
-        `${card.name} Tarot: Upright, Reversed Keywords & Yes/No`,
-        `${card.name}: Reversed Keywords, Meaning & Yes/No`,
-        `${card.name}: Reversed Keywords & Yes/No`,
-        `${card.name} Meaning: Keywords & Yes/No`,
-        `${card.name} Meaning: Reversed & Yes/No`,
-      ]);
-  const candidate1 = `${displayPair} tarot meaning: upright (${card.uprightMeaning.toLowerCase()}) & reversed (${card.reversedMeaning.toLowerCase()}) keywords, love & Yes/No.`;
-  const candidate2 = `${displayPair} tarot meaning: upright & reversed keywords (${card.reversedMeaning.toLowerCase()}), love, career & Yes/No.`;
-  let description = candidate1.length <= 158 ? candidate1 : candidate2;
+  const title =
+    slug === "wheel-of-fortune"
+      ? "Wheel of Fortune: Meaning, Card of the Day & Yes/No"
+      : slug === "strength"
+        ? "Strength (8 Tarot Card) Meaning, Love & Yes/No"
+        : altName
+          ? pickCardTitle([
+              `${card.name} (${altName}): Meaning & Yes/No`,
+              `${card.name} (${altName}) Meaning & Yes/No`,
+              `${card.name} (${altName}) Meaning`,
+            ])
+          : pickCardTitle([
+              `${card.name}: Meaning, Card of the Day & Yes/No`,
+              `${card.name} Tarot: Upright, Reversed Keywords & Yes/No`,
+              `${card.name}: Reversed Keywords, Meaning & Yes/No`,
+              `${card.name}: Reversed Keywords & Yes/No`,
+              `${card.name} Meaning: Keywords & Yes/No`,
+              `${card.name} Meaning: Reversed & Yes/No`,
+            ]);
+  const candidate1 = `${displayPair} tarot meaning & Card of the Day: upright (${card.uprightMeaning.toLowerCase()}) & reversed (${card.reversedMeaning.toLowerCase()}), love & Yes/No.`;
+  const candidate2 = `${displayPair} tarot meaning, Card of the Day, upright & reversed keywords (${card.reversedMeaning.toLowerCase()}), love & Yes/No.`;
+  const candidate3 = `${displayPair} tarot meaning, Card of the Day, love, career, upright & reversed keywords & Yes/No.`;
+  let description =
+    candidate1.length <= 158
+      ? candidate1
+      : candidate2.length <= 158
+        ? candidate2
+        : candidate3;
   if (description.length > 158) {
     const cut = description.slice(0, 157);
     const sp = cut.lastIndexOf(" ");

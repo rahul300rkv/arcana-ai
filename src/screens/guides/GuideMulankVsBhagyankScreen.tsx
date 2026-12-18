@@ -7,21 +7,24 @@ import { KeepExploring } from "@/components/content/KeepExploring";
 import { CTASection } from "@/components/content/CTASection";
 import { GlassCard } from "@/components/arcana/GlassCard";
 import { MulankBhagyankInsights } from "@/components/content/MulankBhagyankInsights";
+import { MulankBhagyankTarotBridge } from "@/components/numerology/MulankBhagyankTarotBridge";
 import { InArticleAd } from "@/components/ads/InArticleAd";
 import { SITE_URL } from "@/lib/site";
 import { useLanguage, useTranslate } from "@/lib/i18n";
 import { BREADCRUMB_LABELS } from "@/locales/pages-seo";
 import { getGuideVsLocale } from "@/locales/guides-num-i18n";
 import { getGuideVsProse } from "@/locales/guides-extra-num-i18n";
+import { getTarotBridgeUi } from "@/locales/mulank-bhagyank-tarot-i18n";
 
 const PATH = "/guide/mulank-vs-bhagyank";
-const UPDATED = "2026-08-14";
+const UPDATED = "2026-12-17";
 
 export function GuideMulankVsBhagyankScreen() {
   const [language] = useLanguage();
   const t = useTranslate();
   const loc = getGuideVsLocale(language);
   const prose = getGuideVsProse(language);
+  const tarotUi = getTarotBridgeUi(language);
 
   return (
     <ArticleLayout
@@ -31,8 +34,8 @@ export function GuideMulankVsBhagyankScreen() {
       intro={loc.intro}
       url={`${SITE_URL}${PATH}`}
       updated={UPDATED}
-      readingMinutes={11}
-      wordCount={2550}
+      readingMinutes={15}
+      wordCount={3400}
       aside={
         <GlassCard className="grid aspect-square place-items-center p-6">
           <Hash className="h-16 w-16 text-[var(--gold)]" strokeWidth={1.2} />
@@ -133,6 +136,13 @@ export function GuideMulankVsBhagyankScreen() {
             {t("numerologyLanding3.cta")} →
           </Link>
         </p>
+      </ContentSection>
+
+      <ContentSection id="mulank-bhagyank-tarot-guide" title={tarotUi.title} icon={Sparkles}>
+        <p className="mb-6 text-sm leading-relaxed text-muted-foreground sm:text-base">
+          {tarotUi.intro}
+        </p>
+        <MulankBhagyankTarotBridge mode="guide" />
       </ContentSection>
 
       <MulankBhagyankInsights showMatrixLink showNamankBridge />

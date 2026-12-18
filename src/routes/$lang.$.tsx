@@ -157,10 +157,16 @@ const STATIC_SCREEN_SEO: Record<
     section: "Numerology",
   },
   "namank-calculator": {
-    title: "Namank Calculator: Chaldean Name Number | AstroFree",
+    title: "Free Namank Calculator: Name Number by DOB | AstroFree",
     description:
-      "Calculate your Namank (Name Number) using Vedic & Chaldean numerology to check letter vibrations and compatibility with Mulank.",
-    keywords: ["namank calculator", "chaldean name numerology calculator", "name number compatibility"],
+      "Free Namank calculator: see how to calculate Namank step-by-step using the Chaldean alphabet chart (A–Z) and check Name × Date of Birth harmony.",
+    keywords: [
+      "namank calculator",
+      "how to calculate namank",
+      "chaldean name numerology calculator",
+      "name number calculator by date of birth",
+      "name number compatibility",
+    ],
     section: "Numerology",
   },
   "loshu-grid-calculator": {
@@ -171,27 +177,27 @@ const STATIC_SCREEN_SEO: Record<
     section: "Numerology",
   },
   "yes-no-tarot": {
-    title: "Free Yes or No Tarot Reading Online — Instant Oracle | AstroFree",
+    title: "Yes or No Tarot Oracle — Instant Free Answer | AstroFree",
     description:
-      "Free online yes or no tarot reading: draw an instant card for clear Yes, No, or Maybe predictions & astrology oracle insights—no signup.",
+      "Ask the Yes or No Tarot Oracle: pull an instant card for accurate Yes, No, or Maybe answers & astrology insights—100% free, no signup.",
     keywords: [
+      "yes no oracle",
       "free yes or no tarot reading online",
       "yes or no tarot accurate free",
       "instant tarot yes no",
-      "yes no oracle",
       "astrology yes or no",
     ],
     section: "Tarot Spreads",
   },
   "tarot/yes-no": {
-    title: "Free Yes or No Tarot Reading Online — Instant Oracle | AstroFree",
+    title: "Yes or No Tarot Oracle — Instant Free Answer | AstroFree",
     description:
-      "Free online yes or no tarot reading: draw an instant card for clear Yes, No, or Maybe predictions & astrology oracle insights—no signup.",
+      "Ask the Yes or No Tarot Oracle: pull an instant card for accurate Yes, No, or Maybe answers & astrology insights—100% free, no signup.",
     keywords: [
+      "yes no oracle",
       "free yes or no tarot reading online",
       "yes or no tarot accurate free",
       "instant tarot yes no",
-      "yes no oracle",
       "astrology yes or no",
     ],
     section: "Tarot Spreads",
@@ -211,17 +217,17 @@ const STATIC_SCREEN_SEO: Record<
     section: "Tarot Spreads",
   },
   "major-arcana-tarot-cards-meanings": {
-    title: "Major Arcana Tarot Cards Meanings (0–XXI) | AstroFree",
+    title: "All 22 Major Arcana Tarot Cards Meanings (0–21) | AstroFree",
     description:
-      "Complete guide to all 22 Major Arcana tarot cards from The Fool to The World, including upright and reversed interpretations.",
-    keywords: ["major arcana tarot cards meanings", "22 major arcana cards", "fools journey tarot"],
+      "Complete guide to all 22 Major Arcana tarot cards from The Fool (0) to The World (21), including upright, reversed, love & Yes/No meanings.",
+    keywords: ["22 major arcana cards", "tarot cards major arcana", "major arcana tarot cards meanings", "fools journey tarot"],
     section: "Tarot Guides",
   },
   "guide/major-arcana-meanings": {
-    title: "Major Arcana Tarot Cards Meanings (0–XXI) | AstroFree",
+    title: "All 22 Major Arcana Tarot Cards Meanings (0–21) | AstroFree",
     description:
-      "Complete guide to all 22 Major Arcana tarot cards from The Fool to The World, including upright and reversed interpretations.",
-    keywords: ["major arcana tarot cards meanings", "22 major arcana cards", "fools journey tarot"],
+      "Complete guide to all 22 Major Arcana tarot cards from The Fool (0) to The World (21), including upright, reversed, love & Yes/No meanings.",
+    keywords: ["22 major arcana cards", "tarot cards major arcana", "major arcana tarot cards meanings", "fools journey tarot"],
     section: "Tarot Guides",
   },
   "what-do-reversed-tarot-cards-mean": {
@@ -239,24 +245,30 @@ const STATIC_SCREEN_SEO: Record<
     section: "Tarot Guides",
   },
   "tarot/one-card": {
-    title: "1 Card Tarot Reading: Free One-Card Daily Pull | AstroFree",
+    title: "Free One Card Tarot Reading (1-Card Daily Pull) | AstroFree",
     description:
       "Draw a free 1 card tarot reading (one-card daily pull) for focused, AI-guided clarity, daily check-ins, yes/no guidance, or reflection.",
-    keywords: ["1 card tarot", "1 card tarot reading", "one card tarot reading", "single card tarot pull", "card of the day reading"],
+    keywords: ["one card tarot reading", "1 card tarot", "1 card tarot reading", "single card tarot pull", "card of the day reading"],
     section: "Tarot Spreads",
   },
   "tarot/three-card": {
-    title: "Three Card Tarot Reading: Past, Present & Future | AstroFree",
+    title: "Free 3 Card Tarot Reading: Past, Present & Future | AstroFree",
     description:
-      "Draw a free 3-card tarot spread for Past, Present, Future or Situation, Challenge, Advice.",
-    keywords: ["three card tarot reading", "past present future tarot spread", "3 card tarot"],
+      "Free 3 card tarot reading online: draw Past, Present & Future or Situation, Challenge & Advice cards for instant love, angel-style clarity & guidance.",
+    keywords: ["free 3 card tarot reading", "free 3 card angel reading", "three card tarot reading", "past present future tarot spread", "3 card tarot"],
     section: "Tarot Spreads",
   },
   "tarot/love": {
-    title: "Free Love & Relationship Tarot Reading | AstroFree",
+    title: "Free Love & Relationship Tarot Reading Online | AstroFree",
     description:
-      "Pull a free love & relationship tarot spread to explore mutual feelings, relationship dynamics, and emotional clarity.",
-    keywords: ["free relationship tarot", "love tarot reading", "relationship tarot spread", "free love tarot"],
+      "Free tarot for love and relationships: draw 4 cards for mutual feelings, future of your relationship & emotional clarity—100% free, no signup.",
+    keywords: [
+      "tarot for love and relationships",
+      "future of relationship tarot spread free",
+      "free love tarot reading",
+      "free relationship tarot",
+      "love tarot reading",
+    ],
     section: "Tarot Spreads",
   },
   "tarot/celtic-cross": {
