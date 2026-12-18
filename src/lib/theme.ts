@@ -31,6 +31,10 @@ function applyResolvedTheme(resolved: ResolvedTheme) {
   if (!isBrowser()) return;
   document.documentElement.classList.toggle("light", resolved === "light");
   document.documentElement.style.colorScheme = resolved;
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) {
+    meta.setAttribute("content", resolved === "light" ? "#f7f1e6" : "#19060b");
+  }
 }
 
 const listeners = new Set<() => void>();
@@ -71,6 +75,13 @@ export function setThemePreference(pref: ThemePreference) {
   notify();
 }
 
+export function toggleTheme(): ResolvedTheme {
+  const current = resolveTheme(getStoredPreference());
+  const next: ResolvedTheme = current === "dark" ? "light" : "dark";
+  setThemePreference(next);
+  return next;
+}
+
 /** Call once on the client as early as possible to sync the DOM with the stored preference. */
 export function initTheme() {
   if (!isBrowser()) return;
@@ -80,4 +91,9 @@ export function initTheme() {
 export function useThemePreference(): [ThemePreference, (pref: ThemePreference) => void] {
   const pref = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
   return [pref, setThemePreference];
+}
+
+export function useResolvedTheme(): ResolvedTheme {
+  const [pref] = useThemePreference();
+  return resolveTheme(pref);
 }

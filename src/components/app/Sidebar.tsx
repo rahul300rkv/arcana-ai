@@ -3,6 +3,7 @@ import { Link } from "@/components/LocalizedLink";
 import { Globe } from "@/components/icons";
 import { cn } from "@/lib/utils";
 import { Brand } from "@/components/arcana/Brand";
+import { ThemeSwitcher } from "@/components/arcana/ThemeSwitcher";
 import { appNavItems } from "@/lib/nav";
 import { useLanguage, useTranslate } from "@/lib/i18n";
 import { LANGUAGE_OPTIONS, type Language } from "@/lib/language";
@@ -67,26 +68,34 @@ export function Sidebar() {
           })}
         </nav>
 
-        <div className="mt-auto border-t border-white/10 pt-3">
-          <label
-            htmlFor="sidebar-lang-select"
-            className="mb-1.5 flex items-center gap-1.5 px-1 text-[11px] uppercase tracking-wider text-muted-foreground"
-          >
-            <Globe className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>{t("lnav.language")}</span>
-          </label>
-          <select
-            id="sidebar-lang-select"
-            value={selectValue}
-            onChange={(e) => handleLanguageChange(e.target.value as Language)}
-            className="h-10 w-full cursor-pointer rounded-xl border border-white/15 bg-white/[0.04] px-3 text-xs text-foreground focus:outline-none focus:ring-2 focus:ring-[color-mix(in_oklab,var(--gold)_40%,transparent)]"
-          >
-            {LANGUAGE_OPTIONS.map((opt) => (
-              <option key={opt.value} value={opt.value} className="bg-[#1b060c] text-[#faf2e4]">
-                {opt.label}
-              </option>
-            ))}
-          </select>
+        <div className="mt-auto space-y-3 border-t border-border pt-3">
+          <div>
+            <div className="mb-1.5 px-1 text-[11px] uppercase tracking-wider text-muted-foreground">
+              {t("settings.theme")}
+            </div>
+            <ThemeSwitcher variant="segmented" />
+          </div>
+          <div>
+            <label
+              htmlFor="sidebar-lang-select"
+              className="mb-1.5 flex items-center gap-1.5 px-1 text-[11px] uppercase tracking-wider text-muted-foreground"
+            >
+              <Globe className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>{t("lnav.language")}</span>
+            </label>
+            <select
+              id="sidebar-lang-select"
+              value={selectValue}
+              onChange={(e) => handleLanguageChange(e.target.value as Language)}
+              className="h-10 w-full cursor-pointer rounded-xl border border-border bg-secondary/40 px-3 text-xs text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
+            >
+              {LANGUAGE_OPTIONS.map((opt) => (
+                <option key={opt.value} value={opt.value} className="bg-popover text-popover-foreground">
+                  {opt.label}
+                </option>
+              ))}
+            </select>
+          </div>
         </div>
       </div>
     </aside>

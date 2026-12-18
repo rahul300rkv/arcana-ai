@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from "react";
 import { useNavigate, useRouterState } from "@tanstack/react-router";
-import { Bell, Globe, Lock, Palette, User } from "@/components/icons";
+import { Bell, Globe, Lock, User } from "@/components/icons";
 import { AppShell } from "@/components/app/AppShell";
 import { GlassCard } from "@/components/arcana/GlassCard";
 import { GoldButton } from "@/components/arcana/GoldButton";
@@ -13,14 +13,12 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { useThemePreference } from "@/lib/theme";
 import { useLanguage, useTranslate } from "@/lib/i18n";
 import { LANGUAGE_OPTIONS, type Language } from "@/lib/language";
 import { exportDataAsJson } from "@/lib/tarot/history";
 import { getLocaleFromPath, localizePath, stripLocalePrefix } from "@/locales";
 
 export function SettingsScreen() {
-  const [theme, setTheme] = useThemePreference();
   const [language, setLanguage] = useLanguage();
   const t = useTranslate();
   const navigate = useNavigate();
@@ -65,25 +63,6 @@ export function SettingsScreen() {
                     {opt.label}
                   </SelectItem>
                 ))}
-              </SelectContent>
-            </Select>
-          </Row>
-        </SettingsSection>
-
-        <SettingsSection
-          icon={Palette}
-          title={t("settings.appearance")}
-          desc={t("settings.appearanceDesc")}
-        >
-          <Row label={t("settings.theme")} hint={t("settings.themeHint")}>
-            <Select value={theme} onValueChange={(v) => setTheme(v as typeof theme)}>
-              <SelectTrigger className="min-h-12 sm:min-h-9 w-40 bg-white/5 border-white/10">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="dark">{t("settings.dark")}</SelectItem>
-                <SelectItem value="light">{t("settings.light")}</SelectItem>
-                <SelectItem value="system">{t("settings.system")}</SelectItem>
               </SelectContent>
             </Select>
           </Row>

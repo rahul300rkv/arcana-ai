@@ -7,7 +7,7 @@ export const Route = createFileRoute("/settings")({
       {
         name: "description",
         content:
-          "Personalize your AstroFree experience: theme, language, notifications, privacy, and account.",
+          "Personalize your AstroFree experience: language, notifications, privacy, and account.",
       },
       { name: "robots", content: "noindex, nofollow" },
     ],

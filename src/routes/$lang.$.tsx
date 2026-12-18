@@ -146,7 +146,7 @@ const STATIC_SCREEN_SEO: Record<
   },
   settings: {
     title: "Settings | AstroFree",
-    description: "Customize your language, theme, and privacy preferences on AstroFree.",
+    description: "Customize your language, notifications, and privacy preferences on AstroFree.",
     keywords: ["astrofree settings", "tarot language selector"],
   },
   "bhagyank-calculator": {
