@@ -1,10 +1,12 @@
 import type { NumerologyPage } from "@/data/numerology";
 import { HI_NUMEROLOGY_PAGES, type NumerologyPageText } from "./numerology-pages-hi";
 import { MR_NUMEROLOGY_PAGES } from "./numerology-pages-mr";
+import { BN_NUMEROLOGY_PAGES } from "./numerology-pages-bn";
 
 const TEXT_BY_LANGUAGE: Record<string, Record<string, NumerologyPageText> | undefined> = {
   hi: HI_NUMEROLOGY_PAGES,
   mr: MR_NUMEROLOGY_PAGES,
+  bn: BN_NUMEROLOGY_PAGES,
 };
 
 /** True when translated body copy exists for this page and language. */
