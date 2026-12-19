@@ -12,8 +12,13 @@ import {
   type YesNo,
 } from "@/lib/tarot/yesNo";
 import { UNIQUE_CARD_COPY } from "./tarot-cards";
+import {
+  countDeepDiveWords,
+  getTarotDeepDive,
+  type TarotDeepDive,
+} from "./tarot-deep-dives";
 
-export type { YesNo };
+export type { YesNo, TarotDeepDive };
 
 /**
  * Structured content layer for the 78 `/tarot/[slug]` pages.
@@ -79,6 +84,7 @@ export interface TarotPage {
     watchOutFor: string;
   };
   faqs: TarotFaq[];
+  deepDive?: TarotDeepDive;
   wordCount: number;
   readingMinutes: number;
   updated: string;
@@ -395,6 +401,8 @@ function buildPage(card: TarotCard, all: TarotCard[]): TarotPage {
     });
   }
 
+  const deepDive = getTarotDeepDive(slug);
+
   const base: Omit<TarotPage, "wordCount" | "readingMinutes"> = {
     id: card.id,
     slug,
@@ -463,11 +471,13 @@ function buildPage(card: TarotCard, all: TarotCard[]): TarotPage {
     affirmation: unique.affirmation,
     relatedSlugs: relatedFor(card, all),
     faqs,
+    deepDive,
     updated: TAROT_UPDATED,
   };
 
   const wordCount =
     countWords(base) +
+    countDeepDiveWords(deepDive) +
     `${cardOfTheDay.energy} ${cardOfTheDay.leanInto} ${cardOfTheDay.watchOutFor}`
       .split(/\s+/)
       .filter(Boolean).length;

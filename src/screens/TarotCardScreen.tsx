@@ -372,6 +372,137 @@ export function TarotCardScreen() {
         </div>
       </ContentSection>
 
+      {language === "en" && page.deepDive && (
+        <>
+          <ContentSection
+            id="real-life-example"
+            title={page.deepDive.realLifeScenario.heading}
+            icon={BookOpen}
+            paragraphs={page.deepDive.realLifeScenario.paragraphs}
+          />
+
+          <ContentSection
+            id="imagery-details"
+            title={page.deepDive.imageryFocus.heading}
+            icon={Eye}
+          >
+            <div
+              className={
+                page.deepDive.imageryFocus.items.length >= 3
+                  ? "grid gap-4 md:grid-cols-3"
+                  : page.deepDive.imageryFocus.items.length === 2
+                    ? "grid gap-4 md:grid-cols-2"
+                    : "grid gap-4"
+              }
+            >
+              {page.deepDive.imageryFocus.items.map((item) => (
+                <GlassCard key={item.detail} className="p-5">
+                  <h3 className="font-display text-base text-[var(--gold)]">{item.detail}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                    {item.meaning}
+                  </p>
+                </GlassCard>
+              ))}
+            </div>
+          </ContentSection>
+
+          <ContentSection
+            id="compare-cards"
+            title={`How ${page.name} compares to related cards`}
+            icon={Compass}
+          >
+            <div
+              className={
+                page.deepDive.compareCards.length >= 3
+                  ? "grid gap-4 md:grid-cols-3"
+                  : page.deepDive.compareCards.length === 2
+                    ? "grid gap-4 md:grid-cols-2"
+                    : "grid gap-4"
+              }
+            >
+              {page.deepDive.compareCards.map((other) => (
+                <GlassCard key={other.slug} className="flex flex-col justify-between p-5">
+                  <div>
+                    <h3 className="font-display text-base text-foreground">
+                      <Link
+                        to="/tarot/$slug"
+                        params={{ slug: other.slug }}
+                        className="text-[color:var(--gold)] hover:underline"
+                      >
+                        {other.name}
+                      </Link>
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                      {other.difference}
+                    </p>
+                  </div>
+                  <Link
+                    to="/tarot/$slug"
+                    params={{ slug: other.slug }}
+                    className="mt-3 text-xs font-semibold text-[color:var(--gold)] hover:underline"
+                  >
+                    Read {other.name} meaning →
+                  </Link>
+                </GlassCard>
+              ))}
+            </div>
+          </ContentSection>
+
+          <ContentSection
+            id="spread-scenarios"
+            title={`If ${page.name} appears in your spread`}
+            icon={Timer}
+          >
+            <div className="overflow-x-auto rounded-xl border border-white/10">
+              <table className="w-full border-collapse text-left text-sm">
+                <thead className="bg-white/[0.04] text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+                  <tr>
+                    <th className="px-4 py-3 font-semibold">Spread position</th>
+                    <th className="px-4 py-3 font-semibold">What it signals</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-white/10">
+                  {page.deepDive.spreadScenarios.map((row) => (
+                    <tr key={row.position}>
+                      <th
+                        scope="row"
+                        className="px-4 py-3 align-top text-xs font-semibold uppercase tracking-[0.14em] text-[color:var(--gold)]"
+                      >
+                        {row.position}
+                      </th>
+                      <td className="px-4 py-3 align-top leading-relaxed text-muted-foreground">
+                        {row.meaning}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </ContentSection>
+
+          <ContentSection
+            id="common-mistakes"
+            title={`Common reader mistakes with ${page.name}`}
+            icon={Lightbulb}
+          >
+            <ul className="space-y-3">
+              {page.deepDive.commonMistakes.map((mistake, i) => (
+                <li
+                  key={i}
+                  className="flex gap-3 text-base sm:text-[15px] leading-relaxed text-muted-foreground"
+                >
+                  <span
+                    aria-hidden
+                    className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--gold)]"
+                  />
+                  <span>{mistake}</span>
+                </li>
+              ))}
+            </ul>
+          </ContentSection>
+        </>
+      )}
+
       <ContentSection
         id="future-outcome"
         title={`${headingName} — ${extra.outcomeHeadingSuffix}`}
