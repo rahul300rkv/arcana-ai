@@ -142,7 +142,7 @@ export function FloatingCards() {
                 />
 
                 <div className="relative h-full w-full rounded-xl overflow-hidden">
-                  <CardFront card={card} eager />
+                  <CardFront card={card} />
                 </div>
               </div>
             </button>

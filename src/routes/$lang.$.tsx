@@ -894,10 +894,11 @@ export const Route = createFileRoute("/$lang/$" as any)({
         faqs: loaderData.localizedFaqs ?? getLocalizedTarotCardFaqs(p, code),
         wordCount: loaderData.wordCount,
         isAccessibleForFree: true,
+        imageCaption: `${cardName} — ${t("nav.tarot", code)}`,
       });
     } else if (loaderData?.kind === "tarot-combo" && loaderData.combo) {
       const c = loaderData.combo;
-      image = c.cardA.image;
+      image = "/logo.webp";
       const nameA = getLocalizedCardNameBySlug(c.cardASlug, c.cardA.name, code);
       const nameB = getLocalizedCardNameBySlug(c.cardBSlug, c.cardB.name, code);
       const section = loaderData.section ?? BREADCRUMB_LABELS.combinations[code];
@@ -906,7 +907,6 @@ export const Route = createFileRoute("/$lang/$" as any)({
         path,
         title,
         description,
-        image: c.cardA.image,
         updated: c.updated,
         inLanguage: locale.meta.bcp47,
         homeLabel,

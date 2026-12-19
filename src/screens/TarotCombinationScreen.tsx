@@ -79,7 +79,6 @@ export function TarotCombinationScreen() {
         <div className="grid grid-cols-2 gap-2.5 w-full max-w-[260px]">
           <div className="aspect-[2/3]">
             <CardFront
-              eager
               card={{
                 id: combo.cardA.id,
                 name: combo.cardA.name,
@@ -92,7 +91,6 @@ export function TarotCombinationScreen() {
           </div>
           <div className="aspect-[2/3]">
             <CardFront
-              eager
               card={{
                 id: combo.cardB.id,
                 name: combo.cardB.name,

@@ -22,7 +22,7 @@ export const Route = createFileRoute("/tarot/combinations/$slug")({
         title: combo.title,
         description: combo.description,
         keywords: combo.keywords,
-        image: combo.cardA.image,
+        image: "/logo.webp",
       }),
       links: [
       { rel: "canonical", href: `https://astrofree.vercel.app${path}` },
@@ -36,7 +36,6 @@ export const Route = createFileRoute("/tarot/combinations/$slug")({
               path,
               title: combo.title,
               description: combo.description,
-              image: combo.cardA.image,
               updated: combo.updated,
               section: "Tarot Combinations",
               keywords: combo.keywords,

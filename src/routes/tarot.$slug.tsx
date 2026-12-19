@@ -56,6 +56,7 @@ export const Route = createFileRoute("/tarot/$slug")({
               faqs: page.faqs,
               wordCount: page.wordCount,
               isAccessibleForFree: true,
+              imageCaption: `${page.name} tarot card from the Rider–Waite–Smith deck`,
             }),
           ),
         },

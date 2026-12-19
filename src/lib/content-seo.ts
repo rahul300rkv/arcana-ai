@@ -42,6 +42,8 @@ interface JsonLdArgs {
   webApp?: { name: string; category?: string };
   wordCount?: number;
   isAccessibleForFree?: boolean;
+  imageCaption?: string;
+  representativeOfPage?: boolean;
 }
 
 function buildAboutNodes(about?: string[], section?: string) {
@@ -71,6 +73,8 @@ export function buildContentJsonLd({
   webApp,
   wordCount,
   isAccessibleForFree,
+  imageCaption,
+  representativeOfPage = true,
 }: JsonLdArgs) {
   const url = `${SITE_URL}${path}`;
   const homeUrl = resolveHomeUrl(path, homePath);
@@ -87,9 +91,9 @@ export function buildContentJsonLd({
             "@id": imageId,
             url: imageUrl,
             contentUrl: imageUrl,
-            caption: title,
+            caption: imageCaption ?? title,
             inLanguage,
-            representativeOfPage: true,
+            representativeOfPage,
           },
         ]
       : []),
