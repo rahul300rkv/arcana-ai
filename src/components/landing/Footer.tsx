@@ -130,15 +130,6 @@ export function Footer() {
             <Link to={localizePath("/about", language) as any} className="inline-flex min-h-12 min-w-12 sm:min-h-0 sm:min-w-0 items-center justify-center px-2 hover:text-[#fffaf0] transition-colors">
               {t("lfooter.bottomAbout")}
             </Link>
-            <span aria-hidden="true">·</span>
-            <a
-              href="https://launchtory.com/projects/astrofree-vercel-app"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-12 min-w-12 sm:min-h-0 sm:min-w-0 items-center justify-center px-2 hover:text-[#fffaf0] transition-colors"
-            >
-              AstroFree on Launchtory
-            </a>
           </div>
         </div>
       </div>
