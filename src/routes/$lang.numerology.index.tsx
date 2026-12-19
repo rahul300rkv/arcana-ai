@@ -69,6 +69,11 @@ export const Route = createFileRoute("/$lang/numerology/" as any)({
                 { question: t("numHub.faq7Q", code), answer: t("numHub.faq7A", code) },
                 { question: t("numHub.faq8Q", code), answer: t("numHub.faq8A", code) },
               ],
+              article: {
+                published: "2026-07-15",
+                updated: "2026-12-18",
+                section: "Numerology",
+              },
               webApp: { name: title.replace(/\s*\|.*$/, "") },
             }),
           ),

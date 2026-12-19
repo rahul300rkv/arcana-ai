@@ -61,15 +61,19 @@ function AdSlot({
     });
     mo.observe(ins, { attributes: true, attributeFilter: ["data-ad-status"] });
 
+    let active = true;
+
     const pushAd = () => {
       if (pushedRef.current) return;
       pushedRef.current = true;
-      void loadAdsenseScript();
-      try {
-        (window.adsbygoogle = window.adsbygoogle || []).push({});
-      } catch {
-        // Ad blocker or delayed script fill: gracefully ignore.
-      }
+      void loadAdsenseScript().then(() => {
+        if (!active) return;
+        try {
+          (window.adsbygoogle = window.adsbygoogle || []).push({});
+        } catch {
+          // Ad blocker or delayed script fill: gracefully ignore.
+        }
+      });
     };
 
     const el = containerRef.current;
@@ -85,13 +89,17 @@ function AdSlot({
       );
       io.observe(el);
       return () => {
+        active = false;
         io.disconnect();
         mo.disconnect();
       };
     }
 
     pushAd();
-    return () => mo.disconnect();
+    return () => {
+      active = false;
+      mo.disconnect();
+    };
   }, []);
 
   if (unfilled) return null;

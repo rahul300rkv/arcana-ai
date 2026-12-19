@@ -33,6 +33,18 @@
       "source": "/:lang(hi|hinglish|bn|te|mr|ta|gu|kn|ml|pa|or|as)/guide/reversed-tarot-cards",
       "destination": "/:lang/what-do-reversed-tarot-cards-mean",
       "permanent": true
+    },
+    { "source": "/mulank-calculator", "destination": "/numerology", "permanent": true },
+    { "source": "/moolank-calculator", "destination": "/numerology", "permanent": true },
+    {
+      "source": "/:lang(hi|hinglish|bn|te|mr|ta|gu|kn|ml|pa|or|as)/mulank-calculator",
+      "destination": "/:lang/numerology",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(hi|hinglish|bn|te|mr|ta|gu|kn|ml|pa|or|as)/moolank-calculator",
+      "destination": "/:lang/numerology",
+      "permanent": true
     }
   ],
   "rewrites": [
@@ -40,15 +52,9 @@
     { "source": "/sitemap.xml", "destination": "/sitemap.xml" },
     { "source": "/ads.txt", "destination": "/ads.txt" },
     { "source": "/llms.txt", "destination": "/llms.txt" },
-    { "source": "/(reading|dashboard|journal|profile|settings)(/.*)?", "destination": "/app-shell.html" },
     {
-      "source": "/:lang(hi|hinglish|bn|te|mr|ta|gu|kn|ml|pa|or|as)/(reading|dashboard|journal|profile|settings)(/.*)?",
-      "destination": "/app-shell.html"
-    },
-    { "source": "/tarot/combinations/:slug", "destination": "/app-shell.html" },
-    {
-      "source": "/:lang(hi|hinglish|bn|te|mr|ta|gu|kn|ml|pa|or|as)/tarot/combinations/:slug",
-      "destination": "/app-shell.html"
+      "source": "/((?!assets/|cards/|images/|api/|.*\\.).*)",
+      "destination": "/index.html"
     }
   ],
   "headers": [

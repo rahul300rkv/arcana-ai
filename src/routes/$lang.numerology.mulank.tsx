@@ -48,7 +48,7 @@ export const Route = createFileRoute("/$lang/numerology/mulank" as any)({
               homeLabel: t("nav.home", code),
               crumbs: [
                 { name: t("numerology.navLabel", code), path: localizePath("/numerology", code) },
-                { name: t("lnav.mulank", code), path },
+                { name: t("mulankHub.crumb", code), path },
               ],
               faqs: [
                 { question: t("numHub.faq1Q", code), answer: t("numHub.faq1A", code) },

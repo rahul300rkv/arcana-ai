@@ -7,8 +7,8 @@ let loadPromise: Promise<void> | null = null;
 let scheduled = false;
 
 /**
- * Lazily injects the Google AdSense script once without blocking initial page
- * parse, hydration, or mobile Main-Thread / TBT during initial load.
+ * Ensures the Google AdSense script is loaded once without blocking hydration.
+ * When present in index.html <head>, this resolves immediately.
  */
 export function loadAdsenseScript(): Promise<void> {
   if (typeof window === "undefined" || typeof document === "undefined" || !ADSENSE_CLIENT_ID) {
@@ -38,36 +38,13 @@ export function loadAdsenseScript(): Promise<void> {
 }
 
 /**
- * Schedules AdSense to load cleanly on first user interaction or after initial
- * idle, preserving mobile FCP/LCP/TBT scores while serving ads to active readers.
+ * Ensures AdSense is initialized immediately on mount (script now lives in index.html <head>).
  */
 export function scheduleAdsenseLoad(): () => void {
   if (typeof window === "undefined" || scheduled || !ADSENSE_CLIENT_ID) {
     return () => {};
   }
   scheduled = true;
-
-  let timerId: number | undefined;
-  const trigger = () => {
-    cleanup();
-    void loadAdsenseScript();
-  };
-
-  const events: Array<keyof WindowEventMap> = ["pointerdown", "keydown", "touchstart", "scroll"];
-  const cleanup = () => {
-    for (const ev of events) {
-      window.removeEventListener(ev, trigger);
-    }
-    if (timerId !== undefined) {
-      window.clearTimeout(timerId);
-      timerId = undefined;
-    }
-  };
-
-  for (const ev of events) {
-    window.addEventListener(ev, trigger, { once: true, passive: true });
-  }
-
-  timerId = window.setTimeout(trigger, 3800);
-  return cleanup;
+  void loadAdsenseScript();
+  return () => {};
 }

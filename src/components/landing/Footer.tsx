@@ -50,8 +50,8 @@ export function Footer() {
           <FooterCol
             title={t("lfooter.numCol")}
             items={[
-              { label: t("lfooter.n1"), to: localizePath("/numerology", language) },
-              { label: t("lfooter.n2"), to: localizePath("/numerology/mulank", language) },
+              { label: t("lnav.mulank"), to: localizePath("/numerology", language) },
+              { label: t("mulankHub.crumb"), to: localizePath("/numerology/mulank", language) },
               { label: t("lfooter.n3"), to: localizePath("/numerology/compatibility", language) },
               { label: t("lfooter.n4"), to: localizePath("/bhagyank-calculator", language) },
               { label: t("lfooter.n5"), to: localizePath("/namank-calculator", language) },

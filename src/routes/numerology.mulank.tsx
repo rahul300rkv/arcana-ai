@@ -21,7 +21,7 @@ export const Route = createFileRoute("/numerology/mulank")({
       keywords: [
         "mulank",
         "birth number numerology",
-        "mulank calculator",
+        "mulank 1 to 9 meaning",
         "radical number",
         "psychic number",
         "mulank 1 to 9",

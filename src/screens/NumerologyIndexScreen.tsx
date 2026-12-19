@@ -832,7 +832,7 @@ export function NumerologyIndexScreen() {
           </span>
           <span className="inline-flex items-center gap-1.5">
             <CalendarClock className="h-3.5 w-3.5" aria-hidden />
-            {t("common.lastUpdated")} <time dateTime="2026-11-18">{formatUtcDate("2026-11-18")}</time>
+            {t("common.lastUpdated")} <time dateTime="2026-12-18">{formatUtcDate("2026-12-18")}</time>
           </span>
         </div>
         <div className="mt-4 h-px w-24 bg-gradient-to-r from-[color:var(--gold)] to-transparent" />
