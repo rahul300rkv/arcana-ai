@@ -35,7 +35,11 @@ import {
   getLocalizedYesNoFaqs,
 } from "@/locales/faqs-i18n";
 import { ensureLocalizedQuickDeck } from "@/locales/tarot-quick";
-import { ensureLocalizedTarotCards } from "@/locales/tarot-cards";
+import {
+  countLocalizedTarotWords,
+  ensureLocalizedTarotCards,
+  getLocalizedTarotCopy,
+} from "@/locales/tarot-cards";
 import type { SpreadId } from "@/lib/tarot/types";
 
 const VALID_SPREADS = new Set<string>([
@@ -737,6 +741,11 @@ export const Route = createFileRoute("/$lang/$" as any)({
         const page = getTarotPage(slug);
         if (page) {
           const tseo = getLocalizedCardSeo(page, code);
+          const locCopy = getLocalizedTarotCopy(page, code);
+          const localizedFaqs = getLocalizedTarotCardFaqs(page, code, locCopy);
+          const localizedWordCount = locCopy
+            ? countLocalizedTarotWords(locCopy, localizedFaqs)
+            : undefined;
           return {
             locale,
             kind: "tarot-card" as const,
@@ -748,6 +757,8 @@ export const Route = createFileRoute("/$lang/$" as any)({
             section: tseo.section,
             cardName: tseo.cardName,
             arcanaLabel: tseo.arcanaLabel,
+            localizedFaqs,
+            wordCount: localizedWordCount,
             keywords: [...page.keywords, locale.meta.englishName],
           };
         }
@@ -880,7 +891,9 @@ export const Route = createFileRoute("/$lang/$" as any)({
           { name: t("nav.tarot", code), path: localizePath("/tarot", code) },
           { name: cardName, path },
         ],
-        faqs: getLocalizedTarotCardFaqs(p, code),
+        faqs: loaderData.localizedFaqs ?? getLocalizedTarotCardFaqs(p, code),
+        wordCount: loaderData.wordCount,
+        isAccessibleForFree: true,
       });
     } else if (loaderData?.kind === "tarot-combo" && loaderData.combo) {
       const c = loaderData.combo;

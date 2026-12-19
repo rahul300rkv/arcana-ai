@@ -119,3 +119,40 @@ export function composeLocalizedTarotCopy(
     affirmation: deep.affirmation,
   };
 }
+
+export function countLocalizedTarotWords(
+  copy: LocalizedTarotCopy | undefined,
+  faqs: { question: string; answer: string }[],
+): number {
+  const chunks: string[] = [];
+  if (copy) {
+    chunks.push(
+      copy.intro,
+      copy.cardOfTheDay.energy,
+      copy.cardOfTheDay.leanInto,
+      copy.cardOfTheDay.watchOutFor,
+      ...copy.overview,
+      ...copy.upright,
+      ...copy.reversed,
+      copy.outcomeUpright,
+      copy.outcomeReversed,
+      ...copy.timeline.map((t) => t.text),
+      ...copy.love,
+      ...copy.career,
+      ...copy.finance,
+      ...copy.health,
+      ...copy.spiritual,
+      copy.yesNoText,
+      copy.yesNoReversedText,
+      ...copy.advice,
+      ...copy.journalPrompts,
+      copy.meditation,
+      copy.affirmation,
+    );
+  }
+  for (const f of faqs) {
+    chunks.push(f.question, f.answer);
+  }
+  return chunks.join(" ").split(/\s+/).filter(Boolean).length;
+}
+

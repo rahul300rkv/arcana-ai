@@ -4,7 +4,9 @@ import type { TarotPage } from "@/data/tarot";
 import { getCardById } from "@/lib/tarot/engine";
 import { ensureLocalizedQuickDeck, getLocalizedQuickCard } from "../tarot-quick";
 import type { CardDeepMap, LocalizedTarotCopy } from "./types";
-import { composeLocalizedTarotCopy } from "./compose";
+import { composeLocalizedTarotCopy, countLocalizedTarotWords } from "./compose";
+
+export { countLocalizedTarotWords };
 
 const DEEP_CACHE = new Map<LocaleCode, CardDeepMap>();
 const DEEP_INFLIGHT = new Map<LocaleCode, Promise<CardDeepMap | null>>();

@@ -881,6 +881,8 @@ export const CARD_SCREEN_EXTRA: LocaleMap<{
   lifePathWord: string;
   masterWord: string;
   rootNumWord: string;
+  keywordsLabel: string;
+  outcomeLabel: string;
 }> = {
   en: {
     meaningHeadingSuffix: "meaning: upright & reversed",
@@ -904,6 +906,8 @@ export const CARD_SCREEN_EXTRA: LocaleMap<{
     lifePathWord: "Life Path",
     masterWord: "Master Number",
     rootNumWord: "Root Number",
+    keywordsLabel: "Keywords",
+    outcomeLabel: "Outcome",
   },
   hi: {
     meaningHeadingSuffix: "अर्थ: सीधा और उल्टा (Upright & Reversed)",
@@ -927,6 +931,8 @@ export const CARD_SCREEN_EXTRA: LocaleMap<{
     lifePathWord: "भाग्यांक / लाइफ पाथ",
     masterWord: "मास्टर नंबर",
     rootNumWord: "मूलांक संख्या",
+    keywordsLabel: "मुख्य शब्द",
+    outcomeLabel: "परिणाम",
   },
   hinglish: {
     meaningHeadingSuffix: "Meaning: Upright & Reversed",
@@ -950,6 +956,8 @@ export const CARD_SCREEN_EXTRA: LocaleMap<{
     lifePathWord: "Life Path",
     masterWord: "Master Number",
     rootNumWord: "Root Number",
+    keywordsLabel: "Keywords",
+    outcomeLabel: "Natija (Outcome)",
   },
   bn: {
     meaningHeadingSuffix: "অর্থ: সোজা ও উল্টো (Upright & Reversed)",
@@ -973,6 +981,8 @@ export const CARD_SCREEN_EXTRA: LocaleMap<{
     lifePathWord: "লাইফ পাথ / ভাগ্যাঙ্ক",
     masterWord: "মাস্টার নম্বর",
     rootNumWord: "মূলাঙ্ক",
+    keywordsLabel: "মূল শব্দ",
+    outcomeLabel: "ফলাফল",
   },
   te: {
     meaningHeadingSuffix: "అర్థం: నిలువు & తలకిందులు",
@@ -996,6 +1006,8 @@ export const CARD_SCREEN_EXTRA: LocaleMap<{
     lifePathWord: "లైఫ్ పాత్ / భాగ్యాంకం",
     masterWord: "మాస్టర్ నంబర్",
     rootNumWord: "మూల సంఖ్య",
+    keywordsLabel: "ముఖ్య పదాలు",
+    outcomeLabel: "ఫలితం",
   },
   mr: {
     meaningHeadingSuffix: "अर्थ: सरळ आणि उलटे",
@@ -1019,6 +1031,8 @@ export const CARD_SCREEN_EXTRA: LocaleMap<{
     lifePathWord: "लाइफ पाथ / भाग्यांक",
     masterWord: "मास्टर नंबर",
     rootNumWord: "मूळ अंक",
+    keywordsLabel: "मुख्य शब्द",
+    outcomeLabel: "परिणाम",
   },
   ta: {
     meaningHeadingSuffix: "பொருள்: நேரான & தலைகீழ்",
@@ -1042,6 +1056,8 @@ export const CARD_SCREEN_EXTRA: LocaleMap<{
     lifePathWord: "வாழ்க்கைப் பாதை எண்",
     masterWord: "மாஸ்டர் எண்",
     rootNumWord: "மூல எண்",
+    keywordsLabel: "முக்கிய சொற்கள்",
+    outcomeLabel: "விளைவு",
   },
   gu: {
     meaningHeadingSuffix: "અર્થ: સીધું અને ઊંધું",
@@ -1065,6 +1081,8 @@ export const CARD_SCREEN_EXTRA: LocaleMap<{
     lifePathWord: "લાઇફ પાથ / ભાગ્યાંક",
     masterWord: "માસ્ટર નંબર",
     rootNumWord: "મૂળ અંક",
+    keywordsLabel: "મુખ્ય શબ્દો",
+    outcomeLabel: "પરિણામ",
   },
   kn: {
     meaningHeadingSuffix: "ಅರ್ಥ: ನೇರ ಮತ್ತು ತಲೆಕೆಳಗಾದ",
@@ -1088,6 +1106,8 @@ export const CARD_SCREEN_EXTRA: LocaleMap<{
     lifePathWord: "ಲೈಫ್ ಪಾತ್ / ಭಾಗ್ಯಾಂಕ",
     masterWord: "ಮಾಸ್ಟರ್ ಸಂಖ್ಯೆ",
     rootNumWord: "ಮೂಲ ಸಂಖ್ಯೆ",
+    keywordsLabel: "ಮುಖ್ಯ ಪದಗಳು",
+    outcomeLabel: "ಫಲಿತಾಂಶ",
   },
   ml: {
     meaningHeadingSuffix: "അർത്ഥം: നേരെയും തലതിരിഞ്ഞും",
@@ -1111,6 +1131,8 @@ export const CARD_SCREEN_EXTRA: LocaleMap<{
     lifePathWord: "ലൈഫ് പാത്ത് / ഭാഗ്യാങ്കം",
     masterWord: "മാസ്റ്റർ നമ്പർ",
     rootNumWord: "മൂല സംഖ്യ",
+    keywordsLabel: "പ്രധാന വാക്കുകൾ",
+    outcomeLabel: "ഫലം",
   },
   pa: {
     meaningHeadingSuffix: "ਅਰਥ: ਸਿੱਧਾ ਅਤੇ ਉਲਟਾ",
@@ -1134,6 +1156,8 @@ export const CARD_SCREEN_EXTRA: LocaleMap<{
     lifePathWord: "ਲਾਈਫ ਪਾਥ / ਭਾਗਾਂਕ",
     masterWord: "ਮਾਸਟਰ ਨੰਬਰ",
     rootNumWord: "ਮੂਲ ਅੰਕ",
+    keywordsLabel: "ਮੁੱਖ ਸ਼ਬਦ",
+    outcomeLabel: "ਨਤੀਜਾ",
   },
   or: {
     meaningHeadingSuffix: "ଅର୍ଥ: ସିଧା ଏବଂ ଓଲଟା",
@@ -1157,6 +1181,8 @@ export const CARD_SCREEN_EXTRA: LocaleMap<{
     lifePathWord: "ଲାଇଫ୍ ପାଥ୍ / ଭାଗ୍ୟାଙ୍କ",
     masterWord: "ମାଷ୍ଟର ନମ୍ବର",
     rootNumWord: "ମୂଳ ସଂଖ୍ୟା",
+    keywordsLabel: "ମୁଖ୍ୟ ଶବ୍ଦ",
+    outcomeLabel: "ଫଳାଫଳ",
   },
   as: {
     meaningHeadingSuffix: "অৰ্থ: পোনে পোনে আৰু ওলোটাকৈ",
@@ -1180,5 +1206,7 @@ export const CARD_SCREEN_EXTRA: LocaleMap<{
     lifePathWord: "লাইফ পাথ / ভাগ্যাংক",
     masterWord: "মাষ্টাৰ নম্বৰ",
     rootNumWord: "মূল সংখ্যা",
+    keywordsLabel: "মূল শব্দ",
+    outcomeLabel: "ফলাফল",
   },
 };

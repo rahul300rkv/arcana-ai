@@ -33,7 +33,11 @@ import { getCombinationsForCard } from "@/data/tarot-combinations";
 import { useLanguage, useTranslate } from "@/lib/i18n";
 import { SITE_URL } from "@/lib/site";
 import { getLocalizedTarotCardFaqs } from "@/locales/faqs-i18n";
-import { getLocalizedTarotCopy, useLocalizedTarotCards } from "@/locales/tarot-cards";
+import {
+  countLocalizedTarotWords,
+  getLocalizedTarotCopy,
+  useLocalizedTarotCards,
+} from "@/locales/tarot-cards";
 import { getLocalizedCombo } from "@/locales/tarot-combos-i18n";
 import { getCardSymbols, getSymbolsUi } from "@/data/tarot-symbols";
 import {
@@ -133,6 +137,13 @@ export function TarotCardScreen() {
   const journalPrompts = locCopy?.journalPrompts ?? page.journalPrompts;
   const meditation = locCopy?.meditation ?? page.meditation;
   const affirmation = locCopy?.affirmation ?? page.affirmation;
+  const faqs = getLocalizedTarotCardFaqs(page, language, locCopy);
+  const displayWordCount =
+    language === "en" || !locCopy ? page.wordCount : countLocalizedTarotWords(locCopy, faqs);
+  const displayReadingMinutes =
+    language === "en" || !locCopy
+      ? page.readingMinutes
+      : Math.max(3, Math.round(displayWordCount / 200));
 
   return (
     <ArticleLayout
@@ -142,8 +153,8 @@ export function TarotCardScreen() {
       intro={language === "en" ? page.intro : (locCopy?.intro ?? `${summaryLead} ${page.intro}`)}
       url={`${SITE_URL}${path}`}
       updated={page.updated}
-      readingMinutes={page.readingMinutes}
-      wordCount={page.wordCount}
+      readingMinutes={displayReadingMinutes}
+      wordCount={displayWordCount}
       aside={
         card ? (
           <div className="aspect-[2/3] w-full">
@@ -195,7 +206,7 @@ export function TarotCardScreen() {
                 </tr>
                 <tr>
                   <th scope="row" className="px-4 py-3 align-top text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
-                    Keywords
+                    {extra.keywordsLabel}
                   </th>
                   <td className="px-4 py-3 align-top text-foreground/95">
                     {uprightKeywords.join(", ")}
@@ -217,7 +228,7 @@ export function TarotCardScreen() {
                 </tr>
                 <tr>
                   <th scope="row" className="px-4 py-3 align-top text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
-                    Outcome
+                    {extra.outcomeLabel}
                   </th>
                   <td className="px-4 py-3 align-top leading-relaxed text-muted-foreground">
                     {firstSentence(outcomeUpright)}
@@ -702,7 +713,7 @@ export function TarotCardScreen() {
       />
 
       <ContentSection id="faq" title={t("common.faqHeading")} icon={HelpCircle}>
-        <FAQAccordion items={getLocalizedTarotCardFaqs(page, language)} />
+        <FAQAccordion items={faqs} />
       </ContentSection>
 
       {combinations.length > 0 && (

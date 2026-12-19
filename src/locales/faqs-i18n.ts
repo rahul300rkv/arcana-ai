@@ -64,7 +64,11 @@ const YES_NO_VERDICT_LABEL: Record<YesNo, LMap> = {
   },
 };
 
-export function getLocalizedTarotCardFaqs(page: TarotPage, lang: LocaleCode): LocalizedFaqItem[] {
+export function getLocalizedTarotCardFaqs(
+  page: TarotPage,
+  lang: LocaleCode,
+  locCopy?: { uprightKeywords: string[]; reversedKeywords: string[] },
+): LocalizedFaqItem[] {
   if (lang === "en") return page.faqs;
   const name = getLocalizedCardNameBySlug(page.slug, page.name, lang);
   const arcana = getLocalizedArcana(page.arcana, lang);
@@ -73,7 +77,8 @@ export function getLocalizedTarotCardFaqs(page: TarotPage, lang: LocaleCode): Lo
   const planet = getLocalizedPlanet(page.planet, lang);
   const verdict = YES_NO_VERDICT_LABEL[page.yesNo][lang];
   const revVerdict = YES_NO_VERDICT_LABEL[page.yesNoReversed][lang];
-  const enRef = page.altName ?? page.name;
+  const upKw = locCopy?.uprightKeywords?.length ? locCopy.uprightKeywords : page.uprightKeywords;
+  const revKw = locCopy?.reversedKeywords?.length ? locCopy.reversedKeywords : page.reversedKeywords;
   const group = suit ? `${arcana} · ${suit}` : arcana;
 
   const builders: Record<NonEnLocale, () => LocalizedFaqItem[]> = {
@@ -95,8 +100,8 @@ export function getLocalizedTarotCardFaqs(page: TarotPage, lang: LocaleCode): Lo
         answer: `${name} का संबंध ${element} तत्व और ${planet} से है, जो इसकी ऊर्जा, गति और मुख्य जीवन पाठ को दर्शाता है।`,
       },
       {
-        question: `${name} (${enRef}) उल्टा (Reversed) आने पर हां या ना व मुख्य कीवर्ड क्या हैं?`,
-        answer: `${enRef} उल्टा आने पर हां/ना रीडिंग में "${revVerdict}" संकेत देता है। प्रमुख कीवर्ड: ${page.reversedKeywords.slice(0, 4).join(", ")} (सीधा: ${page.uprightKeywords.slice(0, 3).join(", ")})।`,
+        question: `${name} उल्टा (Reversed) आने पर हां या ना व मुख्य शब्द क्या हैं?`,
+        answer: `${name} उल्टा आने पर हां/ना रीडिंग में "${revVerdict}" संकेत देता है। प्रमुख शब्द: ${revKw.slice(0, 4).join(", ")} (सीधा: ${upKw.slice(0, 3).join(", ")})।`,
       },
     ],
     hinglish: () => [
@@ -117,8 +122,8 @@ export function getLocalizedTarotCardFaqs(page: TarotPage, lang: LocaleCode): Lo
         answer: `${name} ${element} element aur ${planet} energy se juda card hai, jo iski speed aur core guidance dikhata hai.`,
       },
       {
-        question: `${name} (${enRef}) reversed keywords aur Yes/No verdict kya hai?`,
-        answer: `Reversed ${enRef} Yes or No mein "${revVerdict}" lean karta hai. Reversed card keywords: ${page.reversedKeywords.slice(0, 4).join(", ")} (Upright: ${page.uprightKeywords.slice(0, 3).join(", ")}).`,
+        question: `${name} reversed keywords aur Yes/No verdict kya hai?`,
+        answer: `Reversed ${name} Yes or No mein "${revVerdict}" lean karta hai. Reversed keywords: ${revKw.slice(0, 4).join(", ")} (Upright: ${upKw.slice(0, 3).join(", ")}).`,
       },
     ],
     bn: () => [
@@ -193,8 +198,8 @@ export function getLocalizedTarotCardFaqs(page: TarotPage, lang: LocaleCode): Lo
         answer: `${name} அட்டை ${element} தத்துவம் மற்றும் ${planet} உடன் தொடர்புடையது.`,
       },
       {
-        question: `${name} (${enRef}) தலைகீழ் (Reversed) ஆம் அல்லது இல்லை அர்த்தம் என்ன?`,
-        answer: `தலைகீழ் ${enRef} ஆம்/இல்லை வாசிப்பில் "${revVerdict}" என உணர்த்துகிறது (${page.reversedKeywords.slice(0, 3).join(", ")}).`,
+        question: `${name} தலைகீழ் (Reversed) ஆம் அல்லது இல்லை அர்த்தம் என்ன?`,
+        answer: `தலைகீழ் ${name} ஆம்/இல்லை வாசிப்பில் "${revVerdict}" என உணர்த்துகிறது (${revKw.slice(0, 3).join(", ")}).`,
       },
     ],
     gu: () => [
