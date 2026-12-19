@@ -40,6 +40,8 @@ interface JsonLdArgs {
   crumbs: { name: string; path: string }[];
   faqs: { question: string; answer: string }[];
   webApp?: { name: string; category?: string };
+  wordCount?: number;
+  isAccessibleForFree?: boolean;
 }
 
 function buildAboutNodes(about?: string[], section?: string) {
@@ -67,6 +69,8 @@ export function buildContentJsonLd({
   crumbs,
   faqs,
   webApp,
+  wordCount,
+  isAccessibleForFree,
 }: JsonLdArgs) {
   const url = `${SITE_URL}${path}`;
   const homeUrl = resolveHomeUrl(path, homePath);
@@ -118,6 +122,8 @@ export function buildContentJsonLd({
       ...(section ? { articleSection: section } : {}),
       ...(keywords && keywords.length > 0 ? { keywords: keywords.slice(0, 12).join(", ") } : {}),
       ...(aboutNodes.length > 0 ? { about: aboutNodes } : {}),
+      ...(typeof wordCount === "number" && wordCount > 0 ? { wordCount } : {}),
+      ...(typeof isAccessibleForFree === "boolean" ? { isAccessibleForFree } : {}),
       genre: "Reference",
       educationalUse: "Cultural study and personal reflection",
       citation: PRIMARY_SOURCE_URLS,

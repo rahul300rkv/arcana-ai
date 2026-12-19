@@ -85,7 +85,7 @@ export interface TarotPage {
 }
 
 /** Last editorial review date for the tarot library (page-specific, not build time). */
-const TAROT_UPDATED = "2026-11-19";
+const TAROT_UPDATED = "2026-12-19";
 
 /** Curated 4–6 keyword overrides ensuring clear Upright & Reversed tags for priority and Major Arcana cards. */
 const KEYWORD_OVERRIDES: Record<string, { upright: string[]; reversed: string[] }> = {
@@ -211,6 +211,9 @@ function countWords(page: Omit<TarotPage, "wordCount" | "readingMinutes">): numb
     ...page.health,
     ...page.spiritual,
     page.yesNoText,
+    page.yesNoReversedText,
+    page.outcomeUpright,
+    page.outcomeReversed,
     ...page.timeline.map((t) => t.text),
     ...page.advice,
     ...page.journalPrompts,
@@ -235,16 +238,55 @@ function getNumericAltName(card: TarotCard): string | undefined {
   return undefined;
 }
 
+function hashCardId(id: string): number {
+  let h = 0;
+  for (let i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) >>> 0;
+  return h;
+}
+
+function buildOutcomeUpright(card: TarotCard, futureLine: string, uprightKeywords: string[]): string {
+  const kw = uprightKeywords.slice(0, 2).join(" and ").toLowerCase();
+  const suitKey = card.suit ?? "major";
+  const tails: Record<string, string> = {
+    wands: `Expect decisive action around ${kw} to shape what follows next.`,
+    cups: `Emotional honesty around ${kw} guides how this chapter unfolds.`,
+    swords: `Clear thinking and direct choices tied to ${kw} set the next turn.`,
+    pentacles: `Steady effort anchored in ${kw} compounds into tangible results.`,
+    major: `This turning point centers on ${kw}, reshaping the broader arc ahead.`,
+  };
+  return `${futureLine} ${tails[suitKey] ?? tails.major}`;
+}
+
+function buildOutcomeReversed(card: TarotCard, reversedKeywords: string[]): string {
+  const kw = reversedKeywords.slice(0, 2).join(" and ").toLowerCase();
+  const v = hashCardId(card.id) % 3;
+  const templates = [
+    `Reversed in an outcome position, ${card.name} asks you to slow down and handle ${kw} before expecting concrete movement.`,
+    `If ${card.name} lands reversed ahead, progress stalls around ${kw}; address that snag directly to reopen the path.`,
+    `As a reversed future card, ${card.name} signals a detour shaped by ${kw} rather than an easy straight-line result.`,
+  ];
+  return templates[v];
+}
+
 function buildCardOfTheDay(
   card: TarotCard,
   unique: (typeof UNIQUE_CARD_COPY)[string],
   reversedKeywords: string[],
 ): { energy: string; leanInto: string; watchOutFor: string } {
   if (unique.cardOfTheDay) return unique.cardOfTheDay;
+  const primary = reversedKeywords[0]?.toLowerCase() ?? card.reversedMeaning.toLowerCase();
+  const secondary = reversedKeywords[1]?.toLowerCase();
+  const watchPhrase = secondary ? `${primary} or ${secondary}` : primary;
+  const v = hashCardId(card.id) % 3;
+  const watchOptions = [
+    `Notice if stress nudges you toward ${watchPhrase} before you react.`,
+    `Pause before pushing ahead if signs of ${watchPhrase} creep into your day.`,
+    `Watch for quiet drift into ${watchPhrase}, especially during tense conversations.`,
+  ];
   return {
     energy: unique.timeline[1],
     leanInto: unique.advice[0],
-    watchOutFor: `${reversedKeywords.slice(0, 2).join(" or ")}: stay mindful if tension pulls you toward ${card.reversedMeaning.toLowerCase()}.`,
+    watchOutFor: watchOptions[v],
   };
 }
 
@@ -287,8 +329,8 @@ function buildPage(card: TarotCard, all: TarotCard[]): TarotPage {
     ? `${altName} (${card.name}) as Card of the Day`
     : `${card.name} as Card of the Day`;
 
-  const outcomeUpright = `${unique.timeline[2]} In an upright future position, ${card.name} channels ${uprightKeywords.slice(0, 3).join(", ").toLowerCase()} into forward momentum.`;
-  const outcomeReversed = `When ${card.name} lands reversed in a future or outcome slot, the trajectory turns inward or slows down: expect themes of ${reversedKeywords.slice(0, 3).join(", ").toLowerCase()} until the underlying block is addressed cleanly.`;
+  const outcomeUpright = buildOutcomeUpright(card, unique.timeline[2], uprightKeywords);
+  const outcomeReversed = buildOutcomeReversed(card, reversedKeywords);
 
   const yesNoReversedText = getYesNoExplanation(card, true, yesNoRevValue);
   const displayPair = altName ? `${card.name} (${altName})` : card.name;
@@ -347,11 +389,9 @@ function buildPage(card: TarotCard, all: TarotCard[]): TarotPage {
     });
   }
   if (!faqs.some((f) => /as a person|reversed.*yes or no/i.test(f.question))) {
-    const revVerdict =
-      yesNoRevValue === "yes" ? "Yes" : yesNoRevValue === "no" ? "No" : "Maybe";
     faqs.push({
       question: `What does ${card.name} reversed mean for Yes or No and as a person?`,
-      answer: `In a Yes or No spread, ${card.name} reversed leans ${revVerdict}. ${yesNoReversedText} As a person or in how someone sees you, reversed ${card.name} highlights ${reversedKeywords.slice(0, 3).join(", ").toLowerCase()}.`,
+      answer: `${yesNoReversedText} As a person or in how someone sees you, reversed ${card.name} highlights ${reversedKeywords.slice(0, 3).join(", ").toLowerCase()}.`,
     });
   }
 

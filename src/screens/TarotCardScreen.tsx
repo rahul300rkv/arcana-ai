@@ -156,121 +156,79 @@ export function TarotCardScreen() {
           aria-label={`${headingName} — ${t("tarotUi.quickSummary")}`}
           className="rounded-2xl border border-[color-mix(in_oklab,var(--gold)_42%,transparent)] bg-[color-mix(in_oklab,var(--bg-elevated,#14111d)_88%,transparent)] p-5 shadow-[0_12px_36px_-18px_rgba(212,175,55,0.35)] sm:p-6"
         >
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
-            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[color:var(--gold)]">
-              {t("tarotUi.quickSummary")}
-            </p>
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs">
-              <Link
-                to="/tarot/one-card"
-                className="text-foreground/85 underline underline-offset-4 hover:text-[color:var(--gold)]"
-              >
-                {t("tarotUi.drawDaily")} →
-              </Link>
-              <Link
-                to="/yes-no-tarot"
-                className="text-foreground/85 underline underline-offset-4 hover:text-[color:var(--gold)]"
-              >
-                {t("tarotUi.yesNoOracle")} →
-              </Link>
-              <Link
-                to="/what-do-reversed-tarot-cards-mean"
-                className="text-foreground/85 underline underline-offset-4 hover:text-[color:var(--gold)]"
-              >
-                {t("tarotUi.reversedGuide")}
-              </Link>
-            </div>
+          <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[color:var(--gold)]">
+            {t("tarotUi.quickSummary")}
+          </p>
+
+          <div className="mt-4 overflow-x-auto rounded-xl border border-white/10">
+            <table className="w-full border-collapse text-left text-sm">
+              <thead className="bg-white/[0.04] text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+                <tr>
+                  <th className="px-4 py-3 font-semibold">{headingName}</th>
+                  <th className="px-4 py-3 font-semibold text-[color:var(--gold)]">
+                    {t("tarotUi.upright")}
+                  </th>
+                  <th className="px-4 py-3 font-semibold text-[color:var(--aurora-1)]">
+                    {t("tarotUi.reversed")}
+                  </th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-white/10">
+                <tr>
+                  <th scope="row" className="px-4 py-3 align-top text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+                    {t("tarotUi.yesNoVerdict")}
+                  </th>
+                  <td className="px-4 py-3 align-top">
+                    <span
+                      className={`inline-flex items-center rounded-full border px-3 py-1 text-xs font-semibold ${VERDICT_BADGE[page.yesNo]}`}
+                    >
+                      {verdictLabel[page.yesNo]}
+                    </span>
+                  </td>
+                  <td className="px-4 py-3 align-top">
+                    <span
+                      className={`inline-flex items-center rounded-full border px-3 py-1 text-xs font-semibold ${VERDICT_BADGE[page.yesNoReversed]}`}
+                    >
+                      {verdictLabel[page.yesNoReversed]}
+                    </span>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row" className="px-4 py-3 align-top text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+                    Keywords
+                  </th>
+                  <td className="px-4 py-3 align-top text-foreground/95">
+                    {uprightKeywords.join(", ")}
+                  </td>
+                  <td className="px-4 py-3 align-top text-foreground/95">
+                    {reversedKeywords.join(", ")}
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row" className="px-4 py-3 align-top text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+                    {t("tarotUi.overview")}
+                  </th>
+                  <td className="px-4 py-3 align-top leading-relaxed text-muted-foreground">
+                    {firstSentence(upright[0] ?? page.intro)}
+                  </td>
+                  <td className="px-4 py-3 align-top leading-relaxed text-muted-foreground">
+                    {firstSentence(reversed[0] ?? "")}
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row" className="px-4 py-3 align-top text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+                    Outcome
+                  </th>
+                  <td className="px-4 py-3 align-top leading-relaxed text-muted-foreground">
+                    {firstSentence(outcomeUpright)}
+                  </td>
+                  <td className="px-4 py-3 align-top leading-relaxed text-muted-foreground">
+                    {firstSentence(outcomeReversed)}
+                  </td>
+                </tr>
+              </tbody>
+            </table>
           </div>
-
-          <dl className="mt-4 grid gap-4 md:grid-cols-3">
-            <div className="rounded-xl border border-white/10 bg-white/[0.03] p-4">
-              <dt className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[color:var(--gold)]">
-                {t("tarotUi.uprightKeywords")}
-              </dt>
-              <dd className="mt-2 text-sm leading-relaxed text-foreground">
-                {uprightKeywords.join(", ")}
-              </dd>
-            </div>
-
-            <div className="rounded-xl border border-white/10 bg-white/[0.03] p-4">
-              <dt className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[color:var(--aurora-1)]">
-                {t("tarotUi.reversedKeywords")}
-              </dt>
-              <dd className="mt-2 text-sm leading-relaxed text-foreground">
-                {reversedKeywords.join(", ")}
-              </dd>
-            </div>
-
-            <div className="rounded-xl border border-white/10 bg-white/[0.03] p-4">
-              <dt className="text-[11px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">
-                {t("tarotUi.yesNoVerdict")}
-              </dt>
-              <dd className="mt-2 flex flex-wrap items-center gap-2">
-                <span
-                  className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold ${VERDICT_BADGE[page.yesNo]}`}
-                >
-                  {t("tarotUi.upright")}: {verdictLabel[page.yesNo]}
-                </span>
-                <span
-                  className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold ${VERDICT_BADGE[page.yesNoReversed]}`}
-                >
-                  {t("tarotUi.reversed")}: {verdictLabel[page.yesNoReversed]}
-                </span>
-              </dd>
-            </div>
-          </dl>
-
-          <dl className="mt-4 grid gap-3 border-t border-white/10 pt-4 text-sm sm:grid-cols-2">
-            <div>
-              <dt className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[color:var(--gold)]">
-                {t("tarotUi.element")} · {t("tarotUi.planet")} · {t("tarotUi.zodiac")}
-              </dt>
-              <dd className="mt-1 leading-relaxed text-foreground/90">
-                {locArcana}{page.suit ? ` (${locSuit})` : ""} · {locElement} · {locPlanet} · {locZodiac}
-              </dd>
-            </div>
-            <div>
-              <dt className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[color:var(--gold)]">
-                {t("tarotUi.uprightMeaning")}
-              </dt>
-              <dd className="mt-1 leading-relaxed text-muted-foreground">
-                {firstSentence(upright[0] ?? page.intro)}
-              </dd>
-            </div>
-            <div>
-              <dt className="text-[11px] font-semibold uppercase tracking-[0.18em] text-foreground/90">
-                {t("tarotUi.loveHeading")}
-              </dt>
-              <dd className="mt-1 leading-relaxed text-muted-foreground">
-                {firstSentence(love[0] ?? "")}
-              </dd>
-            </div>
-            <div>
-              <dt className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[color:var(--aurora-1)]">
-                {t("tarotUi.careerHeading")} &amp; {t("tarotUi.moneyHeading")}
-              </dt>
-              <dd className="mt-1 leading-relaxed text-muted-foreground">
-                {firstSentence(career[0] ?? finance[0] ?? "")}
-              </dd>
-            </div>
-          </dl>
-
-          {symbols.length > 0 && (
-            <div className="mt-4 border-t border-white/10 pt-3">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[color:var(--gold)]">
-                {symbolsUi.quickLabel}
-              </p>
-              <p className="mt-1 text-sm leading-relaxed text-foreground/90">
-                {symbols.map((s) => s.name).join(" · ")}{" "}
-                <a
-                  href="#symbols"
-                  className="ml-1 inline-block text-xs font-semibold text-[color:var(--gold)] underline underline-offset-4"
-                >
-                  ↓
-                </a>
-              </p>
-            </div>
-          )}
 
           <div className="mt-5 border-t border-white/10 pt-5">
             <h2 className="font-display text-lg text-foreground sm:text-xl">
@@ -303,6 +261,44 @@ export function TarotCardScreen() {
               </div>
             </dl>
           </div>
+
+          {symbols.length > 0 && (
+            <div className="mt-4 border-t border-white/10 pt-3">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[color:var(--gold)]">
+                {symbolsUi.quickLabel}
+              </p>
+              <p className="mt-1 text-sm leading-relaxed text-foreground/90">
+                {symbols.map((s) => s.name).join(" · ")}{" "}
+                <a
+                  href="#symbols"
+                  className="ml-1 inline-block text-xs font-semibold text-[color:var(--gold)] underline underline-offset-4"
+                >
+                  ↓
+                </a>
+              </p>
+            </div>
+          )}
+
+          <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-white/10 pt-4 text-xs">
+            <Link
+              to="/tarot/one-card"
+              className="font-semibold text-[color:var(--gold)] underline underline-offset-4 hover:opacity-85"
+            >
+              {t("tarotUi.drawDaily")} →
+            </Link>
+            <Link
+              to="/yes-no-tarot"
+              className="text-foreground/85 underline underline-offset-4 hover:text-[color:var(--gold)]"
+            >
+              {t("tarotUi.yesNoOracle")} →
+            </Link>
+            <Link
+              to="/what-do-reversed-tarot-cards-mean"
+              className="text-foreground/85 underline underline-offset-4 hover:text-[color:var(--gold)]"
+            >
+              {t("tarotUi.reversedGuide")}
+            </Link>
+          </div>
         </section>
       }
     >
@@ -316,11 +312,6 @@ export function TarotCardScreen() {
             { label: t("tarotUi.planet"), value: locPlanet },
             { label: t("tarotUi.zodiac"), value: locZodiac },
             { label: t("tarotUi.archetype"), value: archetype },
-            {
-              label: t("tarotUi.yesNoVerdict"),
-              value: `${t("tarotUi.upright")}: ${verdictLabel[page.yesNo]} · ${t("tarotUi.reversed")}: ${verdictLabel[page.yesNoReversed]}`,
-            },
-            { label: t("tarotUi.uprightKeywords"), value: uprightKeywords.join(", ") },
           ]}
         />
       </ContentSection>

@@ -54,6 +54,8 @@ export const Route = createFileRoute("/tarot/$slug")({
                 { name: page.name, path },
               ],
               faqs: page.faqs,
+              wordCount: page.wordCount,
+              isAccessibleForFree: true,
             }),
           ),
         },

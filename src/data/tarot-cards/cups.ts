@@ -563,7 +563,7 @@ export const CUPS_UNIQUE: Record<string, UniqueCardCopy> = {
       "Honor quiet longing pulling upward bravely.",
     ],
     yesNoText:
-      "Eight of Cups leans Yes to moving on / leaving behind, and No to clinging passively inside exhausted comfort zones.",
+      "Eight of Cups answers No to staying in or forcing the current path—it favors walking away from drained comfort zones so you can seek something truer.",
     timeline: [
       "Outgrowing once-meaningful accomplishments slowly left quiet spiritual hunger.",
       "Turning calmly away from 'good enough' opens brave purposeful mountain trails today.",
