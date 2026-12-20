@@ -270,6 +270,16 @@ function getHarmony(m: number, b: number): { harmony: PairHarmony; label: string
   return { harmony: "balanced", label: "Balanced Neutrality", score: 78 };
 }
 
+function formatEnglishList(items: string[]): string {
+  if (items.length <= 1) return items[0] ?? "";
+  if (items.length === 2) return `${items[0]} and ${items[1]}`;
+  return `${items.slice(0, -1).join(", ")}, and ${items[items.length - 1]}`;
+}
+
+export function getNumberEssence(num: number): NumberEssence {
+  return ESSENCE[num] ?? ESSENCE[1];
+}
+
 export function buildMulankBhagyankPair(mulank: number, bhagyank: number): MulankBhagyankProfile {
   const m = ESSENCE[mulank];
   const b = ESSENCE[bhagyank];
@@ -287,7 +297,7 @@ export function buildMulankBhagyankPair(mulank: number, bhagyank: number): Mulan
   const summary = isSame
     ? `Mulank ${mulank} and Bhagyank ${bhagyank} (also spelled Moolank ${mulank} Bhagyank ${bhagyank}) unite your inner nature and destiny under ${m.planet}. Strengths double quickly, so managing ${m.blindSpot} becomes the single biggest lever for lasting peace.`
     : harmony === "synergy"
-      ? `Mulank ${mulank} and Bhagyank ${bhagyank} (Moolank ${mulank} Bhagyank ${bhagyank}) unite ${m.planet} and ${b.planet} in natural Vedic friendship (${label}). Your daily habits (${m.innerDrive}) steadily reinforce your long-term destiny (${b.destinyPull}), creating smooth momentum once focus stays anchored.`
+      ? `Mulank ${mulank} and Bhagyank ${bhagyank} (Moolank ${mulank} Bhagyank ${bhagyank}) unite ${m.planet} and ${b.planet} in complementary Vedic alignment (${label}). Your daily habits (${m.innerDrive}) steadily reinforce your long-term destiny (${b.destinyPull}), creating smooth momentum once focus stays anchored.`
       : harmony === "balanced"
         ? `Mulank ${mulank} and Bhagyank ${bhagyank} (Moolank ${mulank} Bhagyank ${bhagyank}) pair ${m.planet} with ${b.planet} for a grounded middle path. Because ${m.shortPlanet} and ${b.shortPlanet} neither clash nor spoil one another, consistent effort shapes your results cleanly.`
         : `Mulank ${mulank} and Bhagyank ${bhagyank} (Moolank ${mulank} Bhagyank ${bhagyank}) pair ${m.planet} with ${b.planet} as contrasting planetary teachers. Your instinct favors ${m.innerDrive}, yet life asks you to mature into ${b.destinyPull}—building rare resilience.`;
@@ -397,7 +407,7 @@ export function buildMulankBhagyankPair(mulank: number, bhagyank: number): Mulan
       },
       {
         question: `What are the lucky colours and days for Mulank ${mulank} + Bhagyank ${bhagyank}?`,
-        answer: `The most supportive days are ${Array.from(new Set([...m.days, ...b.days])).join(" and ")}, paired with ${Array.from(new Set([...m.colours, ...b.colours])).join(", ")}.`,
+        answer: `The most supportive days are ${formatEnglishList(Array.from(new Set([...m.days, ...b.days])))}, paired with ${formatEnglishList(Array.from(new Set([...m.colours, ...b.colours])))}.`,
       },
     ],
     updated: PAIRS_UPDATED,
