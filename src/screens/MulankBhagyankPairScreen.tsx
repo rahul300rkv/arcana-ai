@@ -1,11 +1,14 @@
 import { Link } from "@/components/LocalizedLink";
 import {
+  AlertTriangle,
   BookOpen,
   Briefcase,
+  Calendar,
   Coins,
   Compass,
   HeartHandshake,
   HelpCircle,
+  ShieldCheck,
   Sparkles,
   Wand2,
 } from "@/components/icons";
@@ -23,12 +26,12 @@ import {
   type MulankBhagyankProfile,
 } from "@/data/mulank-bhagyank-pairs";
 import { SITE_URL } from "@/lib/site";
-import { localizePath } from "@/locales";
 import { useLanguage, useTranslate, setLanguage } from "@/lib/i18n";
 import { BREADCRUMB_LABELS } from "@/locales/pages-seo";
 import { getNumerologyNumUi } from "@/locales/guides-num-i18n";
 import { getLocalizedCardNameBySlug, getLocalizedPlanet } from "@/locales/card-terms";
 import { getLocalizedMulankBhagyankPair } from "@/locales/mulank-pairs-i18n";
+import { buildMulankPairExtras, countMulankPairWords } from "@/locales/mulank-pair-extras-i18n";
 
 const NUMBERS = [1, 2, 3, 4, 5, 6, 7, 8, 9] as const;
 
@@ -45,6 +48,7 @@ export function MulankBhagyankPairScreen({ pair }: { pair: MulankBhagyankProfile
   const t = useTranslate();
   const ui = getNumerologyNumUi(language);
   const p = getLocalizedMulankBhagyankPair(pair.mulank, pair.bhagyank, language);
+  const extras = buildMulankPairExtras(pair.mulank, pair.bhagyank, language);
   const path = `/numerology/${p.slug}`;
 
   const mulankLabel = BREADCRUMB_LABELS.mulank[language];
@@ -62,24 +66,8 @@ export function MulankBhagyankPairScreen({ pair }: { pair: MulankBhagyankProfile
     language,
   );
 
-  const dynamicWordCount = [
-    p.headline,
-    p.summary,
-    p.harmonyLabel,
-    ...p.innerVsOuter,
-    ...p.careerAlignment,
-    ...p.careerRoles,
-    ...p.loveDynamics,
-    ...p.moneyAndTiming,
-    p.tarotBridge.synthesis,
-    ...p.remedies,
-    ...p.faqs.flatMap((f) => [f.question, f.answer]),
-  ]
-    .join(" ")
-    .trim()
-    .split(/\s+/)
-    .filter(Boolean).length;
-  const readingMinutes = Math.max(3, Math.ceil(dynamicWordCount / 180));
+  const dynamicWordCount = countMulankPairWords(p, extras);
+  const readingMinutes = Math.max(4, Math.ceil(dynamicWordCount / 180));
 
   return (
     <ArticleLayout
@@ -91,7 +79,7 @@ export function MulankBhagyankPairScreen({ pair }: { pair: MulankBhagyankProfile
       eyebrow={`${mulankPlanet} × ${bhagyankPlanet}`}
       title={p.headline}
       intro={p.summary}
-      url={`${SITE_URL}${localizePath(path, language)}`}
+      url={`${SITE_URL}${path}`}
       updated={p.updated}
       readingMinutes={readingMinutes}
       wordCount={dynamicWordCount}
@@ -202,12 +190,51 @@ export function MulankBhagyankPairScreen({ pair }: { pair: MulankBhagyankProfile
           items={[
             { label: ui.pairMulankDriver, value: `${p.mulank} (${mulankPlanet})` },
             { label: ui.pairBhagyankDestiny, value: `${p.bhagyank} (${bhagyankPlanet})` },
+            { label: extras.ui.mutualRelation, value: extras.mutualMaitriText },
             { label: ui.pairSynergyRating, value: `${p.harmonyLabel} (${p.score}/100)` },
             { label: t("tarotUi.archetype"), value: p.archetypeTitle },
+            { label: extras.ui.sharedLuckyDays, value: extras.sharedLuckyDaysText },
             { label: t("calcUi.luckyDays"), value: p.luckyDays.join(", ") },
             { label: t("calcUi.luckyColours"), value: p.luckyColours.join(", ") },
+            { label: extras.ui.yearsAheadLabel, value: extras.carryingYears.join(", ") },
+            { label: extras.ui.agesPairLabel, value: extras.carryingAges.join(", ") },
+            { label: extras.ui.friendlyBothLabel, value: extras.friendlyBothText },
+            { label: extras.ui.conflictingBothLabel, value: extras.conflictingBothText },
           ]}
         />
+      </ContentSection>
+
+      <ContentSection id="strengths-watch-for" title={`${extras.ui.strengthsHeading} · ${extras.ui.watchForHeading}`} icon={ShieldCheck}>
+        <div className="grid gap-4 sm:grid-cols-2">
+          <GlassCard className="p-5">
+            <h3 className="flex items-center gap-2 font-display text-lg text-foreground">
+              <ShieldCheck className="h-4 w-4 text-emerald-400" aria-hidden />
+              {extras.ui.strengthsHeading}
+            </h3>
+            <ul className="mt-3 space-y-2.5">
+              {extras.strengths.map((item) => (
+                <li key={item} className="flex gap-2.5 text-sm leading-relaxed text-muted-foreground">
+                  <span aria-hidden className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </GlassCard>
+          <GlassCard className="p-5">
+            <h3 className="flex items-center gap-2 font-display text-lg text-foreground">
+              <AlertTriangle className="h-4 w-4 text-[color:var(--gold)]" aria-hidden />
+              {extras.ui.watchForHeading}
+            </h3>
+            <ul className="mt-3 space-y-2.5">
+              {extras.watchFor.map((item) => (
+                <li key={item} className="flex gap-2.5 text-sm leading-relaxed text-muted-foreground">
+                  <span aria-hidden className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[color:var(--gold)]" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </GlassCard>
+        </div>
       </ContentSection>
 
       <ContentSection
@@ -221,7 +248,7 @@ export function MulankBhagyankPairScreen({ pair }: { pair: MulankBhagyankProfile
         id="career"
         title={ui.pairCareerDir}
         icon={Briefcase}
-        paragraphs={p.careerAlignment}
+        paragraphs={[...p.careerAlignment, extras.turningAgeNote]}
       >
         <div className="flex flex-wrap gap-2">
           {p.careerRoles.map((role) => (
@@ -237,7 +264,24 @@ export function MulankBhagyankPairScreen({ pair }: { pair: MulankBhagyankProfile
         title={ui.pairLoveHarmony}
         icon={HeartHandshake}
         paragraphs={p.loveDynamics}
-      />
+      >
+        <GlassCard className="mt-2 p-5">
+          <dl className="grid gap-3 text-sm sm:grid-cols-2">
+            <div>
+              <dt className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[color:var(--gold)]">
+                {extras.ui.partnerNumbersLabel}
+              </dt>
+              <dd className="mt-1 text-foreground/90">{extras.partnerNumbersText}</dd>
+            </div>
+            <div>
+              <dt className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[color:var(--gold)]">
+                {extras.ui.marriageAgesLabel}
+              </dt>
+              <dd className="mt-1 text-foreground/90">{extras.marriageWindowAges.join(", ")}</dd>
+            </div>
+          </dl>
+        </GlassCard>
+      </ContentSection>
 
       <ContentSection
         id="timing"
@@ -245,6 +289,55 @@ export function MulankBhagyankPairScreen({ pair }: { pair: MulankBhagyankProfile
         icon={Coins}
         paragraphs={p.moneyAndTiming}
       />
+
+      <ContentSection id="nine-year-forecast" title={extras.ui.forecastHeading} icon={Calendar}>
+        <p className="text-sm leading-relaxed text-muted-foreground">{extras.ui.forecastSub}</p>
+        <div className="mt-4 overflow-x-auto rounded-2xl border border-white/10 bg-white/[0.02]">
+          <table className="w-full border-collapse text-left text-sm">
+            <thead>
+              <tr className="border-b border-white/10 text-xs uppercase tracking-[0.14em] text-[color:var(--gold)]">
+                <th className="px-4 py-3 font-semibold">{extras.ui.colYear}</th>
+                <th className="px-4 py-3 font-semibold">{extras.ui.colGraha}</th>
+                <th className="px-4 py-3 font-semibold">{extras.ui.colGuidance}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {extras.nineYearForecast.map((row) => (
+                <tr key={row.year} className="border-b border-white/5 last:border-b-0">
+                  <td className="whitespace-nowrap px-4 py-3 font-medium text-foreground">
+                    {row.year} ({row.root})
+                  </td>
+                  <td className="whitespace-nowrap px-4 py-3 text-foreground/90">{row.planet}</td>
+                  <td className="px-4 py-3 leading-relaxed text-muted-foreground">{row.verdict}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </ContentSection>
+
+      <ContentSection id="weekday-guide" title={extras.ui.weekdayHeading} icon={Compass}>
+        <div className="overflow-x-auto rounded-2xl border border-white/10 bg-white/[0.02]">
+          <table className="w-full border-collapse text-left text-sm">
+            <thead>
+              <tr className="border-b border-white/10 text-xs uppercase tracking-[0.14em] text-[color:var(--gold)]">
+                <th className="px-4 py-3 font-semibold">{extras.ui.colWeekday}</th>
+                <th className="px-4 py-3 font-semibold">{extras.ui.colGraha}</th>
+                <th className="px-4 py-3 font-semibold">{extras.ui.colGuidance}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {extras.weekdayGuide.map((row) => (
+                <tr key={row.day} className="border-b border-white/5 last:border-b-0">
+                  <td className="whitespace-nowrap px-4 py-3 font-medium text-foreground">{row.day}</td>
+                  <td className="whitespace-nowrap px-4 py-3 text-foreground/90">{row.planet}</td>
+                  <td className="px-4 py-3 leading-relaxed text-muted-foreground">{row.verdict}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </ContentSection>
 
       <InArticleAd />
 
@@ -284,6 +377,12 @@ export function MulankBhagyankPairScreen({ pair }: { pair: MulankBhagyankProfile
                 }
           }
         />
+        <GlassCard className="mt-5 p-5">
+          <p className="text-sm leading-relaxed text-foreground/90">
+            <span className="font-semibold text-[color:var(--gold)]">{extras.ui.remedyRulePrefix}</span>{" "}
+            {extras.remedyRule}
+          </p>
+        </GlassCard>
         <ul className="mt-5 space-y-3">
           {p.remedies.map((r) => (
             <li key={r} className="flex gap-3 text-base sm:text-[15px] leading-relaxed text-muted-foreground">
@@ -320,6 +419,21 @@ export function MulankBhagyankPairScreen({ pair }: { pair: MulankBhagyankProfile
               </Link>
             );
           })}
+        </div>
+        <div className="mt-6">
+          <h3 className="font-display text-lg text-foreground">{extras.ui.crossPairsHeading}</h3>
+          <div className="mt-3 flex flex-wrap gap-2.5">
+            {extras.crossPairs.map((cp) => (
+              <Link
+                key={cp.slug}
+                to="/numerology/$slug"
+                params={{ slug: cp.slug }}
+                className="rounded-xl border border-white/10 bg-white/[0.02] px-3.5 py-2 text-xs font-medium text-muted-foreground transition-colors hover:border-[color:var(--gold)]/50 hover:text-foreground"
+              >
+                {mulankLabel} {cp.mulank} + {bhagyankLabel} {cp.bhagyank}
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
 
