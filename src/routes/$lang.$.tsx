@@ -25,6 +25,7 @@ import {
   getLocalizedCompatHubContent,
   getLocalizedMulankBhagyankPair,
 } from "@/locales/mulank-pairs-i18n";
+import { buildMulankPairExtras, countMulankPairWords } from "@/locales/mulank-pair-extras-i18n";
 import {
   getLocalizedBhagyankHubFaqs,
   getLocalizedMulankFaqs,
@@ -892,6 +893,7 @@ export const Route = createFileRoute("/$lang/$" as any)({
         title,
         description,
         image: p.image,
+        published: p.published,
         updated: p.updated,
         inLanguage: locale.meta.bcp47,
         homeLabel,
@@ -971,9 +973,17 @@ export const Route = createFileRoute("/$lang/$" as any)({
           { name: itemName, path },
         ],
         faqs: localizedNumFaqs,
-        ...(loaderData.mulank && loaderData.wordCount
-          ? { wordCount: loaderData.wordCount, isAccessibleForFree: true }
-          : {}),
+        ...(localPair
+          ? {
+              wordCount: countMulankPairWords(
+                localPair,
+                buildMulankPairExtras(localPair.mulank, localPair.bhagyank, code),
+              ),
+              isAccessibleForFree: true,
+            }
+          : loaderData.mulank && loaderData.wordCount
+            ? { wordCount: loaderData.wordCount, isAccessibleForFree: true }
+            : {}),
       });
     } else {
       const compatFaqs =

@@ -2,6 +2,7 @@ import { createFileRoute, lazyRouteComponent, notFound } from "@tanstack/react-r
 import { buildContentJsonLd, buildContentMeta } from "@/lib/content-seo";
 import { SITE_URL } from "@/lib/site";
 import { getAllHreflangLinks } from "@/locales";
+import { buildMulankPairExtras, countMulankPairWords } from "@/locales/mulank-pair-extras-i18n";
 
 export const Route = createFileRoute("/numerology/$slug")({
   loader: async ({ params }) => {
@@ -59,6 +60,8 @@ export const Route = createFileRoute("/numerology/$slug")({
                   { name: `Mulank ${pair.mulank} × Bhagyank ${pair.bhagyank}`, path: pPath },
                 ],
                 faqs: pair.faqs,
+                wordCount: countMulankPairWords(pair, buildMulankPairExtras(pair.mulank, pair.bhagyank, "en")),
+                isAccessibleForFree: true,
               }),
             ),
           },
