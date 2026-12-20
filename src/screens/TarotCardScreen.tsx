@@ -245,7 +245,7 @@ export function TarotCardScreen() {
 
           <div className="mt-5 border-t border-white/10 pt-5">
             <h2 className="font-display text-lg text-foreground sm:text-xl">
-              {language === "en" ? page.cardOfTheDayTitle : `${locName} — ${t("tarotUi.drawDaily")}`}
+              {language === "en" ? page.cardOfTheDayTitle : `${locName} — ${language === "ta" ? t("tarotUi.todaysEnergy") : t("tarotUi.drawDaily")}`}
             </h2>
             <dl className="mt-3 grid gap-4 text-sm sm:grid-cols-3">
               <div>
@@ -322,7 +322,9 @@ export function TarotCardScreen() {
             { label: t("tarotUi.arcana"), value: locArcana },
             { label: t("tarotUi.suit"), value: locSuit },
             { label: t("tarotUi.element"), value: locElement },
-            { label: t("tarotUi.planet"), value: locPlanet },
+            ...(language === "ta" && page.planet.startsWith("Elemental")
+              ? []
+              : [{ label: t("tarotUi.planet"), value: locPlanet }]),
             { label: t("tarotUi.zodiac"), value: locZodiac },
             { label: t("tarotUi.archetype"), value: archetype },
           ]}
