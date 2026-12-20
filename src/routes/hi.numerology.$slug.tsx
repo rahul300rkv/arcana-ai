@@ -7,6 +7,7 @@ import { SITE_URL } from "@/lib/site";
 import { getAllHreflangLinks } from "@/locales";
 import { BREADCRUMB_LABELS, getLocalizedNumerologySeo, getLocalizedStaticSeo } from "@/locales/pages-seo";
 import { getLocalizedCompatHubContent, getLocalizedMulankBhagyankPair } from "@/locales/mulank-pairs-i18n";
+import { buildMulankPairExtras, countMulankPairWords } from "@/locales/mulank-pair-extras-i18n";
 import {
   getLocalizedBhagyankHubFaqs,
   getLocalizedNamankHubFaqs,
@@ -271,6 +272,15 @@ export const Route = createFileRoute("/hi/numerology/$slug")({
                 { name: nseo.crumbName, path },
               ],
               faqs: pairFaqs ?? (numPage ? getLocalizedNumerologyFaqs(numPage, "hi") : fallback.faqs),
+              ...(localPair
+                ? {
+                    wordCount: countMulankPairWords(
+                      localPair,
+                      buildMulankPairExtras(localPair.mulank, localPair.bhagyank, "hi"),
+                    ),
+                    isAccessibleForFree: true,
+                  }
+                : {}),
             }),
           ),
         },
