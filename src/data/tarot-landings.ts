@@ -841,7 +841,7 @@ export const CELTIC_CROSS_CONFIG: ReadingLandingConfig = {
   eyebrow: "Celtic Cross Reading",
   h1: "Celtic Cross Tarot Reading",
   intro:
-    "The Celtic Cross is the most well-known tarot spread in the world: ten cards covering the present situation, the challenge crossing it, its past roots, near future, conscious aims, subconscious drivers, advice, external influences, hopes and fears, and the likely outcome. It's the spread to reach for when a question is layered, high-stakes, or hard to untangle in a quick pull.",
+    "The Celtic Cross is the classic ten-card tarot spread for layered questions about career, love, or major life crossroads. Draw your cards free right below, or explore the layout and worked example whenever you want context.",
   published: "2026-08-16",
   updated: "2026-11-18",
   readingTime: "8 min read",
@@ -862,51 +862,51 @@ export const CELTIC_CROSS_CONFIG: ReadingLandingConfig = {
     },
     {
       number: 3,
-      label: "Past",
-      focus: "Root pattern",
-      description: "Earlier events, beliefs, or habits that built the foundation beneath today's situation and continue shaping it.",
+      label: "Foundation",
+      focus: "The root beneath",
+      description: "Hidden beliefs, earlier events, or subconscious patterns anchoring today's situation from below.",
     },
     {
       number: 4,
-      label: "Future",
-      focus: "Approaching shift",
-      description: "Where energy is leaning next over the coming weeks if current momentum stays on its present track.",
+      label: "Recent Past",
+      focus: "What is passing away",
+      description: "Recent choices, chapters, or influences fading out as new momentum begins to take hold.",
     },
     {
       number: 5,
-      label: "Conscious",
-      focus: "Stated goal",
-      description: "Your conscious hopes, logical plan, and the best outcome you are openly aiming toward.",
+      label: "Crown",
+      focus: "What is possible",
+      description: "Your conscious aim, highest potential, and the best outcome you are actively reaching toward.",
     },
     {
       number: 6,
-      label: "Subconscious",
-      focus: "Hidden driver",
-      description: "Unspoken instincts, gut feelings, or deeper emotional motivations operating below conscious awareness.",
+      label: "Near Future",
+      focus: "What is approaching",
+      description: "The energy stepping forward over the coming weeks if current momentum stays on its present track.",
     },
     {
       number: 7,
-      label: "Advice",
-      focus: "Recommended posture",
-      description: "The constructive attitude, boundary, or action most likely to move the situation forward cleanly.",
+      label: "Self",
+      focus: "How you see yourself",
+      description: "Your current attitude, emotional posture, and personal role inside the situation—often pointing to the best next stance.",
     },
     {
       number: 8,
-      label: "External Influences",
-      focus: "Environment & others",
+      label: "Environment",
+      focus: "Outside influences",
       description: "Other people, timing, workplace conditions, or outside factors influencing the path around you.",
     },
     {
       number: 9,
-      label: "Hopes / Fears",
+      label: "Hopes & Fears",
       focus: "Inner expectations",
       description: "What you quietly desire, or secretly dread, happening as this chapter unfolds.",
     },
     {
       number: 10,
       label: "Outcome",
-      focus: "Culminating trajectory",
-      description: "The likely synthesis and direction of all nine preceding positions if you follow the guidance shown in Position 7.",
+      focus: "The final direction",
+      description: "The likely synthesis and direction of all nine preceding cards if current patterns continue unchanged.",
     },
   ],
   sections: [
@@ -914,9 +914,9 @@ export const CELTIC_CROSS_CONFIG: ReadingLandingConfig = {
       id: "how-it-works",
       title: "How the Celtic Cross spread works",
       paragraphs: [
-        "Ten cards are dealt into ten fixed positions, each illuminating a distinct layer of the situation: the heart of the matter (1), what crosses or challenges you (2), the hidden foundation beneath it (3), what is passing away (4), the highest potential or conscious goal (5), what is approaching next (6), how you see yourself (7), outside influences around you (8), your hopes and fears (9), and finally the likely outcome (10).",
-        "Because ten cards carry dramatically more nuance than a quick pull, AstroFree writes a dedicated paragraph for every position and then weaves all ten into a comprehensive closing synthesis, giving you a structured, readable narrative rather than ten disconnected dictionary entries.",
-        "For a full position-by-position reference with worked reading tips, see our companion step-by-step Celtic Cross guide.",
+        "All ten cards sit in fixed roles divided between the central Cross (Positions 1–6) and the vertical Staff (Positions 7–10). AstroFree keeps one canonical Waite-style order across the live draw, visual diagram, and position cards above so labels always match.",
+        "Because ten cards carry far more nuance than a quick pull, AstroFree writes a dedicated paragraph for every position and then weaves all ten into a closing synthesis—giving you a clear narrative rather than ten isolated dictionary entries.",
+        "Note on variations: some tarot decks swap Positions 3 and 4, call Position 5 \"Conscious,\" or label Position 7 \"Advice.\" The core arc of tension, roots, timeline, psyche, and outcome stays the same.",
       ],
     },
     {
@@ -986,12 +986,12 @@ export const CELTIC_CROSS_CONFIG: ReadingLandingConfig = {
     {
       question: "Do I need tarot experience to read a Celtic Cross spread?",
       answer:
-        "No | AstroFree's AI interpretation writes out the meaning of every position in plain language, so you don't need to already know the traditional layout to follow the reading.",
+        "No — AstroFree's interpretation writes out the meaning of every position in plain language, so you don't need prior knowledge of the traditional layout to follow the reading.",
     },
     {
       question: "What's the difference between the Celtic Cross and a Three Card Reading?",
       answer:
-        "Both use a Past/Present/Future-style logic, but the Celtic Cross adds seven more positions (challenge, foundation, hopes and fears, outside influences, and more) for a far more detailed picture. Use the Three Card Reading for lighter questions and the Celtic Cross when you want the full depth.",
+        "Both use a Past/Present/Future-style logic, but the Celtic Cross adds seven more positions (challenge, foundation, hopes and fears, environment, and more) for a far more detailed picture. Use the Three Card Reading for lighter questions and the Celtic Cross when you want the full depth.",
     },
     {
       question: "Why does Position 2 'cross' Position 1: is it always negative?",
@@ -1006,7 +1006,7 @@ export const CELTIC_CROSS_CONFIG: ReadingLandingConfig = {
     {
       question: "What is the 10-card tarot spread called and what does each position mean?",
       answer:
-        "The classic 10-card tarot spread is called the Celtic Cross. Positions 1–6 form the central Cross (Present, Challenge, Past, Future, Conscious Goal, Subconscious), while Positions 7–10 form the vertical Staff (Advice, External Influences, Hopes/Fears, and Outcome).",
+        "The classic 10-card tarot spread is called the Celtic Cross. Positions 1–6 form the central Cross (Present, Challenge, Foundation, Recent Past, Crown, Near Future), while Positions 7–10 form the vertical Staff (Self, Environment, Hopes & Fears, Outcome).",
     },
   ],
   relatedCards: [
