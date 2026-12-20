@@ -204,8 +204,12 @@ export function getLocalizedTarotCardFaqs(
         answer: `உறவுகளில் வெளிப்படையான உரையாடலையும் மன சமநிலையையும் வலியுறுத்துகிறது. தொழில் மற்றும் நிதியில் திட்டமிட்ட செயல்பாட்டைக் குறிக்கிறது.`,
       },
       {
-        question: `${name} அட்டையின் பூதம் மற்றும் கிரகம் எது?`,
-        answer: `${name} அட்டை ${element} தத்துவம் மற்றும் ${planet} உடன் தொடர்புடையது.`,
+        question: page.planet.startsWith("Elemental")
+          ? `${name} அட்டையின் பூதத் தன்மை என்ன?`
+          : `${name} அட்டையின் பூதத் தன்மை மற்றும் கிரகம் எது?`,
+        answer: page.planet.startsWith("Elemental")
+          ? `${name} அட்டை ${element} தன்மையுடன் தொடர்புடையது.`
+          : `${name} அட்டை ${element} தன்மை மற்றும் ${planet} கிரகத்துடன் தொடர்புடையது.`,
       },
       {
         question: `${name} தலைகீழ் (Reversed) ஆம் அல்லது இல்லை அர்த்தம் என்ன?`,
