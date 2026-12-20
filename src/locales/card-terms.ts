@@ -485,6 +485,11 @@ export const ELEMENT_NAMES: Record<string, LocaleMap> = {
     mr: "पृथ्वी (Earth)", ta: "நிலம் (Earth)", gu: "પૃથ્વી (Earth)", kn: "ಭೂಮಿ (Earth)", ml: "ഭൂമി (Earth)",
     pa: "ਧਰਤੀ (Earth)", or: "ପୃଥିବୀ (Earth)", as: "পৃথিৱী (Earth)",
   },
+  Ether: {
+    en: "Ether", hi: "आकाश (Ether)", hinglish: "Ether (Akash)", bn: "আকাশ (Ether)", te: "ఆకాశం (Ether)",
+    mr: "आकाश (Ether)", ta: "ஆகாயம் (Ether)", gu: "આકાશ (Ether)", kn: "ಆಕಾಶ (Ether)", ml: "ആകാശം (Ether)",
+    pa: "ਆਕਾਸ਼ (Ether)", or: "ଆକାଶ (Ether)", as: "আকাশ (Ether)",
+  },
   "Ether / Fire": {
     en: "Ether / Fire", hi: "आकाश / अग्नि", hinglish: "Akash / Agni", bn: "আকাশ / অগ্নি", te: "ఆకాశం / అగ్ని",
     mr: "आकाश / अग्नी", ta: "ஆகாயம் / நெருப்பு", gu: "આકાશ / અગ્નિ", kn: "ಆಕಾಶ / ಅಗ್ನಿ", ml: "ആകാശം / അഗ്നി",
@@ -593,6 +598,11 @@ export const PLANET_NAMES: Record<string, LocaleMap> = {
     mr: "राहू (Rahu)", ta: "ராகு (Rahu)", gu: "રાહુ (Rahu)", kn: "ರಾಹು (Rahu)", ml: "രാഹു (Rahu)",
     pa: "ਰਾਹੂ (Rahu)", or: "ରାହୁ (Rahu)", as: "ৰাহু (Rahu)",
   },
+  "Rahu / Uranus": {
+    en: "Rahu / Uranus", hi: "राहु / अरुण (Uranus)", hinglish: "Rahu / Uranus", bn: "রাহু / ইউরেনাস", te: "రాహువు / యురేనస్",
+    mr: "राहू / युरेनस", ta: "ராகு / யுரேனஸ்", gu: "રાહુ / યુરેનસ", kn: "ರಾಹು / ಯುರೇನಸ್", ml: "രാഹു / യുറാനസ്",
+    pa: "ਰਾਹੂ / ਯੂਰੇਨਸ", or: "ରାହୁ / ୟୁରେନସ୍", as: "ৰাহু / ইউৰেনাছ",
+  },
   Rahu: {
     en: "Rahu", hi: "राहु", hinglish: "Rahu", bn: "রাহু", te: "రాహువు",
     mr: "राहू", ta: "ராகு", gu: "રાહુ", kn: "ರಾಹು", ml: "രാഹു",
@@ -603,6 +613,11 @@ export const PLANET_NAMES: Record<string, LocaleMap> = {
     mr: "बुध (Budha)", ta: "புதன் (Budha)", gu: "બુધ (Budha)", kn: "ಬುಧ (Budha)", ml: "ബുധൻ (Budha)",
     pa: "ਬੁੱਧ (Budha)", or: "ବୁଧ (Budha)", as: "বুধ (Budha)",
   },
+  "Mercury (Budh)": {
+    en: "Mercury (Budh)", hi: "बुध (Mercury)", hinglish: "Budh (Mercury)", bn: "বুধ (Mercury)", te: "బుధుడు (Mercury)",
+    mr: "बुध (Mercury)", ta: "புதன் (Mercury)", gu: "બુધ (Mercury)", kn: "ಬುಧ (Mercury)", ml: "ബുധൻ (Mercury)",
+    pa: "ਬੁੱਧ (Mercury)", or: "ବୁଧ (Mercury)", as: "বুধ (Mercury)",
+  },
   "Venus (Shukra)": {
     en: "Venus (Shukra)", hi: "शुक्र (Shukra)", hinglish: "Shukra (Venus)", bn: "শুক্র (Shukra)", te: "శుక్రుడు (Shukra)",
     mr: "शुक्र (Shukra)", ta: "சுக்கிரன் (Shukra)", gu: "શુક્ર (Shukra)", kn: "ಶುಕ್ರ (Shukra)", ml: "ശുക്രൻ (Shukra)",
@@ -612,6 +627,11 @@ export const PLANET_NAMES: Record<string, LocaleMap> = {
     en: "Ketu (South Node)", hi: "केतु (Ketu)", hinglish: "Ketu (South Node)", bn: "কেতু (Ketu)", te: "కేతువు (Ketu)",
     mr: "केतू (Ketu)", ta: "கேது (Ketu)", gu: "કેતુ (Ketu)", kn: "ಕೇತು (Ketu)", ml: "കേതു (Ketu)",
     pa: "ਕੇਤੂ (Ketu)", or: "କେତୁ (Ketu)", as: "কেতু (Ketu)",
+  },
+  "Ketu / Neptune": {
+    en: "Ketu / Neptune", hi: "केतु / वरुण (Neptune)", hinglish: "Ketu / Neptune", bn: "কেতু / নেপচুন", te: "కేతువు / నెప్ట్యూన్",
+    mr: "केतू / नेपच्यून", ta: "கேது / நெப்டியூன்", gu: "કેતુ / નેપ્ચ્યુન", kn: "ಕೇತು / ನೆಪ್ಚೂನ್", ml: "കേതു / നെപ്റ്റ്യൂൺ",
+    pa: "ਕੇਤੂ / ਨੈਪਚੂਨ", or: "କେତୁ / ନେପ୍ଚୁନ୍", as: "কেতু / নেপচুন",
   },
   Ketu: {
     en: "Ketu", hi: "केतु", hinglish: "Ketu", bn: "কেতু", te: "కేతువు",
