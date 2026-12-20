@@ -87,9 +87,12 @@ export interface TarotPage {
   deepDive?: TarotDeepDive;
   wordCount: number;
   readingMinutes: number;
+  published: string;
   updated: string;
 }
 
+/** Original publication date for the 78-card library (immutable). */
+const TAROT_PUBLISHED = "2026-07-15";
 /** Last editorial review date for the tarot library (page-specific, not build time). */
 const TAROT_UPDATED = "2026-12-19";
 
@@ -472,6 +475,7 @@ function buildPage(card: TarotCard, all: TarotCard[]): TarotPage {
     relatedSlugs: relatedFor(card, all),
     faqs,
     deepDive,
+    published: TAROT_PUBLISHED,
     updated: TAROT_UPDATED,
   };
 

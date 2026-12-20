@@ -8,6 +8,9 @@
 
 import { MAJOR_DEEP_DIVES } from "./tarot-deep-dives-major";
 import { WANDS_DEEP_DIVES } from "./tarot-deep-dives-wands";
+import { CUPS_DEEP_DIVES } from "./tarot-deep-dives-cups";
+import { SWORDS_DEEP_DIVES } from "./tarot-deep-dives-swords";
+import { PENTACLES_DEEP_DIVES } from "./tarot-deep-dives-pentacles";
 
 export interface TarotDeepDive {
   realLifeScenario: {
@@ -33,6 +36,9 @@ export interface TarotDeepDive {
 export const TAROT_DEEP_DIVES: Record<string, TarotDeepDive> = {
   ...MAJOR_DEEP_DIVES,
   ...WANDS_DEEP_DIVES,
+  ...CUPS_DEEP_DIVES,
+  ...SWORDS_DEEP_DIVES,
+  ...PENTACLES_DEEP_DIVES,
   "seven-of-wands": {
     realLifeScenario: {
       heading: "A real-life example of the Seven of Wands",

@@ -24,6 +24,10 @@ export interface TarotCombinationProfile {
   };
   advice: string[];
   faqs: { question: string; answer: string }[];
+  readingOrder?: { aFirst: string; bFirst: string };
+  reversedDynamics?: string[];
+  timingAndFinance?: string[];
+  wordCount: number;
   featured: boolean;
   updated: string;
 }
@@ -610,28 +614,52 @@ export function synthesizeTarotCombination(
     quickSummary,
     `${cardA.name} brings ${cardA.uprightKeywords.slice(0, 3).join(", ").toLowerCase()}, while ${cardB.name} shifts the focus toward ${cardB.uprightKeywords.slice(0, 3).join(", ").toLowerCase()}. Together, notice where the first card asks for internal honesty or preparation so the second card can land cleanly.`,
     elementalDynamic,
+    `${cardA.name} (${cardA.planet} in ${cardA.zodiac}, ${cardA.arcanaLabel}) governs ${cardA.archetype.toLowerCase()} energy, whereas ${cardB.name} (${cardB.planet} in ${cardB.zodiac}, ${cardB.arcanaLabel}) expresses ${cardB.archetype.toLowerCase()}. When both cards share one spread, you are watching how ${cardA.cardKeywords[0].toLowerCase()} transforms directly into ${cardB.cardKeywords[0].toLowerCase()}.`,
   ];
 
   const loveMeaning = [
     seed?.loveAngle ??
       `In love readings, ${cardA.name} highlights ${cardA.cardOfTheDay.energy.toLowerCase()} while ${cardB.name} points toward ${cardB.cardOfTheDay.leanInto.toLowerCase()}.`,
     cardA.love[0] ?? `${cardA.name} shapes emotional tone first, followed by ${cardB.name}'s practical relational lesson.`,
+    cardB.love[0] ?? `${cardB.name} clarifies how feelings settle over time between both people.`,
   ];
 
   const careerMeaning = [
     seed?.careerAngle ??
       `In career and money spreads, ${cardA.name} reflects your current leverage (${cardA.uprightKeywords[0].toLowerCase()}), and ${cardB.name} indicates the immediate outcome (${cardB.uprightKeywords[0].toLowerCase()}).`,
     cardB.career[0] ?? `Apply ${cardB.name}'s disciplined advice before locking in contracts or major transitions.`,
+    cardA.career[0] ?? `${cardA.name} defines the posture that earns leverage in negotiations and team decisions.`,
   ];
 
   const cardOfTheDayNote =
     seed?.dailyAngle ??
     `As a two-card daily pull, lead your morning with ${cardA.cardOfTheDay.leanInto} while using ${cardB.name} to anchor your afternoon choices.`;
 
+  const watchOutNote = `${cardA.name} cautions against ${cardA.cardOfTheDay.watchOutFor.toLowerCase()} ${cardB.name} reminds you to watch ${cardB.cardOfTheDay.watchOutFor.toLowerCase()}`;
+
+  const readingOrder = {
+    aFirst: `When ${cardA.name} lands before ${cardB.name}, ${cardA.cardKeywords[0].toLowerCase()} sets the starting condition—leading naturally toward ${cardB.uprightKeywords.slice(0, 2).join(" and ").toLowerCase()}. Treat ${cardA.name} as the cause or catalyst and ${cardB.name} as the unfolding result.`,
+    bFirst: `If ${cardB.name} appears first in the spread, the sequence flips: ${cardB.cardKeywords[0].toLowerCase()} comes into focus immediately, then ${cardA.name} softens, tests, or redirects it through ${cardA.uprightKeywords.slice(0, 2).join(" and ").toLowerCase()}.`,
+  };
+
+  const reversedDynamics = [
+    `${cardA.name} reversed + ${cardB.name} upright: ${cardA.reversedKeywords.slice(0, 2).join(" or ").toLowerCase()} may stall the opening phase until you clear the block. Once addressed, ${cardB.name} still opens forward movement toward ${cardB.uprightKeywords[0].toLowerCase()}.`,
+    `${cardA.name} upright + ${cardB.name} reversed: momentum starts cleanly with ${cardA.name}, yet ${cardB.reversedKeywords.slice(0, 2).join(" and ").toLowerCase()} can delay or distort the payoff. Revisit ${cardB.name}'s lesson before scaling further.`,
+    `Both cards reversed: pause big irreversible commitments for a short review cycle. ${watchOutNote}`,
+  ];
+
+  const timingAndFinance = [
+    cardA.finance[0] ?? `Keep spending aligned with ${cardA.name}'s practical reality before chasing expansion.`,
+    cardB.spiritual[0] ?? `${cardB.name} anchors the inner lesson moving underneath outward results.`,
+    `Astrological pacing blends ${cardA.planet} (${cardA.element}) with ${cardB.planet} (${cardB.element}): let ${cardA.name}'s ${cardA.element.toLowerCase()} pace settle before expecting ${cardB.name}'s fuller payoff in ${cardB.uprightKeywords[0].toLowerCase()}.`,
+  ];
+
   const advice = [
     cardA.advice[0] ?? `Honor the core truth highlighted by ${cardA.name}.`,
     cardB.advice[0] ?? `Follow the constructive step pointed out by ${cardB.name}.`,
     `Notice ${elementalDynamic.split(":")[0]} in your real-world decisions over the next 72 hours.`,
+    cardA.cardOfTheDay.leanInto,
+    cardB.cardOfTheDay.leanInto,
   ];
 
   const faqs = [
@@ -647,7 +675,34 @@ export function synthesizeTarotCombination(
       question: `What does ${cardA.name} + ${cardB.name} mean for Yes or No?`,
       answer: yesNoCombined.explanation,
     },
+    {
+      question: `Does card order matter for ${cardA.name} and ${cardB.name}?`,
+      answer: readingOrder.aFirst,
+    },
+    {
+      question: `What if ${cardA.name} or ${cardB.name} appears reversed in this pairing?`,
+      answer: `${reversedDynamics[0]} ${reversedDynamics[1]}`,
+    },
   ];
+
+  const wordCount = [
+    quickSummary,
+    elementalDynamic,
+    ...combinedMeaning,
+    ...loveMeaning,
+    ...careerMeaning,
+    cardOfTheDayNote,
+    yesNoCombined.explanation,
+    readingOrder.aFirst,
+    readingOrder.bFirst,
+    ...reversedDynamics,
+    ...timingAndFinance,
+    ...advice,
+    ...faqs.flatMap((f) => [f.question, f.answer]),
+  ]
+    .join(" ")
+    .split(/\s+/)
+    .filter(Boolean).length;
 
   return {
     slug,
@@ -674,6 +729,10 @@ export function synthesizeTarotCombination(
     yesNoCombined,
     advice,
     faqs,
+    readingOrder,
+    reversedDynamics,
+    timingAndFinance,
+    wordCount,
     featured: Boolean(seed),
     updated: COMBINATIONS_UPDATED,
   };
