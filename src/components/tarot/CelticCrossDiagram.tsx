@@ -1,6 +1,6 @@
 import { useLanguage, useTranslate } from "@/lib/i18n";
 import { getLocalizedSpread, getSpread } from "@/lib/tarot/spreads";
-import { getCelticOnlineUi } from "@/locales/celtic-cross-online-i18n";
+import { getCelticOnlineUi, getCelticRedesignUi } from "@/locales/celtic-cross-online-i18n";
 
 function PositionTile({
   num,
@@ -15,13 +15,13 @@ function PositionTile({
 }) {
   return (
     <div
-      className={`rounded-xl border p-3 text-center ${
+      className={`rounded-xl border p-3 text-center transition-colors ${
         highlight
-          ? "border-[color-mix(in_oklab,var(--gold)_60%,transparent)] bg-[color-mix(in_oklab,var(--gold)_12%,transparent)]"
-          : "border-white/15 bg-white/[0.03]"
+          ? "border-[color-mix(in_oklab,var(--gold)_60%,transparent)] bg-[color-mix(in_oklab,var(--gold)_12%,transparent)] [.light_&]:border-[#7a2338]/40 [.light_&]:bg-[#7a2338]/[0.07]"
+          : "border-white/15 bg-white/[0.03] [.light_&]:border-[#4a1220]/15 [.light_&]:bg-white/60"
       }`}
     >
-      <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-[color:var(--gold)]/20 text-[11px] font-bold text-[color:var(--gold)]">
+      <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-[color:var(--gold)]/20 text-[11px] font-bold text-[color:var(--gold)] [.light_&]:bg-[#4a1220]/10 [.light_&]:text-[#4a1220]">
         {num}
       </span>
       <p className="mt-1.5 font-display text-sm text-foreground">{name}</p>
@@ -34,14 +34,15 @@ export function CelticCrossDiagram() {
   const [language] = useLanguage();
   const t = useTranslate();
   const ui = getCelticOnlineUi(language);
+  const redesign = getCelticRedesignUi(language);
   const spread = getLocalizedSpread(getSpread("celtic-cross"), t);
   const pos = spread.positions;
 
   return (
     <section
-      id="celtic-cross-layout-diagram"
+      id="layout"
       aria-labelledby="celtic-diagram-heading"
-      className="rounded-2xl border border-white/15 bg-white/[0.02] p-6 sm:p-8"
+      className="scroll-mt-36 rounded-2xl border border-white/15 bg-white/[0.02] p-6 sm:p-8 [.light_&]:border-[#4a1220]/15 [.light_&]:bg-[#4a1220]/[0.025]"
     >
       <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[color:var(--gold)]">
         {ui.diagramEyebrow}
@@ -52,10 +53,13 @@ export function CelticCrossDiagram() {
       <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
         {ui.diagramSub}
       </p>
+      <p className="mt-2 text-xs leading-relaxed text-[color:var(--gold)]/90 [.light_&]:text-[#5c1626]">
+        {redesign.traditionNote}
+      </p>
 
       <div className="mt-6 grid gap-6 lg:grid-cols-[2fr_1fr]">
         {/* Part I: The Central Cross (1-6) */}
-        <div className="rounded-xl border border-white/10 bg-white/[0.02] p-4 sm:p-5">
+        <div className="rounded-xl border border-dashed border-white/15 bg-white/[0.02] p-4 sm:p-5 [.light_&]:border-[#4a1220]/20 [.light_&]:bg-white/40">
           <p className="mb-4 text-center text-xs font-semibold uppercase tracking-[0.18em] text-[color:var(--gold)]">
             {ui.crossLabel}
           </p>
@@ -88,7 +92,7 @@ export function CelticCrossDiagram() {
         </div>
 
         {/* Part II: The Staff (7-10, rising bottom-to-top) */}
-        <div className="rounded-xl border border-white/10 bg-white/[0.02] p-4 sm:p-5">
+        <div className="rounded-xl border border-dashed border-white/15 bg-white/[0.02] p-4 sm:p-5 [.light_&]:border-[#4a1220]/20 [.light_&]:bg-white/40">
           <p className="mb-4 text-center text-xs font-semibold uppercase tracking-[0.18em] text-[color:var(--gold)]">
             {ui.staffLabel}
           </p>

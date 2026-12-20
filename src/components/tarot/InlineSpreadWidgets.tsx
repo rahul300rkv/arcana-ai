@@ -15,7 +15,7 @@ import { drawCards, getCardById } from "@/lib/tarot/engine";
 import { getLocalizedSpread, getSpread } from "@/lib/tarot/spreads";
 import type { DrawnCard } from "@/lib/tarot/types";
 import { getBofuUi } from "@/locales/bofu-i18n";
-import { getCelticOnlineUi } from "@/locales/celtic-cross-online-i18n";
+import { getCelticOnlineUi, getCelticRedesignUi } from "@/locales/celtic-cross-online-i18n";
 import {
   getLocalizedArcana,
   getLocalizedCardNameBySlug,
@@ -447,54 +447,24 @@ export function InteractiveCelticPreviewSpread() {
     );
   }
 
+  const redesign = getCelticRedesignUi(language);
+
   return (
-    <GlassCard className="p-6 sm:p-8">
-      <div className="flex flex-wrap items-center justify-between gap-3">
+    <GlassCard id="draw-spread" className="scroll-mt-28 p-6 sm:p-8">
+      <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.22em] text-[color:var(--gold)]">
             <Layers className="h-3.5 w-3.5" aria-hidden />
-            {spread.name} · 10 {t("tarotUi.cardsUnit")}
+            {spread.name} · {mode === "full10" ? 10 : 3} {t("tarotUi.cardsUnit")}
           </p>
           <h2 className="mt-1 font-display text-2xl text-foreground sm:text-3xl">
             {bofu.quickDrawTitleCeltic}
           </h2>
-        </div>
-
-        <div
-          className="inline-flex rounded-xl border border-white/10 bg-white/[0.03] p-1"
-          role="tablist"
-          aria-label={spread.name}
-        >
-          <button
-            type="button"
-            role="tab"
-            aria-selected={mode === "full10"}
-            onClick={() => handleModeChange("full10")}
-            className={`min-h-[36px] rounded-lg px-3 text-xs font-semibold transition ${
-              mode === "full10"
-                ? "bg-primary text-primary-foreground"
-                : "text-muted-foreground hover:text-foreground"
-            }`}
-          >
-            {celticUi.modeFull10}
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={mode === "quick3"}
-            onClick={() => handleModeChange("quick3")}
-            className={`min-h-[36px] rounded-lg px-3 text-xs font-semibold transition ${
-              mode === "quick3"
-                ? "bg-primary text-primary-foreground"
-                : "text-muted-foreground hover:text-foreground"
-            }`}
-          >
-            {celticUi.modeQuick3}
-          </button>
+          <p className="mt-1 text-xs font-medium text-muted-foreground">{redesign.trustLine}</p>
         </div>
       </div>
 
-      <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{bofu.quickDrawSubCeltic}</p>
+      <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{redesign.modeDepthNote}</p>
 
       <div className="mt-5 flex flex-col gap-3 sm:flex-row">
         <label htmlFor="celtic-preview-question" className="sr-only">
@@ -529,6 +499,16 @@ export function InteractiveCelticPreviewSpread() {
         >
           {spread.name} AI <ArrowRight className="h-4 w-4" aria-hidden />
         </Link>
+      </div>
+
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <button
+          type="button"
+          onClick={() => handleModeChange(mode === "full10" ? "quick3" : "full10")}
+          className="font-medium text-[color:var(--gold)] underline underline-offset-4 transition-opacity hover:opacity-80"
+        >
+          {mode === "full10" ? redesign.switchTo3Card : redesign.switchTo10Card}
+        </button>
       </div>
 
       {drawn && (
