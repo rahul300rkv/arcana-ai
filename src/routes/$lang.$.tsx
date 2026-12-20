@@ -40,6 +40,7 @@ import {
   ensureLocalizedTarotCards,
   getLocalizedTarotCopy,
 } from "@/locales/tarot-cards";
+import { countLocalizedMulankWords, loadLocalizedMulankMap } from "@/locales/mulank-pages";
 import type { SpreadId } from "@/lib/tarot/types";
 
 const VALID_SPREADS = new Set<string>([
@@ -798,7 +799,20 @@ export const Route = createFileRoute("/$lang/$" as any)({
         }
         const mulank = getMulankPage(slug);
         if (mulank) {
-          const nseo = getLocalizedNumerologySeo("mulank", mulank, code);
+          const [nseo, localMap] = await Promise.all([
+            Promise.resolve(getLocalizedNumerologySeo("mulank", mulank, code)),
+            loadLocalizedMulankMap(code),
+          ]);
+          const localizedMulank = localMap?.[mulank.number];
+          const relatedMulankArchetypes = localMap
+            ? Object.fromEntries(
+                Object.entries(localMap).map(([num, entry]) => [Number(num), entry.archetype]),
+              )
+            : undefined;
+          const localizedFaqs = localizedMulank?.faqs ?? getLocalizedMulankFaqs(mulank, code);
+          const wordCount = localizedMulank
+            ? countLocalizedMulankWords(localizedMulank, localizedFaqs)
+            : undefined;
           return {
             locale,
             kind: "numerology" as const,
@@ -806,6 +820,10 @@ export const Route = createFileRoute("/$lang/$" as any)({
             screenKey: "__numerology_num__",
             pair: undefined,
             mulank,
+            localizedMulank,
+            relatedMulankArchetypes,
+            localizedFaqs,
+            wordCount,
             page: undefined,
             title: nseo.title,
             description: nseo.description,
@@ -928,7 +946,7 @@ export const Route = createFileRoute("/$lang/$" as any)({
       const localizedNumFaqs = loaderData.pair
         ? localPair?.faqs ?? []
         : loaderData.mulank
-          ? getLocalizedMulankFaqs(loaderData.mulank, code)
+          ? loaderData.localizedFaqs ?? getLocalizedMulankFaqs(loaderData.mulank, code)
           : loaderData.page
             ? getLocalizedNumerologyFaqs(loaderData.page, code)
             : [];
@@ -953,6 +971,9 @@ export const Route = createFileRoute("/$lang/$" as any)({
           { name: itemName, path },
         ],
         faqs: localizedNumFaqs,
+        ...(loaderData.mulank && loaderData.wordCount
+          ? { wordCount: loaderData.wordCount, isAccessibleForFree: true }
+          : {}),
       });
     } else {
       const compatFaqs =
