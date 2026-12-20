@@ -1,6 +1,6 @@
 import type { LocaleCode } from "./types";
 import type { MulankBhagyankProfile, PairHarmony } from "@/data/mulank-bhagyank-pairs";
-import { buildMulankBhagyankPair, PAIRS_UPDATED } from "@/data/mulank-bhagyank-pairs";
+import { buildMulankBhagyankPair, getNumberEssence, PAIRS_UPDATED } from "@/data/mulank-bhagyank-pairs";
 import { getLocalizedCardNameBySlug, getLocalizedPlanet } from "./card-terms";
 
 const MULANK_WORD: Record<LocaleCode, string> = {
@@ -1433,6 +1433,44 @@ export function localizeDays(days: string[], lang: LocaleCode): string[] {
 
 export function localizeColours(colours: string[], lang: LocaleCode): string[] {
   return colours.map((c) => COLOUR_NAMES[c]?.[lang] ?? c);
+}
+
+export function getLocalizedPairTraits(mulank: number, bhagyank: number, lang: LocaleCode) {
+  const mBase = getNumberEssenceFromBase(mulank);
+  const bBase = getNumberEssenceFromBase(bhagyank);
+  const mWord = MULANK_WORD[lang];
+  const bWord = BHAGYANK_WORD[lang];
+  const mShort = SHORT_PLANET[mulank][lang];
+  const bShort = SHORT_PLANET[bhagyank][lang];
+  if (lang === "en") {
+    return {
+      mWord,
+      bWord,
+      mShort,
+      bShort,
+      mGift: mBase.gift,
+      bGift: bBase.gift,
+      mBlindSpot: mBase.blindSpot,
+      bBlindSpot: bBase.blindSpot,
+    };
+  }
+  const ess = ESSENCE_I18N[lang] ?? ESSENCE_I18N.hi;
+  const m = ess[mulank];
+  const b = ess[bhagyank];
+  return {
+    mWord,
+    bWord,
+    mShort,
+    bShort,
+    mGift: m?.gift ?? mBase.gift,
+    bGift: b?.gift ?? bBase.gift,
+    mBlindSpot: m?.blindSpot ?? mBase.blindSpot,
+    bBlindSpot: b?.blindSpot ?? bBase.blindSpot,
+  };
+}
+
+function getNumberEssenceFromBase(num: number) {
+  return getNumberEssence(num);
 }
 
 export function getLocalizedCompatHubContent(lang: LocaleCode): CompatHubLocalizedContent | null {
