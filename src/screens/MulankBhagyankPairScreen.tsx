@@ -1,6 +1,7 @@
 import { Link } from "@/components/LocalizedLink";
 import {
   AlertTriangle,
+  ArrowRight,
   BookOpen,
   Briefcase,
   Calendar,
@@ -14,7 +15,6 @@ import {
 } from "@/components/icons";
 import { ArticleLayout } from "@/components/content/ArticleLayout";
 import { ContentSection } from "@/components/content/ContentSection";
-import { InfoGrid } from "@/components/content/InfoGrid";
 import { FAQAccordion } from "@/components/content/FAQAccordion";
 import { KeepExploring } from "@/components/content/KeepExploring";
 import { CTASection } from "@/components/content/CTASection";
@@ -31,23 +31,23 @@ import { BREADCRUMB_LABELS } from "@/locales/pages-seo";
 import { getNumerologyNumUi } from "@/locales/guides-num-i18n";
 import { getLocalizedCardNameBySlug, getLocalizedPlanet } from "@/locales/card-terms";
 import { getLocalizedMulankBhagyankPair } from "@/locales/mulank-pairs-i18n";
-import { buildMulankPairExtras, countMulankPairWords } from "@/locales/mulank-pair-extras-i18n";
+import {
+  buildMulankPairExtras,
+  countMulankPairWords,
+  getColourSwatchHex,
+  getPairRedesignUi,
+} from "@/locales/mulank-pair-extras-i18n";
 
 const NUMBERS = [1, 2, 3, 4, 5, 6, 7, 8, 9] as const;
-
-function firstSentence(text: string): string {
-  const clean = text.trim();
-  if (!clean) return "";
-  const match = clean.match(/^.+?[।.!?](?=\s|$)/u);
-  if (match && match[0].length >= 24) return match[0];
-  return clean.length > 220 ? `${clean.slice(0, 217).trimEnd()}…` : clean;
-}
+const SCORE_SEGMENTS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] as const;
 
 export function MulankBhagyankPairScreen({ pair }: { pair: MulankBhagyankProfile }) {
   const [language] = useLanguage();
   const t = useTranslate();
   const ui = getNumerologyNumUi(language);
+  const redesign = getPairRedesignUi(language);
   const p = getLocalizedMulankBhagyankPair(pair.mulank, pair.bhagyank, language);
+  const enBase = buildMulankBhagyankPair(pair.mulank, pair.bhagyank);
   const extras = buildMulankPairExtras(pair.mulank, pair.bhagyank, language);
   const path = `/numerology/${p.slug}`;
 
@@ -66,6 +66,36 @@ export function MulankBhagyankPairScreen({ pair }: { pair: MulankBhagyankProfile
     language,
   );
 
+  const mulankCareers =
+    p.mulank === p.bhagyank
+      ? p.careerRoles
+      : getLocalizedMulankBhagyankPair(p.mulank, p.mulank, language).careerRoles;
+  const bhagyankCareers =
+    p.mulank === p.bhagyank
+      ? []
+      : getLocalizedMulankBhagyankPair(p.bhagyank, p.bhagyank, language).careerRoles;
+
+  const filledSegments = Math.max(1, Math.min(10, Math.round(p.score / 10)));
+  const scoreTier =
+    p.score >= 80 ? redesign.scoreHigh : p.score >= 65 ? redesign.scoreMid : redesign.scoreLow;
+  const scoreFillClass =
+    p.score >= 80
+      ? "bg-emerald-400"
+      : p.score >= 65
+        ? "bg-[color:var(--gold)]"
+        : "bg-amber-400";
+
+  const jumpItems = [
+    { href: "#snapshot", label: redesign.jumpSnapshot },
+    { href: "#strengths-watch-for", label: redesign.jumpStrengths },
+    { href: "#career", label: redesign.jumpCareer },
+    { href: "#love", label: redesign.jumpLove },
+    { href: "#nine-year-forecast", label: redesign.jumpForecast },
+    { href: "#weekday-guide", label: redesign.jumpWeekdays },
+    { href: "#remedies", label: redesign.jumpRemedies },
+    { href: "#faq", label: redesign.jumpFaq },
+  ];
+
   const dynamicWordCount = countMulankPairWords(p, extras);
   const readingMinutes = Math.max(4, Math.ceil(dynamicWordCount / 180));
 
@@ -76,7 +106,7 @@ export function MulankBhagyankPairScreen({ pair }: { pair: MulankBhagyankProfile
         { label: BREADCRUMB_LABELS.compatibility[language], to: "/numerology/compatibility" },
         { label: `${mulankLabel} ${p.mulank} × ${bhagyankLabel} ${p.bhagyank}` },
       ]}
-      eyebrow={`${mulankPlanet} × ${bhagyankPlanet}`}
+      eyebrow={`${mulankPlanet} × ${bhagyankPlanet} · ${p.archetypeTitle}`}
       title={p.headline}
       intro={p.summary}
       url={`${SITE_URL}${path}`}
@@ -96,115 +126,200 @@ export function MulankBhagyankPairScreen({ pair }: { pair: MulankBhagyankProfile
         </GlassCard>
       }
       afterHeader={
-        <section
-          aria-label={`${mulankLabel} ${p.mulank} × ${bhagyankLabel} ${p.bhagyank}`}
-          className="rounded-2xl border border-[color-mix(in_oklab,var(--gold)_38%,transparent)] bg-[color-mix(in_oklab,var(--bg-elevated,#14111d)_88%,transparent)] p-5 text-sm shadow-[0_12px_36px_-18px_rgba(212,175,55,0.28)] sm:p-6"
-        >
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <span className="text-xs uppercase tracking-[0.2em] text-[color:var(--gold)]">
-                {t("calcUi.planetaryVerdict")}
-              </span>
-              <p className="mt-1 font-display text-lg text-foreground">
-                {p.harmonyLabel} ({p.score}/100)
-              </p>
-            </div>
-            <div className="flex flex-wrap gap-3 text-xs">
-              <Link
-                to="/numerology/$slug"
-                params={{ slug: `mulank-${p.mulank}` }}
-                className="rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-1.5 text-foreground hover:border-[color:var(--gold)]/50"
-              >
-                {ui.pairMulankGuide} {p.mulank}
-              </Link>
-              <Link
-                to="/numerology/$slug"
-                params={{ slug: `life-path-${p.bhagyank}` }}
-                className="rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-1.5 text-foreground hover:border-[color:var(--gold)]/50"
-              >
-                {ui.pairBhagyankGuide} {p.bhagyank}
-              </Link>
-              {language === "en" ? (
-                <Link
-                  to="/hi/numerology/$slug"
-                  params={{ slug: p.slug }}
-                  localize={false}
-                  onClick={() => setLanguage("hi")}
-                  className="rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-1.5 text-[color:var(--gold)] hover:border-[color:var(--gold)]/50"
+        <div className="space-y-4">
+          <section
+            id="snapshot"
+            aria-label={ui.pairProfileGlance}
+            className="scroll-mt-28 rounded-2xl border border-[color-mix(in_oklab,var(--gold)_38%,transparent)] bg-[color-mix(in_oklab,var(--bg-elevated,#14111d)_88%,transparent)] p-5 text-sm shadow-[0_12px_36px_-18px_rgba(212,175,55,0.28)] sm:p-6"
+          >
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+              <div className="min-w-0 flex-1">
+                <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[color:var(--gold)]">
+                  {t("calcUi.planetaryVerdict")}
+                </span>
+                <p className="mt-1 font-display text-xl text-foreground">
+                  {p.harmonyLabel} · {p.score}/100
+                </p>
+                <p className="mt-0.5 text-xs text-muted-foreground">{scoreTier}</p>
+                <div
+                  role="progressbar"
+                  aria-label={`${p.score} / 100`}
+                  aria-valuenow={p.score}
+                  aria-valuemin={0}
+                  aria-valuemax={100}
+                  className="mt-3 grid max-w-xs grid-cols-10 gap-1"
                 >
-                  हिंदी: मूलांक {p.mulank} भाग्यांक {p.bhagyank}
-                </Link>
-              ) : (
+                  {SCORE_SEGMENTS.map((seg) => (
+                    <span
+                      key={seg}
+                      aria-hidden
+                      className={`h-2 rounded-full ${
+                        seg < filledSegments ? scoreFillClass : "bg-white/10"
+                      }`}
+                    />
+                  ))}
+                </div>
+              </div>
+              <div className="flex flex-wrap gap-2 text-xs">
                 <Link
                   to="/numerology/$slug"
-                  params={{ slug: p.slug }}
-                  localize={false}
-                  onClick={() => setLanguage("en")}
-                  className="rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-1.5 text-[color:var(--gold)] hover:border-[color:var(--gold)]/50"
+                  params={{ slug: `mulank-${p.mulank}` }}
+                  className="rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-1.5 text-foreground hover:border-[color:var(--gold)]/50"
                 >
-                  English: Mulank {p.mulank} &amp; Bhagyank {p.bhagyank}
+                  {ui.pairMulankGuide} {p.mulank}
                 </Link>
-              )}
+                <Link
+                  to="/numerology/$slug"
+                  params={{ slug: `life-path-${p.bhagyank}` }}
+                  className="rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-1.5 text-foreground hover:border-[color:var(--gold)]/50"
+                >
+                  {ui.pairBhagyankGuide} {p.bhagyank}
+                </Link>
+                {language === "en" ? (
+                  <Link
+                    to="/hi/numerology/$slug"
+                    params={{ slug: p.slug }}
+                    localize={false}
+                    onClick={() => setLanguage("hi")}
+                    className="rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-1.5 text-[color:var(--gold)] hover:border-[color:var(--gold)]/50"
+                  >
+                    हिंदी: मूलांक {p.mulank} भाग्यांक {p.bhagyank}
+                  </Link>
+                ) : (
+                  <Link
+                    to="/numerology/$slug"
+                    params={{ slug: p.slug }}
+                    localize={false}
+                    onClick={() => setLanguage("en")}
+                    className="rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-1.5 text-[color:var(--gold)] hover:border-[color:var(--gold)]/50"
+                  >
+                    English: Mulank {p.mulank} &amp; Bhagyank {p.bhagyank}
+                  </Link>
+                )}
+              </div>
             </div>
-          </div>
 
-          <dl className="mt-4 grid gap-3 border-t border-white/10 pt-4 text-sm sm:grid-cols-2">
-            <div>
-              <dt className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[color:var(--gold)]">
-                {ui.pairProfileGlance}
-              </dt>
-              <dd className="mt-1 leading-relaxed text-foreground/90">
-                {p.mulank} ({mulankPlanet}) × {p.bhagyank} ({bhagyankPlanet}) · {p.archetypeTitle}
-              </dd>
+            <dl className="mt-5 grid gap-3.5 border-t border-white/10 pt-4 text-sm sm:grid-cols-2 lg:grid-cols-3">
+              <div>
+                <dt className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[color:var(--gold)]">
+                  {extras.ui.mutualRelation}
+                </dt>
+                <dd className="mt-1 leading-relaxed text-foreground/90">{extras.mutualMaitriText}</dd>
+              </div>
+              <div>
+                <dt className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[color:var(--gold)]">
+                  {extras.ui.sharedLuckyDays}
+                </dt>
+                <dd className="mt-1 leading-relaxed text-foreground/90">
+                  {extras.sharedLuckyDaysText}
+                </dd>
+              </div>
+              <div>
+                <dt className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[color:var(--gold)]">
+                  {t("calcUi.luckyDays")}
+                </dt>
+                <dd className="mt-1 leading-relaxed text-muted-foreground">
+                  {p.luckyDays.join(", ")}
+                </dd>
+              </div>
+              <div>
+                <dt className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[color:var(--gold)]">
+                  {t("calcUi.luckyColours")}
+                </dt>
+                <dd className="mt-1.5 flex flex-wrap gap-2">
+                  {p.luckyColours.map((colour, idx) => (
+                    <span
+                      key={colour}
+                      className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-0.5 text-xs text-foreground/90"
+                    >
+                      <span
+                        aria-hidden
+                        className="h-2.5 w-2.5 shrink-0 rounded-full border border-white/25 [.light_&]:border-[#4a1220]/25"
+                        style={{ backgroundColor: getColourSwatchHex(enBase.luckyColours[idx] ?? "") }}
+                      />
+                      {colour}
+                    </span>
+                  ))}
+                </dd>
+              </div>
+              <div>
+                <dt className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[color:var(--gold)]">
+                  {extras.ui.yearsAheadLabel}
+                </dt>
+                <dd className="mt-1 leading-relaxed text-muted-foreground">
+                  {extras.carryingYears.join(", ")}
+                </dd>
+              </div>
+              <div>
+                <dt className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[color:var(--gold)]">
+                  {extras.ui.agesPairLabel}
+                </dt>
+                <dd className="mt-1 leading-relaxed text-muted-foreground">
+                  {extras.carryingAges.join(", ")}
+                </dd>
+              </div>
+              <div>
+                <dt className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[color:var(--gold)]">
+                  {extras.ui.friendlyBothLabel}
+                </dt>
+                <dd className="mt-1 leading-relaxed text-muted-foreground">
+                  {extras.friendlyBothText}
+                </dd>
+              </div>
+              <div>
+                <dt className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[color:var(--gold)]">
+                  {extras.ui.conflictingBothLabel}
+                </dt>
+                <dd className="mt-1 leading-relaxed text-muted-foreground">
+                  {extras.conflictingBothText}
+                </dd>
+              </div>
+            </dl>
+          </section>
+
+          <Link
+            to="/numerology"
+            className="group flex items-center justify-between gap-4 rounded-2xl border border-white/10 bg-white/[0.03] px-5 py-4 transition-colors hover:border-[color:var(--gold)]/50 hover:bg-white/[0.05]"
+          >
+            <div className="min-w-0">
+              <p className="font-display text-base text-foreground group-hover:text-[color:var(--gold)]">
+                {redesign.inlineCtaLabel}
+              </p>
+              <p className="mt-0.5 text-xs leading-relaxed text-muted-foreground">
+                {redesign.inlineCtaSub}
+              </p>
             </div>
-            <div>
-              <dt className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[color:var(--gold)]">
-                {ui.pairCareerDir}
-              </dt>
-              <dd className="mt-1 leading-relaxed text-muted-foreground">
-                {p.careerRoles.slice(0, 4).join(", ")}
-              </dd>
-            </div>
-            <div>
-              <dt className="text-[11px] font-semibold uppercase tracking-[0.18em] text-foreground/90">
-                {ui.pairLoveHarmony}
-              </dt>
-              <dd className="mt-1 leading-relaxed text-muted-foreground">
-                {firstSentence(p.loveDynamics[0] ?? "")}
-              </dd>
-            </div>
-            <div>
-              <dt className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[color:var(--aurora-1)]">
-                {t("calcUi.luckyDays")} · {t("calcUi.luckyColours")}
-              </dt>
-              <dd className="mt-1 leading-relaxed text-muted-foreground">
-                {p.luckyDays.join(", ")} · {p.luckyColours.join(", ")}
-              </dd>
-            </div>
-          </dl>
-        </section>
+            <ArrowRight
+              className="h-4 w-4 shrink-0 text-[color:var(--gold)] transition-transform group-hover:translate-x-0.5"
+              aria-hidden
+            />
+          </Link>
+        </div>
       }
     >
-      <ContentSection id="profile-at-a-glance" title={ui.pairProfileGlance} icon={Compass}>
-        <InfoGrid
-          items={[
-            { label: ui.pairMulankDriver, value: `${p.mulank} (${mulankPlanet})` },
-            { label: ui.pairBhagyankDestiny, value: `${p.bhagyank} (${bhagyankPlanet})` },
-            { label: extras.ui.mutualRelation, value: extras.mutualMaitriText },
-            { label: ui.pairSynergyRating, value: `${p.harmonyLabel} (${p.score}/100)` },
-            { label: t("tarotUi.archetype"), value: p.archetypeTitle },
-            { label: extras.ui.sharedLuckyDays, value: extras.sharedLuckyDaysText },
-            { label: t("calcUi.luckyDays"), value: p.luckyDays.join(", ") },
-            { label: t("calcUi.luckyColours"), value: p.luckyColours.join(", ") },
-            { label: extras.ui.yearsAheadLabel, value: extras.carryingYears.join(", ") },
-            { label: extras.ui.agesPairLabel, value: extras.carryingAges.join(", ") },
-            { label: extras.ui.friendlyBothLabel, value: extras.friendlyBothText },
-            { label: extras.ui.conflictingBothLabel, value: extras.conflictingBothText },
-          ]}
-        />
-      </ContentSection>
+      <nav
+        aria-label={ui.pairProfileGlance}
+        className="sticky top-[4.75rem] z-20 -mx-4 overflow-x-auto border-y border-white/10 bg-[color-mix(in_oklab,var(--bg-elevated,#14111d)_92%,transparent)] px-4 py-2.5 backdrop-blur-md sm:mx-0 sm:rounded-xl sm:border sm:px-3 [.light_&]:border-[#4a1220]/15 [.light_&]:bg-[rgba(252,247,238,0.95)] [.light_&]:shadow-[0_10px_28px_-14px_rgba(59,11,23,0.18)]"
+      >
+        <div className="flex w-max items-center gap-1.5 sm:w-auto sm:flex-wrap">
+          {jumpItems.map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              className="whitespace-nowrap rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 text-xs font-medium text-muted-foreground transition-colors hover:border-[color:var(--gold)]/50 hover:text-foreground [.light_&]:border-[#4a1220]/15 [.light_&]:bg-[#4a1220]/[0.05] [.light_&]:text-[#4a1824] [.light_&]:hover:border-[#4a1220]/35 [.light_&]:hover:bg-[#4a1220]/[0.1] [.light_&]:hover:text-[#1f060d]"
+            >
+              {item.label}
+            </a>
+          ))}
+        </div>
+      </nav>
 
-      <ContentSection id="strengths-watch-for" title={`${extras.ui.strengthsHeading} · ${extras.ui.watchForHeading}`} icon={ShieldCheck}>
+      <ContentSection
+        id="strengths-watch-for"
+        title={`${extras.ui.strengthsHeading} · ${extras.ui.watchForHeading}`}
+        icon={ShieldCheck}
+        className="scroll-mt-36"
+      >
         <div className="grid gap-4 sm:grid-cols-2">
           <GlassCard className="p-5">
             <h3 className="flex items-center gap-2 font-display text-lg text-foreground">
@@ -242,6 +357,7 @@ export function MulankBhagyankPairScreen({ pair }: { pair: MulankBhagyankProfile
         title={`${ui.pairInnerVsOuter} (${mulankLabel} ${p.mulank} × ${bhagyankLabel} ${p.bhagyank})`}
         icon={BookOpen}
         paragraphs={p.innerVsOuter}
+        className="scroll-mt-36"
       />
 
       <ContentSection
@@ -249,14 +365,50 @@ export function MulankBhagyankPairScreen({ pair }: { pair: MulankBhagyankProfile
         title={ui.pairCareerDir}
         icon={Briefcase}
         paragraphs={[...p.careerAlignment, extras.turningAgeNote]}
+        className="scroll-mt-36"
       >
-        <div className="flex flex-wrap gap-2">
-          {p.careerRoles.map((role) => (
-            <span key={role} className="rounded-full glass px-3 py-1 text-xs text-muted-foreground">
-              {role}
-            </span>
-          ))}
-        </div>
+        {p.mulank === p.bhagyank ? (
+          <div className="flex flex-wrap gap-2">
+            {mulankCareers.map((role) => (
+              <span key={role} className="rounded-full glass px-3 py-1 text-xs text-muted-foreground">
+                {role}
+              </span>
+            ))}
+          </div>
+        ) : (
+          <div className="grid gap-4 sm:grid-cols-2">
+            <GlassCard className="p-4">
+              <h3 className="text-xs font-semibold uppercase tracking-[0.16em] text-[color:var(--gold)]">
+                {redesign.fromMulank(mulankLabel, p.mulank)}
+              </h3>
+              <div className="mt-2.5 flex flex-wrap gap-2">
+                {mulankCareers.map((role) => (
+                  <span
+                    key={`m-${role}`}
+                    className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-xs text-foreground/90"
+                  >
+                    {role}
+                  </span>
+                ))}
+              </div>
+            </GlassCard>
+            <GlassCard className="p-4">
+              <h3 className="text-xs font-semibold uppercase tracking-[0.16em] text-[color:var(--gold)]">
+                {redesign.fromBhagyank(bhagyankLabel, p.bhagyank)}
+              </h3>
+              <div className="mt-2.5 flex flex-wrap gap-2">
+                {bhagyankCareers.map((role) => (
+                  <span
+                    key={`b-${role}`}
+                    className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-xs text-foreground/90"
+                  >
+                    {role}
+                  </span>
+                ))}
+              </div>
+            </GlassCard>
+          </div>
+        )}
       </ContentSection>
 
       <ContentSection
@@ -264,6 +416,7 @@ export function MulankBhagyankPairScreen({ pair }: { pair: MulankBhagyankProfile
         title={ui.pairLoveHarmony}
         icon={HeartHandshake}
         paragraphs={p.loveDynamics}
+        className="scroll-mt-36"
       >
         <GlassCard className="mt-2 p-5">
           <dl className="grid gap-3 text-sm sm:grid-cols-2">
@@ -288,11 +441,32 @@ export function MulankBhagyankPairScreen({ pair }: { pair: MulankBhagyankProfile
         title={ui.pairMoneyTiming}
         icon={Coins}
         paragraphs={p.moneyAndTiming}
+        className="scroll-mt-36"
       />
 
-      <ContentSection id="nine-year-forecast" title={extras.ui.forecastHeading} icon={Calendar}>
+      <ContentSection
+        id="nine-year-forecast"
+        title={extras.ui.forecastHeading}
+        icon={Calendar}
+        className="scroll-mt-36"
+      >
         <p className="text-sm leading-relaxed text-muted-foreground">{extras.ui.forecastSub}</p>
-        <div className="mt-4 overflow-x-auto rounded-2xl border border-white/10 bg-white/[0.02]">
+        <div className="mt-4 space-y-2.5 sm:hidden">
+          {extras.nineYearForecast.map((row) => (
+            <GlassCard key={row.year} className="p-4">
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-display text-base font-semibold text-foreground">
+                  {row.year} ({row.root})
+                </span>
+                <span className="rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-0.5 text-xs font-medium text-[color:var(--gold)]">
+                  {row.planet}
+                </span>
+              </div>
+              <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{row.verdict}</p>
+            </GlassCard>
+          ))}
+        </div>
+        <div className="mt-4 hidden overflow-x-auto rounded-2xl border border-white/10 bg-white/[0.02] sm:block">
           <table className="w-full border-collapse text-left text-sm">
             <thead>
               <tr className="border-b border-white/10 text-xs uppercase tracking-[0.14em] text-[color:var(--gold)]">
@@ -316,8 +490,28 @@ export function MulankBhagyankPairScreen({ pair }: { pair: MulankBhagyankProfile
         </div>
       </ContentSection>
 
-      <ContentSection id="weekday-guide" title={extras.ui.weekdayHeading} icon={Compass}>
-        <div className="overflow-x-auto rounded-2xl border border-white/10 bg-white/[0.02]">
+      <ContentSection
+        id="weekday-guide"
+        title={extras.ui.weekdayHeading}
+        icon={Compass}
+        className="scroll-mt-36"
+      >
+        <div className="space-y-2.5 sm:hidden">
+          {extras.weekdayGuide.map((row) => (
+            <GlassCard key={row.day} className="p-4">
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-display text-base font-semibold text-foreground">
+                  {row.day}
+                </span>
+                <span className="rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-0.5 text-xs font-medium text-[color:var(--gold)]">
+                  {row.planet}
+                </span>
+              </div>
+              <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{row.verdict}</p>
+            </GlassCard>
+          ))}
+        </div>
+        <div className="hidden overflow-x-auto rounded-2xl border border-white/10 bg-white/[0.02] sm:block">
           <table className="w-full border-collapse text-left text-sm">
             <thead>
               <tr className="border-b border-white/10 text-xs uppercase tracking-[0.14em] text-[color:var(--gold)]">
@@ -365,7 +559,7 @@ export function MulankBhagyankPairScreen({ pair }: { pair: MulankBhagyankProfile
         </GlassCard>
       </ContentSection>
 
-      <ContentSection id="remedies" title={ui.pairRemedies} icon={Wand2}>
+      <ContentSection id="remedies" title={ui.pairRemedies} icon={Wand2} className="scroll-mt-36">
         <VedicRemedyTable
           numbers={Array.from(new Set([p.mulank, p.bhagyank]))}
           labels={
@@ -393,7 +587,7 @@ export function MulankBhagyankPairScreen({ pair }: { pair: MulankBhagyankProfile
         </ul>
       </ContentSection>
 
-      <section aria-labelledby="sibling-pairs-heading" className="scroll-mt-24">
+      <section aria-labelledby="sibling-pairs-heading" className="scroll-mt-36">
         <h2 id="sibling-pairs-heading" className="font-display text-2xl aurora-text sm:text-3xl">
           {ui.pairComparePrefix} {p.mulank} {ui.pairCompareSuffix}
         </h2>
@@ -437,7 +631,7 @@ export function MulankBhagyankPairScreen({ pair }: { pair: MulankBhagyankProfile
         </div>
       </section>
 
-      <ContentSection id="faq" title={t("common.faqHeading")} icon={HelpCircle}>
+      <ContentSection id="faq" title={t("common.faqHeading")} icon={HelpCircle} className="scroll-mt-36">
         <FAQAccordion items={p.faqs} />
       </ContentSection>
 
