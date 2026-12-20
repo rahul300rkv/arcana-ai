@@ -524,8 +524,11 @@
   background-color: rgba(87, 19, 36, 0.11);
 }
 
-/* Elevated dark dialog/popover fallback */
-.light .bg-\[color-mix\(in_oklab\,var\(--bg-elevated\,\#14111d\)_88\%\,transparent\)\]:not(.keep-dark):not(.keep-dark *) {
+/* Elevated dark dialog/popover/sticky-bar fallback */
+.light :is(
+  .bg-\[color-mix\(in_oklab\,var\(--bg-elevated\,\#14111d\)_88\%\,transparent\)\],
+  .bg-\[color-mix\(in_oklab\,var\(--bg-elevated\,\#14111d\)_92\%\,transparent\)\]
+):not(.keep-dark):not(.keep-dark *) {
   background-color: rgba(252, 247, 238, 0.96);
 }
 
