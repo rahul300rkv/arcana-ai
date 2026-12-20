@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <!-- English (Default) (248 URLs) -->
   <url><loc>https://astrofree.vercel.app</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://astrofree.vercel.app/tarot</loc><lastmod>2026-12-10</lastmod></url>
@@ -34,84 +34,84 @@
   <url><loc>https://astrofree.vercel.app/disclaimer</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://astrofree.vercel.app/editorial-policy</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://astrofree.vercel.app/cookie-policy</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://astrofree.vercel.app/tarot/the-fool</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://astrofree.vercel.app/tarot/the-magician</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://astrofree.vercel.app/tarot/the-high-priestess</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://astrofree.vercel.app/tarot/the-empress</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://astrofree.vercel.app/tarot/the-emperor</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://astrofree.vercel.app/tarot/the-hierophant</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://astrofree.vercel.app/tarot/the-lovers</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://astrofree.vercel.app/tarot/the-chariot</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://astrofree.vercel.app/tarot/strength</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://astrofree.vercel.app/tarot/the-hermit</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://astrofree.vercel.app/tarot/wheel-of-fortune</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://astrofree.vercel.app/tarot/justice</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://astrofree.vercel.app/tarot/the-hanged-man</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://astrofree.vercel.app/tarot/death</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://astrofree.vercel.app/tarot/temperance</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://astrofree.vercel.app/tarot/the-devil</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://astrofree.vercel.app/tarot/the-tower</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://astrofree.vercel.app/tarot/the-star</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://astrofree.vercel.app/tarot/the-moon</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://astrofree.vercel.app/tarot/the-sun</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://astrofree.vercel.app/tarot/judgement</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://astrofree.vercel.app/tarot/the-world</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://astrofree.vercel.app/tarot/ace-of-wands</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://astrofree.vercel.app/tarot/two-of-wands</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://astrofree.vercel.app/tarot/three-of-wands</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://astrofree.vercel.app/tarot/four-of-wands</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://astrofree.vercel.app/tarot/five-of-wands</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://astrofree.vercel.app/tarot/six-of-wands</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://astrofree.vercel.app/tarot/seven-of-wands</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://astrofree.vercel.app/tarot/eight-of-wands</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://astrofree.vercel.app/tarot/nine-of-wands</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://astrofree.vercel.app/tarot/ten-of-wands</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://astrofree.vercel.app/tarot/page-of-wands</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://astrofree.vercel.app/tarot/knight-of-wands</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://astrofree.vercel.app/tarot/queen-of-wands</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://astrofree.vercel.app/tarot/king-of-wands</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://astrofree.vercel.app/tarot/ace-of-cups</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://astrofree.vercel.app/tarot/two-of-cups</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://astrofree.vercel.app/tarot/three-of-cups</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://astrofree.vercel.app/tarot/four-of-cups</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://astrofree.vercel.app/tarot/five-of-cups</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://astrofree.vercel.app/tarot/six-of-cups</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://astrofree.vercel.app/tarot/seven-of-cups</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://astrofree.vercel.app/tarot/eight-of-cups</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://astrofree.vercel.app/tarot/nine-of-cups</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://astrofree.vercel.app/tarot/ten-of-cups</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://astrofree.vercel.app/tarot/page-of-cups</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://astrofree.vercel.app/tarot/knight-of-cups</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://astrofree.vercel.app/tarot/queen-of-cups</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://astrofree.vercel.app/tarot/king-of-cups</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://astrofree.vercel.app/tarot/ace-of-swords</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://astrofree.vercel.app/tarot/two-of-swords</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://astrofree.vercel.app/tarot/three-of-swords</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://astrofree.vercel.app/tarot/four-of-swords</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://astrofree.vercel.app/tarot/five-of-swords</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://astrofree.vercel.app/tarot/six-of-swords</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://astrofree.vercel.app/tarot/seven-of-swords</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://astrofree.vercel.app/tarot/eight-of-swords</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://astrofree.vercel.app/tarot/nine-of-swords</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://astrofree.vercel.app/tarot/ten-of-swords</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://astrofree.vercel.app/tarot/page-of-swords</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://astrofree.vercel.app/tarot/knight-of-swords</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://astrofree.vercel.app/tarot/queen-of-swords</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://astrofree.vercel.app/tarot/king-of-swords</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://astrofree.vercel.app/tarot/ace-of-pentacles</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://astrofree.vercel.app/tarot/two-of-pentacles</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://astrofree.vercel.app/tarot/three-of-pentacles</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://astrofree.vercel.app/tarot/four-of-pentacles</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://astrofree.vercel.app/tarot/five-of-pentacles</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://astrofree.vercel.app/tarot/six-of-pentacles</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://astrofree.vercel.app/tarot/seven-of-pentacles</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://astrofree.vercel.app/tarot/eight-of-pentacles</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://astrofree.vercel.app/tarot/nine-of-pentacles</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://astrofree.vercel.app/tarot/ten-of-pentacles</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://astrofree.vercel.app/tarot/page-of-pentacles</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://astrofree.vercel.app/tarot/knight-of-pentacles</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://astrofree.vercel.app/tarot/queen-of-pentacles</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://astrofree.vercel.app/tarot/king-of-pentacles</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://astrofree.vercel.app/tarot/the-fool</loc><lastmod>2026-12-19</lastmod><image:image><image:loc>https://astrofree.vercel.app/cards/major-00.webp</image:loc><image:title>The Fool Tarot Card</image:title></image:image></url>
+  <url><loc>https://astrofree.vercel.app/tarot/the-magician</loc><lastmod>2026-12-19</lastmod><image:image><image:loc>https://astrofree.vercel.app/cards/major-01.webp</image:loc><image:title>The Magician Tarot Card</image:title></image:image></url>
+  <url><loc>https://astrofree.vercel.app/tarot/the-high-priestess</loc><lastmod>2026-12-19</lastmod><image:image><image:loc>https://astrofree.vercel.app/cards/major-02.webp</image:loc><image:title>The High Priestess Tarot Card</image:title></image:image></url>
+  <url><loc>https://astrofree.vercel.app/tarot/the-empress</loc><lastmod>2026-12-19</lastmod><image:image><image:loc>https://astrofree.vercel.app/cards/major-03.webp</image:loc><image:title>The Empress Tarot Card</image:title></image:image></url>
+  <url><loc>https://astrofree.vercel.app/tarot/the-emperor</loc><lastmod>2026-12-19</lastmod><image:image><image:loc>https://astrofree.vercel.app/cards/major-04.webp</image:loc><image:title>The Emperor Tarot Card</image:title></image:image></url>
+  <url><loc>https://astrofree.vercel.app/tarot/the-hierophant</loc><lastmod>2026-12-19</lastmod><image:image><image:loc>https://astrofree.vercel.app/cards/major-05.webp</image:loc><image:title>The Hierophant Tarot Card</image:title></image:image></url>
+  <url><loc>https://astrofree.vercel.app/tarot/the-lovers</loc><lastmod>2026-12-19</lastmod><image:image><image:loc>https://astrofree.vercel.app/cards/major-06.webp</image:loc><image:title>The Lovers Tarot Card</image:title></image:image></url>
+  <url><loc>https://astrofree.vercel.app/tarot/the-chariot</loc><lastmod>2026-12-19</lastmod><image:image><image:loc>https://astrofree.vercel.app/cards/major-07.webp</image:loc><image:title>The Chariot Tarot Card</image:title></image:image></url>
+  <url><loc>https://astrofree.vercel.app/tarot/strength</loc><lastmod>2026-12-19</lastmod><image:image><image:loc>https://astrofree.vercel.app/cards/major-08.webp</image:loc><image:title>Strength Tarot Card</image:title></image:image></url>
+  <url><loc>https://astrofree.vercel.app/tarot/the-hermit</loc><lastmod>2026-12-19</lastmod><image:image><image:loc>https://astrofree.vercel.app/cards/major-09.webp</image:loc><image:title>The Hermit Tarot Card</image:title></image:image></url>
+  <url><loc>https://astrofree.vercel.app/tarot/wheel-of-fortune</loc><lastmod>2026-12-19</lastmod><image:image><image:loc>https://astrofree.vercel.app/cards/major-10.webp</image:loc><image:title>Wheel of Fortune Tarot Card</image:title></image:image></url>
+  <url><loc>https://astrofree.vercel.app/tarot/justice</loc><lastmod>2026-12-19</lastmod><image:image><image:loc>https://astrofree.vercel.app/cards/major-11.webp</image:loc><image:title>Justice Tarot Card</image:title></image:image></url>
+  <url><loc>https://astrofree.vercel.app/tarot/the-hanged-man</loc><lastmod>2026-12-19</lastmod><image:image><image:loc>https://astrofree.vercel.app/cards/major-12.webp</image:loc><image:title>The Hanged Man Tarot Card</image:title></image:image></url>
+  <url><loc>https://astrofree.vercel.app/tarot/death</loc><lastmod>2026-12-19</lastmod><image:image><image:loc>https://astrofree.vercel.app/cards/major-13.webp</image:loc><image:title>Death Tarot Card</image:title></image:image></url>
+  <url><loc>https://astrofree.vercel.app/tarot/temperance</loc><lastmod>2026-12-19</lastmod><image:image><image:loc>https://astrofree.vercel.app/cards/major-14.webp</image:loc><image:title>Temperance Tarot Card</image:title></image:image></url>
+  <url><loc>https://astrofree.vercel.app/tarot/the-devil</loc><lastmod>2026-12-19</lastmod><image:image><image:loc>https://astrofree.vercel.app/cards/major-15.webp</image:loc><image:title>The Devil Tarot Card</image:title></image:image></url>
+  <url><loc>https://astrofree.vercel.app/tarot/the-tower</loc><lastmod>2026-12-19</lastmod><image:image><image:loc>https://astrofree.vercel.app/cards/major-16.webp</image:loc><image:title>The Tower Tarot Card</image:title></image:image></url>
+  <url><loc>https://astrofree.vercel.app/tarot/the-star</loc><lastmod>2026-12-19</lastmod><image:image><image:loc>https://astrofree.vercel.app/cards/major-17.webp</image:loc><image:title>The Star Tarot Card</image:title></image:image></url>
+  <url><loc>https://astrofree.vercel.app/tarot/the-moon</loc><lastmod>2026-12-19</lastmod><image:image><image:loc>https://astrofree.vercel.app/cards/major-18.webp</image:loc><image:title>The Moon Tarot Card</image:title></image:image></url>
+  <url><loc>https://astrofree.vercel.app/tarot/the-sun</loc><lastmod>2026-12-19</lastmod><image:image><image:loc>https://astrofree.vercel.app/cards/major-19.webp</image:loc><image:title>The Sun Tarot Card</image:title></image:image></url>
+  <url><loc>https://astrofree.vercel.app/tarot/judgement</loc><lastmod>2026-12-19</lastmod><image:image><image:loc>https://astrofree.vercel.app/cards/major-20.webp</image:loc><image:title>Judgement Tarot Card</image:title></image:image></url>
+  <url><loc>https://astrofree.vercel.app/tarot/the-world</loc><lastmod>2026-12-19</lastmod><image:image><image:loc>https://astrofree.vercel.app/cards/major-21.webp</image:loc><image:title>The World Tarot Card</image:title></image:image></url>
+  <url><loc>https://astrofree.vercel.app/tarot/ace-of-wands</loc><lastmod>2026-12-19</lastmod><image:image><image:loc>https://astrofree.vercel.app/cards/wands-ace.webp</image:loc><image:title>Ace of Wands Tarot Card</image:title></image:image></url>
+  <url><loc>https://astrofree.vercel.app/tarot/two-of-wands</loc><lastmod>2026-12-19</lastmod><image:image><image:loc>https://astrofree.vercel.app/cards/wands-two.webp</image:loc><image:title>Two of Wands Tarot Card</image:title></image:image></url>
+  <url><loc>https://astrofree.vercel.app/tarot/three-of-wands</loc><lastmod>2026-12-19</lastmod><image:image><image:loc>https://astrofree.vercel.app/cards/wands-three.webp</image:loc><image:title>Three of Wands Tarot Card</image:title></image:image></url>
+  <url><loc>https://astrofree.vercel.app/tarot/four-of-wands</loc><lastmod>2026-12-19</lastmod><image:image><image:loc>https://astrofree.vercel.app/cards/wands-four.webp</image:loc><image:title>Four of Wands Tarot Card</image:title></image:image></url>
+  <url><loc>https://astrofree.vercel.app/tarot/five-of-wands</loc><lastmod>2026-12-19</lastmod><image:image><image:loc>https://astrofree.vercel.app/cards/wands-five.webp</image:loc><image:title>Five of Wands Tarot Card</image:title></image:image></url>
+  <url><loc>https://astrofree.vercel.app/tarot/six-of-wands</loc><lastmod>2026-12-19</lastmod><image:image><image:loc>https://astrofree.vercel.app/cards/wands-six.webp</image:loc><image:title>Six of Wands Tarot Card</image:title></image:image></url>
+  <url><loc>https://astrofree.vercel.app/tarot/seven-of-wands</loc><lastmod>2026-12-19</lastmod><image:image><image:loc>https://astrofree.vercel.app/cards/wands-seven.webp</image:loc><image:title>Seven of Wands Tarot Card</image:title></image:image></url>
+  <url><loc>https://astrofree.vercel.app/tarot/eight-of-wands</loc><lastmod>2026-12-19</lastmod><image:image><image:loc>https://astrofree.vercel.app/cards/wands-eight.webp</image:loc><image:title>Eight of Wands Tarot Card</image:title></image:image></url>
+  <url><loc>https://astrofree.vercel.app/tarot/nine-of-wands</loc><lastmod>2026-12-19</lastmod><image:image><image:loc>https://astrofree.vercel.app/cards/wands-nine.webp</image:loc><image:title>Nine of Wands Tarot Card</image:title></image:image></url>
+  <url><loc>https://astrofree.vercel.app/tarot/ten-of-wands</loc><lastmod>2026-12-19</lastmod><image:image><image:loc>https://astrofree.vercel.app/cards/wands-ten.webp</image:loc><image:title>Ten of Wands Tarot Card</image:title></image:image></url>
+  <url><loc>https://astrofree.vercel.app/tarot/page-of-wands</loc><lastmod>2026-12-19</lastmod><image:image><image:loc>https://astrofree.vercel.app/cards/wands-page.webp</image:loc><image:title>Page of Wands Tarot Card</image:title></image:image></url>
+  <url><loc>https://astrofree.vercel.app/tarot/knight-of-wands</loc><lastmod>2026-12-19</lastmod><image:image><image:loc>https://astrofree.vercel.app/cards/wands-knight.webp</image:loc><image:title>Knight of Wands Tarot Card</image:title></image:image></url>
+  <url><loc>https://astrofree.vercel.app/tarot/queen-of-wands</loc><lastmod>2026-12-19</lastmod><image:image><image:loc>https://astrofree.vercel.app/cards/wands-queen.webp</image:loc><image:title>Queen of Wands Tarot Card</image:title></image:image></url>
+  <url><loc>https://astrofree.vercel.app/tarot/king-of-wands</loc><lastmod>2026-12-19</lastmod><image:image><image:loc>https://astrofree.vercel.app/cards/wands-king.webp</image:loc><image:title>King of Wands Tarot Card</image:title></image:image></url>
+  <url><loc>https://astrofree.vercel.app/tarot/ace-of-cups</loc><lastmod>2026-12-19</lastmod><image:image><image:loc>https://astrofree.vercel.app/cards/cups-ace.webp</image:loc><image:title>Ace of Cups Tarot Card</image:title></image:image></url>
+  <url><loc>https://astrofree.vercel.app/tarot/two-of-cups</loc><lastmod>2026-12-19</lastmod><image:image><image:loc>https://astrofree.vercel.app/cards/cups-two.webp</image:loc><image:title>Two of Cups Tarot Card</image:title></image:image></url>
+  <url><loc>https://astrofree.vercel.app/tarot/three-of-cups</loc><lastmod>2026-12-19</lastmod><image:image><image:loc>https://astrofree.vercel.app/cards/cups-three.webp</image:loc><image:title>Three of Cups Tarot Card</image:title></image:image></url>
+  <url><loc>https://astrofree.vercel.app/tarot/four-of-cups</loc><lastmod>2026-12-19</lastmod><image:image><image:loc>https://astrofree.vercel.app/cards/cups-four.webp</image:loc><image:title>Four of Cups Tarot Card</image:title></image:image></url>
+  <url><loc>https://astrofree.vercel.app/tarot/five-of-cups</loc><lastmod>2026-12-19</lastmod><image:image><image:loc>https://astrofree.vercel.app/cards/cups-five.webp</image:loc><image:title>Five of Cups Tarot Card</image:title></image:image></url>
+  <url><loc>https://astrofree.vercel.app/tarot/six-of-cups</loc><lastmod>2026-12-19</lastmod><image:image><image:loc>https://astrofree.vercel.app/cards/cups-six.webp</image:loc><image:title>Six of Cups Tarot Card</image:title></image:image></url>
+  <url><loc>https://astrofree.vercel.app/tarot/seven-of-cups</loc><lastmod>2026-12-19</lastmod><image:image><image:loc>https://astrofree.vercel.app/cards/cups-seven.webp</image:loc><image:title>Seven of Cups Tarot Card</image:title></image:image></url>
+  <url><loc>https://astrofree.vercel.app/tarot/eight-of-cups</loc><lastmod>2026-12-19</lastmod><image:image><image:loc>https://astrofree.vercel.app/cards/cups-eight.webp</image:loc><image:title>Eight of Cups Tarot Card</image:title></image:image></url>
+  <url><loc>https://astrofree.vercel.app/tarot/nine-of-cups</loc><lastmod>2026-12-19</lastmod><image:image><image:loc>https://astrofree.vercel.app/cards/cups-nine.webp</image:loc><image:title>Nine of Cups Tarot Card</image:title></image:image></url>
+  <url><loc>https://astrofree.vercel.app/tarot/ten-of-cups</loc><lastmod>2026-12-19</lastmod><image:image><image:loc>https://astrofree.vercel.app/cards/cups-ten.webp</image:loc><image:title>Ten of Cups Tarot Card</image:title></image:image></url>
+  <url><loc>https://astrofree.vercel.app/tarot/page-of-cups</loc><lastmod>2026-12-19</lastmod><image:image><image:loc>https://astrofree.vercel.app/cards/cups-page.webp</image:loc><image:title>Page of Cups Tarot Card</image:title></image:image></url>
+  <url><loc>https://astrofree.vercel.app/tarot/knight-of-cups</loc><lastmod>2026-12-19</lastmod><image:image><image:loc>https://astrofree.vercel.app/cards/cups-knight.webp</image:loc><image:title>Knight of Cups Tarot Card</image:title></image:image></url>
+  <url><loc>https://astrofree.vercel.app/tarot/queen-of-cups</loc><lastmod>2026-12-19</lastmod><image:image><image:loc>https://astrofree.vercel.app/cards/cups-queen.webp</image:loc><image:title>Queen of Cups Tarot Card</image:title></image:image></url>
+  <url><loc>https://astrofree.vercel.app/tarot/king-of-cups</loc><lastmod>2026-12-19</lastmod><image:image><image:loc>https://astrofree.vercel.app/cards/cups-king.webp</image:loc><image:title>King of Cups Tarot Card</image:title></image:image></url>
+  <url><loc>https://astrofree.vercel.app/tarot/ace-of-swords</loc><lastmod>2026-12-19</lastmod><image:image><image:loc>https://astrofree.vercel.app/cards/swords-ace.webp</image:loc><image:title>Ace of Swords Tarot Card</image:title></image:image></url>
+  <url><loc>https://astrofree.vercel.app/tarot/two-of-swords</loc><lastmod>2026-12-19</lastmod><image:image><image:loc>https://astrofree.vercel.app/cards/swords-two.webp</image:loc><image:title>Two of Swords Tarot Card</image:title></image:image></url>
+  <url><loc>https://astrofree.vercel.app/tarot/three-of-swords</loc><lastmod>2026-12-19</lastmod><image:image><image:loc>https://astrofree.vercel.app/cards/swords-three.webp</image:loc><image:title>Three of Swords Tarot Card</image:title></image:image></url>
+  <url><loc>https://astrofree.vercel.app/tarot/four-of-swords</loc><lastmod>2026-12-19</lastmod><image:image><image:loc>https://astrofree.vercel.app/cards/swords-four.webp</image:loc><image:title>Four of Swords Tarot Card</image:title></image:image></url>
+  <url><loc>https://astrofree.vercel.app/tarot/five-of-swords</loc><lastmod>2026-12-19</lastmod><image:image><image:loc>https://astrofree.vercel.app/cards/swords-five.webp</image:loc><image:title>Five of Swords Tarot Card</image:title></image:image></url>
+  <url><loc>https://astrofree.vercel.app/tarot/six-of-swords</loc><lastmod>2026-12-19</lastmod><image:image><image:loc>https://astrofree.vercel.app/cards/swords-six.webp</image:loc><image:title>Six of Swords Tarot Card</image:title></image:image></url>
+  <url><loc>https://astrofree.vercel.app/tarot/seven-of-swords</loc><lastmod>2026-12-19</lastmod><image:image><image:loc>https://astrofree.vercel.app/cards/swords-seven.webp</image:loc><image:title>Seven of Swords Tarot Card</image:title></image:image></url>
+  <url><loc>https://astrofree.vercel.app/tarot/eight-of-swords</loc><lastmod>2026-12-19</lastmod><image:image><image:loc>https://astrofree.vercel.app/cards/swords-eight.webp</image:loc><image:title>Eight of Swords Tarot Card</image:title></image:image></url>
+  <url><loc>https://astrofree.vercel.app/tarot/nine-of-swords</loc><lastmod>2026-12-19</lastmod><image:image><image:loc>https://astrofree.vercel.app/cards/swords-nine.webp</image:loc><image:title>Nine of Swords Tarot Card</image:title></image:image></url>
+  <url><loc>https://astrofree.vercel.app/tarot/ten-of-swords</loc><lastmod>2026-12-19</lastmod><image:image><image:loc>https://astrofree.vercel.app/cards/swords-ten.webp</image:loc><image:title>Ten of Swords Tarot Card</image:title></image:image></url>
+  <url><loc>https://astrofree.vercel.app/tarot/page-of-swords</loc><lastmod>2026-12-19</lastmod><image:image><image:loc>https://astrofree.vercel.app/cards/swords-page.webp</image:loc><image:title>Page of Swords Tarot Card</image:title></image:image></url>
+  <url><loc>https://astrofree.vercel.app/tarot/knight-of-swords</loc><lastmod>2026-12-19</lastmod><image:image><image:loc>https://astrofree.vercel.app/cards/swords-knight.webp</image:loc><image:title>Knight of Swords Tarot Card</image:title></image:image></url>
+  <url><loc>https://astrofree.vercel.app/tarot/queen-of-swords</loc><lastmod>2026-12-19</lastmod><image:image><image:loc>https://astrofree.vercel.app/cards/swords-queen.webp</image:loc><image:title>Queen of Swords Tarot Card</image:title></image:image></url>
+  <url><loc>https://astrofree.vercel.app/tarot/king-of-swords</loc><lastmod>2026-12-19</lastmod><image:image><image:loc>https://astrofree.vercel.app/cards/swords-king.webp</image:loc><image:title>King of Swords Tarot Card</image:title></image:image></url>
+  <url><loc>https://astrofree.vercel.app/tarot/ace-of-pentacles</loc><lastmod>2026-12-19</lastmod><image:image><image:loc>https://astrofree.vercel.app/cards/pentacles-ace.webp</image:loc><image:title>Ace of Pentacles Tarot Card</image:title></image:image></url>
+  <url><loc>https://astrofree.vercel.app/tarot/two-of-pentacles</loc><lastmod>2026-12-19</lastmod><image:image><image:loc>https://astrofree.vercel.app/cards/pentacles-two.webp</image:loc><image:title>Two of Pentacles Tarot Card</image:title></image:image></url>
+  <url><loc>https://astrofree.vercel.app/tarot/three-of-pentacles</loc><lastmod>2026-12-19</lastmod><image:image><image:loc>https://astrofree.vercel.app/cards/pentacles-three.webp</image:loc><image:title>Three of Pentacles Tarot Card</image:title></image:image></url>
+  <url><loc>https://astrofree.vercel.app/tarot/four-of-pentacles</loc><lastmod>2026-12-19</lastmod><image:image><image:loc>https://astrofree.vercel.app/cards/pentacles-four.webp</image:loc><image:title>Four of Pentacles Tarot Card</image:title></image:image></url>
+  <url><loc>https://astrofree.vercel.app/tarot/five-of-pentacles</loc><lastmod>2026-12-19</lastmod><image:image><image:loc>https://astrofree.vercel.app/cards/pentacles-five.webp</image:loc><image:title>Five of Pentacles Tarot Card</image:title></image:image></url>
+  <url><loc>https://astrofree.vercel.app/tarot/six-of-pentacles</loc><lastmod>2026-12-19</lastmod><image:image><image:loc>https://astrofree.vercel.app/cards/pentacles-six.webp</image:loc><image:title>Six of Pentacles Tarot Card</image:title></image:image></url>
+  <url><loc>https://astrofree.vercel.app/tarot/seven-of-pentacles</loc><lastmod>2026-12-19</lastmod><image:image><image:loc>https://astrofree.vercel.app/cards/pentacles-seven.webp</image:loc><image:title>Seven of Pentacles Tarot Card</image:title></image:image></url>
+  <url><loc>https://astrofree.vercel.app/tarot/eight-of-pentacles</loc><lastmod>2026-12-19</lastmod><image:image><image:loc>https://astrofree.vercel.app/cards/pentacles-eight.webp</image:loc><image:title>Eight of Pentacles Tarot Card</image:title></image:image></url>
+  <url><loc>https://astrofree.vercel.app/tarot/nine-of-pentacles</loc><lastmod>2026-12-19</lastmod><image:image><image:loc>https://astrofree.vercel.app/cards/pentacles-nine.webp</image:loc><image:title>Nine of Pentacles Tarot Card</image:title></image:image></url>
+  <url><loc>https://astrofree.vercel.app/tarot/ten-of-pentacles</loc><lastmod>2026-12-19</lastmod><image:image><image:loc>https://astrofree.vercel.app/cards/pentacles-ten.webp</image:loc><image:title>Ten of Pentacles Tarot Card</image:title></image:image></url>
+  <url><loc>https://astrofree.vercel.app/tarot/page-of-pentacles</loc><lastmod>2026-12-19</lastmod><image:image><image:loc>https://astrofree.vercel.app/cards/pentacles-page.webp</image:loc><image:title>Page of Pentacles Tarot Card</image:title></image:image></url>
+  <url><loc>https://astrofree.vercel.app/tarot/knight-of-pentacles</loc><lastmod>2026-12-19</lastmod><image:image><image:loc>https://astrofree.vercel.app/cards/pentacles-knight.webp</image:loc><image:title>Knight of Pentacles Tarot Card</image:title></image:image></url>
+  <url><loc>https://astrofree.vercel.app/tarot/queen-of-pentacles</loc><lastmod>2026-12-19</lastmod><image:image><image:loc>https://astrofree.vercel.app/cards/pentacles-queen.webp</image:loc><image:title>Queen of Pentacles Tarot Card</image:title></image:image></url>
+  <url><loc>https://astrofree.vercel.app/tarot/king-of-pentacles</loc><lastmod>2026-12-19</lastmod><image:image><image:loc>https://astrofree.vercel.app/cards/pentacles-king.webp</image:loc><image:title>King of Pentacles Tarot Card</image:title></image:image></url>
   <url><loc>https://astrofree.vercel.app/numerology/mulank-1</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://astrofree.vercel.app/numerology/mulank-2</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://astrofree.vercel.app/numerology/mulank-3</loc><lastmod>2026-12-10</lastmod></url>
