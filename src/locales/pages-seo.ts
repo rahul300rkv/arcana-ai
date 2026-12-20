@@ -942,6 +942,7 @@ export function getLocalizedCardSeo(
       kn: "ಟ್ಯಾರೋ ಅರ್ಥ", ml: "ടാരോ അർത്ഥം", pa: "ਟੈਰੋ ਅਰਥ", or: "ଟ୍ୟାରୋ ଅର୍ଥ", as: "টেৰো অৰ্থ",
     };
     const bilingualPreferred: string[] = [];
+    const hinglishRef = page.altName ? `${page.name} (${page.altName})` : page.name;
     if (lang === "hi" && shortCard !== enRef) {
       bilingualPreferred.push(
         `${enRef} Meaning in Hindi (${shortCard}) | AstroFree`,
@@ -952,14 +953,14 @@ export function getLocalizedCardSeo(
     } else if (lang === "hinglish") {
       if (page.altName) {
         bilingualPreferred.push(
-          `${page.name} (${page.altName}) Meaning in Hindi | AstroFree`,
-          `${page.altName} Tarot Meaning in Hindi | AstroFree`,
+          `${hinglishRef} Hinglish Meaning | AstroFree`,
+          `${page.altName} Tarot Meaning (Hinglish) | AstroFree`,
         );
       }
       bilingualPreferred.push(
-        `${page.name} Tarot Card Meaning in Hindi | AstroFree`,
-        `${page.name} Tarot Meaning in Hindi | AstroFree`,
-        `${page.name} Meaning in Hindi | AstroFree`,
+        `${page.name} Tarot Meaning in Hinglish | AstroFree`,
+        `${page.name} Meaning in Hinglish | AstroFree`,
+        `${page.name} (Hinglish) | AstroFree`,
       );
     } else if (shortCard !== enRef) {
       const langEn = langEnMap[lang];
@@ -976,10 +977,11 @@ export function getLocalizedCardSeo(
 
   const title = pickTitle([buildTitle(cardName), buildTitle(shortCard)]);
 
+  const hinglishDescRef = page.altName ? `${page.name} (${page.altName})` : page.name;
   const descMap: LocaleMap = {
     en: page.description,
     hi: `${enRef} (${shortCard}) Meaning in Hindi — ${el} तत्व व ${pl}। सीधा, उल्टा अर्थ, प्रेम, करियर व हां/ना निर्णय पढ़ें।`,
-    hinglish: `${enRef}${page.altName ? ` (${page.altName})` : ""} tarot card meaning in Hindi — upright & reversed, love, career & Yes/No padhein.`,
+    hinglish: `${hinglishDescRef} tarot card ka Hinglish guide — upright & reversed arth, love, career aur Yes/No jawab aasan bhasha mein padhein.`,
     bn: `${enRef} Meaning in Bengali (${shortCard}) — ${el} ও ${pl}। সোজা ও উল্টো অর্থ, প্রেম, ক্যারিয়ার ও হ্যাঁ/না নির্দেশনা।`,
     te: `${enRef} Meaning in Telugu (${shortCard}) — ${el}, ${pl}. నిలువు, రివర్స్, ప్రేమ, కెరీర్ & అవును/కాదు అర్థాలు చదవండి.`,
     mr: `${enRef} Meaning in Marathi (${shortCard}) — ${el} व ${pl}. सरळ, उलटे, प्रेम, करिअर व होय/नाही अर्थ सविस्तर वाचा.`,
@@ -994,7 +996,7 @@ export function getLocalizedCardSeo(
   const compactDescMap: LocaleMap = {
     en: page.description,
     hi: `${enRef} (${shortCard}) Meaning in Hindi — सीधा, उल्टा अर्थ, प्रेम, करियर व हां/ना निर्णय पढ़ें।`,
-    hinglish: `${enRef}${page.altName ? ` (${page.altName})` : ""} tarot meaning in Hindi: upright, reversed, love, career & Yes/No.`,
+    hinglish: `${hinglishDescRef} tarot guide (Hinglish): upright, reversed, love, career aur Yes/No matlab aasan bhasha mein.`,
     bn: `${enRef} (${shortCard}) Bengali Meaning — সোজা ও উল্টো অর্থ, প্রেম, ক্যারিয়ার ও হ্যাঁ/না জানুন।`,
     te: `${enRef} (${shortCard}) Telugu Meaning — నిలువు, రివర్స్, ప్రేమ, కెరీర్ & అవును/కాదు అర్థాలు.`,
     mr: `${enRef} (${shortCard}) Marathi Meaning — सरळ, उलटे, प्रेम, करिअर व होय/नाही अर्थ वाचा.`,

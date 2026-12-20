@@ -67,7 +67,17 @@ const YES_NO_VERDICT_LABEL: Record<YesNo, LMap> = {
 export function getLocalizedTarotCardFaqs(
   page: TarotPage,
   lang: LocaleCode,
-  locCopy?: { uprightKeywords: string[]; reversedKeywords: string[] },
+  locCopy?: {
+    uprightKeywords: string[];
+    reversedKeywords: string[];
+    upright?: string[];
+    reversed?: string[];
+    love?: string[];
+    career?: string[];
+    yesNoText?: string;
+    yesNoReversedText?: string;
+    overview?: string[];
+  },
 ): LocalizedFaqItem[] {
   if (lang === "en") return page.faqs;
   const name = getLocalizedCardNameBySlug(page.slug, page.name, lang);
@@ -312,7 +322,26 @@ export function getLocalizedTarotCardFaqs(
     ],
   };
 
-  return builders[lang]();
+  const base = builders[lang]();
+  if (!locCopy?.upright?.[0]) return base;
+  return base.map((item, idx) => {
+    if (idx === 0 && locCopy.upright?.[0] && locCopy.reversed?.[0]) {
+      return { question: item.question, answer: `${locCopy.upright[0]} ${locCopy.reversed[0]}` };
+    }
+    if (idx === 1 && locCopy.yesNoText) {
+      return { question: item.question, answer: locCopy.yesNoText };
+    }
+    if (idx === 2 && locCopy.love?.[0] && locCopy.career?.[0]) {
+      return { question: item.question, answer: `${locCopy.love[0]} ${locCopy.career[0]}` };
+    }
+    if (idx === 3 && locCopy.overview?.[0]) {
+      return { question: item.question, answer: `${locCopy.overview[0]} (${element} · ${planet})` };
+    }
+    if (idx === 4 && locCopy.yesNoReversedText) {
+      return { question: item.question, answer: locCopy.yesNoReversedText };
+    }
+    return item;
+  });
 }
 
 export function getLocalizedTarotComboFaqs(
