@@ -1604,7 +1604,7 @@ export function getLocalizedMulankBhagyankPair(
       ...base,
       title,
       description,
-      headline: `${mWord} ${mulank} × ${bWord} ${bhagyank}: ${archetypeTitle}`,
+      headline: `${mWord} ${mulank} आणि ${bWord} ${bhagyank} संयोग`,
       archetypeTitle,
       mulankPlanet: mPlanet,
       bhagyankPlanet: bPlanet,
@@ -1630,7 +1630,7 @@ export function getLocalizedMulankBhagyankPair(
       : `${mShort} चालक · ${bShort} जीवन पथ`;
     const title = `${mWord} ${mulank} ${bWord} ${bhagyank}: योग, विवाह व करियर (${base.score}/100)`;
     const description = `${mWord} ${mulank} और ${bWord} ${bhagyank} (${mPlanet} × ${bPlanet}): ${harmonyLabel} (${base.score}/100)। स्वभाव, प्रेम-विवाह, करियर, शुभ दिन और उपाय हिंदी में पढ़ें।`;
-    const headline = `${mWord} ${mulank} और ${bWord} ${bhagyank} (${mWord} ${mulank} ${bWord} ${bhagyank}): ${archetypeTitle}`;
+    const headline = `${mWord} ${mulank} और ${bWord} ${bhagyank} का संयोग`;
     const summary = isSame
       ? `${mWord} ${mulank} ${bWord} ${bhagyank}: जब आपका ${mWord} ${mulank} और ${bWord} ${bhagyank} दोनों ${mPlanet} से जुड़े होते हैं, तो आपका आंतरिक स्वभाव और जीवन दिशा एक ही धारा में बहते हैं। इसलिए ${m.blindSpot} पर नियंत्रण रखना सबसे बड़ा लाभ देता है।`
       : `${mWord} ${mulank} ${bWord} ${bhagyank} (${mWord} ${mulank} और ${bWord} ${bhagyank}) का संयोग ${mPlanet} व ${bPlanet} के साथ "${harmonyLabel}" (${base.score}/100) दर्शाता है। आपकी सहज प्रवृत्ति (${m.innerDrive}) धीरे-धीरे आपके बड़े लक्ष्य (${b.destinyPull}) से जुड़ती है।`;
@@ -1718,7 +1718,7 @@ export function getLocalizedMulankBhagyankPair(
       : `${mShort} Driver · ${bShort} Path`;
     const title = `Mulank ${mulank} Bhagyank ${bhagyank} in Hindi (${base.score}% Match)`;
     const description = `Mulank ${mulank} aur Bhagyank ${bhagyank} combination in Hindi (${base.score}/100): ${mPlanet} × ${bPlanet} nature, love life, shadi, career & best upay.`;
-    const headline = `Mulank ${mulank} Bhagyank ${bhagyank} Combination in Hindi (${archetypeTitle})`;
+    const headline = `Mulank ${mulank} aur Bhagyank ${bhagyank} Combination`;
     const summary = isSame
       ? `Mulank ${mulank} aur Bhagyank ${bhagyank} wale log kaise hote hain: jab aapka ${mWord} ${mulank} aur ${bWord} ${bhagyank} (Moolank ${mulank} or Bhagyank ${bhagyank}) dono ${mPlanet} se jude hon, toh inner nature aur destiny ek hi direction mein chalte hain. ${m.blindSpot} ko control rakhna sabse badi key hai.`
       : `Mulank ${mulank} aur Bhagyank ${bhagyank} wale log kaise hote hain (${mWord} ${mulank} or ${bWord} ${bhagyank} combination in Hindi): ${mPlanet} aur ${bPlanet} ka ye yog "${harmonyLabel}" (${base.score}/100) banata hai. Aapka daily style (${m.innerDrive}) dheere-dheere aapke bade goal (${b.destinyPull}) ko support karta hai.`;
@@ -1872,7 +1872,17 @@ export function getLocalizedMulankBhagyankPair(
     ...base,
     title,
     description,
-    headline: `${mWord} ${mulank} × ${bWord} ${bhagyank}: ${archetypeTitle}`,
+    headline: `${mWord} ${mulank} ${bWord} ${bhagyank} ${({
+      bn: "সংযোগ",
+      te: "కలయిక",
+      ta: "இணைப்பு",
+      gu: "સંયોગ",
+      kn: "ಸಂಯೋಗ",
+      ml: "സംയോഗം",
+      pa: "ਸੰਯੋਗ",
+      or: "ସଂଯୋଗ",
+      as: "সংযোগ",
+    } as Record<string, string>)[lang] ?? "Combination"}`,
     archetypeTitle,
     mulankPlanet: mPlanet,
     bhagyankPlanet: bPlanet,
