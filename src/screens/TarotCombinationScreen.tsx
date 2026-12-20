@@ -8,6 +8,8 @@ import {
   HeartHandshake,
   HelpCircle,
   Lightbulb,
+  RefreshCw,
+  Sparkles,
   Sun,
 } from "@/components/icons";
 import { ArticleLayout } from "@/components/content/ArticleLayout";
@@ -73,8 +75,8 @@ export function TarotCombinationScreen() {
       intro={locCombo.quickSummary}
       url={`${SITE_URL}${path}`}
       updated={combo.updated}
-      readingMinutes={5}
-      wordCount={780}
+      readingMinutes={Math.max(4, Math.round(combo.wordCount / 190))}
+      wordCount={combo.wordCount}
       aside={
         <div className="grid grid-cols-2 gap-2.5 w-full max-w-[260px]">
           <div className="aspect-[2/3]">
@@ -195,6 +197,33 @@ export function TarotCombinationScreen() {
           </p>
         </GlassCard>
       </ContentSection>
+
+      {language === "en" && combo.readingOrder && (
+        <ContentSection
+          id="card-order"
+          title={`Does Card Order Matter? ${combo.cardA.name} vs ${combo.cardB.name} First`}
+          icon={Sparkles}
+          paragraphs={[combo.readingOrder.aFirst, combo.readingOrder.bFirst]}
+        />
+      )}
+
+      {language === "en" && combo.reversedDynamics && combo.reversedDynamics.length > 0 && (
+        <ContentSection
+          id="reversed-pair"
+          title={`Reversed ${combo.cardA.name} and ${combo.cardB.name} Meanings`}
+          icon={RefreshCw}
+          paragraphs={combo.reversedDynamics}
+        />
+      )}
+
+      {language === "en" && combo.timingAndFinance && combo.timingAndFinance.length > 0 && (
+        <ContentSection
+          id="timing-finance"
+          title="Finances, Spiritual Lesson & Timing"
+          icon={Sun}
+          paragraphs={combo.timingAndFinance}
+        />
+      )}
 
       <ContentSection id="advice" title={t("calcUi.practicalGuidance")} icon={Lightbulb}>
         <ul className="space-y-3">

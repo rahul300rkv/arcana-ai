@@ -31,6 +31,7 @@ import { getCardKeywords, useQuickDeck } from "@/lib/tarot/card-i18n";
 import { getTarotPage, TAROT_PAGES, type TarotPage, type YesNo } from "@/data/tarot";
 import { getCombinationsForCard } from "@/data/tarot-combinations";
 import { useLanguage, useTranslate } from "@/lib/i18n";
+import { LocaleProvider } from "@/lib/language";
 import { SITE_URL } from "@/lib/site";
 import { getLocalizedTarotCardFaqs } from "@/locales/faqs-i18n";
 import {
@@ -152,6 +153,7 @@ export function TarotCardScreen() {
       title={pageH1}
       intro={language === "en" ? page.intro : (locCopy?.intro ?? `${summaryLead} ${page.intro}`)}
       url={`${SITE_URL}${path}`}
+      published={page.published}
       updated={page.updated}
       readingMinutes={displayReadingMinutes}
       wordCount={displayWordCount}
@@ -911,5 +913,13 @@ export function TarotCardScreen() {
         to="/reading"
       />
     </ArticleLayout>
+  );
+}
+
+export function EnTarotCardScreen() {
+  return (
+    <LocaleProvider lang="en">
+      <TarotCardScreen />
+    </LocaleProvider>
   );
 }
