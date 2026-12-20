@@ -40,6 +40,7 @@ export const Route = createFileRoute("/guide/tarot-spreads")({
         content:
           "tarot spreads, celtic cross spread, three card tarot spread, love tarot spread, career tarot spread, year ahead tarot spread, tarot spread meanings",
       },
+      { name: "robots", content: "index, follow, max-image-preview:large" },
       { property: "og:title", content: "Tarot Spreads Guide: 1-Card to Celtic Cross" },
       {
         property: "og:description",

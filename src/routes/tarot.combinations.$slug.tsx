@@ -53,6 +53,8 @@ export const Route = createFileRoute("/tarot/combinations/$slug")({
                 { name: `${combo.cardA.name} + ${combo.cardB.name}`, path },
               ],
               faqs: combo.faqs,
+              wordCount: combo.wordCount,
+              isAccessibleForFree: true,
             }),
           ),
         },

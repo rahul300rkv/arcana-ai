@@ -45,6 +45,7 @@ export const Route = createFileRoute("/guide/tarot-card-meanings")({
         content:
           "tarot card meanings, all 78 tarot card meanings list, major arcana meanings, minor arcana meanings, tarot cards upright reversed, tarot card guide, wands cups swords pentacles meanings",
       },
+      { name: "robots", content: "index, follow, max-image-preview:large" },
       { property: "og:title", content: "All 78 Tarot Card Meanings List (Upright & Reversed) | AstroFree" },
       { property: "og:url", content: `${SITE_URL}/guide/tarot-card-meanings` },
     ],
