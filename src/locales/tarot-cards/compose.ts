@@ -3,7 +3,6 @@ import type { TarotPage } from "@/data/tarot";
 import type { TarotCard } from "@/lib/tarot/types";
 import type { QuickCardTranslation } from "../tarot-quick";
 import {
-  getLocalizedArcana,
   getLocalizedCardNameBySlug,
   getLocalizedElement,
   getLocalizedPlanet,
@@ -13,6 +12,7 @@ import {
 } from "../card-terms";
 import type { CardDeepSeed, LocalizedTarotCopy } from "./types";
 import { TAROT_CARD_LOCALE_META } from "./meta-i18n";
+import { getCardSymbols } from "@/data/tarot-symbols";
 
 function rankKeyFromCardId(cardId: string): string | null {
   const tail = cardId.split("-")[1];
@@ -34,7 +34,6 @@ export function composeLocalizedTarotCopy(
   if (!meta) return undefined;
 
   const locName = getLocalizedCardNameBySlug(page.slug, page.name, lang);
-  const locArcana = getLocalizedArcana(page.arcana, lang);
   const locSuit = page.suit ? getLocalizedSuit(page.suit, lang) : "";
   const locElement = getLocalizedElement(page.element, lang);
   const locPlanet = getLocalizedPlanet(page.planet, lang);
@@ -63,10 +62,15 @@ export function composeLocalizedTarotCopy(
   ].slice(0, 5);
 
   const kwLine = uprightKeywords.join(", ");
-  const revKwLine = reversedKeywords.slice(0, 3).join(", ");
+  const revKwShort = reversedKeywords.slice(0, 2).join(", ");
   const firstAdvice = deep.advice[0];
+  const symbols = getCardSymbols(card.id, lang);
+  const symbolOverview =
+    symbols.length > 0
+      ? symbols.map((s) => `${s.name}: ${s.meaning}`).join(" ")
+      : "";
 
-  const intro = meta.introFmt(locName, kwLine, locElement, locPlanet, locZodiac);
+  const intro = `${locName} (${kwLine}) — ${deep.essence} (${locElement} · ${locPlanet}, ${locZodiac})`;
 
   return {
     intro,
@@ -77,44 +81,27 @@ export function composeLocalizedTarotCopy(
     cardOfTheDay: {
       energy: deep.essence,
       leanInto: firstAdvice,
-      watchOutFor: meta.watchOutFmt(reversedKeywords.slice(0, 2).join(", "), quick.reversed),
+      watchOutFor: revKwShort ? `${revKwShort} — ${quick.reversed}` : quick.reversed,
     },
-    overview: [
-      deep.scene,
-      meta.overviewSecondFmt(locName, locArcana, locSuit, locElement, locPlanet, locZodiac, deep.essence),
-    ],
-    upright: [
-      meta.uprightMainFmt(locName, quick.upright, deep.essence),
-      meta.uprightSecondFmt(locName, firstAdvice),
-    ],
-    reversed: [
-      meta.reversedMainFmt(locName, quick.reversed),
-      meta.reversedSecondFmt(locName, deep.essence),
-    ],
-    outcomeUpright: meta.outcomeUpFmt(locName, kwLine, deep.essence),
-    outcomeReversed: meta.outcomeRevFmt(locName, revKwLine),
+    overview: symbolOverview ? [deep.scene, symbolOverview] : [deep.scene],
+    upright: [quick.upright, firstAdvice],
+    reversed: [quick.reversed],
+    outcomeUpright: `${locName}: ${kwLine} — ${quick.upright}`,
+    outcomeReversed: `${locName}: ${reversedKeywords.slice(0, 3).join(", ")} — ${quick.reversed}`,
     timeline: [
-      { label: "Past", text: meta.pastFmt(locName, deep.essence) },
-      { label: "Present", text: meta.presentFmt(locName, quick.upright) },
-      { label: "Future", text: meta.futureFmt(locName, kwLine, firstAdvice) },
+      { label: "Past", text: deep.scene },
+      { label: "Present", text: quick.upright },
+      { label: "Future", text: deep.advice[1] },
     ],
-    love: [quick.love, meta.loveSecondFmt(locName, quick.reversed, locElement)],
-    career: [quick.career, meta.careerSecondFmt(locName, quick.reversed)],
-    finance: [quick.finance, meta.financeSecondFmt(locName, quick.reversed)],
-    health: [deep.health, meta.healthSecondFmt(locName, locElement, quick.reversed)],
-    spiritual: [quick.spirituality, meta.spiritualSecondFmt(locName, locPlanet, deep.essence)],
+    love: [quick.love],
+    career: [quick.career],
+    finance: [quick.finance],
+    health: [deep.health],
+    spiritual: [quick.spirituality],
     yesNoText: meta.yesNoUpFmt(locName, page.yesNo, quick.upright),
     yesNoReversedText: meta.yesNoRevFmt(locName, page.yesNoReversed, quick.reversed),
-    advice: [
-      deep.advice[0],
-      deep.advice[1],
-      meta.adviceThirdFmt(locName, locElement, locPlanet),
-    ],
-    journalPrompts: [
-      deep.prompts[0],
-      deep.prompts[1],
-      meta.promptThirdFmt(locName, deep.essence),
-    ],
+    advice: [deep.advice[0], deep.advice[1]],
+    journalPrompts: [deep.prompts[0], deep.prompts[1]],
     meditation: deep.meditation,
     affirmation: deep.affirmation,
   };
