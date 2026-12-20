@@ -27,15 +27,25 @@ import { MULANK_PAGES, getMulankPage, type MulankPage } from "@/data/mulank";
 import { setLanguage } from "@/lib/language";
 import { useLanguage, useTranslate } from "@/lib/i18n";
 import { SITE_URL } from "@/lib/site";
-import { localizePath } from "@/locales";
 import { getLocalizedCardNameBySlug, getLocalizedElement, getLocalizedPlanet } from "@/locales/card-terms";
 import { BREADCRUMB_LABELS } from "@/locales/pages-seo";
 import { getNumerologyNumUi } from "@/locales/guides-num-i18n";
 import { getLocalizedMulankFaqs } from "@/locales/faqs-i18n";
 import { localizeColours, localizeDays } from "@/locales/mulank-pairs-i18n";
+import type { LocalizedMulankEntry } from "@/locales/mulank-pages/types";
 
 /** Full article body for a single `/numerology/mulank-N` page. */
-export function MulankArticle({ page }: { page: MulankPage }) {
+export function MulankArticle({
+  page,
+  localized,
+  relatedArchetypes,
+  wordCountOverride,
+}: {
+  page: MulankPage;
+  localized?: LocalizedMulankEntry;
+  relatedArchetypes?: Record<number, string>;
+  wordCountOverride?: number;
+}) {
   const [lang] = useLanguage();
   const t = useTranslate();
   const ui = getNumerologyNumUi(lang);
@@ -53,6 +63,30 @@ export function MulankArticle({ page }: { page: MulankPage }) {
   const localElement = getLocalizedElement(page.element, lang);
   const localTarotCard = getLocalizedCardNameBySlug(page.tarotSlug, page.tarotCard, lang);
 
+  const archetype = localized?.archetype ?? page.archetype;
+  const hero = localized?.hero ?? page.hero;
+  const deity = localized?.deity ?? page.deity;
+  const direction = localized?.direction ?? page.direction;
+  const gemstone = localized?.gemstone ?? page.gemstone;
+  const meaning = localized?.meaning ?? page.meaning;
+  const personality = localized?.personality ?? page.personality;
+  const strengths = localized?.strengths ?? page.strengths;
+  const weaknesses = localized?.weaknesses ?? page.weaknesses;
+  const career = localized?.career ?? page.career;
+  const careerPaths = localized?.careerPaths ?? page.careerPaths;
+  const love = localized?.love ?? page.love;
+  const health = localized?.health ?? page.health;
+  const money = localized?.money ?? page.money;
+  const remedies = localized?.remedies ?? page.remedies;
+  const famous = localized?.famous ?? page.famous;
+  const journalPrompts = localized?.journalPrompts ?? page.journalPrompts;
+  const affirmation = localized?.affirmation ?? page.affirmation;
+  const faqs = localized?.faqs ?? getLocalizedMulankFaqs(page, lang);
+  const wordCount = wordCountOverride ?? page.wordCount;
+  const readingMinutes = localized
+    ? Math.max(5, Math.round(wordCount / 200))
+    : page.readingMinutes;
+
   const path = `/numerology/${page.slug}`;
   const index = MULANK_PAGES.findIndex((p) => p.slug === page.slug);
   const prev = index > 0 ? MULANK_PAGES[index - 1] : undefined;
@@ -69,12 +103,12 @@ export function MulankArticle({ page }: { page: MulankPage }) {
         { label: localLabel },
       ]}
       eyebrow={ui.mulankEyebrow}
-      title={`${localLabel}: ${page.archetype}`}
-      intro={page.hero}
-      url={`${SITE_URL}${localizePath(path, lang)}`}
+      title={`${localLabel}: ${archetype}`}
+      intro={hero}
+      url={`${SITE_URL}${path}`}
       updated={page.updated}
-      readingMinutes={page.readingMinutes}
-      wordCount={page.wordCount}
+      readingMinutes={readingMinutes}
+      wordCount={wordCount}
       aside={
         <GlassCard className="grid aspect-square place-items-center p-6">
           <span className="font-display text-6xl aurora-text">{page.number}</span>
@@ -146,12 +180,12 @@ export function MulankArticle({ page }: { page: MulankPage }) {
         <InfoGrid
           items={[
             { label: mulankWord, value: String(page.number) },
-            { label: t("tarotUi.archetype"), value: page.archetype },
+            { label: t("tarotUi.archetype"), value: archetype },
             { label: t("calcUi.rulingPlanet"), value: localPlanet },
-            { label: t("calcUi.deity"), value: page.deity },
+            { label: t("calcUi.deity"), value: deity },
             { label: t("tarotUi.element"), value: localElement },
-            { label: t("calcUi.direction"), value: page.direction },
-            { label: t("calcUi.gemstone"), value: page.gemstone },
+            { label: t("calcUi.direction"), value: direction },
+            { label: t("calcUi.gemstone"), value: gemstone },
             { label: ui.tarotArchetype.replace(/:$/, ""), value: localTarotCard },
             { label: ui.birthDates, value: page.dates.join(", ") },
             { label: t("calcUi.luckyColours"), value: localizeColours(page.luckyColours, lang).join(", ") },
@@ -164,20 +198,20 @@ export function MulankArticle({ page }: { page: MulankPage }) {
         id="meaning"
         title={`${localLabel} ${ui.meaningSuffix}`}
         icon={BookOpen}
-        paragraphs={page.meaning}
+        paragraphs={meaning}
       />
 
       <ContentSection
         id="personality"
         title={ui.personalityTraits}
         icon={Sparkles}
-        paragraphs={page.personality}
+        paragraphs={personality}
       >
         <div className="grid gap-4 md:grid-cols-2">
           <GlassCard className="p-6">
             <h3 className="font-display text-lg text-[var(--gold)]">{t("calcUi.strengths")}</h3>
             <ul className="mt-3 space-y-2 text-base sm:text-[15px] leading-relaxed text-muted-foreground">
-              {page.strengths.map((s) => (
+              {strengths.map((s) => (
                 <li key={s} className="flex gap-2">
                   <span aria-hidden className="text-[var(--gold)]">•</span>
                   <span>{s}</span>
@@ -188,7 +222,7 @@ export function MulankArticle({ page }: { page: MulankPage }) {
           <GlassCard className="p-6">
             <h3 className="font-display text-lg">{t("calcUi.challenges")}</h3>
             <ul className="mt-3 space-y-2 text-base sm:text-[15px] leading-relaxed text-muted-foreground">
-              {page.weaknesses.map((s) => (
+              {weaknesses.map((s) => (
                 <li key={s} className="flex gap-2">
                   <span aria-hidden className="text-muted-foreground/70">•</span>
                   <span>{s}</span>
@@ -203,10 +237,10 @@ export function MulankArticle({ page }: { page: MulankPage }) {
         id="career"
         title={ui.careerAndBusiness}
         icon={Briefcase}
-        paragraphs={page.career}
+        paragraphs={career}
       >
         <div className="flex flex-wrap gap-2">
-          {page.careerPaths.map((c) => (
+          {careerPaths.map((c) => (
             <span key={c} className="rounded-full glass px-3 py-1 text-xs text-muted-foreground">
               {c}
             </span>
@@ -218,7 +252,7 @@ export function MulankArticle({ page }: { page: MulankPage }) {
         id="love"
         title={ui.loveAndCompat}
         icon={HeartHandshake}
-        paragraphs={page.love}
+        paragraphs={love}
       >
         <div className="grid gap-4 sm:grid-cols-2">
           {page.compatibility.map((c) => (
@@ -235,7 +269,9 @@ export function MulankArticle({ page }: { page: MulankPage }) {
                     {verdictLabel[c.verdict]}
                   </span>
                 </div>
-                <p className="mt-2 text-base sm:text-sm leading-relaxed text-muted-foreground">{c.note}</p>
+                <p className="mt-2 text-base sm:text-sm leading-relaxed text-muted-foreground">
+                  {localized?.compatibilityNotes[c.number] ?? c.note}
+                </p>
                 <span className="mt-3 inline-block text-xs font-semibold text-[var(--gold)]">
                   {ui.exploreMulank} {c.number} →
                 </span>
@@ -249,9 +285,9 @@ export function MulankArticle({ page }: { page: MulankPage }) {
         id="health"
         title={t("tarotUi.healthHeading")}
         icon={HeartPulse}
-        paragraphs={page.health}
+        paragraphs={health}
       />
-      <ContentSection id="money" title={t("calcUi.moneyFin")} icon={Coins} paragraphs={page.money} />
+      <ContentSection id="money" title={t("calcUi.moneyFin")} icon={Coins} paragraphs={money} />
 
       <InArticleAd />
 
@@ -261,7 +297,7 @@ export function MulankArticle({ page }: { page: MulankPage }) {
           labels={{ [page.number]: `${mulankWord} ${page.number}` }}
         />
         <ul className="mt-5 space-y-3">
-          {page.remedies.map((r) => (
+          {remedies.map((r) => (
             <li key={r} className="flex gap-3 text-base sm:text-[15px] leading-relaxed text-muted-foreground">
               <span
                 aria-hidden
@@ -278,7 +314,7 @@ export function MulankArticle({ page }: { page: MulankPage }) {
 
       <ContentSection id="famous" title={ui.famousMulank} icon={Users}>
         <div className="flex flex-wrap gap-2">
-          {page.famous.map((f) => (
+          {famous.map((f) => (
             <span key={f} className="rounded-full glass px-3 py-1 text-xs text-muted-foreground">
               {f}
             </span>
@@ -291,7 +327,7 @@ export function MulankArticle({ page }: { page: MulankPage }) {
           <GlassCard className="p-6">
             <h3 className="font-display text-lg">{ui.journalPrompts}</h3>
             <ul className="mt-3 space-y-2 text-base sm:text-[15px] leading-relaxed text-muted-foreground">
-              {page.journalPrompts.map((p, i) => (
+              {journalPrompts.map((p, i) => (
                 <li key={i} className="flex gap-2">
                   <span aria-hidden className="text-[var(--gold)]">•</span>
                   <span>{p}</span>
@@ -302,7 +338,7 @@ export function MulankArticle({ page }: { page: MulankPage }) {
           <GlassCard className="p-6">
             <h3 className="font-display text-lg">{ui.affirmation}</h3>
             <p className="mt-3 text-base sm:text-[15px] italic leading-relaxed text-foreground/90">
-              “{page.affirmation}”
+              “{affirmation}”
             </p>
             <p className="mt-4 text-base sm:text-sm text-muted-foreground">
               {ui.tarotArchetype}{" "}
@@ -330,7 +366,9 @@ export function MulankArticle({ page }: { page: MulankPage }) {
                   <span className="block font-display text-base">
                     {lang === "en" ? r.label : `${mulankWord} ${r.number}`}
                   </span>
-                  <span className="mt-1 block text-xs text-muted-foreground">{r.archetype}</span>
+                  <span className="mt-1 block text-xs text-muted-foreground">
+                    {relatedArchetypes?.[r.number] ?? r.archetype}
+                  </span>
                 </GlassCard>
               </Link>
             </li>
@@ -339,7 +377,7 @@ export function MulankArticle({ page }: { page: MulankPage }) {
       </section>
 
       <ContentSection id="faq" title={t("common.faqHeading")} icon={HelpCircle}>
-        <FAQAccordion items={getLocalizedMulankFaqs(page, lang)} />
+        <FAQAccordion items={faqs} />
       </ContentSection>
 
       <nav aria-label={ui.completeMulankGuide} className="grid gap-4 sm:grid-cols-2">
