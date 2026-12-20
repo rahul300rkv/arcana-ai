@@ -30,8 +30,6 @@ import type { MulankBhagyankProfile } from "@/data/mulank-bhagyank-pairs";
 import { MulankArticle } from "@/components/content/MulankArticle";
 import { MulankBhagyankPairScreen } from "@/screens/MulankBhagyankPairScreen";
 import { SITE_URL } from "@/lib/site";
-import { localizePath } from "@/locales";
-import { localizeNumerologyPage } from "@/locales/numerology-pages-i18n";
 import { useLanguage, useTranslate } from "@/lib/i18n";
 import { BREADCRUMB_LABELS } from "@/locales/pages-seo";
 import { getLocalizedNumerologyArchetype, getNumerologyNumUi } from "@/locales/guides-num-i18n";
@@ -42,6 +40,7 @@ import {
   getLocalizedPlanet,
 } from "@/locales/card-terms";
 import { localizeColours, localizeDays } from "@/locales/mulank-pairs-i18n";
+import type { LocalizedMulankEntry } from "@/locales/mulank-pages/types";
 
 export function NumerologyNumberScreen() {
   const [language] = useLanguage();
@@ -52,12 +51,23 @@ export function NumerologyNumberScreen() {
     numPage?: NumerologyPage;
     mulank?: MulankPage;
     pair?: MulankBhagyankProfile;
+    localizedMulank?: LocalizedMulankEntry;
+    relatedMulankArchetypes?: Record<number, string>;
+    wordCount?: number;
   };
   if (data.pair) return <MulankBhagyankPairScreen pair={data.pair} />;
-  if (data.mulank) return <MulankArticle page={data.mulank} />;
-  const basePage = data.page ?? data.numPage;
-  if (!basePage) return null;
-  const page = localizeNumerologyPage(basePage, language);
+  if (data.mulank) {
+    return (
+      <MulankArticle
+        page={data.mulank}
+        localized={data.localizedMulank}
+        relatedArchetypes={data.relatedMulankArchetypes}
+        wordCountOverride={data.wordCount}
+      />
+    );
+  }
+  const page = data.page ?? data.numPage;
+  if (!page) return null;
   const path = `/numerology/${page.slug}`;
   const index = NUMEROLOGY_PAGES.findIndex((p) => p.slug === page.slug);
   const prev = index > 0 ? NUMEROLOGY_PAGES[index - 1] : undefined;
@@ -89,7 +99,7 @@ export function NumerologyNumberScreen() {
       eyebrow={localizedLabel}
       title={headingTitle}
       intro={page.hero}
-      url={`${SITE_URL}${localizePath(path, language)}`}
+      url={`${SITE_URL}${path}`}
       updated={page.updated}
       readingMinutes={page.readingMinutes}
       wordCount={page.wordCount}
