@@ -270,6 +270,18 @@ function getHarmony(m: number, b: number): { harmony: PairHarmony; label: string
   return { harmony: "balanced", label: "Balanced Neutrality", score: 78 };
 }
 
+const PLANET_GLOSS: Record<number, string> = {
+  1: "leadership & self-drive",
+  2: "empathy & intuition",
+  3: "wisdom & teaching",
+  4: "logic & unconventional focus",
+  5: "adaptability & communication",
+  6: "harmony & care",
+  7: "detachment & deep insight",
+  8: "discipline & endurance",
+  9: "courage & action",
+};
+
 function formatEnglishList(items: string[]): string {
   if (items.length <= 1) return items[0] ?? "";
   if (items.length === 2) return `${items[0]} and ${items[1]}`;
@@ -295,47 +307,47 @@ export function buildMulankBhagyankPair(mulank: number, bhagyank: number): Mulan
   const description = `Mulank ${mulank} and Bhagyank ${bhagyank} (Moolank ${mulank} Bhagyank ${bhagyank}): ${m.shortPlanet} × ${b.shortPlanet} career, love, score (${score}/100) & Vedic remedies.`;
 
   const summary = isSame
-    ? `Mulank ${mulank} and Bhagyank ${bhagyank} (also spelled Moolank ${mulank} Bhagyank ${bhagyank}) unite your inner nature and destiny under ${m.planet}. Strengths double quickly, so managing ${m.blindSpot} becomes the single biggest lever for lasting peace.`
+    ? `You carry double ${m.shortPlanet} energy (${PLANET_GLOSS[mulank]}) in both daily habits and life direction. Below you will find your compatibility score, career fit, relationship pattern, 9-year outlook, and practical remedies.`
     : harmony === "synergy"
-      ? `Mulank ${mulank} and Bhagyank ${bhagyank} (Moolank ${mulank} Bhagyank ${bhagyank}) unite ${m.planet} and ${b.planet} in complementary Vedic alignment (${label}). Your daily habits (${m.innerDrive}) steadily reinforce your long-term destiny (${b.destinyPull}), creating smooth momentum once focus stays anchored.`
+      ? `Your Mulank ${mulank} blends ${m.shortPlanet} (${PLANET_GLOSS[mulank]}) with a Bhagyank ${bhagyank} destiny ruled by ${b.shortPlanet} (${PLANET_GLOSS[bhagyank]}). Read on for your match score, best careers, love dynamics, upcoming turning-point years, and simple remedies.`
       : harmony === "balanced"
-        ? `Mulank ${mulank} and Bhagyank ${bhagyank} (Moolank ${mulank} Bhagyank ${bhagyank}) pair ${m.planet} with ${b.planet} for a grounded middle path. Because ${m.shortPlanet} and ${b.shortPlanet} neither clash nor spoil one another, consistent effort shapes your results cleanly.`
-        : `Mulank ${mulank} and Bhagyank ${bhagyank} (Moolank ${mulank} Bhagyank ${bhagyank}) pair ${m.planet} with ${b.planet} as contrasting planetary teachers. Your instinct favors ${m.innerDrive}, yet life asks you to mature into ${b.destinyPull}—building rare resilience.`;
+        ? `This pairing brings ${m.shortPlanet} (${PLANET_GLOSS[mulank]}) into daily life and ${b.shortPlanet} (${PLANET_GLOSS[bhagyank]}) into long-term destiny—a steady, middle-ground mix. Here is your full guide to career, love, lucky timing, and balancing habits.`
+        : `This pairing contrasts ${m.shortPlanet} (${PLANET_GLOSS[mulank]}) with ${b.shortPlanet} (${PLANET_GLOSS[bhagyank]}), creating real friction early on and strong growth over time. Below is your career fit, relationship guide, yearly forecast, and grounding remedies.`;
 
   const innerVsOuter = isSame
     ? [
-        `Born on the ${m.dates} of the month with a full birth-date sum reducing to ${bhagyank}, you experience an unbroken channel of ${m.planet}. Other people sense consistency immediately: what they meet in the first five minutes matches what you sustain across years.`,
-        `The flip side of double ${mulank} focus is echo-chamber amplification. Your core asset, ${m.gift}, shines effortlessly, yet unchecked ${m.blindSpot} can intensify when stressed. Cultivating feedback from contrasting temperaments keeps your judgment sharp.`,
+        `Born on the ${m.dates} of the month with a full birth-date sum of ${bhagyank}, you carry an unbroken ${m.shortPlanet} channel. People notice consistency immediately—your first impression matches who you are years later.`,
+        `Because both numbers reinforce each other, watch out for blind-spot echo chambers under stress. Honest feedback from contrasting personalities keeps your judgment sharp.`,
       ]
     : [
-        `Your Mulank ${mulank} (dates ${m.dates}) governs how you react in the first thirty seconds under pressure: ruled by ${m.planet}, your reflex leans toward ${m.innerDrive}. That natural posture explains why close friends describe your instinctive presence around ${m.element} energy.`,
-        `Around ages 28 to 34, Bhagyank ${bhagyank} (${b.planet}) takes increasing weight over life milestones, steering your trajectory toward ${b.destinyPull}. Integrating ${m.shortPlanet}'s ${m.gift} with ${b.shortPlanet}'s steady demand unlocks the mature promise of this chart.`,
+        `Your Mulank ${mulank} (birth dates ${m.dates}) drives your quick, instinctive reactions—leaning naturally toward ${m.innerDrive}.`,
+        `Between ages 28 and 34, Bhagyank ${bhagyank} takes greater weight over major decisions, pulling life toward ${b.destinyPull}. Letting both sides inform each other unlocks the best of this chart.`,
       ];
 
   const careerAlignment = isSame
     ? [
-        `Career clarity arrives earlier than average for ${mulank}/${bhagyank} natives because inner drive and external opportunities value the same currency: ${m.gift}. Roles where you can specialize deeply without diluted committees pay best.`,
-        `Guard against burnout caused by doubling down on familiar habits when a pivot is needed. Partnering occasionally with complementary numbers widens your commercial reach.`,
+        `Direction tends to click earlier than usual because your instincts and external opportunities reward the same strengths. Deep specialization usually pays more than scattered multitasking.`,
+        `Guard against burnout from repeating familiar habits when a pivot is due. Partnering with complementary numbers widens your commercial reach.`,
       ]
     : [
-        `Professionally, you perform strongest at the intersection where ${m.shortPlanet}'s instinct for ${m.innerDrive} supports ${b.shortPlanet}'s mandate of ${b.destinyPull}.`,
+        `You perform strongest in roles that let ${m.shortPlanet}'s day-to-day instincts support ${b.shortPlanet}'s long-term path.`,
         harmony === "dynamic"
-          ? `Early career friction often comes from taking roles suited only to Mulank ${mulank} while ignoring the broader growth demanded by Bhagyank ${bhagyank}. Bridges that combine ${m.careers[0].toLowerCase()} with ${b.careers[0].toLowerCase()} turn that tension into rare competitive advantage.`
-          : `Because both numbers cooperate naturally, promotions and independent ventures gain traction cleanly when you schedule launches on ${b.days[0]} or ${m.days[0]}.`,
+          ? `Early friction often comes from choosing work that suits only Mulank ${mulank} while ignoring Bhagyank ${bhagyank}. Hybrid roles bridging both lists below turn that contrast into an edge.`
+          : `Both sides cooperate smoothly, so launches and promotions build steady traction when scheduled on ${m.days[0]} or ${b.days[0]}.`,
       ];
 
   const careerRoles = Array.from(new Set([...m.careers, ...b.careers]));
 
   const loveDynamics = [
-    `Inside relationships, your Mulank ${mulank} side craves ${m.loveNeed}. Meanwhile, your longer Destiny arc (${bhagyank}) matures when you practice ${b.loveNeed}.`,
+    `In relationships, your Mulank ${mulank} side asks for ${m.loveNeed}. Over the long term, Bhagyank ${bhagyank} deepens when you also honor ${b.loveNeed}.`,
     harmony === "dynamic"
-      ? `At times partners notice a dual rhythm: crisp ${m.shortPlanet} moods at work transitioning slowly into ${b.shortPlanet} responsibilities at home. Naming expectations openly prevents small misunderstandings from hardening into distance.`
-      : `Your planetary alignment supports warm companionship when both mutual space and shared long-term goals are respected cleanly.`,
+      ? `Partners may notice a shift between your brisk ${m.shortPlanet} workday pace and quieter ${b.shortPlanet} needs at home. Naming expectations early prevents small misunderstandings from lingering.`
+      : `With mutual respect and clear long-term goals, this pairing settles easily into warm, steady companionship.`,
   ];
 
   const moneyAndTiming = [
-    `Wealth grows steadier after your late twenties as Bhagyank ${bhagyank} settles into stride. Use ${m.shortPlanet}'s discipline against ${m.blindSpot} so short-term wins compound cleanly.`,
-    `Favorable days across this pairing center on ${m.days[0]} and ${b.days[0]}, supported by palette accents of ${m.colours[0]} and ${b.colours[0]}.`,
+    `Finances stabilize noticeably in your late twenties and thirties as Bhagyank ${bhagyank} matures. Consistency and patience compound far better than rushed bets.`,
+    `Schedule key deals or fresh starts around ${m.days[0]} and ${b.days[0]} when your focus feels clearest.`,
   ];
 
   const remedies = Array.from(
@@ -368,7 +380,7 @@ export function buildMulankBhagyankPair(mulank: number, bhagyank: number): Mulan
       `mulank ${mulank} compatibility with bhagyank ${bhagyank}`,
       `${m.shortPlanet.toLowerCase()} ${b.shortPlanet.toLowerCase()} numerology`,
     ],
-    headline: `Mulank ${mulank} and Bhagyank ${bhagyank}: ${archetypeTitle}`,
+    headline: `Mulank ${mulank} and Bhagyank ${bhagyank} Combination`,
     archetypeTitle,
     mulankPlanet: m.planet,
     bhagyankPlanet: b.planet,
