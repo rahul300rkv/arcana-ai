@@ -70,6 +70,56 @@ export function composeLocalizedTarotCopy(
       ? symbols.map((s) => `${s.name}: ${s.meaning}`).join(" ")
       : "";
 
+  if (lang === "ta") {
+    const isElementalPlanet = page.planet.startsWith("Elemental");
+    const taZodiac = locZodiac.replace(/\s*\([^)]*\)/g, "").trim();
+    const taPlanet = locPlanet.replace(/\s*\([^)]*\)/g, "").trim();
+    const taIntro = isElementalPlanet
+      ? `${locName} (${kwLine}) அட்டை ரைடர்–வெயிட்–ஸ்மித் சின்னங்கள், ${locElement} இயக்கம் மற்றும் ${taZodiac} ராசிகளின் அடிப்படையில் விளக்கப்படுகிறது.`
+      : meta.introFmt(locName, kwLine, locElement, taPlanet, taZodiac);
+    const revKwThree = reversedKeywords.slice(0, 3).join(", ");
+    const taSpiritBase = isElementalPlanet ? locElement : `${taPlanet} கிரக`;
+    return {
+      intro: taIntro,
+      numberLabel,
+      archetype: deep.arch,
+      uprightKeywords,
+      reversedKeywords,
+      cardOfTheDay: {
+        energy: deep.essence,
+        leanInto: firstAdvice,
+        watchOutFor: meta.watchOutFmt(revKwShort || quick.reversed, quick.reversed),
+      },
+      overview: [deep.scene],
+      upright: [
+        meta.uprightMainFmt(locName, quick.upright, deep.essence),
+        meta.uprightSecondFmt(locName, deep.advice[1]),
+      ],
+      reversed: [
+        meta.reversedMainFmt(locName, quick.reversed),
+        meta.reversedSecondFmt(locName, deep.essence),
+      ],
+      outcomeUpright: meta.outcomeUpFmt(locName, kwLine, deep.essence),
+      outcomeReversed: meta.outcomeRevFmt(locName, revKwThree || quick.reversed),
+      timeline: [
+        { label: "Past", text: meta.pastFmt(locName, kwLine) },
+        { label: "Present", text: meta.presentFmt(locName, quick.upright) },
+        { label: "Future", text: meta.futureFmt(locName, kwLine, deep.advice[1]) },
+      ],
+      love: [`${quick.love}. ${meta.loveSecondFmt(locName, quick.reversed, locElement)}`],
+      career: [`${quick.career}. ${meta.careerSecondFmt(locName, quick.reversed)}`],
+      finance: [`${quick.finance}. ${meta.financeSecondFmt(locName, quick.reversed)}`],
+      health: [deep.health],
+      spiritual: [`${quick.spirituality}. ${meta.spiritualSecondFmt(locName, taSpiritBase, deep.essence)}`],
+      yesNoText: meta.yesNoUpFmt(locName, page.yesNo, quick.upright),
+      yesNoReversedText: meta.yesNoRevFmt(locName, page.yesNoReversed, quick.reversed),
+      advice: [deep.advice[0], deep.advice[1]],
+      journalPrompts: [deep.prompts[0], deep.prompts[1]],
+      meditation: deep.meditation,
+      affirmation: deep.affirmation,
+    };
+  }
+
   const intro = `${locName} (${kwLine}) — ${deep.essence} (${locElement} · ${locPlanet}, ${locZodiac})`;
 
   return {
