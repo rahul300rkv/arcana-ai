@@ -63,13 +63,17 @@ export function LandingNav() {
                 {link.label}
               </Link>
             ))}
-            <Link
-              to="/hi"
-              onClick={() => setLanguage("hi")}
-              className="whitespace-nowrap text-sm font-semibold text-[#f5e7d0] transition-all duration-200 hover:text-[#fffaf0] hover:underline underline-offset-4 [.light_&]:text-[#64192b] [.light_&]:hover:text-[#2b0a12]"
-            >
-              {t("lnav.hindiHub")}
-            </Link>
+            {(selectValue === "en" || selectValue === "hi" || selectValue === "hinglish") && (
+              <Link
+                to="/hi"
+                hrefLang="hi"
+                localize={false}
+                onClick={() => setLanguage("hi")}
+                className="whitespace-nowrap text-sm font-semibold text-[#f5e7d0] transition-all duration-200 hover:text-[#fffaf0] hover:underline underline-offset-4 [.light_&]:text-[#64192b] [.light_&]:hover:text-[#2b0a12]"
+              >
+                {t("lnav.hindiHub")}
+              </Link>
+            )}
           </nav>
 
           <div className="hidden items-center gap-2.5 sm:flex">
@@ -132,16 +136,20 @@ export function LandingNav() {
                 {link.label}
               </Link>
             ))}
-            <Link
-              to="/hi"
-              onClick={() => {
-                setLanguage("hi");
-                setOpen(false);
-              }}
-              className="flex min-h-12 items-center rounded-lg px-3 py-2.5 text-base font-semibold text-[#f5e7d0] transition-colors hover:bg-[#f5e7d0]/[0.08] hover:text-[#fffaf0] [.light_&]:text-[#64192b] [.light_&]:hover:bg-[#4a1220]/[0.06] [.light_&]:hover:text-[#2b0a12]"
-            >
-              {t("lnav.hindiHub")} (/hi)
-            </Link>
+            {(selectValue === "en" || selectValue === "hi" || selectValue === "hinglish") && (
+              <Link
+                to="/hi"
+                hrefLang="hi"
+                localize={false}
+                onClick={() => {
+                  setLanguage("hi");
+                  setOpen(false);
+                }}
+                className="flex min-h-12 items-center rounded-lg px-3 py-2.5 text-base font-semibold text-[#f5e7d0] transition-colors hover:bg-[#f5e7d0]/[0.08] hover:text-[#fffaf0] [.light_&]:text-[#64192b] [.light_&]:hover:bg-[#4a1220]/[0.06] [.light_&]:hover:text-[#2b0a12]"
+              >
+                {t("lnav.hindiHub")} (/hi)
+              </Link>
+            )}
 
             <div className="mt-2 flex items-center justify-between gap-3 border-t border-[#f5e7d0]/15 pt-3 [.light_&]:border-[#4a1220]/12">
               <span className="text-base text-[#dcc8b2] [.light_&]:text-[#4a1824]">
