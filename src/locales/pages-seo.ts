@@ -183,7 +183,7 @@ const STATIC_LOCALIZED_SEO: Record<string, StaticMetaInput> = {
     title: {
       en: "Free One Card Tarot Reading (1-Card Daily Pull) | AstroFree",
       hi: "वन कार्ड टैरो रीडिंग: आज का मुफ्त दैनिक कार्ड | AstroFree",
-      hinglish: "Free One Card Tarot Reading (1-Card Daily Pull) | AstroFree",
+      hinglish: "One Card Tarot Reading: Free Daily Pull (Hinglish) | AstroFree",
       bn: "ওয়ান কার্ড ট্যারো রিডিং: ফ্রি দৈনিক কার্ড | AstroFree",
       te: "వన్ కార్డ్ టారో రీడింగ్: ఉచిత రోజువారీ కార్డు | AstroFree",
       mr: "एक कार्ड टॅरो वाचन: आजचे मोफत कार्ड | AstroFree",
@@ -216,7 +216,7 @@ const STATIC_LOCALIZED_SEO: Record<string, StaticMetaInput> = {
     title: {
       en: "Free 3 Card Tarot Reading: Past, Present & Future | AstroFree",
       hi: "तीन कार्ड टैरो रीडिंग: भूत, वर्तमान और भविष्य | AstroFree",
-      hinglish: "Free 3 Card Tarot Reading: Past, Present & Future | AstroFree",
+      hinglish: "3 Card Tarot Reading: Past, Present & Future (Hinglish) | AstroFree",
       bn: "থ্রি কার্ড ট্যারো রিডিং: অতীত, বর্তমান ও ভবিষ্যৎ | AstroFree",
       te: "త్రీ కార్డ్ టారో రీడింగ్: గతం, వర్తమానం & భవిష్యత్తు | AstroFree",
       mr: "तीन कार्ड टॅरो वाचन: भूतकाळ, वर्तमान आणि भविष्य | AstroFree",
@@ -579,7 +579,7 @@ const STATIC_LOCALIZED_SEO: Record<string, StaticMetaInput> = {
     title: {
       en: "All 22 Major Arcana Tarot Cards Meanings (0–21) | AstroFree",
       hi: "सभी 22 मेजर आर्काना टैरो कार्ड्स के अर्थ (0–21) | AstroFree",
-      hinglish: "All 22 Major Arcana Tarot Cards Meanings (0–21) | AstroFree",
+      hinglish: "Sabhi 22 Major Arcana Tarot Cards Meanings (0–21) | AstroFree",
       bn: "২২টি মেজর আর্কানা ট্যারো কার্ডের অর্থ (০–XXI) | AstroFree",
       te: "22 మేజర్ ఆర్కానా టారో కార్డుల అర్థాలు (0–21) | AstroFree",
       mr: "२२ मेजर आर्काना टॅरो कार्ड्सचे अर्थ (०–२१) | AstroFree",
