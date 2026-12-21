@@ -122,7 +122,7 @@ export async function renderRoute(urlPath: string): Promise<PrerenderResult> {
                 ? link.hreflang
                 : null;
           if (rawLang) {
-            alternateMap.set(`${rawLang}:${link.href}`, {
+            alternateMap.set(rawLang, {
               hreflang: rawLang,
               href: link.href,
             });
@@ -152,6 +152,14 @@ export async function renderRoute(urlPath: string): Promise<PrerenderResult> {
         }
       }
     }
+  }
+
+  if (!metaMap.has("property:og:locale") && routeLocale.meta.ogLocale) {
+    metaMap.set("property:og:locale", {
+      attr: "property",
+      key: "og:locale",
+      content: routeLocale.meta.ogLocale,
+    });
   }
 
   const headLines: string[] = [`<title>${escapeHtml(title)}</title>`];
