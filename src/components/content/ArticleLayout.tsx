@@ -9,6 +9,7 @@ import { ShareButtons } from "./ShareButtons";
 import { DisplayAd } from "@/components/ads/DisplayAd";
 import { useLanguage, useTranslate } from "@/lib/i18n";
 import { getBcp47 } from "@/lib/language";
+import { localizePath, stripLocalePrefix } from "@/locales";
 
 interface Props {
   crumbs: Crumb[];
@@ -59,6 +60,14 @@ export function ArticleLayout({
   const t = useTranslate();
   const [language] = useLanguage();
   const locale = getBcp47(language);
+  let localizedShareUrl = url;
+  try {
+    const parsed = new URL(url);
+    const localizedPathname = localizePath(stripLocalePrefix(parsed.pathname), language);
+    localizedShareUrl = `${parsed.origin}${localizedPathname === "/" ? "" : localizedPathname}`;
+  } catch {
+    localizedShareUrl = url;
+  }
 
   return (
     <div className="relative min-h-dvh">
@@ -97,7 +106,7 @@ export function ArticleLayout({
               </span>
             </div>
             <div className="mt-5">
-              <ShareButtons title={title} url={url} />
+              <ShareButtons title={title} url={localizedShareUrl} />
             </div>
           </div>
           {aside && <div className="mx-auto w-full max-w-[220px] sm:mx-0">{aside}</div>}
