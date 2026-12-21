@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useLoaderData } from "@tanstack/react-router";
 import { Link } from "@/components/LocalizedLink";
 import {
   BookOpen,
@@ -19,16 +20,26 @@ import { GlassCard } from "@/components/arcana/GlassCard";
 import { BhagyankCalculator } from "@/components/bhagyank/BhagyankCalculator";
 import { BhagyankMeaningsAccordion } from "@/components/bhagyank/BhagyankMeaningsAccordion";
 import { InArticleAd } from "@/components/ads/InArticleAd";
-import { BHAGYANK_EXAMPLES, BHAGYANK_FAQS, BHAGYANK_UPDATED } from "@/data/bhagyank";
+import {
+  BHAGYANK_EXAMPLES,
+  BHAGYANK_FAQS,
+  BHAGYANK_UPDATED,
+  type BhagyankMeaning,
+} from "@/data/bhagyank";
 import { SITE_URL } from "@/lib/site";
 import { useLanguage, useTranslate } from "@/lib/i18n";
 import { getBhagyankLocale } from "@/locales/guides-num-i18n";
 import { getLoShuLocale } from "@/locales/loshu";
+import { getBhagyankEditorial } from "@/locales/bhagyank-namank-i18n";
 
 export function BhagyankCalculatorScreen() {
   const [language] = useLanguage();
   const t = useTranslate();
   const loc = getBhagyankLocale(language);
+  const ed = getBhagyankEditorial(language);
+  const data = useLoaderData({ strict: false }) as {
+    calcMeanings?: Record<number, BhagyankMeaning>;
+  };
   const [openMeaning, setOpenMeaning] = useState<string | undefined>(undefined);
 
   function handleViewMeaning(value: number) {
@@ -66,25 +77,31 @@ export function BhagyankCalculatorScreen() {
         id="what-is-bhagyank"
         title={loc.secWhatIs}
         icon={BookOpen}
-        paragraphs={[
-          "Bhagyank, also known as the Destiny Number or Life Path Number, is a core figure in numerological tradition, calculated by reducing every digit of your complete date of birth (day, month and year together) to a single number. Where Mulank looks only at the day you were born, Bhagyank is read as a wider signature drawn from your whole birthdate.",
-          "In classical Pythagorean numerology and in Vedic numerology alike, Bhagyank is generally treated as one of the most significant numbers in a person's chart, said to describe overall direction, the kind of lessons a life tends to circle back to, and the broad shape of opportunity and challenge a person will likely encounter.",
-          "It's worth being clear about what this actually is: a traditional, belief-based framework for reflection, not a scientifically validated predictor of outcomes. AstroFree presents Bhagyank as a tool for self-exploration and conversation-starting, in the same spirit as its tarot readings.",
-        ]}
+        paragraphs={
+          ed?.whatIs ?? [
+            "Bhagyank, also known as the Destiny Number or Life Path Number, is a core figure in numerological tradition, calculated by reducing every digit of your complete date of birth (day, month and year together) to a single number. Where Mulank looks only at the day you were born, Bhagyank is read as a wider signature drawn from your whole birthdate.",
+            "In classical Pythagorean numerology and in Vedic numerology alike, Bhagyank is generally treated as one of the most significant numbers in a person's chart, said to describe overall direction, the kind of lessons a life tends to circle back to, and the broad shape of opportunity and challenge a person will likely encounter.",
+            "It's worth being clear about what this actually is: a traditional, belief-based framework for reflection, not a scientifically validated predictor of outcomes. AstroFree presents Bhagyank as a tool for self-exploration and conversation-starting, in the same spirit as its tarot readings.",
+          ]
+        }
       />
 
       <ContentSection
         id="how-calculated"
         title={loc.secHowCalc}
         icon={Calculator}
-        paragraphs={[
-          "The method is simple: write out your date of birth as day, month, and full four-digit year, then add together every individual digit. If the result is more than one digit, add those digits together again, and repeat, until you reach a single digit. The one exception is if an intermediate sum lands on 11, 22, or 33: tradition holds that these Master Numbers are preserved rather than reduced further.",
-        ]}
+        paragraphs={
+          ed?.howCalc ?? [
+            "The method is simple: write out your date of birth as day, month, and full four-digit year, then add together every individual digit. If the result is more than one digit, add those digits together again, and repeat, until you reach a single digit. The one exception is if an intermediate sum lands on 11, 22, or 33: tradition holds that these Master Numbers are preserved rather than reduced further.",
+          ]
+        }
       >
         <div className="grid gap-4 sm:grid-cols-2">
-          {BHAGYANK_EXAMPLES.map((ex) => (
+          {BHAGYANK_EXAMPLES.map((ex, idx) => (
             <GlassCard key={ex.dob} className="p-5">
-              <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground">{ex.label}</p>
+              <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground">
+                {ed?.exampleLabels[idx] ?? ex.label}
+              </p>
               <p className="mt-2 font-display text-sm text-foreground/90">
                 {t("calcUi.yourDob")}: {ex.dob}
               </p>
@@ -103,7 +120,11 @@ export function BhagyankCalculatorScreen() {
       </ContentSection>
 
       <ContentSection id="meanings" title={loc.secMeanings} icon={Sparkles}>
-        <BhagyankMeaningsAccordion openValue={openMeaning} onOpenValueChange={setOpenMeaning} />
+        <BhagyankMeaningsAccordion
+          openValue={openMeaning}
+          onOpenValueChange={setOpenMeaning}
+          meaningsOverride={data?.calcMeanings}
+        />
       </ContentSection>
 
       <InArticleAd />
@@ -112,11 +133,13 @@ export function BhagyankCalculatorScreen() {
         id="bhagyank-vs-mulank"
         title={loc.secVs}
         icon={Compass}
-        paragraphs={[
-          "Mulank and Bhagyank are the two numbers people most often confuse, and the difference comes down to which part of your date of birth is used. Mulank (also called the birth, driver, or psychic number) is calculated from your day of birth alone. If you were born on the 23rd of any month, your Mulank is 5 (2 + 3), regardless of the month or year.",
-          "Bhagyank uses your complete date of birth: day, month, and year, all reduced together. It's a slower calculation because there's more to add, but it's traditionally read as the broader of the two figures: less about your instinctive, day-to-day personality (Mulank's territory) and more about the overall arc of your life: the kind of path you're on and the lessons that tend to recur across it.",
-          "Most practitioners treat the two as complementary rather than competing. Mulank is often described as how you show up; Bhagyank as where you're headed. Reading them together, rather than picking one, is the traditional approach.",
-        ]}
+        paragraphs={
+          ed?.vs ?? [
+            "Mulank and Bhagyank are the two numbers people most often confuse, and the difference comes down to which part of your date of birth is used. Mulank (also called the birth, driver, or psychic number) is calculated from your day of birth alone. If you were born on the 23rd of any month, your Mulank is 5 (2 + 3), regardless of the month or year.",
+            "Bhagyank uses your complete date of birth: day, month, and year, all reduced together. It's a slower calculation because there's more to add, but it's traditionally read as the broader of the two figures: less about your instinctive, day-to-day personality (Mulank's territory) and more about the overall arc of your life: the kind of path you're on and the lessons that tend to recur across it.",
+            "Most practitioners treat the two as complementary rather than competing. Mulank is often described as how you show up; Bhagyank as where you're headed. Reading them together, rather than picking one, is the traditional approach.",
+          ]
+        }
       >
         <Link
           to="/numerology/mulank"
@@ -130,41 +153,47 @@ export function BhagyankCalculatorScreen() {
         id="bhagyank-career"
         title={loc.secCareer}
         icon={Briefcase}
-        paragraphs={[
-          "Numerological tradition associates each Bhagyank number with a broad set of career tendencies: 1s toward founding and leading, 8s toward business and finance, 6s toward caregiving and service professions, and so on, as detailed number-by-number above. These associations come from centuries of numerological practice, not from labour-market data or psychometric research, and should be read as prompts for reflection rather than a career test.",
-          "Used thoughtfully, a Bhagyank reading can be a useful mirror: a way to ask whether your current work draws on the strengths your number describes, or asks you to consistently work against your grain. It isn't a substitute for genuine career guidance, aptitude assessment, or professional counselling.",
-        ]}
+        paragraphs={
+          ed?.career ?? [
+            "Numerological tradition associates each Bhagyank number with a broad set of career tendencies: 1s toward founding and leading, 8s toward business and finance, 6s toward caregiving and service professions, and so on, as detailed number-by-number above. These associations come from centuries of numerological practice, not from labour-market data or psychometric research, and should be read as prompts for reflection rather than a career test.",
+            "Used thoughtfully, a Bhagyank reading can be a useful mirror: a way to ask whether your current work draws on the strengths your number describes, or asks you to consistently work against your grain. It isn't a substitute for genuine career guidance, aptitude assessment, or professional counselling.",
+          ]
+        }
       />
 
       <ContentSection
         id="bhagyank-relationships"
         title={loc.secRelationships}
         icon={Heart}
-        paragraphs={[
-          "In numerological tradition, comparing two people's Bhagyank numbers is sometimes used as a lens on relationship dynamics, where two paths might naturally align, and where they might create friction that takes conscious effort to navigate. A 1 and a 2, for instance, are traditionally described as a study in contrasts: independence meeting a need for partnership.",
-          "These readings are best treated as general and non-deterministic. No number combination is described in serious numerological practice as guaranteeing compatibility or incompatibility: real relationships are shaped by communication, shared values, and effort far more than by any single calculation.",
-        ]}
+        paragraphs={
+          ed?.relationships ?? [
+            "In numerological tradition, comparing two people's Bhagyank numbers is sometimes used as a lens on relationship dynamics, where two paths might naturally align, and where they might create friction that takes conscious effort to navigate. A 1 and a 2, for instance, are traditionally described as a study in contrasts: independence meeting a need for partnership.",
+            "These readings are best treated as general and non-deterministic. No number combination is described in serious numerological practice as guaranteeing compatibility or incompatibility: real relationships are shaped by communication, shared values, and effort far more than by any single calculation.",
+          ]
+        }
       />
 
       <ContentSection
         id="bhagyank-life-path"
         title={loc.secExtra}
         icon={RouteIcon}
-        paragraphs={[
-          "Bhagyank is the term used in Indian numerology; 'Life Path Number' is the term most Western numerologists use. They're commonly compared because both are typically derived by reducing a complete date of birth to a single digit, but the traditions developed separately, and calculation conventions (such as how and when Master Numbers are preserved) can differ between systems and even between individual practitioners. Treat the comparison as a useful reference point rather than a strict equivalence.",
-          "The stated limitation, even within numerological tradition itself, is that a Bhagyank or Life Path number describes broad tendencies, not fixed outcomes. It doesn't account for upbringing, circumstance, personal choice, or the countless other factors that shape an actual life. Most thoughtful practitioners treat it as one lens among many, worth holding loosely rather than as a script to follow.",
-        ]}
+        paragraphs={
+          ed?.extra ?? [
+            "Bhagyank is the term used in Indian numerology; 'Life Path Number' is the term most Western numerologists use. They're commonly compared because both are typically derived by reducing a complete date of birth to a single digit, but the traditions developed separately, and calculation conventions (such as how and when Master Numbers are preserved) can differ between systems and even between individual practitioners. Treat the comparison as a useful reference point rather than a strict equivalence.",
+            "The stated limitation, even within numerological tradition itself, is that a Bhagyank or Life Path number describes broad tendencies, not fixed outcomes. It doesn't account for upbringing, circumstance, personal choice, or the countless other factors that shape an actual life. Most thoughtful practitioners treat it as one lens among many, worth holding loosely rather than as a script to follow.",
+          ]
+        }
       />
 
       <ContentSection id="faq" title={t("common.faqHeading")} icon={HelpCircle}>
-        <FAQAccordion items={BHAGYANK_FAQS} />
+        <FAQAccordion items={ed?.faqs ?? BHAGYANK_FAQS} />
       </ContentSection>
 
       <KeepExploring
         links={[
           {
             to: "/numerology/mulank",
-            label: "Mulank (Birth Number) Guide",
+            label: ed?.mulankGuideLabel ?? "Mulank (Birth Number) Guide",
             blurb: t("numerologyLanding.step1Body"),
           },
           {
@@ -174,7 +203,7 @@ export function BhagyankCalculatorScreen() {
           },
           {
             to: "/guide/numerology",
-            label: "Mulank & Numerology Guide",
+            label: ed?.numGuideLabel ?? "Mulank & Numerology Guide",
             blurb: t("numerologyLanding.subtitle"),
           },
           {

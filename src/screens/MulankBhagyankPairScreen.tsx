@@ -179,6 +179,8 @@ export function MulankBhagyankPairScreen({ pair }: { pair: MulankBhagyankProfile
                   <Link
                     to="/hi/numerology/$slug"
                     params={{ slug: p.slug }}
+                    hrefLang="hi"
+                    lang="hi"
                     localize={false}
                     onClick={() => setLanguage("hi")}
                     className="rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-1.5 text-[color:var(--gold)] hover:border-[color:var(--gold)]/50"
@@ -189,6 +191,8 @@ export function MulankBhagyankPairScreen({ pair }: { pair: MulankBhagyankProfile
                   <Link
                     to="/numerology/$slug"
                     params={{ slug: p.slug }}
+                    hrefLang="en"
+                    lang="en"
                     localize={false}
                     onClick={() => setLanguage("en")}
                     className="rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-1.5 text-[color:var(--gold)] hover:border-[color:var(--gold)]/50"

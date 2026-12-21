@@ -30,8 +30,6 @@ import type { MulankBhagyankProfile } from "@/data/mulank-bhagyank-pairs";
 import { MulankArticle } from "@/components/content/MulankArticle";
 import { MulankBhagyankPairScreen } from "@/screens/MulankBhagyankPairScreen";
 import { SITE_URL } from "@/lib/site";
-import { localizePath } from "@/locales";
-import { localizeNumerologyPage } from "@/locales/numerology-pages-i18n";
 import { useLanguage, useTranslate } from "@/lib/i18n";
 import { BREADCRUMB_LABELS } from "@/locales/pages-seo";
 import { getLocalizedNumerologyArchetype, getNumerologyNumUi } from "@/locales/guides-num-i18n";
@@ -43,6 +41,7 @@ import {
 } from "@/locales/card-terms";
 import { localizeColours, localizeDays } from "@/locales/mulank-pairs-i18n";
 import type { LocalizedMulankEntry } from "@/locales/mulank-pages/types";
+import type { LocalizedNumerologyContent } from "@/locales/life-path-i18n";
 
 export function NumerologyNumberScreen() {
   const [language] = useLanguage();
@@ -54,6 +53,7 @@ export function NumerologyNumberScreen() {
     mulank?: MulankPage;
     pair?: MulankBhagyankProfile;
     localizedMulank?: LocalizedMulankEntry;
+    localizedNum?: LocalizedNumerologyContent;
     relatedMulankArchetypes?: Record<number, string>;
     wordCount?: number;
   };
@@ -68,9 +68,8 @@ export function NumerologyNumberScreen() {
       />
     );
   }
-  const basePage = data.page ?? data.numPage;
-  if (!basePage) return null;
-  const page = localizeNumerologyPage(basePage, language);
+  const page = data.page ?? data.numPage;
+  if (!page) return null;
   const path = `/numerology/${page.slug}`;
   const index = NUMEROLOGY_PAGES.findIndex((p) => p.slug === page.slug);
   const prev = index > 0 ? NUMEROLOGY_PAGES[index - 1] : undefined;
@@ -83,29 +82,50 @@ export function NumerologyNumberScreen() {
     growth: t("calcUi.growthPair"),
   } as const;
 
+  const loc = data.localizedNum;
   const localizedLabel = page.isMaster
     ? `${ui.masterWord} ${page.number}`
     : `${ui.lifePathWord} ${page.number}`;
-  const localizedArchetype = getLocalizedNumerologyArchetype(page.slug, page.archetype, language);
+  const localizedArchetype = loc?.archetype ?? getLocalizedNumerologyArchetype(page.slug, page.archetype, language);
   const headingTitle = `${localizedLabel}: ${localizedArchetype}`;
   const localizedTarot = getLocalizedCardNameBySlug(page.tarotSlug, page.tarotCard, language);
   const localizedPlanet = getLocalizedPlanet(page.planet, language);
   const localizedElement = getLocalizedElement(page.element, language);
-  const highMatches = page.compatibility
+  const compatItems = loc?.compatibility ?? page.compatibility;
+  const highMatches = compatItems
     .filter((c) => c.verdict === "high")
     .map((c) => c.number)
     .join(", ");
+  const heroText = loc?.hero ?? page.hero;
+  const quickAnswerText = loc?.quickAnswer ?? page.quickAnswer;
+  const calcNoteText = loc?.calculationNote ?? page.calculationNote;
+  const meaningItems = loc?.meaning ?? page.meaning;
+  const personalityItems = loc?.personality ?? page.personality;
+  const strengthItems = loc?.strengths.length ? loc.strengths : page.strengths;
+  const weaknessItems = loc?.weaknesses.length ? loc.weaknesses : page.weaknesses;
+  const careerItems = loc?.career.length ? loc.career : page.career;
+  const careerPathItems = loc?.careerPaths.length ? loc.careerPaths : page.careerPaths;
+  const relationshipItems = loc?.relationships.length ? loc.relationships : page.relationships;
+  const marriageItems = loc?.marriage ?? page.marriage;
+  const moneyItems = loc?.money.length ? loc.money : page.money;
+  const healthItems = loc?.health.length ? loc.health : page.health;
+  const spiritualItems = loc?.spiritual ?? page.spiritual;
+  const lessonItems = loc?.lifeLessons ?? page.lifeLessons;
+  const promptItems = loc?.journalPrompts ?? page.journalPrompts;
+  const affirmationText = loc?.affirmation ?? page.affirmation;
+  const totalWords = loc?.wordCount ?? page.wordCount;
+  const readMins = loc ? Math.max(4, Math.round(totalWords / 180)) : page.readingMinutes;
 
   return (
     <ArticleLayout
       crumbs={[{ label: BREADCRUMB_LABELS.numerology[language], to: "/numerology" }, { label: localizedLabel }]}
       eyebrow={localizedLabel}
       title={headingTitle}
-      intro={page.hero}
-      url={`${SITE_URL}${localizePath(path, language)}`}
+      intro={heroText}
+      url={`${SITE_URL}${path}`}
       updated={page.updated}
-      readingMinutes={page.readingMinutes}
-      wordCount={page.wordCount}
+      readingMinutes={readMins}
+      wordCount={totalWords}
       aside={
         <GlassCard className="grid aspect-square place-items-center p-6">
           <span className="font-display text-6xl aurora-text tabular-nums">{page.number}</span>
@@ -122,14 +142,14 @@ export function NumerologyNumberScreen() {
           <h2 id="quick-summary-heading" className="mt-1 font-display text-xl text-foreground sm:text-2xl">
             {ui.whatDoesMeanPrefix} {localizedLabel}{ui.whatDoesMeanSuffix ? ` ${ui.whatDoesMeanSuffix}` : ""}
           </h2>
-          <p className="mt-3 text-base leading-relaxed text-foreground/90">{page.quickAnswer}</p>
+          <p className="mt-3 text-base leading-relaxed text-foreground/90">{quickAnswerText}</p>
 
           <dl className="mt-5 grid gap-4 border-t border-white/10 pt-5 text-sm sm:grid-cols-2">
             <div>
               <dt className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">
                 {t("calcUi.howCalc")}
               </dt>
-              <dd className="mt-1 leading-relaxed text-muted-foreground">{page.calculationNote}</dd>
+              <dd className="mt-1 leading-relaxed text-muted-foreground">{calcNoteText}</dd>
             </div>
             <div>
               <dt className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">
@@ -196,19 +216,19 @@ export function NumerologyNumberScreen() {
         id="meaning"
         title={`${localizedLabel} ${ui.meaningSuffix}`.trim()}
         icon={BookOpen}
-        paragraphs={page.meaning}
+        paragraphs={meaningItems}
       />
       <ContentSection
         id="personality"
         title={ui.personalityTraits}
         icon={Sparkles}
-        paragraphs={page.personality}
+        paragraphs={personalityItems}
       >
         <div className="grid gap-4 md:grid-cols-2">
           <GlassCard className="p-6">
             <h3 className="font-display text-lg text-[var(--gold)]">{t("calcUi.strengths")}</h3>
             <ul className="mt-3 space-y-2 text-base sm:text-[15px] leading-relaxed text-muted-foreground">
-              {page.strengths.map((s) => (
+              {strengthItems.map((s) => (
                 <li key={s} className="flex gap-2">
                   <span aria-hidden className="text-[var(--gold)]">•</span>
                   <span>{s}</span>
@@ -219,7 +239,7 @@ export function NumerologyNumberScreen() {
           <GlassCard className="p-6">
             <h3 className="font-display text-lg">{t("calcUi.challenges")}</h3>
             <ul className="mt-3 space-y-2 text-base sm:text-[15px] leading-relaxed text-muted-foreground">
-              {page.weaknesses.map((s) => (
+              {weaknessItems.map((s) => (
                 <li key={s} className="flex gap-2">
                   <span aria-hidden className="text-muted-foreground/70">•</span>
                   <span>{s}</span>
@@ -230,9 +250,9 @@ export function NumerologyNumberScreen() {
         </div>
       </ContentSection>
 
-      <ContentSection id="career" title={t("calcUi.careerWork")} icon={Briefcase} paragraphs={page.career}>
+      <ContentSection id="career" title={t("calcUi.careerWork")} icon={Briefcase} paragraphs={careerItems}>
         <div className="flex flex-wrap gap-2">
-          {page.careerPaths.map((c) => (
+          {careerPathItems.map((c) => (
             <span key={c} className="rounded-full glass px-3 py-1 text-xs text-muted-foreground">
               {c}
             </span>
@@ -244,26 +264,26 @@ export function NumerologyNumberScreen() {
         id="relationships"
         title={t("calcUi.loveRel")}
         icon={HeartHandshake}
-        paragraphs={page.relationships}
+        paragraphs={relationshipItems}
       />
       <ContentSection
         id="marriage"
         title={t("calcUi.marriageFamily")}
         icon={Users}
-        paragraphs={page.marriage}
+        paragraphs={marriageItems}
       />
-      <ContentSection id="money" title={t("calcUi.moneyFin")} icon={Coins} paragraphs={page.money} />
+      <ContentSection id="money" title={t("calcUi.moneyFin")} icon={Coins} paragraphs={moneyItems} />
       <ContentSection
         id="health"
         title={t("tarotUi.healthHeading")}
         icon={HeartPulse}
-        paragraphs={page.health}
+        paragraphs={healthItems}
       />
       <ContentSection
         id="spiritual"
         title={t("calcUi.spiritualPath")}
         icon={MoonStar}
-        paragraphs={page.spiritual}
+        paragraphs={spiritualItems}
       />
 
       <InArticleAd />
@@ -274,7 +294,7 @@ export function NumerologyNumberScreen() {
         icon={HeartHandshake}
       >
         <div className="grid gap-4 sm:grid-cols-2">
-          {page.compatibility.map((c) => {
+          {compatItems.map((c) => {
             const singleDigit = /^[1-9]$/.test(c.number.trim()) ? Number(c.number.trim()) : null;
             const masterSlug =
               c.number.trim() === "11"
@@ -326,7 +346,7 @@ export function NumerologyNumberScreen() {
 
       <ContentSection id="lessons" title={t("calcUi.lifeLessons")} icon={Lightbulb}>
         <ul className="space-y-3">
-          {page.lifeLessons.map((l, i) => (
+          {lessonItems.map((l, i) => (
             <li key={i} className="flex gap-3 text-base sm:text-[15px] leading-relaxed text-muted-foreground">
               <span
                 aria-hidden
@@ -353,7 +373,7 @@ export function NumerologyNumberScreen() {
           <GlassCard className="p-6">
             <h3 className="font-display text-lg">{ui.journalPrompts}</h3>
             <ul className="mt-3 space-y-2 text-base sm:text-[15px] leading-relaxed text-muted-foreground">
-              {page.journalPrompts.map((p, i) => (
+              {promptItems.map((p, i) => (
                 <li key={i} className="flex gap-2">
                   <span aria-hidden className="text-[var(--gold)]">•</span>
                   <span>{p}</span>
@@ -364,7 +384,7 @@ export function NumerologyNumberScreen() {
           <GlassCard className="p-6">
             <h3 className="font-display text-lg">{ui.affirmation}</h3>
             <p className="mt-3 text-base sm:text-[15px] italic leading-relaxed text-foreground/90">
-              “{page.affirmation}”
+              “{affirmationText}”
             </p>
             <p className="mt-4 text-base sm:text-sm text-muted-foreground">
               {ui.tarotArchetype}{" "}
@@ -388,7 +408,7 @@ export function NumerologyNumberScreen() {
           .map((p) => ({
             slug: p.slug,
             name: p.isMaster ? `${ui.masterWord} ${p.number}` : `${ui.lifePathWord} ${p.number}`,
-            subtitle: p.archetype,
+            subtitle: getLocalizedNumerologyArchetype(p.slug, p.archetype, language),
             base: "/numerology/$slug" as const,
           }))}
       />
