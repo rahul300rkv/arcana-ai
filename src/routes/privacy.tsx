@@ -12,6 +12,21 @@ export const Route = createFileRoute("/privacy")({
         content:
           "How AstroFree collects, uses, and protects your data—what stays local on your device, plus details on cookies and advertising.",
       },
+      { property: "og:title", content: "Privacy Policy | AstroFree" },
+      {
+        property: "og:description",
+        content:
+          "How AstroFree collects, uses, and protects your data—what stays local on your device, plus details on cookies and advertising.",
+      },
+      { property: "og:type", content: "article" },
+      { property: "og:url", content: `${SITE_URL}/privacy` },
+      { property: "og:locale", content: "en_US" },
+      { name: "twitter:title", content: "Privacy Policy | AstroFree" },
+      {
+        name: "twitter:description",
+        content:
+          "How AstroFree collects, uses, and protects your data—what stays local on your device, plus details on cookies and advertising.",
+      },
     ],
     links: [
       { rel: "canonical", href: `https://astrofree.vercel.app/privacy` },

@@ -3,6 +3,11 @@ import { buildContentJsonLd, buildContentMeta } from "@/lib/content-seo";
 import { SITE_URL } from "@/lib/site";
 import { getAllHreflangLinks } from "@/locales";
 
+const LazyEnTarotCardScreen = lazyRouteComponent(
+  () => import("@/screens/TarotCardScreen"),
+  "EnTarotCardScreen",
+);
+
 export const Route = createFileRoute("/tarot/$slug")({
   loader: async ({ params }) => {
     const { getTarotPage } = await import("@/data/tarot");
@@ -37,6 +42,7 @@ export const Route = createFileRoute("/tarot/$slug")({
               title: page.title,
               description: page.description,
               image: page.image,
+              published: page.published,
               updated: page.updated,
               section: page.arcanaLabel,
               keywords: page.keywords,
@@ -63,5 +69,5 @@ export const Route = createFileRoute("/tarot/$slug")({
       ],
     };
   },
-  component: lazyRouteComponent(() => import("@/screens/TarotCardScreen"), "TarotCardScreen"),
+  component: LazyEnTarotCardScreen,
 });

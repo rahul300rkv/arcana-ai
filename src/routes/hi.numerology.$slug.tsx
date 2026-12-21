@@ -123,11 +123,16 @@ export const Route = createFileRoute("/hi/numerology/$slug")({
 
     const numPage = getNumerologyPage(params.slug);
     if (numPage) {
-      if (!cachedNumerologyNumberScreen) {
-        const mod = await import("@/screens/NumerologyNumberScreen");
-        cachedNumerologyNumberScreen = mod.NumerologyNumberScreen;
-      }
-      return { hubKey: undefined, page: undefined, pair: undefined, numPage };
+      const [{ buildLocalizedNumerologyContent }] = await Promise.all([
+        import("@/locales/life-path-i18n"),
+        cachedNumerologyNumberScreen
+          ? Promise.resolve()
+          : import("@/screens/NumerologyNumberScreen").then((mod) => {
+              cachedNumerologyNumberScreen = mod.NumerologyNumberScreen;
+            }),
+      ]);
+      const localizedNum = await buildLocalizedNumerologyContent(numPage, "hi");
+      return { hubKey: undefined, page: undefined, pair: undefined, numPage, localizedNum };
     }
 
     throw notFound();

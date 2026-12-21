@@ -12,6 +12,21 @@ export const Route = createFileRoute("/terms")({
         content:
           "Terms of Service governing your use of AstroFree's free AI tarot card readings, Vedic numerology calculators, and private journal.",
       },
+      { property: "og:title", content: "Terms of Service | AstroFree" },
+      {
+        property: "og:description",
+        content:
+          "Terms of Service governing your use of AstroFree's free AI tarot card readings, Vedic numerology calculators, and private journal.",
+      },
+      { property: "og:type", content: "article" },
+      { property: "og:url", content: `${SITE_URL}/terms` },
+      { property: "og:locale", content: "en_US" },
+      { name: "twitter:title", content: "Terms of Service | AstroFree" },
+      {
+        name: "twitter:description",
+        content:
+          "Terms of Service governing your use of AstroFree's free AI tarot card readings, Vedic numerology calculators, and private journal.",
+      },
     ],
     links: [
       { rel: "canonical", href: `https://astrofree.vercel.app/terms` },

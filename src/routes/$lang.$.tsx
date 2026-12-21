@@ -605,6 +605,7 @@ export const Route = createFileRoute("/$lang/$" as any)({
       const lseo = getLocalizedStaticSeo(sub, code) ?? getAppOrLegalSeo(sub, code);
       const resolvedTitle = lseo?.title ?? (seo ? seo.title : t("seo.home.title", code));
       let staticFaqs: { question: string; answer: string }[] | undefined;
+      let calcMeanings: Record<number, any> | undefined;
       if (sub === "yes-no-tarot" || sub === "tarot/yes-no") {
         const { YES_NO_CONFIG } = await import("@/data/tarot-landings");
         staticFaqs = getLocalizedYesNoFaqs(code, YES_NO_CONFIG.faqs);
@@ -646,14 +647,18 @@ export const Route = createFileRoute("/$lang/$" as any)({
         const { getLocalizedComboHubFaqs } = await import("@/locales/tarot-combos-i18n");
         staticFaqs = getLocalizedComboHubFaqs(code);
       } else if (sub === "bhagyank-calculator") {
-        const { BHAGYANK_FAQS } = await import("@/data/bhagyank");
-        staticFaqs = BHAGYANK_FAQS;
+        const { loadLocalizedBhagyankData } = await import("@/locales/bhagyank-namank-i18n");
+        const bhData = await loadLocalizedBhagyankData(code);
+        staticFaqs = bhData.faqs;
+        calcMeanings = bhData.meanings;
       } else if (sub === "numerology/bhagyank") {
         const { BHAGYANK_HUB_FAQS } = await import("@/data/bhagyank");
         staticFaqs = getLocalizedBhagyankHubFaqs(code, BHAGYANK_HUB_FAQS);
       } else if (sub === "namank-calculator") {
-        const { NAMANK_FAQS } = await import("@/data/namank");
-        staticFaqs = NAMANK_FAQS;
+        const { loadLocalizedNamankData } = await import("@/locales/bhagyank-namank-i18n");
+        const nmData = await loadLocalizedNamankData(code);
+        staticFaqs = nmData.faqs;
+        calcMeanings = nmData.meanings;
       } else if (sub === "numerology/namank") {
         const { NAMANK_HUB_FAQS } = await import("@/data/namank");
         staticFaqs = getLocalizedNamankHubFaqs(code, NAMANK_HUB_FAQS);
@@ -699,6 +704,7 @@ export const Route = createFileRoute("/$lang/$" as any)({
         section: lseo?.section ?? seo?.section,
         crumbTitle: lseo?.crumbTitle ?? resolvedTitle.replace(/\s*\|.*$/, ""),
         staticFaqs,
+        calcMeanings,
       };
     }
 
@@ -835,7 +841,11 @@ export const Route = createFileRoute("/$lang/$" as any)({
         }
         const page = getNumerologyPage(slug);
         if (page) {
-          const nseo = getLocalizedNumerologySeo("numerology", page, code);
+          const { buildLocalizedNumerologyContent } = await import("@/locales/life-path-i18n");
+          const [nseo, localizedNum] = await Promise.all([
+            Promise.resolve(getLocalizedNumerologySeo("numerology", page, code)),
+            buildLocalizedNumerologyContent(page, code),
+          ]);
           return {
             locale,
             kind: "numerology" as const,
@@ -844,6 +854,8 @@ export const Route = createFileRoute("/$lang/$" as any)({
             pair: undefined,
             mulank: undefined,
             page,
+            localizedNum,
+            wordCount: localizedNum?.wordCount,
             title: nseo.title,
             description: nseo.description,
             section: nseo.section,
@@ -1022,7 +1034,7 @@ export const Route = createFileRoute("/$lang/$" as any)({
       }),
       links: [
         { rel: "canonical", href: `${SITE_URL}${path}` },
-        ...getAllHreflangLinks(basePath, SITE_URL),
+        ...(isNoindex ? [] : getAllHreflangLinks(basePath, SITE_URL)),
       ],
       scripts: [
         {

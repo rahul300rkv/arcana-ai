@@ -3,7 +3,7 @@ import { t } from "@/lib/i18n";
 import { LocaleProvider } from "@/lib/language";
 import { buildContentMeta, buildPageJsonLd } from "@/lib/content-seo";
 import { SITE_URL } from "@/lib/site";
-import { getAllHreflangLinks, getLocaleByPrefix, localizePath } from "@/locales";
+import { getLocaleByPrefix, localizePath } from "@/locales";
 import { ReadingIndexScreen } from "@/screens/ReadingIndexScreen";
 
 export const Route = createFileRoute("/$lang/reading/" as any)({
@@ -34,7 +34,6 @@ export const Route = createFileRoute("/$lang/reading/" as any)({
       }),
       links: [
         { rel: "canonical", href: `${SITE_URL}${path}` },
-        ...getAllHreflangLinks("/reading", SITE_URL),
       ],
       scripts: [
         {
