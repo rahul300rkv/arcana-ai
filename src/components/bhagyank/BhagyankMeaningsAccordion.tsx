@@ -84,11 +84,13 @@ interface Props {
   /** Currently-open item value (e.g. "bhagyank-11"), controlled by the parent. */
   openValue?: string;
   onOpenValueChange?: (value: string) => void;
+  meaningsOverride?: Record<number, BhagyankMeaning>;
 }
 
-export function BhagyankMeaningsAccordion({ openValue, onOpenValueChange }: Props) {
+export function BhagyankMeaningsAccordion({ openValue, onOpenValueChange, meaningsOverride }: Props) {
   const [lang] = useLanguage();
   const bhUi = getBhagyankLocale(lang);
+  const meanings = meaningsOverride ?? BHAGYANK_MEANINGS;
 
   return (
     <div className="space-y-8">
@@ -106,7 +108,7 @@ export function BhagyankMeaningsAccordion({ openValue, onOpenValueChange }: Prop
           onValueChange={onOpenValueChange}
         >
           {CORE_NUMBERS.map((n) => {
-            const m = BHAGYANK_MEANINGS[n];
+            const m = meanings[n] ?? BHAGYANK_MEANINGS[n];
             return (
               <AccordionItem
                 key={n}
@@ -142,7 +144,7 @@ export function BhagyankMeaningsAccordion({ openValue, onOpenValueChange }: Prop
           onValueChange={onOpenValueChange}
         >
           {MASTER_NUMBERS.map((n) => {
-            const m = BHAGYANK_MEANINGS[n];
+            const m = meanings[n] ?? BHAGYANK_MEANINGS[n];
             return (
               <AccordionItem
                 key={n}
