@@ -58,7 +58,9 @@ export function Footer() {
               { label: getLoShuLocale(language).ui.crumb, to: localizePath("/loshu-grid-calculator", language) },
               { label: t("lfooter.n6"), to: localizePath("/guide/mulank-vs-bhagyank", language) },
               { label: t("guideHub.g3Title"), to: localizePath("/guide/numerology", language) },
-              { label: t("lfooter.n7"), to: "/hi", onClick: () => setLanguage("hi") },
+              ...(language === "en" || language === "hi" || language === "hinglish"
+                ? [{ label: t("lfooter.n7"), to: "/hi", hrefLang: "hi", localize: false, onClick: () => setLanguage("hi") }]
+                : []),
             ]}
           />
 
@@ -115,10 +117,14 @@ export function Footer() {
             © {t("lfooter.copyright")}
           </div>
           <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-4">
-            <Link to="/hi" localize={false} onClick={() => setLanguage("hi")} className="inline-flex min-h-12 min-w-12 sm:min-h-0 sm:min-w-0 items-center justify-center px-2 hover:text-[#fffaf0] transition-colors">
-              {t("lnav.hindiHub")}
-            </Link>
-            <span aria-hidden="true">·</span>
+            {(language === "en" || language === "hi" || language === "hinglish") && (
+              <>
+                <Link to="/hi" hrefLang="hi" localize={false} onClick={() => setLanguage("hi")} className="inline-flex min-h-12 min-w-12 sm:min-h-0 sm:min-w-0 items-center justify-center px-2 hover:text-[#fffaf0] transition-colors">
+                  {t("lnav.hindiHub")}
+                </Link>
+                <span aria-hidden="true">·</span>
+              </>
+            )}
             <Link to={localizePath("/privacy", language) as any} className="inline-flex min-h-12 min-w-12 sm:min-h-0 sm:min-w-0 items-center justify-center px-2 hover:text-[#fffaf0] transition-colors">
               {t("lfooter.bottomPrivacy")}
             </Link>
@@ -142,7 +148,7 @@ function FooterCol({
   items,
 }: {
   title: string;
-  items: { label: string; to: string; onClick?: () => void }[];
+  items: { label: string; to: string; hrefLang?: string; localize?: boolean; onClick?: () => void }[];
 }) {
   return (
     <div>
@@ -154,6 +160,8 @@ function FooterCol({
           <li key={`${i.to}-${i.label}`}>
             <Link
               to={i.to as any}
+              hrefLang={i.hrefLang}
+              localize={i.localize}
               onClick={i.onClick}
               className="inline-flex min-h-12 sm:min-h-0 items-center py-1 sm:py-0 transition-colors hover:text-[#fffaf0]"
             >
