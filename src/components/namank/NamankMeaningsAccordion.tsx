@@ -84,11 +84,13 @@ interface Props {
   /** Currently-open item value (e.g. "namank-11"), controlled by the parent. */
   openValue?: string;
   onOpenValueChange?: (value: string) => void;
+  meaningsOverride?: Record<number, NamankMeaning>;
 }
 
-export function NamankMeaningsAccordion({ openValue, onOpenValueChange }: Props) {
+export function NamankMeaningsAccordion({ openValue, onOpenValueChange, meaningsOverride }: Props) {
   const [lang] = useLanguage();
   const nmUi = getNamankLocale(lang);
+  const meanings = meaningsOverride ?? NAMANK_MEANINGS;
 
   return (
     <div className="space-y-8">
@@ -106,7 +108,7 @@ export function NamankMeaningsAccordion({ openValue, onOpenValueChange }: Props)
           onValueChange={onOpenValueChange}
         >
           {CORE_NUMBERS.map((n) => {
-            const m = NAMANK_MEANINGS[n];
+            const m = meanings[n] ?? NAMANK_MEANINGS[n];
             return (
               <AccordionItem
                 key={n}
@@ -142,7 +144,7 @@ export function NamankMeaningsAccordion({ openValue, onOpenValueChange }: Props)
           onValueChange={onOpenValueChange}
         >
           {MASTER_NUMBERS.map((n) => {
-            const m = NAMANK_MEANINGS[n];
+            const m = meanings[n] ?? NAMANK_MEANINGS[n];
             return (
               <AccordionItem
                 key={n}
