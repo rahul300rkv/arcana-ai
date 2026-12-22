@@ -1135,7 +1135,14 @@ export function getLocalizedNumerologySeo(
   if (kind === "pair" && item.mulank && item.bhagyank) {
     const mWord = BREADCRUMB_LABELS.mulank[lang];
     const bWord = BREADCRUMB_LABELS.bhagyank[lang];
-    const crumbName = `${mWord} ${item.mulank} × ${bWord} ${item.bhagyank}`;
+    const crumbName =
+      lang === "mr"
+        ? `${mWord} ${item.mulank} आणि ${bWord} ${item.bhagyank} जोडी`
+        : lang === "hi"
+          ? `${mWord} ${item.mulank} और ${bWord} ${item.bhagyank}`
+          : lang === "hinglish"
+            ? `${mWord} ${item.mulank} aur ${bWord} ${item.bhagyank}`
+            : `${mWord} ${item.mulank} × ${bWord} ${item.bhagyank}`;
     if (lang === "en") {
       return { title: item.title, description: item.description, section, crumbName };
     }
