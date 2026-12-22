@@ -1,7 +1,7 @@
 import type { LocaleCode } from "./types";
 import type { MulankBhagyankProfile, PairHarmony } from "@/data/mulank-bhagyank-pairs";
 import { buildMulankBhagyankPair, getNumberEssence, PAIRS_UPDATED } from "@/data/mulank-bhagyank-pairs";
-import { getLocalizedCardNameBySlug, getLocalizedPlanet } from "./card-terms";
+import { getLocalizedCardNameBySlug } from "./card-terms";
 
 const MULANK_WORD: Record<LocaleCode, string> = {
   en: "Mulank", hi: "मूलांक", hinglish: "Mulank", bn: "মূলাঙ্ক",
@@ -1516,8 +1516,8 @@ export function getLocalizedMulankBhagyankPair(
   const bWord = BHAGYANK_WORD[lang];
   const mShort = SHORT_PLANET[mulank][lang];
   const bShort = SHORT_PLANET[bhagyank][lang];
-  const mPlanet = getLocalizedPlanet(base.mulankPlanet, lang);
-  const bPlanet = getLocalizedPlanet(base.bhagyankPlanet, lang);
+  const mPlanet = mShort;
+  const bPlanet = bShort;
   const mCard = getLocalizedCardNameBySlug(base.tarotBridge.mulankTarotSlug, base.tarotBridge.mulankCard, lang);
   const bCard = getLocalizedCardNameBySlug(base.tarotBridge.bhagyankTarotSlug, base.tarotBridge.bhagyankCard, lang);
   const localDays = localizeDays(base.luckyDays, lang);
@@ -1543,8 +1543,8 @@ export function getLocalizedMulankBhagyankPair(
     const archetypeTitle = isSame
       ? `दुहेरी ${mShort} प्रभाव`
       : `${mShort} चालक · ${bShort} जीवनमार्ग`;
-    const title = `${mWord} ${mulank} ${bWord} ${bhagyank} (मराठी): योग, विवाह व करिअर (${base.score}/100)`;
-    const description = `${mWord} ${mulank} आणि ${bWord} ${bhagyank} (${mPlanet} × ${bPlanet}, ${base.score}/100): व्यक्तिमत्त्व, करिअर, विवाह, टॅरो संबंध आणि उपाय मराठीत वाचा.`;
+    const title = `${mWord} ${mulank} आणि ${bWord} ${bhagyank} (मराठी): लग्न, करिअर व उपाय (${base.score}/100)`;
+    const description = `${mWord} ${mulank} आणि ${bWord} ${bhagyank} (${mShort} × ${bShort}, ${base.score}/100): स्वभाव, प्रेम, लग्न, करिअर, टॅरो संबंध आणि उपाय मराठीत वाचा.`;
     const summary = isSame
       ? `जेव्हा तुमचा ${mWord} (${mulank}) आणि ${bWord} (${bhagyank}) दोन्ही एकाच ${mPlanet} ऊर्जेशी जोडलेले असतात, तेव्हा तुमची आंतरिक प्रवृत्ती आणि बाह्य दिशा एकाच दिशेने काम करतात. क्षमता दुप्पट वेगाने वाढतात, त्यामुळे ${m.blindSpot} यावर नियंत्रण ठेवणे शांततेसाठी सर्वात महत्त्वाचे ठरते.`
       : `${mWord} ${mulank} (${mPlanet}) आणि ${bWord} ${bhagyank} (${bPlanet}) यांचा संयोग "${harmonyLabel}" (${base.score}/100) दर्शवतो. तुमची दैनंदिन कार्यशैली (${m.innerDrive}) हळूहळू तुमच्या दीर्घकालीन ध्येयाशी (${b.destinyPull}) जुळते.`;
@@ -1600,11 +1600,21 @@ export function getLocalizedMulankBhagyankPair(
         answer: `अनुकूल वार ${localDays.join(", ")} आहेत आणि शुभ रंग ${localColours.join(", ")} मानले जातात.`,
       },
     ];
+    const mrKeywords = [
+      `${mWord} ${mulank} आणि ${bWord} ${bhagyank}`,
+      `${mWord} ${mulank} ${bWord} ${bhagyank} जोडी`,
+      `${mWord} ${mulank} ${bWord} ${bhagyank} मराठी`,
+      `${mWord} ${mulank} आणि ${bWord} ${bhagyank} लग्न`,
+      `${mWord} ${mulank} आणि ${bWord} ${bhagyank} करिअर`,
+      `${mWord} ${mulank} आणि ${bWord} ${bhagyank} उपाय`,
+      `${mShort} ${bShort} अंकशास्त्र`,
+    ];
     return {
       ...base,
       title,
       description,
-      headline: `${mWord} ${mulank} आणि ${bWord} ${bhagyank} संयोग`,
+      keywords: mrKeywords,
+      headline: `${mWord} ${mulank} आणि ${bWord} ${bhagyank} जोडी`,
       archetypeTitle,
       mulankPlanet: mPlanet,
       bhagyankPlanet: bPlanet,
@@ -1682,10 +1692,11 @@ export function getLocalizedMulankBhagyankPair(
     const hiKeywords = [
       `${mWord} ${mulank} ${bWord} ${bhagyank}`,
       `${mWord} ${mulank} और ${bWord} ${bhagyank}`,
-      `mulank ${mulank} bhagyank ${bhagyank} combination in hindi`,
-      `mulank ${mulank} bhagyank ${bhagyank} in hindi`,
-      `moolank ${mulank} bhagyank ${bhagyank} in hindi`,
-      `mulank ${mulank} and bhagyank ${bhagyank} in hindi`,
+      `${mWord} ${mulank} और ${bWord} ${bhagyank} संयोग`,
+      `${mWord} ${mulank} ${bWord} ${bhagyank} विवाह`,
+      `${mWord} ${mulank} ${bWord} ${bhagyank} करियर`,
+      `${mWord} ${mulank} ${bWord} ${bhagyank} उपाय`,
+      `${mShort} ${bShort} अंक ज्योतिष`,
     ];
     return {
       ...base,
@@ -1716,12 +1727,12 @@ export function getLocalizedMulankBhagyankPair(
     const archetypeTitle = isSame
       ? `Double ${mShort} Energy`
       : `${mShort} Driver · ${bShort} Path`;
-    const title = `Mulank ${mulank} Bhagyank ${bhagyank} in Hindi (${base.score}% Match)`;
-    const description = `Mulank ${mulank} aur Bhagyank ${bhagyank} combination in Hindi (${base.score}/100): ${mPlanet} × ${bPlanet} nature, love life, shadi, career & best upay.`;
-    const headline = `Mulank ${mulank} aur Bhagyank ${bhagyank} Combination`;
+    const title = `Mulank ${mulank} aur Bhagyank ${bhagyank}: Jodi, Shadi & Career (${base.score}/100)`;
+    const description = `Mulank ${mulank} aur Bhagyank ${bhagyank} (${mShort} × ${bShort}, ${base.score}/100): swabhav, prem, shadi, career, lucky din aur asaan upay.`;
+    const headline = `Mulank ${mulank} aur Bhagyank ${bhagyank} Jodi`;
     const summary = isSame
-      ? `Mulank ${mulank} aur Bhagyank ${bhagyank} wale log kaise hote hain: jab aapka ${mWord} ${mulank} aur ${bWord} ${bhagyank} (Moolank ${mulank} or Bhagyank ${bhagyank}) dono ${mPlanet} se jude hon, toh inner nature aur destiny ek hi direction mein chalte hain. ${m.blindSpot} ko control rakhna sabse badi key hai.`
-      : `Mulank ${mulank} aur Bhagyank ${bhagyank} wale log kaise hote hain (${mWord} ${mulank} or ${bWord} ${bhagyank} combination in Hindi): ${mPlanet} aur ${bPlanet} ka ye yog "${harmonyLabel}" (${base.score}/100) banata hai. Aapka daily style (${m.innerDrive}) dheere-dheere aapke bade goal (${b.destinyPull}) ko support karta hai.`;
+      ? `Mulank ${mulank} aur Bhagyank ${bhagyank} wale log kaise hote hain: jab aapka ${mWord} ${mulank} aur ${bWord} ${bhagyank} dono ${mShort} se jude hon, toh andaruni swabhav aur kismat ek hi disha mein chalte hain. ${m.blindSpot} ko control rakhna sabse badi key hai.`
+      : `Mulank ${mulank} aur Bhagyank ${bhagyank} wale log kaise hote hain: ${mShort} aur ${bShort} ka ye yog "${harmonyLabel}" (${base.score}/100) banata hai. Aapka rozana andaaz (${m.innerDrive}) dheere-dheere aapke bade lakshya (${b.destinyPull}) ko support karta hai.`;
     const innerVsOuter = [
       `Mulank ${mulank} Bhagyank ${bhagyank} combination mein aapka ${mWord} ${mulank} (${mPlanet}) daily habits mein ${m.innerDrive} dikhata hai aur aapki sabse badi strength ${m.gift} hai.`,
       `Age 28–34 ke aaspaas ${bWord} ${bhagyank} (${bPlanet}) strong hota hai aur life ko ${b.destinyPull} ki taraf le jaata hai.`,
@@ -1750,24 +1761,25 @@ export function getLocalizedMulankBhagyankPair(
       : `${mCard} (${mWord} ${mulank}) aapki instant energy hai, aur ${bCard} (${bWord} ${bhagyank}) aapke long-term path ko dikhata hai.`;
     const faqs = [
       {
-        question: `Mulank ${mulank} aur Bhagyank ${bhagyank} wale log kaise hote hain (combination in Hindi)?`,
-        answer: `Mulank ${mulank} or Bhagyank ${bhagyank} in Hindi ke anusaar ye ${harmonyLabel} (${base.score}/100) yog hai. ${mPlanet} aur ${bPlanet} ko balance karke aap career, shadi aur relationships mein badi safalta paa sakte hain.`,
+        question: `Mulank ${mulank} aur Bhagyank ${bhagyank} wale log kaise hote hain?`,
+        answer: `Ank shastra ke anusaar Mulank ${mulank} aur Bhagyank ${bhagyank} ki jodi ${harmonyLabel} (${base.score}/100) yog hai. ${mShort} aur ${bShort} ko balance karke aap career, shadi aur rishton mein badi safalta paa sakte hain.`,
       },
       {
         question: `${mWord} ${mulank} aur ${bWord} ${bhagyank} ke liye best career kaunsa hai?`,
         answer: `${careerRoles.slice(0, 4).join(", ")} jaise fields mein aapki ${m.gift} khoob chalti hai.`,
       },
       {
-        question: `${mWord} ${mulank} or ${bWord} ${bhagyank} ki jodi, shadi aur lucky days kya hain?`,
-        answer: `Compatibility score ${base.score}/100 (${harmonyLabel}) hai. Favorable days ${localDays.join(", ")} aur lucky colours ${localColours.join(", ")} hain.`,
+        question: `${mWord} ${mulank} aur ${bWord} ${bhagyank} ki jodi, shadi aur lucky din kya hain?`,
+        answer: `Compatibility score ${base.score}/100 (${harmonyLabel}) hai. Shubh din ${localDays.join(", ")} aur lucky colours ${localColours.join(", ")} hain.`,
       },
     ];
     const hinglishKeywords = [
-      `mulank ${mulank} bhagyank ${bhagyank} combination in hindi`,
+      `mulank ${mulank} aur bhagyank ${bhagyank}`,
+      `mulank ${mulank} bhagyank ${bhagyank} jodi`,
       `mulank ${mulank} aur bhagyank ${bhagyank} wale log kaise hote hain`,
-      `mulank ${mulank} or bhagyank ${bhagyank} in hindi`,
-      `moolank ${mulank} bhagyank ${bhagyank} in hindi`,
-      `mulank ${mulank} and bhagyank ${bhagyank} in hindi`,
+      `mulank ${mulank} bhagyank ${bhagyank} shadi aur career`,
+      `moolank ${mulank} bhagyank ${bhagyank} upay`,
+      `${mShort.toLowerCase()} ${bShort.toLowerCase()} ank shastra`,
     ];
     return {
       ...base,
@@ -1868,10 +1880,86 @@ export function getLocalizedMulankBhagyankPair(
     },
   ];
 
+  const regionalKeywordsMap: Record<string, string[]> = {
+    bn: [
+      `${mWord} ${mulank} ও ${bWord} ${bhagyank}`,
+      `${mWord} ${mulank} ${bWord} ${bhagyank} সংযোগ`,
+      `${mWord} ${mulank} ${bWord} ${bhagyank} বিবাহ`,
+      `${mWord} ${mulank} ${bWord} ${bhagyank} ক্যারিয়ার`,
+      `${mWord} ${mulank} ${bWord} ${bhagyank} প্রতিকার`,
+      `${mShort} ${bShort} সংখ্যাতত্ত্ব`,
+    ],
+    te: [
+      `${mWord} ${mulank} మరియు ${bWord} ${bhagyank}`,
+      `${mWord} ${mulank} ${bWord} ${bhagyank} కలయిక`,
+      `${mWord} ${mulank} ${bWord} ${bhagyank} వివాహం`,
+      `${mWord} ${mulank} ${bWord} ${bhagyank} కెరీర్`,
+      `${mWord} ${mulank} ${bWord} ${bhagyank} పరిహారాలు`,
+      `${mShort} ${bShort} సంఖ్యాశాస్త్రం`,
+    ],
+    ta: [
+      `${mWord} ${mulank} மற்றும் ${bWord} ${bhagyank}`,
+      `${mWord} ${mulank} ${bWord} ${bhagyank} இணைப்பு`,
+      `${mWord} ${mulank} ${bWord} ${bhagyank} திருமணம்`,
+      `${mWord} ${mulank} ${bWord} ${bhagyank} தொழில்`,
+      `${mWord} ${mulank} ${bWord} ${bhagyank} பரிகாரம்`,
+      `${mShort} ${bShort} எண் கணிதம்`,
+    ],
+    gu: [
+      `${mWord} ${mulank} અને ${bWord} ${bhagyank}`,
+      `${mWord} ${mulank} ${bWord} ${bhagyank} સંયોગ`,
+      `${mWord} ${mulank} ${bWord} ${bhagyank} લગ્ન`,
+      `${mWord} ${mulank} ${bWord} ${bhagyank} કારકિર્દી`,
+      `${mWord} ${mulank} ${bWord} ${bhagyank} ઉપાય`,
+      `${mShort} ${bShort} અંકશાસ્ત્ર`,
+    ],
+    kn: [
+      `${mWord} ${mulank} ಮತ್ತು ${bWord} ${bhagyank}`,
+      `${mWord} ${mulank} ${bWord} ${bhagyank} ಸಂಯೋಗ`,
+      `${mWord} ${mulank} ${bWord} ${bhagyank} ಮದುವೆ`,
+      `${mWord} ${mulank} ${bWord} ${bhagyank} ವೃತ್ತಿ`,
+      `${mWord} ${mulank} ${bWord} ${bhagyank} ಪರಿಹಾರ`,
+      `${mShort} ${bShort} ಸಂಖ್ಯಾಶಾಸ್ತ್ರ`,
+    ],
+    ml: [
+      `${mWord} ${mulank} ${bWord} ${bhagyank}`,
+      `${mWord} ${mulank} ${bWord} ${bhagyank} സംയോഗം`,
+      `${mWord} ${mulank} ${bWord} ${bhagyank} വിവാഹം`,
+      `${mWord} ${mulank} ${bWord} ${bhagyank} തൊഴിൽ`,
+      `${mWord} ${mulank} ${bWord} ${bhagyank} പരിഹാരം`,
+      `${mShort} ${bShort} സംഖ്യാശാസ്ത്രം`,
+    ],
+    pa: [
+      `${mWord} ${mulank} ਅਤੇ ${bWord} ${bhagyank}`,
+      `${mWord} ${mulank} ${bWord} ${bhagyank} ਸੰਯੋਗ`,
+      `${mWord} ${mulank} ${bWord} ${bhagyank} ਵਿਆਹ`,
+      `${mWord} ${mulank} ${bWord} ${bhagyank} ਕਰੀਅਰ`,
+      `${mWord} ${mulank} ${bWord} ${bhagyank} ਉਪਾਅ`,
+      `${mShort} ${bShort} ਅੰਕ ਵਿਗਿਆਨ`,
+    ],
+    or: [
+      `${mWord} ${mulank} ଓ ${bWord} ${bhagyank}`,
+      `${mWord} ${mulank} ${bWord} ${bhagyank} ସଂଯୋଗ`,
+      `${mWord} ${mulank} ${bWord} ${bhagyank} ବିବାହ`,
+      `${mWord} ${mulank} ${bWord} ${bhagyank} କ୍ୟାରିଅର`,
+      `${mWord} ${mulank} ${bWord} ${bhagyank} ଉପାୟ`,
+      `${mShort} ${bShort} ଅଙ୍କଶାସ୍ତ୍ର`,
+    ],
+    as: [
+      `${mWord} ${mulank} আৰু ${bWord} ${bhagyank}`,
+      `${mWord} ${mulank} ${bWord} ${bhagyank} সংযোগ`,
+      `${mWord} ${mulank} ${bWord} ${bhagyank} বিবাহ`,
+      `${mWord} ${mulank} ${bWord} ${bhagyank} কেৰিয়াৰ`,
+      `${mWord} ${mulank} ${bWord} ${bhagyank} প্ৰতিকাৰ`,
+      `${mShort} ${bShort} সংখ্যাশাস্ত্ৰ`,
+    ],
+  };
+
   return {
     ...base,
     title,
     description,
+    keywords: regionalKeywordsMap[lang] ?? regionalKeywordsMap.bn,
     headline: `${mWord} ${mulank} ${bWord} ${bhagyank} ${({
       bn: "সংযোগ",
       te: "కలయిక",
