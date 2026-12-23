@@ -1,11 +1,7 @@
 import type { ReactNode } from "react";
 import { Link } from "@/components/LocalizedLink";
 import { CalendarClock, Clock, Layers, Sparkles } from "@/components/icons";
-import { AuroraBackground } from "@/components/arcana/AuroraBackground";
-import { LandingNav } from "@/components/arcana/LandingNav";
-import { Footer } from "@/components/landing/Footer";
-import { GlassCard } from "@/components/arcana/GlassCard";
-import { GoldButton } from "@/components/arcana/GoldButton";
+import { FleuronKicker, FolioPlateHeader, FolioShell } from "@/components/almanac/FolioShell";
 import { Breadcrumb } from "@/components/content/Breadcrumb";
 import { ContentSection } from "@/components/content/ContentSection";
 import { FAQAccordion, type FaqItem } from "@/components/content/FAQAccordion";
@@ -87,8 +83,7 @@ function pathToLandingKey(path: string): TarotLandingKey {
 }
 
 /**
- * Shared shell for the crawlable tarot reading landing pages
- * (/tarot/one-card, /tarot/love, /career-tarot-reading, /yes-no-tarot, /tarot/celtic-cross).
+ * Shared folio shell for crawlable tarot reading landing pages across all locales.
  */
 export function ReadingLanding({
   config,
@@ -105,179 +100,202 @@ export function ReadingLanding({
   const localized = getLocalizedReadingLanding(pathToLandingKey(config.path), config, language, t);
   const spread = getLocalizedSpread(getSpread(localized.spreadId), t);
 
-  return (
-    <div className="relative min-h-dvh overflow-hidden">
-      <AuroraBackground />
-      <LandingNav />
-      <main className="relative mx-auto w-full max-w-4xl px-4 pb-24 pt-28 sm:px-6">
-        <Breadcrumb items={[{ label: t("nav.tarot"), to: "/tarot" }, { label: localized.eyebrow }]} />
+  const breakdownTotal = localized.positionsBreakdown?.length ?? 0;
+  const breakdownLastRowStart = breakdownTotal - ((breakdownTotal % 2) || 2);
 
-        <p className="text-xs uppercase tracking-[0.3em] text-muted-foreground">
-          {t("tarotUi.freeAiReading")}
-        </p>
-        <h1 className="mt-2 font-display text-4xl leading-tight aurora-text sm:text-5xl">
+  return (
+    <FolioShell
+      folioLabel={localized.eyebrow}
+      rightTag={`${spread.count} ${spread.count === 1 ? "Card" : "Cards"} · ~${spread.minutes}m`}
+      mainClassName="max-w-4xl"
+      afterMain={<DisplayAd />}
+    >
+      <Breadcrumb items={[{ label: t("nav.tarot"), to: "/tarot" }, { label: localized.eyebrow }]} />
+
+      <header className="border-b border-[#f5e7d0]/15 pb-8">
+        <div className="mb-5">
+          <FleuronKicker label={t("tarotUi.freeAiReading")} align="left" />
+        </div>
+        <h1 className="font-display text-3xl sm:text-5xl font-extrabold leading-tight chrome-text [text-wrap:balance]">
           {localized.h1}
         </h1>
-        <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground">
+        <p className="mt-4 max-w-2xl text-base sm:text-[17px] leading-relaxed text-[#e3cfb6]/90">
           {localized.intro}
         </p>
-        <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-muted-foreground">
+        <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-[#d6bfa3]">
           {localized.published && localized.published !== localized.updated && (
             <span className="inline-flex items-center gap-1.5">
-              <CalendarClock className="h-3.5 w-3.5" aria-hidden />
+              <CalendarClock className="h-3.5 w-3.5 text-[#ead9c3]" aria-hidden />
               {t("common.published")}{" "}
               <time dateTime={localized.published}>{formatDate(localized.published, bcp47)}</time>
             </span>
           )}
           <span className="inline-flex items-center gap-1.5">
-            <CalendarClock className="h-3.5 w-3.5" aria-hidden />
+            <CalendarClock className="h-3.5 w-3.5 text-[#ead9c3]" aria-hidden />
             {t("common.lastUpdated")}{" "}
             <time dateTime={localized.updated}>{formatDate(localized.updated, bcp47)}</time>
           </span>
+          <span className="inline-flex items-center gap-1.5 font-mono tabular-nums">
+            <Layers className="h-3.5 w-3.5 text-[#ead9c3]" aria-hidden />
+            {spread.count}{" "}
+            {spread.count === 1 ? t("tarotUi.cardUnit") : t("tarotUi.cardsUnit")} · ~{spread.minutes}{" "}
+            {t("reading.minUnit")}
+          </span>
         </div>
+      </header>
 
-        {interactiveSlot ? (
-          <div className="mt-8">{interactiveSlot}</div>
-        ) : (
-          <GlassCard className="mt-8 flex flex-wrap items-center justify-between gap-4 p-6">
-            <div className="flex items-center gap-6 text-xs text-muted-foreground">
+      {interactiveSlot ? (
+        <div className="mt-8">{interactiveSlot}</div>
+      ) : (
+        <div className="mt-8 rounded-3xl liquid-chrome-card overflow-hidden">
+          <FolioPlateHeader left={localized.eyebrow} right={`${spread.count} Cards`} />
+          <div className="flex flex-wrap items-center justify-between gap-4 p-6">
+            <div className="flex items-center gap-6 text-xs text-[#d6bfa3] font-mono tabular-nums">
               <span className="flex items-center gap-1.5">
-                <Layers className="h-3.5 w-3.5" /> {spread.count}{" "}
+                <Layers className="h-3.5 w-3.5 text-[#ead9c3]" /> {spread.count}{" "}
                 {spread.count === 1 ? t("tarotUi.cardUnit") : t("tarotUi.cardsUnit")}
               </span>
               <span className="flex items-center gap-1.5">
-                <Clock className="h-3.5 w-3.5" /> ~{spread.minutes} {t("reading.minUnit")}
+                <Clock className="h-3.5 w-3.5 text-[#ead9c3]" /> ~{spread.minutes}{" "}
+                {t("reading.minUnit")}
               </span>
             </div>
-            <Link to="/reading/question" search={{ spread: localized.spreadId }}>
-              <GoldButton size="lg">
-                <Sparkles className="h-4 w-4" /> {localized.ctaLabel}
-              </GoldButton>
+            <Link
+              to="/reading/question"
+              search={{ spread: localized.spreadId }}
+              className="liquid-chrome-btn inline-flex min-h-12 items-center gap-2 rounded-full px-7 py-3 text-sm font-bold"
+            >
+              <Sparkles className="h-4 w-4" />
+              <span>{localized.ctaLabel}</span>
             </Link>
-          </GlassCard>
-        )}
+          </div>
+        </div>
+      )}
 
-        {localized.positionsBreakdown && localized.positionsBreakdown.length > 0 && (
-          <section
-            aria-labelledby="positions-breakdown-heading"
-            className="mt-10 rounded-2xl border border-white/10 bg-white/[0.02] p-6 sm:p-8"
-          >
-            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[color:var(--gold)]">
-              {localized.positionsBreakdownEyebrow ?? t("tarotUi.spreadLayoutRef")}
-            </p>
+      {localized.positionsBreakdown && localized.positionsBreakdown.length > 0 && (
+        <section
+          id="positions-breakdown"
+          aria-labelledby="positions-breakdown-heading"
+          className="mt-10 rounded-3xl liquid-chrome-card overflow-hidden scroll-mt-24"
+        >
+          <FolioPlateHeader
+            left={localized.positionsBreakdownEyebrow ?? t("tarotUi.spreadLayoutRef")}
+            right={`${breakdownTotal} Positions`}
+          />
+          <div className="px-6 pt-6 pb-4">
             <h2
               id="positions-breakdown-heading"
-              className="mt-2 font-display text-2xl aurora-text sm:text-3xl"
+              className="font-display text-2xl sm:text-3xl font-bold text-[#faf2e4]"
             >
               {localized.positionsBreakdownHeading ?? spread.name}
             </h2>
-            <ol className="mt-6 grid gap-4 sm:grid-cols-2">
-              {localized.positionsBreakdown.map((pos) => (
-                <li
-                  key={pos.number}
-                  className="rounded-xl border border-white/10 bg-white/[0.03] p-4"
-                >
-                  <div className="flex items-baseline justify-between gap-2">
-                    <span className="font-display text-base text-[color:var(--gold)]">
-                      {pos.number}. {pos.label}
-                    </span>
-                    <span className="text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
-                      {pos.focus}
-                    </span>
+          </div>
+          <ol className="border-t border-[#f5e7d0]/15 grid sm:grid-cols-2">
+            {localized.positionsBreakdown.map((pos, idx) => (
+              <li
+                key={pos.number}
+                className={`p-5 border-[#f5e7d0]/15 ${
+                  idx < breakdownTotal - 1 ? "border-b" : ""
+                } ${idx < breakdownLastRowStart ? "sm:border-b" : "sm:border-b-0"} ${
+                  idx % 2 === 0 ? "sm:border-r" : "sm:border-r-0"
+                }`}
+              >
+                <div className="flex items-baseline justify-between gap-2">
+                  <span className="font-display text-base font-bold text-[#faf2e4]">
+                    {String(pos.number).padStart(2, "0")}. {pos.label}
+                  </span>
+                  <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#ead9c3]">
+                    {pos.focus}
+                  </span>
+                </div>
+                <p className="mt-2 text-sm leading-relaxed text-[#e3cfb6]/90">
+                  {pos.description}
+                </p>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
+
+      {afterInteractiveSlot && <div className="mt-12">{afterInteractiveSlot}</div>}
+
+      <article className="mt-14 space-y-12">
+        {localized.sections.map((s) => (
+          <ContentSection key={s.id} id={s.id} title={s.title} paragraphs={s.paragraphs} />
+        ))}
+
+        <InArticleAd />
+
+        {localized.samplePull && (
+          <ContentSection id="worked-example" title={t("tarotUi.workedExample")}>
+            <div className="rounded-3xl liquid-chrome-card overflow-hidden">
+              <FolioPlateHeader
+                left={t("tarotUi.sampleQuestion")}
+                right={`${localized.samplePull.positions.length} Positions`}
+              />
+              <div className="p-6 border-b border-[#f5e7d0]/15">
+                <p className="font-display text-lg sm:text-xl text-[#faf2e4]">
+                  “{localized.samplePull.question}”
+                </p>
+              </div>
+              <div className="divide-y divide-white/10">
+                {localized.samplePull.positions.map((pos) => (
+                  <div key={pos.position} className="p-5">
+                    <div className="flex flex-wrap items-baseline justify-between gap-2">
+                      <span className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#ead9c3]">
+                        {pos.position}
+                      </span>
+                      <span className="font-display text-sm font-bold text-[#faf2e4]">
+                        {pos.card}
+                      </span>
+                    </div>
+                    <p className="mt-2 text-[15px] leading-relaxed text-[#e3cfb6]/90">
+                      {pos.reading}
+                    </p>
                   </div>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                    {pos.description}
-                  </p>
-                </li>
-              ))}
-            </ol>
-          </section>
+                ))}
+              </div>
+              <div className="p-6 border-t border-[#f5e7d0]/15 bg-[#120307]/55">
+                <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#ead9c3]">
+                  {t("tarotUi.synthesisTakeaway")}
+                </p>
+                <p className="mt-1.5 text-[15px] leading-relaxed text-[#faf2e4]/95">
+                  {localized.samplePull.synthesis}
+                </p>
+              </div>
+            </div>
+          </ContentSection>
         )}
 
-        {afterInteractiveSlot && <div className="mt-12">{afterInteractiveSlot}</div>}
+        <ContentSection id="disclaimer" title={t("tarotUi.responsibleTitle")} as="h3">
+          <p className="text-[15px] leading-relaxed text-[#e3cfb6]/90">
+            {t("tarotUi.responsibleBody")}
+          </p>
+        </ContentSection>
 
-        <article className="mt-14 space-y-12">
-          {localized.sections.map((s) => (
-            <ContentSection key={s.id} id={s.id} title={s.title} paragraphs={s.paragraphs} />
-          ))}
-
-          <InArticleAd />
-
-          {localized.samplePull && (
-            <ContentSection id="worked-example" title={t("tarotUi.workedExample")}>
-              <GlassCard className="space-y-5 p-6">
-                <div>
-                  <p className="text-[11px] uppercase tracking-[0.2em] text-[var(--gold)]">
-                    {t("tarotUi.sampleQuestion")}
-                  </p>
-                  <p className="mt-1 font-display text-lg text-foreground">
-                    “{localized.samplePull.question}”
-                  </p>
-                </div>
-                <div className="space-y-4">
-                  {localized.samplePull.positions.map((pos) => (
-                    <div
-                      key={pos.position}
-                      className="rounded-xl border border-white/10 bg-white/[0.03] p-4"
-                    >
-                      <div className="flex flex-wrap items-baseline justify-between gap-2">
-                        <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--gold)]">
-                          {pos.position}
-                        </span>
-                        <span className="font-display text-sm text-foreground">{pos.card}</span>
-                      </div>
-                      <p className="mt-2 text-base leading-relaxed text-muted-foreground">
-                        {pos.reading}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-                <div className="border-t border-white/10 pt-4">
-                  <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground">
-                    {t("tarotUi.synthesisTakeaway")}
-                  </p>
-                  <p className="mt-1.5 text-base leading-relaxed text-foreground/90">
-                    {localized.samplePull.synthesis}
-                  </p>
-                </div>
-              </GlassCard>
-            </ContentSection>
-          )}
-
-          <ContentSection id="disclaimer" title={t("tarotUi.responsibleTitle")} as="h3">
-            <p className="text-base leading-relaxed text-muted-foreground">
-              {t("tarotUi.responsibleBody")}
-            </p>
+        {localized.faqs.length > 0 && (
+          <ContentSection id="faq" title={t("common.faqHeading")}>
+            <FAQAccordion items={localized.faqs} />
           </ContentSection>
+        )}
 
-          {localized.faqs.length > 0 && (
-            <ContentSection id="faq" title={t("common.faqHeading")}>
-              <FAQAccordion items={localized.faqs} />
-            </ContentSection>
-          )}
+        <AuthorCard
+          published={localized.published}
+          lastUpdated={localized.updated}
+          category={`${t("nav.tarot")} · ${localized.eyebrow}`}
+          readingTime={localized.readingTime ?? `6 ${t("common.minRead")}`}
+        />
 
-          <AuthorCard
-            published={localized.published}
-            lastUpdated={localized.updated}
-            category={`${t("nav.tarot")} · ${localized.eyebrow}`}
-            readingTime={localized.readingTime ?? `6 ${t("common.minRead")}`}
-          />
-
-          <RelatedCards title={t("tarotUi.relatedTarotCards")} items={localized.relatedCards} />
-          <CTASection
-            title={localized.h1}
-            body={localized.intro}
-            ctaLabel={localized.ctaLabel}
-            to="/reading/question"
-            search={{ spread: localized.spreadId }}
-          />
-          <KeepExploring links={localized.relatedLinks} />
-        </article>
-      </main>
-      <div className="relative mx-auto w-full max-w-4xl px-4 sm:px-6">
-        <DisplayAd />
-      </div>
-      <Footer />
-    </div>
+        <RelatedCards title={t("tarotUi.relatedTarotCards")} items={localized.relatedCards} />
+        <CTASection
+          title={localized.h1}
+          body={localized.intro}
+          ctaLabel={localized.ctaLabel}
+          to="/reading/question"
+          search={{ spread: localized.spreadId }}
+        />
+        <KeepExploring links={localized.relatedLinks} />
+      </article>
+    </FolioShell>
   );
 }
