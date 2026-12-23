@@ -13,7 +13,7 @@ interface Props {
   className?: string;
 }
 
-/** A titled prose block. Every long-form section on a content page uses this. */
+/** A titled prose block with subtle archival hairline rule. Every long-form section uses this. */
 export function ContentSection({
   id,
   title,
@@ -24,24 +24,37 @@ export function ContentSection({
   className,
 }: Props) {
   const Heading = as;
+  const isTop = as === "h2";
   return (
-    <section id={id} aria-labelledby={`${id}-heading`} className={cn("scroll-mt-24", className)}>
+    <section
+      id={id}
+      aria-labelledby={`${id}-heading`}
+      className={cn(
+        "scroll-mt-24",
+        isTop && "border-t border-[#f5e7d0]/15 pt-10 first:border-t-0 first:pt-0",
+        className,
+      )}
+    >
       <Heading
         id={`${id}-heading`}
         className={cn(
-          "flex items-center gap-2 font-display tracking-wide",
-          as === "h2" ? "text-2xl sm:text-3xl aurora-text" : "text-lg sm:text-xl",
+          "flex items-center gap-2.5 font-display tracking-wide",
+          isTop ? "text-2xl sm:text-3xl text-[#faf2e4]" : "text-lg sm:text-xl text-[#faf2e4]",
         )}
       >
-        {Icon && (
-          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl glass text-[var(--gold)]">
-            <Icon className="h-4.5 w-4.5" aria-hidden />
+        {Icon ? (
+          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-[#f5e7d0]/15 bg-[#f5e7d0]/[0.06] text-[#ead9c3]">
+            <Icon className="h-4.5 w-4.5" aria-hidden="true" />
           </span>
-        )}
-        {title}
+        ) : isTop ? (
+          <span className="text-sm text-[#ead9c3] leading-none shrink-0" aria-hidden="true">
+            ✽
+          </span>
+        ) : null}
+        <span>{title}</span>
       </Heading>
       {paragraphs && paragraphs.length > 0 && (
-        <div className="mt-4 space-y-4 text-base leading-relaxed text-muted-foreground">
+        <div className="mt-4 space-y-4 text-[15px] sm:text-base leading-relaxed text-[#e3cfb6]/90">
           {paragraphs.map((p, i) => (
             <p key={i}>{p}</p>
           ))}

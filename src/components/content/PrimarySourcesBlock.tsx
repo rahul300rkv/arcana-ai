@@ -1,5 +1,5 @@
 import { BookOpen } from "@/components/icons";
-import { GlassCard } from "@/components/arcana/GlassCard";
+import { FolioPlateHeader } from "@/components/almanac/FolioShell";
 import { getSourcesForDomain, getSourcesUi } from "@/data/sources";
 import { useLanguage } from "@/lib/i18n";
 
@@ -15,31 +15,37 @@ export function PrimarySourcesBlock({
   const sources = getSourcesForDomain(domain);
 
   return (
-    <GlassCard className={`space-y-4 p-6 sm:p-8 ${className}`.trim()}>
-      <div className="flex items-center gap-2 text-[var(--gold)]">
-        <BookOpen className="h-4 w-4" aria-hidden />
-        <h2 className="font-display text-xl text-foreground">{ui.heading}</h2>
+    <section className={`rounded-3xl liquid-chrome-card overflow-hidden ${className}`.trim()}>
+      <FolioPlateHeader
+        left={
+          <span className="inline-flex items-center gap-1.5">
+            <BookOpen className="h-3.5 w-3.5" aria-hidden />
+            <span>{ui.heading}</span>
+          </span>
+        }
+        right={`${sources.length} Citations`}
+      />
+      <div className="px-6 py-4 border-b border-[#f5e7d0]/15 text-sm leading-relaxed text-[#e3cfb6]/90">
+        {ui.intro}
       </div>
-      <p className="text-sm leading-relaxed text-muted-foreground">{ui.intro}</p>
-      <ul className="space-y-3 text-sm text-muted-foreground">
+      <ul className="divide-y divide-white/10 text-sm text-[#e3cfb6]/90">
         {sources.map((s) => (
-          <li
-            key={s.id}
-            className="rounded-xl border border-white/10 bg-white/[0.02] px-4 py-3"
-          >
+          <li key={s.id} className="px-6 py-4">
             <a
               href={s.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-medium text-foreground underline underline-offset-4 hover:text-[var(--gold)]"
+              className="font-semibold text-[#faf2e4] underline underline-offset-4 hover:text-[#ead9c3] transition-colors"
             >
               {s.citation}
             </a>
-            <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{s.note}</p>
+            <p className="mt-1 text-xs leading-relaxed text-[#d6bfa3]">{s.note}</p>
           </li>
         ))}
       </ul>
-      <p className="text-xs leading-relaxed text-muted-foreground/90">{ui.epistemicNote}</p>
-    </GlassCard>
+      <div className="px-6 py-3 border-t border-[#f5e7d0]/15 bg-[#120307]/55 text-xs leading-relaxed text-[#d6bfa3]/90">
+        {ui.epistemicNote}
+      </div>
+    </section>
   );
 }

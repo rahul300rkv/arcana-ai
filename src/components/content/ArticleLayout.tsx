@@ -1,8 +1,6 @@
 import type { ReactNode } from "react";
 import { CalendarClock, Clock, UserRound } from "@/components/icons";
-import { AuroraBackground } from "@/components/arcana/AuroraBackground";
-import { LandingNav } from "@/components/arcana/LandingNav";
-import { Footer } from "@/components/landing/Footer";
+import { FolioPlateHeader, FolioShell, FleuronKicker } from "@/components/almanac/FolioShell";
 import { AuthorCard } from "@/components/AuthorCard";
 import { Breadcrumb, type Crumb } from "./Breadcrumb";
 import { ShareButtons } from "./ShareButtons";
@@ -42,7 +40,7 @@ function formatDate(iso: string, locale: string): string {
   });
 }
 
-/** Shared shell for every tarot and numerology content page. */
+/** Shared folio shell for every tarot, combination, and numerology content page. */
 export function ArticleLayout({
   crumbs,
   eyebrow,
@@ -70,66 +68,76 @@ export function ArticleLayout({
   }
 
   return (
-    <div className="relative min-h-dvh">
-      <AuroraBackground />
-      <LandingNav />
-      <main className="relative mx-auto w-full max-w-4xl px-4 pb-24 pt-28 sm:px-6">
-        <Breadcrumb items={crumbs} />
+    <FolioShell
+      folioLabel={eyebrow}
+      rightTag={`${readingMinutes}m · ${wordCount.toLocaleString(locale)}w`}
+      mainClassName="max-w-4xl"
+      afterMain={<DisplayAd />}
+    >
+      <Breadcrumb items={crumbs} />
 
-        <header className="grid gap-8 sm:grid-cols-[1fr_auto] sm:items-center">
-          <div>
-            <p className="text-xs uppercase tracking-[0.28em] text-[var(--gold)]">{eyebrow}</p>
-            <h1 className="mt-3 font-display text-3xl leading-tight aurora-text sm:text-5xl">
+      <header className="border-b border-[#f5e7d0]/15 pb-10">
+        <div className="mb-5">
+          <FleuronKicker label={eyebrow} align="left" />
+        </div>
+        <div className="grid gap-8 sm:grid-cols-[1fr_auto] sm:items-start">
+          <div className="min-w-0">
+            <h1 className="font-display text-3xl sm:text-5xl font-extrabold leading-tight chrome-text [text-wrap:balance]">
               {title}
             </h1>
-            <p className="mt-4 text-base leading-relaxed text-muted-foreground">
+            <p className="mt-4 text-base sm:text-[17px] leading-relaxed text-[#e3cfb6]/90 max-w-prose">
               {intro}
             </p>
-            <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-muted-foreground">
+            <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-[#d6bfa3]">
               <span className="inline-flex items-center gap-1.5">
-                <UserRound className="h-3.5 w-3.5" aria-hidden />
+                <UserRound className="h-3.5 w-3.5 text-[#ead9c3]" aria-hidden />
                 {t("author.desk")}
               </span>
               {published && published !== updated && (
                 <span className="inline-flex items-center gap-1.5">
-                  <CalendarClock className="h-3.5 w-3.5" aria-hidden />
-                  {t("common.published")} <time dateTime={published}>{formatDate(published, locale)}</time>
+                  <CalendarClock className="h-3.5 w-3.5 text-[#ead9c3]" aria-hidden />
+                  {t("common.published")}{" "}
+                  <time dateTime={published}>{formatDate(published, locale)}</time>
                 </span>
               )}
               <span className="inline-flex items-center gap-1.5">
-                <CalendarClock className="h-3.5 w-3.5" aria-hidden />
-                {t("common.updated")} <time dateTime={updated}>{formatDate(updated, locale)}</time>
+                <CalendarClock className="h-3.5 w-3.5 text-[#ead9c3]" aria-hidden />
+                {t("common.updated")}{" "}
+                <time dateTime={updated}>{formatDate(updated, locale)}</time>
               </span>
-              <span className="inline-flex items-center gap-1.5">
-                <Clock className="h-3.5 w-3.5" aria-hidden />
-                {readingMinutes} {t("common.minRead")} · {wordCount.toLocaleString(locale)} {t("common.words")}
+              <span className="inline-flex items-center gap-1.5 font-mono tabular-nums">
+                <Clock className="h-3.5 w-3.5 text-[#ead9c3]" aria-hidden />
+                {readingMinutes} {t("common.minRead")} · {wordCount.toLocaleString(locale)}{" "}
+                {t("common.words")}
               </span>
             </div>
             <div className="mt-5">
               <ShareButtons title={title} url={localizedShareUrl} />
             </div>
           </div>
-          {aside && <div className="mx-auto w-full max-w-[220px] sm:mx-0">{aside}</div>}
-        </header>
 
-        {afterHeader && <div className="mt-8">{afterHeader}</div>}
-
-        <article className="mt-14 space-y-14">{children}</article>
-
-        <div className="mt-14">
-          <AuthorCard
-            published={published}
-            lastUpdated={updated}
-            category={eyebrow}
-            readingTime={`${readingMinutes} ${t("common.minRead")}`}
-          />
+          {aside && (
+            <div className="mx-auto w-full max-w-[232px] sm:mx-0 rounded-2xl liquid-chrome-card overflow-hidden">
+              <FolioPlateHeader left="Plate" right="Reference" className="px-3.5 py-2" />
+              <div className="p-3">{aside}</div>
+            </div>
+          )}
         </div>
-      </main>
-      <div className="relative mx-auto w-full max-w-4xl px-4 sm:px-6">
-        <DisplayAd />
+      </header>
+
+      {afterHeader && <div className="mt-8">{afterHeader}</div>}
+
+      <article className="mt-12 space-y-12">{children}</article>
+
+      <div className="mt-14">
+        <AuthorCard
+          published={published}
+          lastUpdated={updated}
+          category={eyebrow}
+          readingTime={`${readingMinutes} ${t("common.minRead")}`}
+        />
       </div>
-      <Footer />
-    </div>
+    </FolioShell>
   );
 }
 
