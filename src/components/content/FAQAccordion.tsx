@@ -25,9 +25,9 @@ export function FAQAccordion({ items }: { items: FaqItem[] }) {
               aria-expanded={isOpen}
               aria-controls={panelId}
               onClick={() => setOpenIndex(isOpen ? null : idx)}
-              className="w-full min-h-14 flex items-center justify-between gap-4 px-6 py-4.5 text-left font-display text-base sm:text-lg font-bold text-[#faf2e4] hover:bg-white/[0.03] transition-colors"
+              className="w-full min-h-14 flex items-center justify-between gap-3 sm:gap-4 px-4 sm:px-6 py-4 text-left font-display text-base sm:text-lg font-bold text-[#faf2e4] hover:bg-white/[0.03] transition-colors"
             >
-              <span>{item.question}</span>
+              <span className="min-w-0 break-words leading-snug">{item.question}</span>
               <ChevronDown
                 aria-hidden="true"
                 className={`h-4 w-4 text-[#ead9c3] transition-transform duration-200 shrink-0 ${
@@ -45,7 +45,7 @@ export function FAQAccordion({ items }: { items: FaqItem[] }) {
               }`}
             >
               <div className="overflow-hidden">
-                <div className="px-6 pb-5 pt-0.5 text-[15px] leading-relaxed text-[#e3cfb6]/95">
+                <div className="px-4 sm:px-6 pb-5 pt-0.5 text-[15px] leading-relaxed text-[#e3cfb6]/95 break-words">
                   {item.answer}
                 </div>
               </div>

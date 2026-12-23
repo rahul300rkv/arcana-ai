@@ -76,16 +76,16 @@ export function ArticleLayout({
     >
       <Breadcrumb items={crumbs} />
 
-      <header className="border-b border-[#f5e7d0]/15 pb-10">
+      <header className="border-b border-[#f5e7d0]/15 pb-8 sm:pb-10 min-w-0">
         <div className="mb-5">
           <FleuronKicker label={eyebrow} align="left" />
         </div>
-        <div className="grid gap-8 sm:grid-cols-[1fr_auto] sm:items-start">
+        <div className="grid gap-8 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-start">
           <div className="min-w-0">
-            <h1 className="font-display text-3xl sm:text-5xl font-extrabold leading-tight chrome-text [text-wrap:balance]">
+            <h1 className="font-display text-2xl sm:text-5xl font-extrabold leading-[1.15] pb-0.5 chrome-text [text-wrap:balance] break-words">
               {title}
             </h1>
-            <p className="mt-4 text-base sm:text-[17px] leading-relaxed text-[#e3cfb6]/90 max-w-prose">
+            <p className="mt-4 text-base sm:text-[17px] leading-relaxed text-[#e3cfb6]/90 max-w-prose break-words">
               {intro}
             </p>
             <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-[#d6bfa3]">

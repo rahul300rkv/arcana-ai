@@ -38,8 +38,8 @@ export function ContentSection({
       <Heading
         id={`${id}-heading`}
         className={cn(
-          "flex items-center gap-2.5 font-display tracking-wide",
-          isTop ? "text-2xl sm:text-3xl text-[#faf2e4]" : "text-lg sm:text-xl text-[#faf2e4]",
+          "flex min-w-0 items-start sm:items-center gap-2.5 font-display tracking-wide leading-snug break-words",
+          isTop ? "text-xl sm:text-3xl text-[#faf2e4]" : "text-lg sm:text-xl text-[#faf2e4]",
         )}
       >
         {Icon ? (
@@ -47,20 +47,20 @@ export function ContentSection({
             <Icon className="h-4.5 w-4.5" aria-hidden="true" />
           </span>
         ) : isTop ? (
-          <span className="text-sm text-[#ead9c3] leading-none shrink-0" aria-hidden="true">
+          <span className="mt-1 sm:mt-0 text-sm text-[#ead9c3] leading-none shrink-0" aria-hidden="true">
             ✽
           </span>
         ) : null}
-        <span>{title}</span>
+        <span className="min-w-0 break-words">{title}</span>
       </Heading>
       {paragraphs && paragraphs.length > 0 && (
-        <div className="mt-4 space-y-4 text-[15px] sm:text-base leading-relaxed text-[#e3cfb6]/90">
+        <div className="mt-4 min-w-0 space-y-4 text-[15px] sm:text-base leading-relaxed text-[#e3cfb6]/90 break-words">
           {paragraphs.map((p, i) => (
             <p key={i}>{p}</p>
           ))}
         </div>
       )}
-      {children && <div className="mt-5">{children}</div>}
+      {children && <div className="mt-5 min-w-0">{children}</div>}
     </section>
   );
 }

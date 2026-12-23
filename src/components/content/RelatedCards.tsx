@@ -55,10 +55,10 @@ export function RelatedCards({ title, items }: { title: string; items: RelatedIt
                 />
               )}
               <span className="min-w-0 flex-1">
-                <span className="block font-display text-base font-bold text-[#faf2e4]">
+                <span className="block font-display text-base font-bold text-[#faf2e4] leading-snug break-words">
                   {item.name}
                 </span>
-                <span className="mt-1 block truncate text-xs text-[#d6bfa3]">
+                <span className="mt-1 block text-xs leading-snug text-[#d6bfa3] line-clamp-2 break-words">
                   {item.subtitle}
                 </span>
               </span>

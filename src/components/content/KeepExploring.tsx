@@ -80,10 +80,10 @@ export function KeepExploring({ links }: { links: HubLink[] }) {
               className="flex h-full items-start gap-3 p-5 hover:bg-white/[0.04] transition-colors"
             >
               <span className="min-w-0 flex-1">
-                <span className="block font-display text-base font-bold text-[#faf2e4]">
+                <span className="block font-display text-base font-bold text-[#faf2e4] leading-snug break-words">
                   {l.label}
                 </span>
-                <span className="mt-1 block text-sm sm:text-xs leading-relaxed text-[#d6bfa3]">
+                <span className="mt-1 block text-sm sm:text-xs leading-relaxed text-[#d6bfa3] break-words">
                   {l.blurb}
                 </span>
               </span>

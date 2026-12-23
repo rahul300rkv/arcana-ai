@@ -39,7 +39,7 @@ export function PrevNextNav({
               <span className="block text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
                 {t("common.previous")}
               </span>
-              <span className="mt-1 block truncate font-display text-sm">{prev.label}</span>
+              <span className="mt-1 block font-display text-sm leading-snug break-words">{prev.label}</span>
             </span>
           </GlassCard>
         </Link>
@@ -51,7 +51,7 @@ export function PrevNextNav({
               <span className="block text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
                 {t("common.backTo")}
               </span>
-              <span className="mt-1 block truncate font-display text-sm">{hubLabel}</span>
+              <span className="mt-1 block font-display text-sm leading-snug break-words">{hubLabel}</span>
             </span>
           </GlassCard>
         </Link>
@@ -63,7 +63,7 @@ export function PrevNextNav({
               <span className="block text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
                 {t("common.next")}
               </span>
-              <span className="mt-1 block truncate font-display text-sm">{next.label}</span>
+              <span className="mt-1 block font-display text-sm leading-snug break-words">{next.label}</span>
             </span>
             <ArrowRight className="h-4 w-4 shrink-0 text-[var(--gold)]" aria-hidden />
           </GlassCard>
