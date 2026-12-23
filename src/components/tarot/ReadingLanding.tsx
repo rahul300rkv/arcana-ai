@@ -112,14 +112,14 @@ export function ReadingLanding({
     >
       <Breadcrumb items={[{ label: t("nav.tarot"), to: "/tarot" }, { label: localized.eyebrow }]} />
 
-      <header className="border-b border-[#f5e7d0]/15 pb-8">
+      <header className="border-b border-[#f5e7d0]/15 pb-8 min-w-0">
         <div className="mb-5">
           <FleuronKicker label={t("tarotUi.freeAiReading")} align="left" />
         </div>
-        <h1 className="font-display text-3xl sm:text-5xl font-extrabold leading-tight chrome-text [text-wrap:balance]">
+        <h1 className="font-display text-2xl sm:text-5xl font-extrabold leading-[1.15] pb-0.5 chrome-text [text-wrap:balance] break-words">
           {localized.h1}
         </h1>
-        <p className="mt-4 max-w-2xl text-base sm:text-[17px] leading-relaxed text-[#e3cfb6]/90">
+        <p className="mt-4 max-w-2xl text-base sm:text-[17px] leading-relaxed text-[#e3cfb6]/90 break-words">
           {localized.intro}
         </p>
         <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-[#d6bfa3]">
@@ -200,11 +200,11 @@ export function ReadingLanding({
                   idx % 2 === 0 ? "sm:border-r" : "sm:border-r-0"
                 }`}
               >
-                <div className="flex items-baseline justify-between gap-2">
-                  <span className="font-display text-base font-bold text-[#faf2e4]">
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <span className="font-display text-base font-bold text-[#faf2e4] min-w-0 break-words">
                     {String(pos.number).padStart(2, "0")}. {pos.label}
                   </span>
-                  <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#ead9c3]">
+                  <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#ead9c3] shrink-0">
                     {pos.focus}
                   </span>
                 </div>
