@@ -8,9 +8,7 @@ import {
   HelpCircle,
   Sparkles,
 } from "@/components/icons";
-import { AuroraBackground } from "@/components/arcana/AuroraBackground";
-import { LandingNav } from "@/components/arcana/LandingNav";
-import { Footer } from "@/components/landing/Footer";
+import { FleuronKicker, FolioShell } from "@/components/almanac/FolioShell";
 import { GlassCard } from "@/components/arcana/GlassCard";
 import { GoldButton } from "@/components/arcana/GoldButton";
 import { FAQAccordion } from "@/components/content/FAQAccordion";
@@ -38,21 +36,20 @@ const HI_HOME_FAQS = [
 export function HindiHomeScreen() {
   return (
     <LocaleProvider lang="hi">
-      <div className="relative min-h-dvh">
-        <AuroraBackground />
-        <LandingNav />
-
-        <main className="relative mx-auto w-full max-w-5xl px-4 pb-24 pt-28 sm:px-6">
+      <FolioShell
+        folioLabel="हिन्दी संस्करण"
+        rightTag="मूलांक · टैरो"
+        mainClassName="max-w-5xl"
+      >
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <span className="inline-flex items-center gap-2 rounded-full glass px-4 py-1.5 text-xs text-[var(--gold)]">
-              <Sparkles className="h-3.5 w-3.5" aria-hidden />
-              हिंदी अंक ज्योतिष एवं टैरो केंद्र
-            </span>
+            <div className="flex-1 min-w-[200px]">
+              <FleuronKicker label="हिंदी अंक ज्योतिष एवं टैरो केंद्र" align="left" />
+            </div>
             <Link
               to="/"
               localize={false}
               onClick={() => setLanguage("en")}
-              className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-1.5 text-xs text-muted-foreground transition-colors hover:border-[var(--gold)]/45 hover:text-foreground"
+              className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-[#f5e7d0]/20 bg-[#2e0913]/65 px-3.5 py-1.5 text-xs text-[#e3cfb6] transition-colors hover:border-[#f5e7d0]/50 hover:text-[#faf2e4]"
             >
               <Globe className="h-3.5 w-3.5" aria-hidden />
               Read in English
@@ -201,10 +198,7 @@ export function HindiHomeScreen() {
           </div>
           <FAQAccordion items={HI_HOME_FAQS} />
         </section>
-      </main>
-
-      <Footer />
-      </div>
+      </FolioShell>
     </LocaleProvider>
   );
 }
