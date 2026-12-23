@@ -1,7 +1,5 @@
 import { Link } from "@/components/LocalizedLink";
-import { AuroraBackground } from "@/components/arcana/AuroraBackground";
-import { LandingNav } from "@/components/arcana/LandingNav";
-import { Footer } from "@/components/landing/Footer";
+import { FleuronKicker, FolioShell } from "@/components/almanac/FolioShell";
 import { GlassCard } from "@/components/arcana/GlassCard";
 import { Breadcrumb } from "@/components/content/Breadcrumb";
 import { getBcp47, useLanguage, useTranslate } from "@/lib/i18n";
@@ -20,18 +18,18 @@ export function TermsScreen() {
     }).format(new Date(`${iso}T00:00:00Z`));
 
   return (
-    <div className="relative min-h-dvh overflow-hidden">
-      <AuroraBackground />
-      <LandingNav />
-      <main className="relative mx-auto max-w-3xl px-4 pb-24 pt-36">
+    <FolioShell folioLabel={t("terms.title")} rightTag="Legal" mainClassName="max-w-3xl">
         <Breadcrumb items={[{ label: t("terms.title") }]} />
-        <h1 className="font-display text-4xl sm:text-5xl">
+        <div className="mb-4">
+          <FleuronKicker label={t("terms.title")} align="left" />
+        </div>
+        <h1 className="font-display text-4xl sm:text-5xl font-extrabold">
           {language === "en" ? (
             <>
-              Terms of <span className="aurora-text">Service</span>
+              Terms of <span className="chrome-text">Service</span>
             </>
           ) : (
-            <span className="aurora-text">{t("terms.title")}</span>
+            <span className="chrome-text">{t("terms.title")}</span>
           )}
         </h1>
         <p className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted-foreground">
@@ -197,14 +195,12 @@ export function TermsScreen() {
         <div className="mt-8">
           <Link
             to={localizePath("/", language) as any}
-            className="inline-flex min-h-12 sm:min-h-0 items-center text-base sm:text-sm text-muted-foreground underline underline-offset-4 hover:text-foreground"
+            className="inline-flex min-h-12 sm:min-h-0 items-center text-base sm:text-sm text-[#d6bfa3] underline underline-offset-4 hover:text-[#faf2e4]"
           >
             {t("privacy.back")}
           </Link>
         </div>
-      </main>
-      <Footer />
-    </div>
+    </FolioShell>
   );
 }
 

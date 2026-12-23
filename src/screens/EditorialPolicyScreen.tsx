@@ -1,7 +1,5 @@
 import { Link } from "@/components/LocalizedLink";
-import { AuroraBackground } from "@/components/arcana/AuroraBackground";
-import { LandingNav } from "@/components/arcana/LandingNav";
-import { Footer } from "@/components/landing/Footer";
+import { FleuronKicker, FolioShell } from "@/components/almanac/FolioShell";
 import { GlassCard } from "@/components/arcana/GlassCard";
 import { Breadcrumb } from "@/components/content/Breadcrumb";
 import { PrimarySourcesBlock } from "@/components/content/PrimarySourcesBlock";
@@ -22,18 +20,18 @@ export function EditorialPolicyScreen() {
     }).format(new Date(`${iso}T00:00:00Z`));
 
   return (
-    <div className="relative min-h-dvh overflow-hidden">
-      <AuroraBackground />
-      <LandingNav />
-      <main className="relative mx-auto max-w-3xl px-4 pb-24 pt-36">
+    <FolioShell folioLabel={t("editorial.title")} rightTag="Editorial" mainClassName="max-w-3xl">
         <Breadcrumb items={[{ label: t("editorial.title") }]} />
-        <h1 className="font-display text-4xl sm:text-5xl">
+        <div className="mb-4">
+          <FleuronKicker label={t("editorial.title")} align="left" />
+        </div>
+        <h1 className="font-display text-4xl sm:text-5xl font-extrabold">
           {language === "en" ? (
             <>
-              Editorial <span className="aurora-text">Policy</span>
+              Editorial <span className="chrome-text">Policy</span>
             </>
           ) : (
-            <span className="aurora-text">{t("editorial.title")}</span>
+            <span className="chrome-text">{t("editorial.title")}</span>
           )}
         </h1>
         <p className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted-foreground">
@@ -194,14 +192,12 @@ export function EditorialPolicyScreen() {
         <div className="mt-8">
           <Link
             to={localizePath("/", language) as any}
-            className="inline-flex min-h-12 sm:min-h-0 items-center text-base sm:text-sm text-muted-foreground underline underline-offset-4 hover:text-foreground"
+            className="inline-flex min-h-12 sm:min-h-0 items-center text-base sm:text-sm text-[#d6bfa3] underline underline-offset-4 hover:text-[#faf2e4]"
           >
             {t("privacy.back")}
           </Link>
         </div>
-      </main>
-      <Footer />
-    </div>
+    </FolioShell>
   );
 }
 

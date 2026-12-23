@@ -1,8 +1,5 @@
 import { Link } from "@/components/LocalizedLink";
-import { AuroraBackground } from "@/components/arcana/AuroraBackground";
-import { LandingNav } from "@/components/arcana/LandingNav";
-import { Footer } from "@/components/landing/Footer";
-import { GlassCard } from "@/components/arcana/GlassCard";
+import { FleuronKicker, FolioPlateHeader, FolioShell } from "@/components/almanac/FolioShell";
 import { Breadcrumb } from "@/components/content/Breadcrumb";
 import { PrimarySourcesBlock } from "@/components/content/PrimarySourcesBlock";
 import { getBcp47, useLanguage, useTranslate } from "@/lib/i18n";
@@ -22,15 +19,15 @@ export function AboutScreen() {
     }).format(new Date(`${iso}T00:00:00Z`));
 
   return (
-    <div className="relative min-h-dvh overflow-hidden">
-      <AuroraBackground />
-      <LandingNav />
-      <main className="relative mx-auto max-w-3xl px-4 pb-24 pt-36">
+    <FolioShell folioLabel={t("about.crumb")} rightTag="Editorial" mainClassName="max-w-3xl">
         <Breadcrumb items={[{ label: t("about.crumb") }]} />
-        <h1 className="font-display text-4xl sm:text-5xl">
-          {t("about.title1")} <span className="aurora-text">{t("about.title2")}</span>
+        <div className="mb-4">
+          <FleuronKicker label={t("about.crumb")} align="left" />
+        </div>
+        <h1 className="font-display text-4xl sm:text-5xl font-extrabold">
+          {t("about.title1")} <span className="chrome-text">{t("about.title2")}</span>
         </h1>
-        <p className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted-foreground">
+        <p className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#d6bfa3] tabular-nums">
           <span>
             {t("common.published")}:{" "}
             <time dateTime="2026-08-07">{formatUtcDate("2026-08-07")}</time>
@@ -41,7 +38,9 @@ export function AboutScreen() {
           </span>
         </p>
 
-        <GlassCard className="mt-8 space-y-7 text-base sm:text-[15px] leading-relaxed text-muted-foreground">
+        <div className="mt-8 rounded-3xl liquid-chrome-card overflow-hidden">
+          <FolioPlateHeader left={t("about.crumb")} right="AstroFree" />
+          <div className="p-6 sm:p-8 space-y-7 text-[15px] leading-relaxed text-[#e3cfb6]/90">
           <Section title={t("about.s1Title")}>{t("about.s1Body")}</Section>
           <Section title={t("about.s2Title")}>{t("about.s2Body")}</Section>
           <Section title={t("about.s3Title")}>{t("about.s3Body")}</Section>
@@ -94,7 +93,8 @@ export function AboutScreen() {
             </Link>
             .
           </Section>
-        </GlassCard>
+          </div>
+        </div>
 
         <div className="mt-8">
           <PrimarySourcesBlock />
@@ -103,14 +103,12 @@ export function AboutScreen() {
         <div className="mt-8">
           <Link
             to={localizePath("/", language)}
-            className="inline-flex min-h-12 sm:min-h-0 items-center text-base sm:text-sm text-muted-foreground underline underline-offset-4 hover:text-foreground"
+            className="inline-flex min-h-12 sm:min-h-0 items-center text-base sm:text-sm text-[#d6bfa3] underline underline-offset-4 hover:text-[#faf2e4]"
           >
             {t("privacy.back")}
           </Link>
         </div>
-      </main>
-      <Footer />
-    </div>
+    </FolioShell>
   );
 }
 

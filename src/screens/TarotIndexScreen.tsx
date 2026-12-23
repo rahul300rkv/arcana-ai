@@ -1,9 +1,7 @@
 import { useMemo, useState } from "react";
 import { Link } from "@/components/LocalizedLink";
 import { Briefcase, CalendarClock, Clover, Heart, Layers, Search, Sparkles } from "@/components/icons";
-import { AuroraBackground } from "@/components/arcana/AuroraBackground";
-import { LandingNav } from "@/components/arcana/LandingNav";
-import { Footer } from "@/components/landing/Footer";
+import { FleuronKicker, FolioPlateHeader, FolioShell } from "@/components/almanac/FolioShell";
 import { GlassCard } from "@/components/arcana/GlassCard";
 import { GoldButton } from "@/components/arcana/GoldButton";
 import { Breadcrumb } from "@/components/content/Breadcrumb";
@@ -156,23 +154,24 @@ export function TarotIndexScreen() {
   }, [query, filter, language]);
 
   return (
-    <div className="relative min-h-dvh">
-      <AuroraBackground />
-      <LandingNav />
-      <main className="relative mx-auto w-full max-w-6xl px-4 pb-24 pt-28 sm:px-6">
-        <Breadcrumb items={[{ label: t("tarotHub.crumb") }]} />
+    <FolioShell
+      folioLabel={t("tarotHub.crumb")}
+      rightTag="78 Arcana"
+      mainClassName="max-w-5xl"
+      afterMain={<DisplayAd />}
+    >
+      <Breadcrumb items={[{ label: t("tarotHub.crumb") }]} />
 
-        <header>
-          <span className="inline-flex items-center gap-2 rounded-full glass px-4 py-1.5 text-xs text-muted-foreground">
-            <Sparkles className="h-3.5 w-3.5 text-[var(--gold)]" aria-hidden />
-            {t("tarotHub.badge")}
-          </span>
-          <h1 className="mt-4 font-display text-3xl leading-tight aurora-text sm:text-5xl">
-            {t("tarotHub.title")}
-          </h1>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground">
-            {t("tarotHub.intro")}
-          </p>
+      <header className="border-b border-[#f5e7d0]/15 pb-8">
+        <div className="mb-4">
+          <FleuronKicker label={t("tarotHub.badge")} align="left" />
+        </div>
+        <h1 className="font-display text-3xl leading-tight chrome-text font-extrabold sm:text-5xl">
+          {t("tarotHub.title")}
+        </h1>
+        <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#e3cfb6]/90">
+          {t("tarotHub.intro")}
+        </p>
           <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-muted-foreground">
             <span className="inline-flex items-center gap-1.5">
               <CalendarClock className="h-3.5 w-3.5" aria-hidden />
@@ -370,38 +369,41 @@ export function TarotIndexScreen() {
           </ul>
         </section>
 
-        <section className="mt-20 rounded-3xl liquid-chrome-card p-8 sm:p-12 space-y-6">
-          <div className="text-center max-w-2xl mx-auto">
-            <span className="text-xs font-semibold uppercase tracking-[0.25em] text-[var(--gold)]">
-              {t("tarotHub.treatiseEye")}
-            </span>
-            <h2 className="mt-2 font-display text-3xl sm:text-4xl font-bold text-foreground">
-              {t("tarotHub.treatiseTitle")}
-            </h2>
-            <p className="mt-3 text-base sm:text-sm text-muted-foreground leading-relaxed">
-              {t("tarotHub.treatiseSub")}
-            </p>
-          </div>
-
-          <div className="space-y-6 text-base sm:text-[15px] text-muted-foreground leading-relaxed pt-4">
-            <div>
-              <h3 className="font-display text-xl text-foreground mb-2">{t("tarotHub.t1Title")}</h3>
-              <p>{t("tarotHub.t1Body")}</p>
+        <section
+          id="treatise"
+          className="mt-16 rounded-3xl liquid-chrome-card overflow-hidden"
+        >
+          <FolioPlateHeader left={t("tarotHub.treatiseEye")} right="78 Cards" />
+          <div className="p-7 sm:p-10 space-y-6">
+            <div className="text-center max-w-2xl mx-auto">
+              <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#faf2e4]">
+                {t("tarotHub.treatiseTitle")}
+              </h2>
+              <p className="mt-3 text-base sm:text-sm text-[#e3cfb6]/90 leading-relaxed">
+                {t("tarotHub.treatiseSub")}
+              </p>
             </div>
 
-            <div>
-              <h3 className="font-display text-xl text-foreground mb-2">{t("tarotHub.t2Title")}</h3>
-              <p>{t("tarotHub.t2Body")}</p>
-            </div>
+            <div className="space-y-6 text-[15px] text-[#e3cfb6]/90 leading-relaxed pt-4 divide-y divide-white/10">
+              <div className="pt-2">
+                <h3 className="font-display text-xl font-bold text-[#faf2e4] mb-2">{t("tarotHub.t1Title")}</h3>
+                <p>{t("tarotHub.t1Body")}</p>
+              </div>
 
-            <div>
-              <h3 className="font-display text-xl text-foreground mb-2">{t("tarotHub.t3Title")}</h3>
-              <p>{t("tarotHub.t3Body")}</p>
-            </div>
+              <div className="pt-5">
+                <h3 className="font-display text-xl font-bold text-[#faf2e4] mb-2">{t("tarotHub.t2Title")}</h3>
+                <p>{t("tarotHub.t2Body")}</p>
+              </div>
 
-            <div>
-              <h3 className="font-display text-xl text-foreground mb-2">{t("tarotHub.t4Title")}</h3>
-              <p>{t("tarotHub.t4Body")}</p>
+              <div className="pt-5">
+                <h3 className="font-display text-xl font-bold text-[#faf2e4] mb-2">{t("tarotHub.t3Title")}</h3>
+                <p>{t("tarotHub.t3Body")}</p>
+              </div>
+
+              <div className="pt-5">
+                <h3 className="font-display text-xl font-bold text-[#faf2e4] mb-2">{t("tarotHub.t4Title")}</h3>
+                <p>{t("tarotHub.t4Body")}</p>
+              </div>
             </div>
           </div>
         </section>
@@ -418,10 +420,6 @@ export function TarotIndexScreen() {
             readingTime={`12 ${t("common.minRead")}`}
           />
         </div>
-
-        <DisplayAd />
-      </main>
-      <Footer />
-    </div>
+    </FolioShell>
   );
 }

@@ -1,9 +1,7 @@
 import { useState } from "react";
 import { Link } from "@/components/LocalizedLink";
 import { CalendarClock, Send, CheckCircle2, MessageSquare, Sparkles } from "@/components/icons";
-import { AuroraBackground } from "@/components/arcana/AuroraBackground";
-import { LandingNav } from "@/components/arcana/LandingNav";
-import { Footer } from "@/components/landing/Footer";
+import { FleuronKicker, FolioShell } from "@/components/almanac/FolioShell";
 import { GlassCard } from "@/components/arcana/GlassCard";
 import { Breadcrumb } from "@/components/content/Breadcrumb";
 import { getBcp47, useLanguage, useTranslate } from "@/lib/i18n";
@@ -40,20 +38,14 @@ export function ContactScreen() {
   };
 
   return (
-    <div className="relative min-h-dvh overflow-hidden bg-background text-foreground">
-      <AuroraBackground />
-      <LandingNav />
-      <main className="relative mx-auto max-w-3xl px-4 pb-24 pt-36">
+    <FolioShell folioLabel={t("contact.crumb")} rightTag="Support" mainClassName="max-w-3xl">
         <Breadcrumb items={[{ label: t("contact.crumb") }]} />
-        <div className="text-center sm:text-left">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[color-mix(in_oklab,var(--gold)_30%,transparent)] bg-white/[0.03] px-4 py-1.5 mb-4">
-            <Sparkles className="h-3.5 w-3.5 text-[color-mix(in_oklab,var(--gold)_90%,white)]" />
-            <span className="text-[10px] uppercase tracking-[0.3em] text-[color-mix(in_oklab,var(--gold)_90%,white)]">
-              {t("contact.badge")}
-            </span>
+        <div className="border-b border-[#f5e7d0]/15 pb-8">
+          <div className="mb-4">
+            <FleuronKicker label={t("contact.badge")} align="left" />
           </div>
-          <h1 className="font-display text-4xl sm:text-5xl font-bold">
-            {t("contact.title1")} <span className="aurora-text">{t("contact.title2")}</span>
+          <h1 className="font-display text-4xl sm:text-5xl font-extrabold">
+            {t("contact.title1")} <span className="chrome-text">{t("contact.title2")}</span>
           </h1>
           <p className="mt-3 max-w-xl text-base text-muted-foreground leading-relaxed">
             {t("contact.sub")}
@@ -361,13 +353,11 @@ export function ContactScreen() {
         <div className="mt-8">
           <Link
             to={localizePath("/", language) as any}
-            className="inline-flex min-h-12 sm:min-h-0 items-center text-base sm:text-sm text-muted-foreground underline underline-offset-4 hover:text-foreground"
+            className="inline-flex min-h-12 sm:min-h-0 items-center text-base sm:text-sm text-[#d6bfa3] underline underline-offset-4 hover:text-[#faf2e4]"
           >
             {t("privacy.back")}
           </Link>
         </div>
-      </main>
-      <Footer />
-    </div>
+    </FolioShell>
   );
 }

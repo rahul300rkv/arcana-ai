@@ -1,7 +1,5 @@
 import { Link } from "@/components/LocalizedLink";
-import { AuroraBackground } from "@/components/arcana/AuroraBackground";
-import { LandingNav } from "@/components/arcana/LandingNav";
-import { Footer } from "@/components/landing/Footer";
+import { FleuronKicker, FolioShell } from "@/components/almanac/FolioShell";
 import { GlassCard } from "@/components/arcana/GlassCard";
 import { Breadcrumb } from "@/components/content/Breadcrumb";
 import { getBcp47, useLanguage, useTranslate } from "@/lib/i18n";
@@ -20,13 +18,13 @@ export function DisclaimerScreen() {
     }).format(new Date(`${iso}T00:00:00Z`));
 
   return (
-    <div className="relative min-h-dvh overflow-hidden">
-      <AuroraBackground />
-      <LandingNav />
-      <main className="relative mx-auto max-w-3xl px-4 pb-24 pt-36">
+    <FolioShell folioLabel={t("disclaimer.title")} rightTag="Notice" mainClassName="max-w-3xl">
         <Breadcrumb items={[{ label: t("disclaimer.title") }]} />
-        <h1 className="font-display text-4xl sm:text-5xl">
-          <span className="aurora-text">{t("disclaimer.title")}</span>
+        <div className="mb-4">
+          <FleuronKicker label={t("disclaimer.title")} align="left" />
+        </div>
+        <h1 className="font-display text-4xl sm:text-5xl font-extrabold">
+          <span className="chrome-text">{t("disclaimer.title")}</span>
         </h1>
         <p className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted-foreground">
           <span>
@@ -179,9 +177,7 @@ export function DisclaimerScreen() {
             </>
           )}
         </div>
-      </main>
-      <Footer />
-    </div>
+    </FolioShell>
   );
 }
 
