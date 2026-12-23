@@ -46,13 +46,13 @@ export function FleuronKicker({
       <span className="text-[#ead9c3] text-xs leading-none shrink-0" aria-hidden="true">
         ✽
       </span>
-      <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#ead9c3] whitespace-nowrap truncate max-w-[80vw]">
+      <span className="min-w-0 text-center sm:text-left text-[11px] sm:text-xs font-semibold uppercase tracking-[0.14em] sm:tracking-[0.2em] text-[#ead9c3] leading-snug break-words">
         {label}
       </span>
       <span className="text-[#ead9c3] text-xs leading-none shrink-0" aria-hidden="true">
         ✽
       </span>
-      <span className="h-px flex-1 bg-[#f5e7d0]/15" aria-hidden="true" />
+      <span className="h-px flex-1 min-w-3 bg-[#f5e7d0]/15" aria-hidden="true" />
     </div>
   );
 }
@@ -69,11 +69,11 @@ export function FolioPlateHeader({
   return (
     <div
       className={cn(
-        "px-5 py-2.5 border-b border-[#f5e7d0]/15 flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono uppercase tracking-[0.14em] text-[#ead9c3]",
+        "px-4 sm:px-5 py-2.5 border-b border-[#f5e7d0]/15 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-[11px] font-mono uppercase tracking-[0.12em] sm:tracking-[0.14em] text-[#ead9c3]",
         className,
       )}
     >
-      <span className="truncate">{left}</span>
+      <span className="min-w-0 break-words">{left}</span>
       {right ? <span className="tabular-nums shrink-0">{right}</span> : null}
     </div>
   );
@@ -255,7 +255,7 @@ export function FolioShell({
       {spotlight && <Spotlight />}
       <LandingNav />
 
-      <div className="relative z-10 w-full grid grid-cols-1 lg:grid-cols-[172px_minmax(0,1fr)_136px] pt-20">
+      <div className="relative z-10 w-full grid grid-cols-[minmax(0,1fr)] lg:grid-cols-[172px_minmax(0,1fr)_136px] pt-24 lg:pt-20">
         {/* LEFT NUMBERED FOLIO PAGER RAIL */}
         <aside className="hidden lg:flex flex-col border-r border-[#f5e7d0]/15 px-3.5 py-10">
           <div className="sticky top-24 flex flex-col gap-5">
@@ -376,18 +376,18 @@ export function FolioShell({
         </aside>
 
         {/* CENTRAL WORKSPACE */}
-        <div className="min-w-0 flex flex-col">
+        <div className="min-w-0 w-full flex flex-col">
           <main
             data-folio-main
             className={cn(
-              "relative mx-auto w-full px-4 pb-20 pt-10 sm:px-6 lg:px-10 sm:pt-12",
+              "relative mx-auto w-full min-w-0 px-4 pb-20 pt-8 sm:px-6 lg:px-10 sm:pt-12",
               mainClassName,
             )}
           >
             {children}
           </main>
           {afterMain && (
-            <div className={cn("relative mx-auto w-full px-4 pb-10 sm:px-6 lg:px-10", mainClassName)}>
+            <div className={cn("relative mx-auto w-full min-w-0 px-4 pb-10 sm:px-6 lg:px-10", mainClassName)}>
               {afterMain}
             </div>
           )}

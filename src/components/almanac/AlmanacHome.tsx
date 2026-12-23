@@ -159,18 +159,18 @@ function reduceToSingleDigit(num: number): number {
 
 function FleuronKicker({ label }: { label: string }) {
   return (
-    <div className="flex items-center justify-center gap-3 w-full max-w-xl mx-auto">
-      <span className="h-px flex-1 bg-[#f5e7d0]/15" aria-hidden="true" />
-      <span className="text-[#ead9c3] text-xs leading-none" aria-hidden="true">
+    <div className="flex items-center justify-center gap-2.5 sm:gap-3 w-full max-w-xl mx-auto">
+      <span className="h-px flex-1 min-w-3 bg-[#f5e7d0]/15" aria-hidden="true" />
+      <span className="text-[#ead9c3] text-xs leading-none shrink-0" aria-hidden="true">
         ✽
       </span>
-      <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#ead9c3] whitespace-nowrap">
+      <span className="min-w-0 text-center text-[11px] sm:text-xs font-semibold uppercase tracking-[0.14em] sm:tracking-[0.2em] text-[#ead9c3] leading-snug break-words">
         {label}
       </span>
-      <span className="text-[#ead9c3] text-xs leading-none" aria-hidden="true">
+      <span className="text-[#ead9c3] text-xs leading-none shrink-0" aria-hidden="true">
         ✽
       </span>
-      <span className="h-px flex-1 bg-[#f5e7d0]/15" aria-hidden="true" />
+      <span className="h-px flex-1 min-w-3 bg-[#f5e7d0]/15" aria-hidden="true" />
     </div>
   );
 }
@@ -299,7 +299,7 @@ export function AlmanacHome({ faqs }: AlmanacHomeProps) {
       <LandingNav />
 
       {/* 3-Zone Editorial Folio Shell adapted into AstroFree's native theme */}
-      <div className="relative z-10 w-full grid grid-cols-1 lg:grid-cols-[172px_minmax(0,1fr)_136px] pt-20">
+      <div className="relative z-10 w-full grid grid-cols-[minmax(0,1fr)] lg:grid-cols-[172px_minmax(0,1fr)_136px] pt-24 lg:pt-20">
         {/* LEFT NUMBERED CHAPTER PAGER RAIL */}
         <aside className="hidden lg:flex flex-col border-r border-[#f5e7d0]/15 px-3.5 py-10">
           <div className="sticky top-24 flex flex-col gap-5">
@@ -410,7 +410,7 @@ export function AlmanacHome({ faqs }: AlmanacHomeProps) {
               className="pointer-events-none absolute inset-0 flex items-center justify-center opacity-20"
             >
               <svg
-                className="w-[460px] h-[460px] sm:w-[580px] sm:h-[580px] text-[#ead9c3] alm-orbital"
+                className="w-[300px] h-[300px] sm:w-[580px] sm:h-[580px] text-[#ead9c3] alm-orbital"
                 viewBox="0 0 400 400"
                 fill="none"
               >
@@ -444,11 +444,11 @@ export function AlmanacHome({ faqs }: AlmanacHomeProps) {
                 <FleuronKicker label="Ancient Wisdom · Vedic Numerology · AI" />
               </div>
 
-              <div className="alm-reveal-2 flex flex-col items-center gap-3">
-                <h1 className="font-display text-5xl sm:text-7xl font-extrabold tracking-tight chrome-text [text-wrap:balance]">
+              <div className="alm-reveal-2 flex flex-col items-center gap-3 w-full">
+                <h1 className="font-display text-4xl sm:text-7xl font-extrabold leading-[1.1] pb-1 tracking-tight chrome-text [text-wrap:balance] break-words max-w-full">
                   {isEn ? "AstroFree" : t("lhero.head1")}
                 </h1>
-                <p className="font-display text-2xl sm:text-4xl font-bold text-[#faf2e4] [text-wrap:balance]">
+                <p className="font-display text-xl sm:text-4xl font-bold leading-snug text-[#faf2e4] [text-wrap:balance] max-w-full">
                   {isEn
                     ? "Free AI Tarot Readings & Vedic Numerology"
                     : t("lhero.head2")}
@@ -469,17 +469,17 @@ export function AlmanacHome({ faqs }: AlmanacHomeProps) {
               <div className="alm-reveal-5 flex flex-wrap items-center justify-center gap-4">
                 <a
                   href="#sanctuary"
-                  className="liquid-chrome-btn inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-7 py-3 text-sm font-bold tracking-wide whitespace-nowrap"
+                  className="liquid-chrome-btn inline-flex min-h-12 max-w-full items-center justify-center gap-2 rounded-full px-6 sm:px-7 py-3 text-center text-sm font-bold tracking-wide"
                 >
                   <span>Enter Sanctuary</span>
-                  <ArrowDown className="h-4 w-4" aria-hidden="true" />
+                  <ArrowDown className="h-4 w-4 shrink-0" aria-hidden="true" />
                 </a>
                 <Link
                   to={localizePath("/reading", selectValue) as any}
-                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-[#f5e7d0]/30 bg-[#3a0c18]/75 px-7 py-3 text-sm font-semibold text-[#faf2e4] hover:border-[#f5e7d0]/60 transition-colors whitespace-nowrap"
+                  className="inline-flex min-h-12 max-w-full items-center justify-center gap-2 rounded-full border border-[#f5e7d0]/30 bg-[#3a0c18]/75 px-6 sm:px-7 py-3 text-center text-sm font-semibold text-[#faf2e4] hover:border-[#f5e7d0]/60 transition-colors"
                 >
                   <span>{isEn ? "Begin Tarot Reading" : t("lhero.ctaTarot")}</span>
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
                 </Link>
               </div>
 
@@ -553,14 +553,14 @@ export function AlmanacHome({ faqs }: AlmanacHomeProps) {
                 <div className="flex flex-wrap items-center justify-center gap-4 pt-1">
                   <Link
                     to={localizePath("/reading", selectValue) as any}
-                    className="liquid-chrome-btn inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-bold whitespace-nowrap"
+                    className="liquid-chrome-btn inline-flex min-h-12 max-w-full items-center justify-center gap-2 rounded-full px-5 sm:px-6 py-3 text-center text-sm font-bold"
                   >
-                    <Sparkles className="h-4 w-4" aria-hidden="true" />
+                    <Sparkles className="h-4 w-4 shrink-0" aria-hidden="true" />
                     <span>Begin Sacred Tarot Reading</span>
                   </Link>
                   <a
                     href="#numerology-matrix"
-                    className="inline-flex min-h-12 items-center justify-center rounded-full border border-[#f5e7d0]/30 bg-[#3a0c18]/75 px-6 py-3 text-sm font-semibold text-[#faf2e4] hover:border-[#f5e7d0]/60 transition-colors whitespace-nowrap"
+                    className="inline-flex min-h-12 max-w-full items-center justify-center rounded-full border border-[#f5e7d0]/30 bg-[#3a0c18]/75 px-5 sm:px-6 py-3 text-center text-sm font-semibold text-[#faf2e4] hover:border-[#f5e7d0]/60 transition-colors"
                   >
                     Calculate Vedic Numerology
                   </a>
@@ -569,7 +569,7 @@ export function AlmanacHome({ faqs }: AlmanacHomeProps) {
 
               {/* Hero Media Frame with Ruled Archival Header */}
               <figure className="rounded-3xl liquid-chrome-card overflow-hidden">
-                <div className="px-5 py-3 border-b border-[#f5e7d0]/15 flex flex-wrap items-center justify-between gap-2 text-xs text-[#ead9c3]">
+                <div className="px-4 sm:px-5 py-3 border-b border-[#f5e7d0]/15 flex flex-wrap items-center justify-between gap-2 text-xs text-[#ead9c3]">
                   <span className="font-semibold uppercase tracking-[0.16em]">
                     Altar Plate · Major &amp; Minor Arcana
                   </span>
@@ -938,7 +938,7 @@ export function AlmanacHome({ faqs }: AlmanacHomeProps) {
                       {archetype.tarot}. Core traits: {archetype.traits}.
                     </p>
                   </div>
-                  <div className="flex flex-wrap items-center gap-4 shrink-0">
+                  <div className="flex flex-wrap items-center gap-3 sm:gap-4 min-w-0">
                     <Link
                       to={
                         localizePath(
@@ -946,13 +946,13 @@ export function AlmanacHome({ faqs }: AlmanacHomeProps) {
                           selectValue,
                         ) as any
                       }
-                      className="text-sm font-semibold text-[#faf2e4] hover:underline underline-offset-4 whitespace-nowrap tabular-nums"
+                      className="text-sm font-semibold text-[#faf2e4] hover:underline underline-offset-4 tabular-nums"
                     >
                       Read {mulank} × {bhagyank} Match →
                     </Link>
                     <Link
                       to={localizePath("/numerology", selectValue) as any}
-                      className="liquid-chrome-btn inline-flex items-center justify-center rounded-full px-5 py-2.5 text-xs font-bold uppercase tracking-wider whitespace-nowrap"
+                      className="liquid-chrome-btn inline-flex max-w-full items-center justify-center rounded-full px-5 py-2.5 text-center text-xs font-bold uppercase tracking-wider"
                     >
                       Complete Forecast
                     </Link>
@@ -1053,8 +1053,8 @@ export function AlmanacHome({ faqs }: AlmanacHomeProps) {
                     key={s.to}
                     className="rounded-3xl liquid-chrome-card liquid-chrome-card-hover p-6 sm:p-7 flex flex-col justify-between gap-5"
                   >
-                    <header className="flex items-center justify-between gap-3 pb-3 border-b border-[#f5e7d0]/15">
-                      <h3 className="font-display text-xl font-bold text-[#faf2e4]">
+                    <header className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#f5e7d0]/15">
+                      <h3 className="font-display text-xl font-bold text-[#faf2e4] min-w-0 break-words">
                         {isEn ? s.title : t(`lhome.${s.key}.title` as TranslationKey)}
                       </h3>
                       <span className="font-mono text-xs font-semibold text-[#ead9c3] tabular-nums shrink-0">
@@ -1064,16 +1064,16 @@ export function AlmanacHome({ faqs }: AlmanacHomeProps) {
                     <p className="text-[15px] leading-relaxed text-[#e3cfb6]/90">
                       {isEn ? s.desc : t(`lhome.${s.key}.desc` as TranslationKey)}
                     </p>
-                    <div className="flex items-center justify-between gap-3 pt-1">
+                    <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
                       <span className="text-xs font-medium uppercase tracking-wider text-[#d6bfa3]">
                         {isEn ? s.meta : t(`lhome.${s.key}.badge` as TranslationKey)}
                       </span>
                       <Link
                         to={localizePath(s.to, selectValue) as any}
-                        className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#faf2e4] hover:underline underline-offset-4 whitespace-nowrap"
+                        className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#faf2e4] hover:underline underline-offset-4"
                       >
                         <span>{s.cta}</span>
-                        <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                        <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
                       </Link>
                     </div>
                   </article>
@@ -1235,10 +1235,10 @@ export function AlmanacHome({ faqs }: AlmanacHomeProps) {
                       <div className="font-mono text-[11px] font-semibold text-[#ead9c3] tabular-nums">
                         {t("lhome.keyPrefix")} {card.number}
                       </div>
-                      <div className="font-display text-base font-bold text-[#faf2e4] mt-1 truncate">
+                      <div className="font-display text-sm sm:text-base font-bold leading-snug text-[#faf2e4] mt-1 break-words">
                         {t(`lhome.${card.key}.name` as TranslationKey)}
                       </div>
-                      <div className="text-xs text-[#d6bfa3] mt-0.5 truncate">
+                      <div className="text-xs text-[#d6bfa3] mt-0.5 leading-snug break-words">
                         {t(`lhome.${card.key}.theme` as TranslationKey)}
                       </div>
                     </Link>
