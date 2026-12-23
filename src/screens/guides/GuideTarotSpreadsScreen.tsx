@@ -1,9 +1,7 @@
 import { useMemo } from "react";
 import { Link } from "@/components/LocalizedLink";
 import { CalendarClock, Clock, Layers } from "@/components/icons";
-import { AuroraBackground } from "@/components/arcana/AuroraBackground";
-import { LandingNav } from "@/components/arcana/LandingNav";
-import { Footer } from "@/components/landing/Footer";
+import { FleuronKicker, FolioShell } from "@/components/almanac/FolioShell";
 import { GlassCard } from "@/components/arcana/GlassCard";
 import { SPREAD_LIST, getLocalizedSpread } from "@/lib/tarot/spreads";
 import { Breadcrumb } from "@/components/content/Breadcrumb";
@@ -40,18 +38,20 @@ export function GuideTarotSpreadsScreen() {
   const faqs = useMemo(() => prose.faqs, [prose]);
 
   return (
-    <div className="relative min-h-dvh overflow-hidden">
-      <AuroraBackground />
-      <LandingNav />
-      <main className="relative mx-auto max-w-4xl px-4 pb-24 pt-36">
+    <FolioShell
+      folioLabel={ui.crumb}
+      rightTag="8 Spreads"
+      mainClassName="max-w-4xl"
+      afterMain={<DisplayAd />}
+    >
         <Breadcrumb items={[{ label: BREADCRUMB_LABELS.guides[language], to: "/guide" }, { label: ui.crumb }]} />
-        <p className="text-xs uppercase tracking-[0.3em] text-muted-foreground">
-          {GUIDE_COMMON.freeGuide[language]}
-        </p>
-        <h1 className="mt-2 font-display text-4xl sm:text-5xl">
-          {ui.titlePrefix} <span className="aurora-text">{ui.titleAccent}</span>
+        <div className="mb-4">
+          <FleuronKicker label={GUIDE_COMMON.freeGuide[language]} align="left" />
+        </div>
+        <h1 className="font-display text-4xl sm:text-5xl font-extrabold">
+          {ui.titlePrefix} <span className="chrome-text">{ui.titleAccent}</span>
         </h1>
-        <p className="mt-4 max-w-2xl text-muted-foreground">
+        <p className="mt-4 max-w-2xl text-[#e3cfb6]/90">
           {ui.intro}{" "}
           <Link to="/reading" className="underline underline-offset-4 hover:text-foreground">
             {t("tarotUi.freeAiReading")} →
@@ -241,9 +241,6 @@ export function GuideTarotSpreadsScreen() {
             {GUIDE_COMMON.backHome[language]}
           </Link>
         </div>
-        <DisplayAd />
-      </main>
-      <Footer />
-    </div>
+    </FolioShell>
   );
 }

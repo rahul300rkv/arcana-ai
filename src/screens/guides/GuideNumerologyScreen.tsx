@@ -12,9 +12,7 @@ import {
   RotateCcw,
   ChevronRight,
 } from "@/components/icons";
-import { AuroraBackground } from "@/components/arcana/AuroraBackground";
-import { LandingNav } from "@/components/arcana/LandingNav";
-import { Footer } from "@/components/landing/Footer";
+import { FolioShell } from "@/components/almanac/FolioShell";
 import { GlassCard } from "@/components/arcana/GlassCard";
 import { GoldButton } from "@/components/arcana/GoldButton";
 import { ARCHETYPES, PACING, reduceToSingleDigit } from "@/lib/numerology/engine";
@@ -344,10 +342,12 @@ export function GuideNumerologyScreen() {
   const magicianName = getLocalizedCardName("The Magician", language);
 
   return (
-    <div className="relative min-h-dvh overflow-hidden">
-      <AuroraBackground />
-      <LandingNav />
-      <main className="relative mx-auto max-w-4xl px-4 pb-24 pt-36">
+    <FolioShell
+      folioLabel={loc.crumb}
+      rightTag="Ank Shastra"
+      mainClassName="max-w-4xl"
+      afterMain={<DisplayAd />}
+    >
         <Breadcrumb
           items={[
             { label: BREADCRUMB_LABELS.guides[language], to: "/guide" },
@@ -693,9 +693,6 @@ export function GuideNumerologyScreen() {
             {loc.vsLink}
           </Link>
         </div>
-        <DisplayAd />
-      </main>
-      <Footer />
-    </div>
+    </FolioShell>
   );
 }

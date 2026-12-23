@@ -13,9 +13,7 @@ import {
   Cross,
   Scale,
 } from "@/components/icons";
-import { AuroraBackground } from "@/components/arcana/AuroraBackground";
-import { LandingNav } from "@/components/arcana/LandingNav";
-import { Footer } from "@/components/landing/Footer";
+import { FleuronKicker, FolioShell } from "@/components/almanac/FolioShell";
 import { GlassCard } from "@/components/arcana/GlassCard";
 import { Breadcrumb } from "@/components/content/Breadcrumb";
 import { FAQAccordion } from "@/components/content/FAQAccordion";
@@ -122,22 +120,21 @@ export function GuideIndexScreen() {
   const numerologyPath = localizePath("/numerology", language);
 
   return (
-    <div className="relative min-h-dvh overflow-hidden">
-      <AuroraBackground />
-      <LandingNav />
-      <main className="relative mx-auto max-w-5xl px-4 pb-24 pt-36 sm:pt-40">
+    <FolioShell
+      folioLabel={t("guideHub.crumb")}
+      rightTag="8 Guides"
+      mainClassName="max-w-5xl"
+      afterMain={<DisplayAd />}
+    >
         <Breadcrumb items={[{ label: t("guideHub.crumb") }]} />
-        <div className="text-center">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[color-mix(in_oklab,var(--gold)_30%,transparent)] bg-white/[0.03] px-4 py-1.5">
-            <Sparkles className="h-3.5 w-3.5 text-[color-mix(in_oklab,var(--gold)_90%,white)]" />
-            <span className="text-[10px] uppercase tracking-[0.3em] text-[color-mix(in_oklab,var(--gold)_90%,white)]">
-              {t("guideHub.eyebrow")}
-            </span>
+        <div className="text-center border-b border-[#f5e7d0]/15 pb-10">
+          <div className="mb-4">
+            <FleuronKicker label={t("guideHub.eyebrow")} />
           </div>
-          <h1 className="mt-5 font-display text-4xl sm:text-6xl">
-            {t("guideHub.title1")} <span className="aurora-text">{t("guideHub.title2")}</span>
+          <h1 className="font-display text-4xl sm:text-5xl font-extrabold">
+            {t("guideHub.title1")} <span className="chrome-text">{t("guideHub.title2")}</span>
           </h1>
-          <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground">
+          <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-[#e3cfb6]/90">
             {t("guideHub.intro")}
           </p>
           <div className="mt-5 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs text-muted-foreground">
@@ -374,17 +371,14 @@ export function GuideIndexScreen() {
           />
         </div>
 
-        <div className="mt-12 text-center">
+        <div className="mt-10 text-center">
           <Link
             to={homePath}
-            className="inline-flex min-h-12 sm:min-h-0 items-center gap-1.5 text-base sm:text-sm text-muted-foreground underline underline-offset-4 transition-colors duration-200 hover:text-foreground"
+            className="inline-flex min-h-12 sm:min-h-0 items-center gap-1.5 text-base sm:text-sm text-[#d6bfa3] underline underline-offset-4 transition-colors duration-200 hover:text-[#faf2e4]"
           >
             {t("privacy.back")}
           </Link>
         </div>
-        <DisplayAd />
-      </main>
-      <Footer />
-    </div>
+    </FolioShell>
   );
 }
