@@ -42,7 +42,7 @@ export function AuthorCard({
     >
       <div className="px-5 py-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
         <div className="flex flex-col gap-0.5 min-w-0">
-          <span className="text-sm font-semibold text-[#faf2e4] truncate">
+          <span className="text-sm font-semibold text-[#faf2e4] leading-snug break-words">
             {t("author.team")} · {category}
           </span>
           <span className="text-xs text-[#d6bfa3] tabular-nums">
@@ -60,7 +60,7 @@ export function AuthorCard({
           </span>
         </div>
 
-        <div className="flex items-center gap-5 text-xs font-semibold shrink-0">
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-semibold shrink-0">
           <Link
             to={localizePath("/editorial-policy", language) as any}
             className="text-[#faf2e4] hover:underline underline-offset-4 whitespace-nowrap"
