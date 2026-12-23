@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { useNavigate, useRouterState } from "@tanstack/react-router";
 import { Link } from "@/components/LocalizedLink";
 import { Globe } from "@/components/icons";
@@ -23,6 +24,29 @@ export function Sidebar() {
   const pathLocale = getLocaleFromPath(pathname);
   const selectValue: Language = pathLocale.meta.routePrefix !== null ? pathLocale.meta.code : language;
 
+  const [scrollProgress, setScrollProgress] = useState(0);
+
+  useEffect(() => {
+    let raf = 0;
+    const updateScroll = () => {
+      raf = 0;
+      const doc = document.documentElement;
+      const max = doc.scrollHeight - window.innerHeight;
+      setScrollProgress(max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0);
+    };
+    const onScroll = () => {
+      if (!raf) raf = window.requestAnimationFrame(updateScroll);
+    };
+    updateScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (raf) window.cancelAnimationFrame(raf);
+    };
+  }, [pathname]);
+
   function handleLanguageChange(next: Language) {
     setLanguage(next);
     const stripped = stripLocalePrefix(pathname);
@@ -34,12 +58,24 @@ export function Sidebar() {
 
   return (
     <aside className="hidden lg:flex fixed inset-y-0 left-0 w-64 flex-col p-4">
-      <div className="glass flex h-full flex-col rounded-3xl p-4">
-        <div className="px-2 py-3">
+      <div className="liquid-chrome-card flex h-full flex-col rounded-3xl p-4">
+        <div className="px-2 py-3 border-b border-[#f5e7d0]/15">
           <Brand />
+          <div className="mt-3 flex flex-col gap-1">
+            <div className="flex items-center justify-between text-[11px] text-[#d6bfa3] tabular-nums">
+              <span className="uppercase tracking-[0.14em]">Almanac · 2026</span>
+              <span className="font-mono">{Math.round(scrollProgress * 100)}%</span>
+            </div>
+            <div className="h-px w-full bg-[#f5e7d0]/15 overflow-hidden">
+              <div
+                className="h-full w-full origin-left bg-[#faf2e4] transition-transform duration-150"
+                style={{ transform: `scaleX(${scrollProgress})` }}
+              />
+            </div>
+          </div>
         </div>
         <nav className="mt-4 flex flex-1 flex-col gap-1">
-          {appNavItems.map((item) => {
+          {appNavItems.map((item, idx) => {
             const target = isMirroredLocalizedPath(item.to)
               ? localizePath(item.to, selectValue)
               : item.to;
@@ -51,18 +87,21 @@ export function Sidebar() {
                 className={cn(
                   "group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition-all",
                   active
-                    ? "bg-[linear-gradient(135deg,color-mix(in_oklab,var(--gold)_18%,transparent),transparent)] text-foreground border border-white/10"
-                    : "text-muted-foreground hover:bg-white/5 hover:text-foreground",
+                    ? "bg-[#f5e7d0]/[0.06] text-[#faf2e4] font-semibold border border-[#f5e7d0]/15"
+                    : "text-[#d6bfa3]/85 hover:bg-white/[0.04] hover:text-[#faf2e4]",
                 )}
               >
+                <span className="font-mono text-[10px] tabular-nums opacity-60 shrink-0">
+                  {String(idx + 1).padStart(2, "0")}
+                </span>
                 <item.icon
                   className={cn(
-                    "h-4 w-4",
-                    active && "text-[color-mix(in_oklab,var(--gold)_85%,white)]",
+                    "h-4 w-4 shrink-0",
+                    active && "text-[#ead9c3]",
                   )}
                   strokeWidth={1.6}
                 />
-                {t(item.titleKey)}
+                <span className="truncate">{t(item.titleKey)}</span>
               </Link>
             );
           })}
