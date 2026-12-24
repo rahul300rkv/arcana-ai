@@ -159,18 +159,18 @@ function reduceToSingleDigit(num: number): number {
 
 function FleuronKicker({ label }: { label: string }) {
   return (
-    <div className="flex items-center justify-center gap-2.5 sm:gap-3 w-full max-w-xl mx-auto">
-      <span className="h-px flex-1 min-w-3 bg-[#f5e7d0]/15" aria-hidden="true" />
-      <span className="text-[#ead9c3] text-xs leading-none shrink-0" aria-hidden="true">
+    <div className="flex items-center justify-center gap-2 sm:gap-3 w-full max-w-xl mx-auto">
+      <span className="hidden sm:block h-px flex-1 min-w-4 bg-[#f5e7d0]/15" aria-hidden="true" />
+      <span className="text-[#ead9c3] text-[11px] sm:text-xs leading-none shrink-0" aria-hidden="true">
         ✽
       </span>
-      <span className="min-w-0 text-center text-[11px] sm:text-xs font-semibold uppercase tracking-[0.14em] sm:tracking-[0.2em] text-[#ead9c3] leading-snug break-words">
+      <span className="min-w-0 text-center text-[10.5px] sm:text-xs font-semibold uppercase tracking-[0.12em] sm:tracking-[0.2em] text-[#ead9c3] leading-snug break-words">
         {label}
       </span>
-      <span className="text-[#ead9c3] text-xs leading-none shrink-0" aria-hidden="true">
+      <span className="text-[#ead9c3] text-[11px] sm:text-xs leading-none shrink-0" aria-hidden="true">
         ✽
       </span>
-      <span className="h-px flex-1 min-w-3 bg-[#f5e7d0]/15" aria-hidden="true" />
+      <span className="hidden sm:block h-px flex-1 min-w-4 bg-[#f5e7d0]/15" aria-hidden="true" />
     </div>
   );
 }
@@ -299,7 +299,7 @@ export function AlmanacHome({ faqs }: AlmanacHomeProps) {
       <LandingNav />
 
       {/* 3-Zone Editorial Folio Shell adapted into AstroFree's native theme */}
-      <div className="relative z-10 w-full grid grid-cols-[minmax(0,1fr)] lg:grid-cols-[172px_minmax(0,1fr)_136px] pt-24 lg:pt-20">
+      <div className="relative z-10 w-full grid grid-cols-[minmax(0,1fr)] lg:grid-cols-[172px_minmax(0,1fr)_136px] pt-[84px] lg:pt-20">
         {/* LEFT NUMBERED CHAPTER PAGER RAIL */}
         <aside className="hidden lg:flex flex-col border-r border-[#f5e7d0]/15 px-3.5 py-10">
           <div className="sticky top-24 flex flex-col gap-5">
@@ -402,15 +402,15 @@ export function AlmanacHome({ faqs }: AlmanacHomeProps) {
           <section
             id="storm-intro"
             aria-label="AstroFree Introduction"
-            className="relative w-full min-h-[72vh] border-b border-[#f5e7d0]/15 overflow-hidden flex flex-col items-center justify-between px-4 sm:px-8 pt-16 pb-10 sm:pt-24 sm:pb-12"
+            className="relative w-full min-h-0 sm:min-h-[72vh] border-b border-[#f5e7d0]/15 overflow-hidden flex flex-col items-center justify-center sm:justify-between gap-7 sm:gap-0 px-4 sm:px-8 pt-8 pb-8 sm:pt-20 sm:pb-12"
           >
             {/* Subtle rotating astrolabe geometry in native cream/gold tone */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 flex items-center justify-center opacity-20"
+              className="pointer-events-none absolute inset-0 flex items-center justify-center opacity-15 sm:opacity-20"
             >
               <svg
-                className="w-[300px] h-[300px] sm:w-[580px] sm:h-[580px] text-[#ead9c3] alm-orbital"
+                className="w-[360px] h-[360px] sm:w-[580px] sm:h-[580px] shrink-0 text-[#ead9c3] alm-orbital"
                 viewBox="0 0 400 400"
                 fill="none"
               >
@@ -439,16 +439,16 @@ export function AlmanacHome({ faqs }: AlmanacHomeProps) {
               </svg>
             </div>
 
-            <div className="relative z-10 max-w-3xl mx-auto flex-1 flex flex-col items-center justify-center text-center gap-6">
+            <div className="relative z-10 w-full max-w-3xl mx-auto sm:flex-1 flex flex-col items-center justify-center text-center gap-5 sm:gap-6">
               <div className="alm-reveal-1 w-full">
                 <FleuronKicker label="Ancient Wisdom · Vedic Numerology · AI" />
               </div>
 
-              <div className="alm-reveal-2 flex flex-col items-center gap-3 w-full">
-                <h1 className="font-display text-4xl sm:text-7xl font-extrabold leading-[1.1] pb-1 tracking-tight chrome-text [text-wrap:balance] break-words max-w-full">
+              <div className="alm-reveal-2 flex flex-col items-center gap-2.5 sm:gap-3 w-full">
+                <h1 className="font-display text-[2.75rem] sm:text-7xl font-extrabold leading-[1.06] pb-1 tracking-tight chrome-text [text-wrap:balance] break-words max-w-full">
                   {isEn ? "AstroFree" : t("lhero.head1")}
                 </h1>
-                <p className="font-display text-xl sm:text-4xl font-bold leading-snug text-[#faf2e4] [text-wrap:balance] max-w-full">
+                <p className="font-display text-lg sm:text-4xl font-bold leading-snug text-[#faf2e4] [text-wrap:balance] max-w-sm sm:max-w-full">
                   {isEn
                     ? "Free AI Tarot Readings & Vedic Numerology"
                     : t("lhero.head2")}
@@ -456,64 +456,64 @@ export function AlmanacHome({ faqs }: AlmanacHomeProps) {
               </div>
 
               <div
-                className="alm-reveal-3 w-24 h-px bg-[#faf2e4] opacity-40"
+                className="alm-reveal-3 w-20 sm:w-24 h-px bg-[#faf2e4] opacity-40"
                 aria-hidden="true"
               />
 
-              <p className="alm-reveal-4 text-base sm:text-lg leading-relaxed text-[#e3cfb6]/90 max-w-prose [text-wrap:pretty]">
+              <p className="alm-reveal-4 text-[15px] sm:text-lg leading-relaxed text-[#e3cfb6]/90 max-w-md sm:max-w-prose [text-wrap:pretty]">
                 {isEn
                   ? "Enter the sanctuary for free 78-card AI tarot readings and Vedic numerology insights."
                   : t("lhero.sub")}
               </p>
 
-              <div className="alm-reveal-5 flex flex-wrap items-center justify-center gap-4">
+              <div className="alm-reveal-5 flex w-full max-w-xs flex-col items-stretch justify-center gap-3 sm:max-w-none sm:w-auto sm:flex-row sm:items-center sm:gap-4 pt-1">
                 <a
                   href="#sanctuary"
-                  className="liquid-chrome-btn inline-flex min-h-12 max-w-full items-center justify-center gap-2 rounded-full px-6 sm:px-7 py-3 text-center text-sm font-bold tracking-wide"
+                  className="liquid-chrome-btn inline-flex min-h-12 w-full sm:w-auto max-w-full items-center justify-center gap-2 rounded-full px-6 sm:px-7 py-3 text-center text-sm font-bold tracking-wide"
                 >
                   <span>Enter Sanctuary</span>
                   <ArrowDown className="h-4 w-4 shrink-0" aria-hidden="true" />
                 </a>
                 <Link
                   to={localizePath("/reading", selectValue) as any}
-                  className="inline-flex min-h-12 max-w-full items-center justify-center gap-2 rounded-full border border-[#f5e7d0]/30 bg-[#3a0c18]/75 px-6 sm:px-7 py-3 text-center text-sm font-semibold text-[#faf2e4] hover:border-[#f5e7d0]/60 transition-colors"
+                  className="inline-flex min-h-12 w-full sm:w-auto max-w-full items-center justify-center gap-2 rounded-full border border-[#f5e7d0]/30 bg-[#3a0c18]/75 px-6 sm:px-7 py-3 text-center text-sm font-semibold text-[#faf2e4] hover:border-[#f5e7d0]/60 transition-colors"
                 >
                   <span>{isEn ? "Begin Tarot Reading" : t("lhero.ctaTarot")}</span>
                   <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
                 </Link>
               </div>
 
-              <div className="alm-reveal-5 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 pt-2 text-xs sm:text-sm text-[#dfd0bc]">
+              <div className="alm-reveal-5 grid w-full max-w-xs grid-cols-2 gap-x-3 gap-y-2.5 pt-2 text-xs text-[#dfd0bc] sm:flex sm:max-w-none sm:w-auto sm:flex-wrap sm:items-center sm:justify-center sm:gap-x-4 sm:gap-y-2 sm:text-sm">
                 <Link
                   to={localizePath("/numerology/mulank", selectValue) as any}
-                  className="hover:text-[#faf2e4] hover:underline underline-offset-4"
+                  className="rounded-full border border-[#f5e7d0]/15 bg-[#f5e7d0]/[0.04] px-3 py-2 text-center hover:text-[#faf2e4] hover:border-[#f5e7d0]/35 sm:rounded-none sm:border-0 sm:bg-transparent sm:p-0 sm:hover:underline underline-offset-4 transition-colors"
                 >
                   Mulank Calculator
                 </Link>
-                <span className="text-[#f5e7d0]/30" aria-hidden="true">
+                <span className="hidden sm:inline text-[#f5e7d0]/30" aria-hidden="true">
                   ·
                 </span>
                 <Link
                   to={localizePath("/tarot/celtic-cross", selectValue) as any}
-                  className="hover:text-[#faf2e4] hover:underline underline-offset-4"
+                  className="rounded-full border border-[#f5e7d0]/15 bg-[#f5e7d0]/[0.04] px-3 py-2 text-center hover:text-[#faf2e4] hover:border-[#f5e7d0]/35 sm:rounded-none sm:border-0 sm:bg-transparent sm:p-0 sm:hover:underline underline-offset-4 transition-colors"
                 >
                   Celtic Cross
                 </Link>
-                <span className="text-[#f5e7d0]/30" aria-hidden="true">
+                <span className="hidden sm:inline text-[#f5e7d0]/30" aria-hidden="true">
                   ·
                 </span>
                 <Link
                   to={localizePath("/major-arcana-tarot-cards-meanings", selectValue) as any}
-                  className="hover:text-[#faf2e4] hover:underline underline-offset-4"
+                  className="rounded-full border border-[#f5e7d0]/15 bg-[#f5e7d0]/[0.04] px-3 py-2 text-center hover:text-[#faf2e4] hover:border-[#f5e7d0]/35 sm:rounded-none sm:border-0 sm:bg-transparent sm:p-0 sm:hover:underline underline-offset-4 transition-colors"
                 >
                   Major Arcana
                 </Link>
-                <span className="text-[#f5e7d0]/30" aria-hidden="true">
+                <span className="hidden sm:inline text-[#f5e7d0]/30" aria-hidden="true">
                   ·
                 </span>
                 <Link
                   to={localizePath("/yes-no-tarot", selectValue) as any}
-                  className="hover:text-[#faf2e4] hover:underline underline-offset-4"
+                  className="rounded-full border border-[#f5e7d0]/15 bg-[#f5e7d0]/[0.04] px-3 py-2 text-center hover:text-[#faf2e4] hover:border-[#f5e7d0]/35 sm:rounded-none sm:border-0 sm:bg-transparent sm:p-0 sm:hover:underline underline-offset-4 transition-colors"
                 >
                   Yes / No Tarot
                 </Link>
@@ -523,7 +523,7 @@ export function AlmanacHome({ faqs }: AlmanacHomeProps) {
             {/* Bottom-of-intro Scroll Cue */}
             <a
               href="#sanctuary"
-              className="alm-reveal-5 relative z-10 mt-10 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-[#ead9c3] hover:text-[#faf2e4] transition-colors"
+              className="alm-reveal-5 relative z-10 mt-1 sm:mt-10 inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-[#ead9c3] hover:text-[#faf2e4] transition-colors"
             >
               <span>Scroll</span>
               <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />
@@ -533,34 +533,34 @@ export function AlmanacHome({ faqs }: AlmanacHomeProps) {
           {/* 01 HERO SANCTUARY */}
           <section
             id="sanctuary"
-            className="px-4 sm:px-6 lg:px-10 py-16 sm:py-20 border-b border-[#f5e7d0]/15"
+            className="px-4 sm:px-6 lg:px-10 py-10 sm:py-20 border-b border-[#f5e7d0]/15"
           >
-            <div className="max-w-5xl mx-auto flex flex-col gap-10">
+            <div className="max-w-5xl mx-auto flex flex-col gap-7 sm:gap-10">
               <FleuronKicker label="Unveil What the Stars & Arcana Whisper" />
 
-              <div className="flex flex-col items-center text-center gap-5">
-                <h2 className="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-[#faf2e4] max-w-4xl [text-wrap:balance]">
+              <div className="flex flex-col items-center text-center gap-4 sm:gap-5">
+                <h2 className="font-display text-2xl sm:text-5xl font-extrabold tracking-tight leading-tight text-[#faf2e4] max-w-4xl [text-wrap:balance]">
                   {isEn
                     ? "An Archival Sanctuary for Tarot & Ank Shastra"
                     : t("lhero.head2")}
                 </h2>
-                <p className="text-base sm:text-lg leading-relaxed text-[#e3cfb6]/90 max-w-prose [text-wrap:pretty]">
+                <p className="text-[15px] sm:text-lg leading-relaxed text-[#e3cfb6]/90 max-w-prose [text-wrap:pretty]">
                   Step into an intuitive sanctuary for 78-card tarot divination and Vedic
                   numerology archetypes. Guided by modern AI and rooted in sacred tradition,
                   every reading stays private, reflective, and free.
                 </p>
 
-                <div className="flex flex-wrap items-center justify-center gap-4 pt-1">
+                <div className="flex w-full max-w-xs flex-col items-stretch justify-center gap-3 pt-1 sm:max-w-none sm:w-auto sm:flex-row sm:items-center sm:gap-4">
                   <Link
                     to={localizePath("/reading", selectValue) as any}
-                    className="liquid-chrome-btn inline-flex min-h-12 max-w-full items-center justify-center gap-2 rounded-full px-5 sm:px-6 py-3 text-center text-sm font-bold"
+                    className="liquid-chrome-btn inline-flex min-h-12 w-full sm:w-auto max-w-full items-center justify-center gap-2 rounded-full px-5 sm:px-6 py-3 text-center text-sm font-bold"
                   >
                     <Sparkles className="h-4 w-4 shrink-0" aria-hidden="true" />
                     <span>Begin Sacred Tarot Reading</span>
                   </Link>
                   <a
                     href="#numerology-matrix"
-                    className="inline-flex min-h-12 max-w-full items-center justify-center rounded-full border border-[#f5e7d0]/30 bg-[#3a0c18]/75 px-5 sm:px-6 py-3 text-center text-sm font-semibold text-[#faf2e4] hover:border-[#f5e7d0]/60 transition-colors"
+                    className="inline-flex min-h-12 w-full sm:w-auto max-w-full items-center justify-center rounded-full border border-[#f5e7d0]/30 bg-[#3a0c18]/75 px-5 sm:px-6 py-3 text-center text-sm font-semibold text-[#faf2e4] hover:border-[#f5e7d0]/60 transition-colors"
                   >
                     Calculate Vedic Numerology
                   </a>
