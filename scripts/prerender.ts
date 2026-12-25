@@ -122,6 +122,39 @@ async function main() {
     throw new Error(`Prerender failed for ${failures.length} route(s): ${failures.join(", ")}`);
   }
 
+  // Regression guard: no non-English life-path / master-number page may render the English body.
+  // Translated body text reaches these pages through two paths (the page-specific overlay in
+  // numerology-pages-i18n.ts, or the template-based `localizedNum` content). If an outdated copy of
+  // NumerologyNumberScreen.tsx drops both, every language silently falls back to English with no build error.
+  {
+    const { NUMEROLOGY_PAGES } = await import("../src/data/numerology");
+    const codes = ["hi", "mr", "bn", "te", "gu", "ta", "kn", "ml", "pa", "or", "as"];
+    const norm = (t: string) =>
+      t
+        .replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<head>[\s\S]*?<\/head>|<[^>]+>/g, " ")
+        .replace(/&amp;/g, "&")
+        .replace(/&#x27;|&#39;/g, "'")
+        .replace(/&quot;/g, '"')
+        .replace(/\s+/g, " ");
+    const leaked: string[] = [];
+    for (const page of NUMEROLOGY_PAGES) {
+      const probe = norm(page.meaning[0] ?? page.quickAnswer).slice(0, 60);
+      for (const code of codes) {
+        const file = path.join(DIST_DIR, code, "numerology", page.slug, "index.html");
+        if (!fs.existsSync(file)) continue;
+        if (norm(fs.readFileSync(file, "utf8")).includes(probe)) leaked.push(`/${code}/numerology/${page.slug}`);
+      }
+    }
+    if (leaked.length > 0) {
+      throw new Error(
+        `Non-English life-path pages are rendering English body text (${leaked.length} pages, e.g. ${leaked
+          .slice(0, 3)
+          .join(", ")}). Check src/screens/NumerologyNumberScreen.tsx still applies ` +
+          `localizeNumerologyPage() and/or the localizedNum (loc) content.`,
+      );
+    }
+  }
+
   console.log(`Successfully prerendered ${routes.length} routes into dist/.`);
 }
 

@@ -30,6 +30,8 @@ import type { MulankBhagyankProfile } from "@/data/mulank-bhagyank-pairs";
 import { MulankArticle } from "@/components/content/MulankArticle";
 import { MulankBhagyankPairScreen } from "@/screens/MulankBhagyankPairScreen";
 import { SITE_URL } from "@/lib/site";
+import { localizePath } from "@/locales";
+import { hasLocalizedNumerologyPage, localizeNumerologyPage } from "@/locales/numerology-pages-i18n";
 import { useLanguage, useTranslate } from "@/lib/i18n";
 import { BREADCRUMB_LABELS } from "@/locales/pages-seo";
 import { getLocalizedNumerologyArchetype, getNumerologyNumUi } from "@/locales/guides-num-i18n";
@@ -68,8 +70,11 @@ export function NumerologyNumberScreen() {
       />
     );
   }
-  const page = data.page ?? data.numPage;
-  if (!page) return null;
+  const basePage = data.page ?? data.numPage;
+  if (!basePage) return null;
+  // A faithful, page-specific translation wins; otherwise fall back to the template-based `loc` content.
+  const hasFaithful = hasLocalizedNumerologyPage(basePage.slug, language);
+  const page = localizeNumerologyPage(basePage, language);
   const path = `/numerology/${page.slug}`;
   const index = NUMEROLOGY_PAGES.findIndex((p) => p.slug === page.slug);
   const prev = index > 0 ? NUMEROLOGY_PAGES[index - 1] : undefined;
@@ -82,7 +87,7 @@ export function NumerologyNumberScreen() {
     growth: t("calcUi.growthPair"),
   } as const;
 
-  const loc = data.localizedNum;
+  const loc = hasFaithful ? undefined : data.localizedNum;
   const localizedLabel = page.isMaster
     ? `${ui.masterWord} ${page.number}`
     : `${ui.lifePathWord} ${page.number}`;
@@ -122,7 +127,7 @@ export function NumerologyNumberScreen() {
       eyebrow={localizedLabel}
       title={headingTitle}
       intro={heroText}
-      url={`${SITE_URL}${path}`}
+      url={`${SITE_URL}${localizePath(path, language)}`}
       updated={page.updated}
       readingMinutes={readMins}
       wordCount={totalWords}

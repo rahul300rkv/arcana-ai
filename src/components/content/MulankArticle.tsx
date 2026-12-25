@@ -27,6 +27,7 @@ import { MULANK_PAGES, getMulankPage, type MulankPage } from "@/data/mulank";
 import { setLanguage } from "@/lib/language";
 import { useLanguage, useTranslate } from "@/lib/i18n";
 import { SITE_URL } from "@/lib/site";
+import { localizePath } from "@/locales";
 import { getLocalizedCardNameBySlug, getLocalizedElement, getLocalizedPlanet } from "@/locales/card-terms";
 import { BREADCRUMB_LABELS } from "@/locales/pages-seo";
 import { getNumerologyNumUi } from "@/locales/guides-num-i18n";
@@ -105,7 +106,7 @@ export function MulankArticle({
       eyebrow={ui.mulankEyebrow}
       title={`${localLabel}: ${archetype}`}
       intro={hero}
-      url={`${SITE_URL}${path}`}
+      url={`${SITE_URL}${localizePath(path, lang)}`}
       updated={page.updated}
       readingMinutes={readingMinutes}
       wordCount={wordCount}
