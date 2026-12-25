@@ -4,6 +4,7 @@ import { MR_NUMEROLOGY_PAGES } from "./numerology-pages-mr";
 import { BN_NUMEROLOGY_PAGES } from "./numerology-pages-bn";
 import { TE_NUMEROLOGY_PAGES } from "./numerology-pages-te";
 import { GU_NUMEROLOGY_PAGES } from "./numerology-pages-gu";
+import { TA_NUMEROLOGY_PAGES } from "./numerology-pages-ta";
 
 const TEXT_BY_LANGUAGE: Record<string, Record<string, NumerologyPageText> | undefined> = {
   hi: HI_NUMEROLOGY_PAGES,
@@ -11,6 +12,7 @@ const TEXT_BY_LANGUAGE: Record<string, Record<string, NumerologyPageText> | unde
   bn: BN_NUMEROLOGY_PAGES,
   te: TE_NUMEROLOGY_PAGES,
   gu: GU_NUMEROLOGY_PAGES,
+  ta: TA_NUMEROLOGY_PAGES,
 };
 
 /** True when translated body copy exists for this page and language. */
@@ -25,8 +27,31 @@ export function hasLocalizedNumerologyPage(slug: string, language: string): bool
 export function localizeNumerologyPage(page: NumerologyPage, language: string): NumerologyPage {
   const text = TEXT_BY_LANGUAGE[language]?.[page.slug];
   if (!text) return page;
+  const words = [
+    text.hero,
+    ...text.meaning,
+    ...text.personality,
+    ...text.strengths,
+    ...text.weaknesses,
+    ...text.career,
+    ...text.careerPaths,
+    ...text.relationships,
+    ...text.marriage,
+    ...text.money,
+    ...text.health,
+    ...text.spiritual,
+    ...text.lifeLessons,
+    ...text.journalPrompts,
+    ...text.compatibilityNotes,
+    text.affirmation,
+  ]
+    .join(" ")
+    .split(/\s+/)
+    .filter(Boolean).length;
   return {
     ...page,
+    wordCount: words,
+    readingMinutes: Math.max(4, Math.round(words / 180)),
     quickAnswer: text.quickAnswer,
     calculationNote: text.calculationNote,
     hero: text.hero,
