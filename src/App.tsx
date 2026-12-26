@@ -1,6 +1,7 @@
 import { RouterProvider } from "@tanstack/react-router";
 import { useEffect, useMemo } from "react";
 import { createAppRouter, type AppRouter } from "./router";
+import { getLocaleFromPath } from "./locales";
 
 interface AppProps {
   router?: AppRouter;
@@ -28,6 +29,7 @@ function syncDocumentHead(router: AppRouter) {
   let title: string | undefined;
   let canonical: string | undefined;
   const metaMap = new Map<string, { attr: "name" | "property"; key: string; content: string }>();
+  const alternateMap = new Map<string, string>();
 
   for (const match of matches) {
     const meta = (match as unknown as { meta?: Array<Record<string, unknown>> }).meta;
@@ -61,6 +63,14 @@ function syncDocumentHead(router: AppRouter) {
       for (const link of links) {
         if (link.rel === "canonical" && typeof link.href === "string") {
           canonical = link.href;
+        } else if (link.rel === "alternate" && typeof link.href === "string") {
+          const rawLang =
+            typeof link.hrefLang === "string"
+              ? link.hrefLang
+              : typeof link.hreflang === "string"
+                ? link.hreflang
+                : undefined;
+          if (rawLang) alternateMap.set(rawLang, link.href);
         }
       }
     }
@@ -78,6 +88,22 @@ function syncDocumentHead(router: AppRouter) {
       document.head.appendChild(linkEl);
     }
     linkEl.setAttribute("href", canonical);
+  }
+  const routeBcp47 = getLocaleFromPath(router.state.location.pathname).meta.bcp47;
+  if (routeBcp47 && document.documentElement.lang !== routeBcp47) {
+    document.documentElement.lang = routeBcp47;
+  }
+  if (alternateMap.size > 0) {
+    for (const existing of document.head.querySelectorAll('link[rel="alternate"][hreflang]')) {
+      existing.remove();
+    }
+    for (const [hreflang, href] of alternateMap.entries()) {
+      const altEl = document.createElement("link");
+      altEl.setAttribute("rel", "alternate");
+      altEl.setAttribute("hreflang", hreflang);
+      altEl.setAttribute("href", href);
+      document.head.appendChild(altEl);
+    }
   }
 }
 
