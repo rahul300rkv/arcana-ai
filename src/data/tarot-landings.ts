@@ -12,7 +12,7 @@ export const ONE_CARD_CONFIG: ReadingLandingConfig = {
   path: "/tarot/one-card",
   spreadId: "single",
   eyebrow: "One Card Reading",
-  h1: "1 Card Tarot Reading (One Card Pull)",
+  h1: "Free 1 Card Tarot Reading (One Card Pull)",
   intro:
     "A 1 card tarot reading (one-card pull) is the simplest, fastest way to draw on tarot for clarity: a single card drawn against one question or daily intention, interpreted upright or reversed. It's the spread most people reach for as a daily ritual, and the one we'd suggest if you're new to reading cards.",
   published: "2026-08-16",
@@ -164,7 +164,7 @@ export const THREE_CARD_CONFIG: ReadingLandingConfig = {
   path: "/tarot/three-card",
   spreadId: "three-card",
   eyebrow: "Three Card Reading",
-  h1: "3 Card Tarot Reading (Past, Present & Future)",
+  h1: "Free 3 Card Tarot Reading (Past, Present & Future)",
   intro:
     "A 3 card tarot spread draws three sequential cards (Past, Present, and Future (or Situation, Challenge, and Advice)) to reveal the full narrative arc of your question in minutes rather than a single static snapshot.",
   published: "2026-08-16",
