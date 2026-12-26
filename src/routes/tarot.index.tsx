@@ -26,7 +26,7 @@ const TAROT_FAQS = [
   {
     question: "Are tarot readings predictions?",
     answer:
-      "No | AstroFree frames tarot as a reflective, symbolic tool for self-exploration, not a deterministic forecast or a substitute for professional advice.",
+      "No — AstroFree frames tarot as a reflective, symbolic tool for self-exploration, not a deterministic forecast or a substitute for professional advice.",
   },
 ];
 
