@@ -214,7 +214,7 @@ const STATIC_LOCALIZED_SEO: Record<string, StaticMetaInput> = {
   "tarot/three-card": {
     sectionKey: "tarotSpreads",
     title: {
-      en: "Free 3 Card Tarot Reading: Past, Present & Future | AstroFree",
+      en: "Free 3 Card Tarot Reading: Past, Present, Future | AstroFree",
       hi: "तीन कार्ड टैरो रीडिंग: भूत, वर्तमान और भविष्य | AstroFree",
       hinglish: "3 Card Tarot Reading: Past, Present & Future (Hinglish) | AstroFree",
       bn: "থ্রি কার্ড ট্যারো রিডিং: অতীত, বর্তমান ও ভবিষ্যৎ | AstroFree",
@@ -229,7 +229,7 @@ const STATIC_LOCALIZED_SEO: Record<string, StaticMetaInput> = {
       as: "থ্ৰী কাৰ্ড টেৰো ৰিডিং: অতীত, বৰ্তমান আৰু ভৱিষ্যত | AstroFree",
     },
     description: {
-      en: "Free 3 card tarot reading online: draw Past, Present & Future or Situation, Challenge & Advice cards for instant love, angel-style clarity & guidance.",
+      en: "Free 3 card tarot reading online: draw Past, Present & Future or Situation, Challenge & Advice cards for instant clarity and love or career guidance.",
       hi: "भूत, वर्तमान, भविष्य या स्थिति, चुनौती और सलाह देखने के लिए मुफ्त 3-कार्ड टैरो स्प्रेड निकालें और पूरी व्याख्या पढ़ें।",
       hinglish: "Past, Present, Future ya Situation, Challenge, Advice ke liye free 3-card tarot spread pull karein aur apna complete outlook dekhein.",
       bn: "অতীত, বর্তমান ও ভবিষ্যৎ বা পরিস্থিতি, বাধা ও পরামর্শ জানতে ফ্রি ৩-কার্ড ট্যারো স্প্রেড তুলুন এবং সোজা ও উল্টো অর্থ পড়ুন।",
