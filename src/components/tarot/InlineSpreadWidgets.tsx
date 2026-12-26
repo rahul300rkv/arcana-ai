@@ -90,12 +90,18 @@ export function InteractiveOneCardSpread() {
           type="text"
           value={question}
           onChange={(e) => setQuestion(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === "Enter") {
+              e.preventDefault();
+              handleDraw();
+            }
+          }}
           placeholder={bofu.heroQuickQuestionPlaceholder}
           className="min-h-[48px] flex-1 rounded-full border border-white/15 bg-white/[0.04] px-5 text-base sm:text-sm text-foreground placeholder:text-muted-foreground focus:border-[color:var(--gold)] focus:outline-none focus:ring-2 focus:ring-[color:var(--gold)]/30"
         />
         <GoldButton size="lg" onClick={handleDraw} className="min-h-[48px] shrink-0">
           <Sparkles className="h-4 w-4" aria-hidden />
-          {drawn ? bofu.clearDrawBtn : bofu.drawCardsBtn}
+          {drawn ? t("tarotUi.drawAnother") : bofu.drawCardsBtn}
         </GoldButton>
       </div>
 
@@ -230,12 +236,18 @@ export function InteractiveLoveSpread() {
           type="text"
           value={question}
           onChange={(e) => setQuestion(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === "Enter") {
+              e.preventDefault();
+              handleDraw();
+            }
+          }}
           placeholder={bofu.heroQuickQuestionPlaceholder}
           className="min-h-[48px] flex-1 rounded-full border border-white/15 bg-white/[0.04] px-5 text-base sm:text-sm text-foreground placeholder:text-muted-foreground focus:border-[color:var(--gold)] focus:outline-none focus:ring-2 focus:ring-[color:var(--gold)]/30"
         />
         <GoldButton size="lg" onClick={handleDraw} className="min-h-[48px] shrink-0">
           <Sparkles className="h-4 w-4" aria-hidden />
-          {drawn ? bofu.clearDrawBtn : bofu.drawCardsBtn}
+          {bofu.drawCardsBtn}
         </GoldButton>
       </div>
 
@@ -490,7 +502,7 @@ export function InteractiveCelticPreviewSpread() {
           className="min-h-[48px] shrink-0"
         >
           <Sparkles className="h-4 w-4" aria-hidden />
-          {drawn ? bofu.clearDrawBtn : mode === "full10" ? celticUi.draw10Btn : celticUi.draw3Btn}
+          {mode === "full10" ? celticUi.draw10Btn : celticUi.draw3Btn}
         </GoldButton>
         <Link
           to="/reading/question"
