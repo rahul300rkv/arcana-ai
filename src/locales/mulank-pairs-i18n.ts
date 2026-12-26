@@ -1543,8 +1543,8 @@ export function getLocalizedMulankBhagyankPair(
     const archetypeTitle = isSame
       ? `दुहेरी ${mShort} प्रभाव`
       : `${mShort} चालक · ${bShort} जीवनमार्ग`;
-    const title = `${mWord} ${mulank} आणि ${bWord} ${bhagyank} (मराठी): लग्न, करिअर व उपाय (${base.score}/100)`;
-    const description = `${mWord} ${mulank} आणि ${bWord} ${bhagyank} (${mShort} × ${bShort}, ${base.score}/100): स्वभाव, प्रेम, लग्न, करिअर, टॅरो संबंध आणि उपाय मराठीत वाचा.`;
+    const title = `${mWord} ${mulank} ${bWord} ${bhagyank} (Mulank ${mulank} Bhagyank ${bhagyank}) · ${base.score}%`;
+    const description = `Mulank ${mulank} Bhagyank ${bhagyank} in Marathi (${mWord} ${mulank} आणि ${bWord} ${bhagyank}, ${mShort} × ${bShort}, ${base.score}/100): स्वभाव, प्रेम, लग्न, करिअर व उपाय वाचा.`;
     const summary = isSame
       ? `जेव्हा तुमचा ${mWord} (${mulank}) आणि ${bWord} (${bhagyank}) दोन्ही एकाच ${mPlanet} ऊर्जेशी जोडलेले असतात, तेव्हा तुमची आंतरिक प्रवृत्ती आणि बाह्य दिशा एकाच दिशेने काम करतात. क्षमता दुप्पट वेगाने वाढतात, त्यामुळे ${m.blindSpot} यावर नियंत्रण ठेवणे शांततेसाठी सर्वात महत्त्वाचे ठरते.`
       : `${mWord} ${mulank} (${mPlanet}) आणि ${bWord} ${bhagyank} (${bPlanet}) यांचा संयोग "${harmonyLabel}" (${base.score}/100) दर्शवतो. तुमची दैनंदिन कार्यशैली (${m.innerDrive}) हळूहळू तुमच्या दीर्घकालीन ध्येयाशी (${b.destinyPull}) जुळते.`;
@@ -1638,8 +1638,8 @@ export function getLocalizedMulankBhagyankPair(
     const archetypeTitle = isSame
       ? `दोहरा ${mShort} प्रभाव`
       : `${mShort} चालक · ${bShort} जीवन पथ`;
-    const title = `${mWord} ${mulank} ${bWord} ${bhagyank} (हिंदी): योग, विवाह व करियर (${base.score}/100)`;
-    const description = `${mWord} ${mulank} और ${bWord} ${bhagyank} (${mPlanet} × ${bPlanet}): ${harmonyLabel} (${base.score}/100)। स्वभाव, प्रेम-विवाह, करियर, शुभ दिन और उपाय हिंदी में पढ़ें।`;
+    const title = `${mWord} ${mulank} ${bWord} ${bhagyank} (Mulank ${mulank} Bhagyank ${bhagyank}) · ${base.score}%`;
+    const description = `Mulank ${mulank} Bhagyank ${bhagyank} in Hindi (${mWord} ${mulank} ${bWord} ${bhagyank}, ${mShort} × ${bShort}): ${harmonyLabel} (${base.score}/100)। स्वभाव, विवाह, करियर व उपाय पढ़ें।`;
     const headline = `${mWord} ${mulank} और ${bWord} ${bhagyank} का संयोग`;
     const summary = isSame
       ? `${mWord} ${mulank} ${bWord} ${bhagyank}: जब आपका ${mWord} ${mulank} और ${bWord} ${bhagyank} दोनों ${mPlanet} से जुड़े होते हैं, तो आपका आंतरिक स्वभाव और जीवन दिशा एक ही धारा में बहते हैं। इसलिए ${m.blindSpot} पर नियंत्रण रखना सबसे बड़ा लाभ देता है।`
