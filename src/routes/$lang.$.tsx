@@ -258,10 +258,10 @@ const STATIC_SCREEN_SEO: Record<
     section: "Tarot Spreads",
   },
   "tarot/three-card": {
-    title: "Free 3 Card Tarot Reading: Past, Present & Future | AstroFree",
+    title: "Free 3 Card Tarot Reading: Past, Present, Future | AstroFree",
     description:
-      "Free 3 card tarot reading online: draw Past, Present & Future or Situation, Challenge & Advice cards for instant love, angel-style clarity & guidance.",
-    keywords: ["free 3 card tarot reading", "free 3 card angel reading", "three card tarot reading", "past present future tarot spread", "3 card tarot"],
+      "Free 3 card tarot reading online: draw Past, Present & Future or Situation, Challenge & Advice cards for instant clarity and love or career guidance.",
+    keywords: ["free 3 card tarot reading", "three card tarot reading", "past present future tarot spread", "situation challenge advice tarot", "3 card tarot"],
     section: "Tarot Spreads",
   },
   "tarot/love": {
@@ -278,9 +278,9 @@ const STATIC_SCREEN_SEO: Record<
     section: "Tarot Spreads",
   },
   "tarot/celtic-cross": {
-    title: "Free Celtic Cross Tarot Reading (10-Card Spread) | AstroFree",
+    title: "Free Celtic Cross Tarot Reading (10-Card) | AstroFree",
     description:
-      "Draw a complete 10-card Celtic Cross tarot reading with upright and reversed interpretations.",
+      "Get a free, instant 10-card Celtic Cross tarot reading online. Draw your cards now for deep AI-guided insights into love, career, and your future path.",
     keywords: ["celtic cross tarot reading", "10 card tarot spread", "free celtic cross reading"],
     section: "Tarot Spreads",
   },

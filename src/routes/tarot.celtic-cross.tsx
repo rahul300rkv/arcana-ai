@@ -3,7 +3,7 @@ import { buildContentMeta, buildContentJsonLd } from "@/lib/content-seo";
 import { getAllHreflangLinks } from "@/locales";
 
 const PATH = "/tarot/celtic-cross";
-const TITLE = "Free Celtic Cross Tarot Reading Online (Instant 10-Card Spread)";
+const TITLE = "Free Celtic Cross Tarot Reading (10-Card) | AstroFree";
 const DESCRIPTION =
   "Get a free, instant 10-card Celtic Cross tarot reading online. Draw your cards now for deep AI-guided insights into love, career, and your future path.";
 

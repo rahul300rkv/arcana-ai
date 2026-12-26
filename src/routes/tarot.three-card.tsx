@@ -3,9 +3,9 @@ import { buildContentMeta, buildContentJsonLd } from "@/lib/content-seo";
 import { getAllHreflangLinks } from "@/locales";
 
 const PATH = "/tarot/three-card";
-const TITLE = "Free 3 Card Tarot Reading: Past, Present & Future";
+const TITLE = "Free 3 Card Tarot Reading: Past, Present, Future | AstroFree";
 const DESCRIPTION =
-  "Free 3 card tarot reading online: draw Past, Present & Future or Situation, Challenge & Advice cards for instant love, angel-style clarity & guidance.";
+  "Free 3 card tarot reading online: draw Past, Present & Future or Situation, Challenge & Advice cards for instant clarity and love or career guidance.";
 
 export const Route = createFileRoute("/tarot/three-card")({
   loader: async () => {
@@ -21,13 +21,14 @@ export const Route = createFileRoute("/tarot/three-card")({
       path: PATH,
       title: TITLE,
       description: DESCRIPTION,
+      exactTitle: true,
       keywords: [
         "free 3 card tarot reading",
-        "free 3 card angel reading",
         "3 card tarot reading",
         "three card tarot reading",
         "3 card tarot spread",
         "past present future tarot",
+        "situation challenge advice tarot",
         "free tarot reading",
       ],
     }),
