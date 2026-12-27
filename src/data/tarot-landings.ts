@@ -511,17 +511,17 @@ export const LOVE_CONFIG: ReadingLandingConfig = {
 export const YES_NO_CONFIG: ReadingLandingConfig = {
   path: "/yes-no-tarot",
   spreadId: "single",
-  eyebrow: "Free Yes or No Tarot Oracle",
+  eyebrow: "Free Yes or No Tarot Reading",
   h1: "Free Yes or No Tarot Reading Online",
   intro:
-    "Ask a direct question and pull an instant card—or a 3-card confirmation spread—for a free Yes, No, or Maybe prediction online. Every draw pairs 1909 Rider-Waite-Smith symbolism with planetary astrology rulers so you get clear reasoning in seconds, with no signup required.",
+    "Ask a clear question and pull an instant card—or a 3-card confirmation spread—for a free tarot yes or no reading online. Every draw pairs 1909 Rider-Waite-Smith symbolism with planetary astrology rulers for a clear Yes, No, or Maybe answer in seconds, with no signup required.",
   published: "2026-08-16",
-  updated: "2026-12-07",
+  updated: "2026-12-27",
   readingTime: "8 min read",
   sections: [
     {
       id: "how-it-works",
-      title: "How our free instant Yes or No tarot oracle works",
+      title: "How a tarot yes or no reading works",
       paragraphs: [
         'Phrase your question so it genuinely has a yes/no shape ("should I pitch this project this week?" reads much more cleanly than "what happens to my career?"), choose either an Instant 1-Card Pull or a 3-Card Confirmation Spread, and draw directly from the shuffled 78-card deck. Traditionally, upright cards lean toward Yes and reversed cards lean toward No or "not yet," though each card\'s classic archetype always outweighs orientation alone.',
         "For example, drawing The Tower upright remains a signal to pause and inspect unstable foundations, while The Star reversed softens toward a conditional Maybe—meaning patience and rebuilding confidence come first before moving ahead.",
@@ -557,7 +557,7 @@ export const YES_NO_CONFIG: ReadingLandingConfig = {
       title: "Understanding Yes, No, and Conditional 'Maybe' cards",
       paragraphs: [
         "Experienced readers view yes/no tarot across a three-part spectrum rather than rigid absolutes. Cards of expansion, clarity, and fruition—such as The Sun, The Star, Ace of Wands, Six of Wands, Nine of Cups, or Ten of Pentacles—carry a clean 'Yes' verdict when drawn upright.",
-        "Cards linked with reflection, threshold waiting, or conflicting choices (such as The High Priestess, The Moon, Two of Swords, Seven of Cups, or The Hanged Man) point to 'Maybe' or 'Wait for clearer facts.' Meanwhile, cards of acute disruption or depletion (The Tower, Three of Swords, Five of Pentacles, Ten of Swords) or blocked reversals signal a protective 'No' until conditions stabilize.",
+        "Cards linked with reflection, threshold waiting, or conflicting choices (such as The High Priestess, The Hermit, Two of Swords, Seven of Cups, or Seven of Pentacles) point to 'Maybe' or 'Wait for clearer facts.' Meanwhile, cards of acute disruption or depletion (The Tower, Three of Swords, Five of Pentacles, Ten of Swords) or blocked reversals signal a protective 'No' until conditions stabilize.",
       ],
     },
     {
@@ -570,7 +570,7 @@ export const YES_NO_CONFIG: ReadingLandingConfig = {
     },
     {
       id: "framing-questions",
-      title: "How to phrase clear yes or no questions",
+      title: "What to ask a tarot card reading (yes or no)",
       paragraphs: [
         "Avoid compound 'A or B' questions like 'Should I stay in my job or freelance?': one yes/no draw cannot evaluate two mutually exclusive paths simultaneously. Split compound dilemmas into a single testable proposition such as 'Is preparing to launch my freelance portfolio over the next 30 days aligned with my goals?'",
         "Equally important: never rely on tarot or astrology yes/no draws for medical diagnoses, legal rulings, or high-risk financial bets. Use the oracle as a structured sounding board that sharpens your own judgment.",
@@ -609,7 +609,7 @@ export const YES_NO_CONFIG: ReadingLandingConfig = {
     {
       question: "What if I draw a 'Maybe' card that doesn't clearly mean yes or no?",
       answer:
-        "Ambiguous 'Maybe' cards such as The Moon, Two of Swords, or Seven of Cups appear when key facts are still unfolding or when timing is not yet ripe. Their explanation points out what missing information or internal hesitation needs resolution before you commit.",
+        "Ambiguous 'Maybe' cards such as The High Priestess, Two of Swords, or Seven of Cups appear when key facts are still unfolding or when timing is not yet ripe. Their explanation points out what missing information or internal hesitation needs resolution before you commit.",
     },
     {
       question: "Do reversed cards always mean 'No' in a yes or no tarot oracle?",
