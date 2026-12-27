@@ -627,16 +627,16 @@ export const MAJOR_UNIQUE: Record<string, UniqueCardCopy> = {
       "Whatever roaring inner habit, difficult stakeholder, or daunting goal faces you, quiet endurance outlasts explosive anger every time.",
     ],
     reversed: [
-      "Reversed spotlights exhausted willpower, biting back valid anger until self-doubt gnaws inward, or snapping reactively after holding too tight for too long.",
-      "Restore depleted vitality before trying to look heroic: gentle kindness toward your own limits unlocks genuine backbone.",
+      "Core Strength reversed keywords center on self-doubt, inner weakness, insecurity, low energy, raw emotion, and impatience. Rather than signaling permanent fragility, this reversal spotlights exhausted willpower—pushing past empty reserves, swallowing valid anger until doubt gnaws inward, or snapping reactively after holding too tight for too long.",
+      "It typically shows up in two opposite ways: under-powering (shrinking back, questioning hard-won skills) or over-forcing (defensive pride and short temper when quiet poise runs dry). Restore depleted vitality first—honest rest, steadier boundaries, and gentle kindness toward your limits unlock genuine backbone far faster than harsh self-criticism.",
     ],
     love: [
       "In love, Key 8 brings magnetic passion tempered by deep patience, loyal tenderness, and healing old trust wounds gently over time.",
-      "Reversed highlights insecurity hiding behind jealousy, quiet resentment, or tolerating disrespect to avoid conflict.",
+      "Reversed highlights insecurity hiding behind jealousy, quiet resentment, emotional reactivity, or tolerating disrespect just to keep the peace.",
     ],
     career: [
       "At work, shine through calm persuasion, resilient negotiation, mentoring fiery personalities, and enduring complex projects gracefully without panic.",
-      "Reversed signals imposter fatigue or under-valuing durable leadership.",
+      "Reversed signals imposter fatigue, low stamina, or reacting impatiently under deadline pressure—quietly resetting your pace restores durable leadership.",
     ],
     finance: [
       "Financially, steady discipline resists market panic and retail impulses alike: staying composed while compounding steadily pays off quietly.",
@@ -672,6 +672,16 @@ export const MAJOR_UNIQUE: Record<string, UniqueCardCopy> = {
     affirmation: "My gentleness is unbreakable, my heart is steady, and I meet every moment with calm courage.",
     faqs: [
       {
+        question: "What are the Strength tarot card reversed keywords?",
+        answer:
+          "Key reversed keywords for Strength (VIII) are self-doubt, inner weakness, insecurity, low energy, raw emotion, and impatience. Upright, those same themes resolve into courage, inner strength, compassion, patience, quiet confidence, and self-control.",
+      },
+      {
+        question: "What does Strength reversed usually point toward?",
+        answer:
+          "Strength reversed points to temporary self-doubt, depleted nerves, or harsh inner criticism—never a lack of real capability. In a Yes/No spread it leans Maybe: pause to restore your energy and emotional steadiness before pushing forward.",
+      },
+      {
         question: "Why is Strength numbered 8 instead of 11 in Rider-Waite decks?",
         answer:
           "Arthur Edward Waite swapped Strength (8) and Justice (11) to align astrological zodiac flow smoothly with Leo (Key 8) preceding Libra (Key 11).",
@@ -685,11 +695,6 @@ export const MAJOR_UNIQUE: Record<string, UniqueCardCopy> = {
         question: "Is Strength upright a healing card for recovery?",
         answer:
           "Yes. It consistently affirms gradual, sustainable physical and emotional recovery backed by quiet self-respect.",
-      },
-      {
-        question: "What does Strength reversed usually point toward?",
-        answer:
-          "Temporary self-doubt, depleted nerves, or inner criticism rather than actual weakness: restoration restores courage swiftly.",
       },
     ],
   },
