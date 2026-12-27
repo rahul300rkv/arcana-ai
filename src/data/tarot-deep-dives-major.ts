@@ -369,9 +369,18 @@ export const MAJOR_DEEP_DIVES: Record<string, TarotDeepDive> = {
         position: "Love reading",
         meaning: "Deep patience, emotional safety, forgiving small flaws, and steady loyalty over drama.",
       },
+      {
+        position: "Career / work",
+        meaning: "Quiet leadership, steady resilience on complex projects, and influence earned through composure rather than volume.",
+      },
+      {
+        position: "Reversed warning",
+        meaning: "Self-doubt, insecurity, low energy, or raw emotion spilling out after over-holding tension—pause to recover before pushing ahead.",
+      },
     ],
     commonMistakes: [
       "Reading Strength as suppressing anger completely: the lion keeps its vitality—you direct its power rather than pretending it does not exist.",
+      "Reading Strength reversed as permanent weakness or failure: it almost always flags temporary self-doubt, burnout, or impatience asking for recovery.",
       "Confusing Strength #8 with Justice #11 in older decks: Rider–Waite–Smith intentionally places Strength at 8 to align with Leo.",
     ],
   },
