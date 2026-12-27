@@ -1,14 +1,24 @@
 import { Link } from "@/components/LocalizedLink";
-import { Hash, Calculator, Scale, Compass, Sparkles, HelpCircle, BookOpen } from "@/components/icons";
+import {
+  ArrowRight,
+  BookOpen,
+  Calculator,
+  Compass,
+  Hash,
+  HelpCircle,
+  Scale,
+  Sparkles,
+} from "@/components/icons";
 import { ArticleLayout } from "@/components/content/ArticleLayout";
 import { ContentSection } from "@/components/content/ContentSection";
 import { FAQAccordion } from "@/components/content/FAQAccordion";
 import { KeepExploring } from "@/components/content/KeepExploring";
 import { CTASection } from "@/components/content/CTASection";
 import { GlassCard } from "@/components/arcana/GlassCard";
-import { MulankBhagyankInsights } from "@/components/content/MulankBhagyankInsights";
+import { MulankBhagyankQuickCalc } from "@/components/numerology/MulankBhagyankQuickCalc";
 import { MulankBhagyankTarotBridge } from "@/components/numerology/MulankBhagyankTarotBridge";
 import { InArticleAd } from "@/components/ads/InArticleAd";
+import { getNumberEssence } from "@/data/mulank-bhagyank-pairs";
 import { SITE_URL } from "@/lib/site";
 import { useLanguage, useTranslate } from "@/lib/i18n";
 import { BREADCRUMB_LABELS } from "@/locales/pages-seo";
@@ -17,7 +27,8 @@ import { getGuideVsProse } from "@/locales/guides-extra-num-i18n";
 import { getTarotBridgeUi } from "@/locales/mulank-bhagyank-tarot-i18n";
 
 const PATH = "/guide/mulank-vs-bhagyank";
-const UPDATED = "2026-12-17";
+const UPDATED = "2026-12-27";
+const NUMBERS = [1, 2, 3, 4, 5, 6, 7, 8, 9] as const;
 
 export function GuideMulankVsBhagyankScreen() {
   const [language] = useLanguage();
@@ -34,13 +45,14 @@ export function GuideMulankVsBhagyankScreen() {
       intro={loc.intro}
       url={`${SITE_URL}${PATH}`}
       updated={UPDATED}
-      readingMinutes={15}
-      wordCount={3400}
+      readingMinutes={8}
+      wordCount={1550}
       aside={
         <GlassCard className="grid aspect-square place-items-center p-6">
           <Hash className="h-16 w-16 text-[var(--gold)]" strokeWidth={1.2} />
         </GlassCard>
       }
+      afterHeader={<MulankBhagyankQuickCalc />}
     >
       <ContentSection id="tradition" title={loc.secTradition} icon={BookOpen}>
         <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
@@ -91,6 +103,55 @@ export function GuideMulankVsBhagyankScreen() {
         </p>
       </ContentSection>
 
+      <ContentSection
+        id="navagraha-rulers"
+        title="Mulank & Bhagyank Numbers 1–9: Navagraha Planetary Rulers"
+        icon={Compass}
+      >
+        <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
+          In Vedic Ank Shastra, both Mulank and Bhagyank map to the same nine Navagraha planets.
+          Use this table to read your Root Number (daily instincts) and Destiny Number (long-term
+          direction) side by side without leaving this page.
+        </p>
+        <div className="mt-4 overflow-x-auto rounded-xl border border-white/10">
+          <table className="w-full min-w-[600px] border-collapse text-left text-sm">
+            <thead className="bg-white/[0.04] text-[11px] font-semibold uppercase tracking-[0.15em] text-muted-foreground">
+              <tr>
+                <th scope="col" className="px-4 py-3">Number</th>
+                <th scope="col" className="px-4 py-3">Planet</th>
+                <th scope="col" className="px-4 py-3">Birth Days</th>
+                <th scope="col" className="px-4 py-3">Core Trait (Mulank)</th>
+                <th scope="col" className="px-4 py-3">Life Direction (Bhagyank)</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-white/10">
+              {NUMBERS.map((n) => {
+                const ess = getNumberEssence(n);
+                return (
+                  <tr key={n} className="align-top transition hover:bg-white/[0.02]">
+                    <td className="px-4 py-3 font-display font-bold text-[color:var(--gold)]">
+                      {n}
+                    </td>
+                    <td className="px-4 py-3 font-medium text-foreground/95 whitespace-nowrap">
+                      {ess.planet}
+                    </td>
+                    <td className="px-4 py-3 text-xs text-muted-foreground whitespace-nowrap">
+                      {ess.dates}
+                    </td>
+                    <td className="px-4 py-3 text-xs leading-relaxed text-muted-foreground">
+                      {ess.innerDrive}
+                    </td>
+                    <td className="px-4 py-3 text-xs leading-relaxed text-muted-foreground">
+                      {ess.destinyPull}
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      </ContentSection>
+
       <ContentSection id="comparison" title={loc.secCompare} icon={Scale}>
         <div className="overflow-x-auto">
           <table className="w-full min-w-[480px] border-collapse text-sm">
@@ -131,6 +192,25 @@ export function GuideMulankVsBhagyankScreen() {
             </li>
           ))}
         </ul>
+        <GlassCard className="mt-5 p-5">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div className="min-w-0">
+              <h3 className="font-display text-base text-foreground">
+                All 81 Mulank × Bhagyank Combinations
+              </h3>
+              <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+                Explore friendly vs. contrasting planetary pairs, scores, career alignment, love
+                dynamics, and remedies in the dedicated compatibility matrix.
+              </p>
+            </div>
+            <Link
+              to="/numerology/compatibility"
+              className="inline-flex shrink-0 items-center gap-1.5 text-xs font-semibold text-[var(--gold)] hover:underline"
+            >
+              Open 81-pair chart <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+            </Link>
+          </div>
+        </GlassCard>
         <p className="mt-4 text-sm leading-relaxed text-muted-foreground sm:text-base">
           <Link to="/namank-calculator" className="text-[var(--gold)] hover:underline">
             {t("numerologyLanding3.cta")} →
@@ -144,8 +224,6 @@ export function GuideMulankVsBhagyankScreen() {
         </p>
         <MulankBhagyankTarotBridge mode="guide" />
       </ContentSection>
-
-      <MulankBhagyankInsights showMatrixLink showNamankBridge />
 
       <ContentSection id="faq" title={t("common.faqHeading")} icon={HelpCircle}>
         <FAQAccordion items={prose.faqs} />
@@ -164,9 +242,9 @@ export function GuideMulankVsBhagyankScreen() {
             blurb: t("numerologyLanding.step2Body"),
           },
           {
-            to: "/guide/numerology",
-            label: `${BREADCRUMB_LABELS.guides[language]} · ${BREADCRUMB_LABELS.numerology[language]}`,
-            blurb: t("numerologyLanding.subtitle"),
+            to: "/numerology/compatibility",
+            label: "Mulank & Bhagyank Compatibility (81 Pairs)",
+            blurb: "Check planetary friendship, career, marriage & remedies for any pair.",
           },
           {
             to: "/numerology",
