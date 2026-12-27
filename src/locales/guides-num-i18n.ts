@@ -1046,8 +1046,8 @@ export const GUIDE_VS_I18N: Record<LocaleCode, GuideVsLocale> = {
   en: {
     crumb: "Mulank vs Bhagyank",
     eyebrow: "Numerology · Indian Tradition",
-    title: "Mulank vs Bhagyank: Numerology in Indian Tradition",
-    intro: "Indian numerology reads two core numbers from your birth date: Mulank (instinctive personality) and Bhagyank (overall destiny direction). Here is how they differ and work together.",
+    title: "Mulank & Bhagyank: Root & Destiny Numbers Explained",
+    intro: "Vedic Ank Shastra reads two core numbers from your birth date: Mulank (Root Number / instinctive personality) and Bhagyank (Destiny Number / life direction). Calculate yours below and compare their formulas and 1–9 Navagraha planetary meanings.",
     secTradition: "Numerology in the Indian tradition",
     secMulank: "Mulank: the birth number",
     secBhagyank: "Bhagyank: the destiny number",

@@ -412,7 +412,7 @@ export const GUIDE_VS_PROSE: Record<LocaleCode, GuideVsProse> = {
     traditionP1:
       "Indian numerology, rooted in Vedic and later Pythagorean-influenced systems popularised across South Asia, treats a birth date as a compact code containing two distinct layers of information: who you naturally are, and where your life is headed. Rather than collapsing a birth date into a single number the way some Western systems do, Indian numerology deliberately separates these into Mulank and Bhagyank, and reads them as a pair, not a substitute for one another.",
     traditionP2:
-      "Both numbers are derived using the same underlying technique, digit reduction: repeatedly adding the digits of a number together until a single digit from 1 to 9 remains (with master numbers 11 and 22 sometimes kept intact). Where they differ is which digits of your birth date go into that calculation.",
+      "Both numbers use the same underlying technique—digit reduction—repeatedly adding digits until a single number from 1 to 9 remains, matching the nine Navagraha planets. (Keeping Master Numbers 11, 22, or 33 unreduced comes primarily from Western/Pythagorean numerology.) Where Mulank and Bhagyank differ is which digits of your birth date go into that calculation.",
     mulankIntro:
       "Mulank, sometimes spelled Moolank, uses only your day of birth: nothing else. If you were born on a single-digit day (1 through 9), that's already your Mulank. If you were born on a double-digit day (10 through 31), you reduce it to one digit.",
     bhagyankIntro:
@@ -448,7 +448,7 @@ export const GUIDE_VS_PROSE: Record<LocaleCode, GuideVsProse> = {
       {
         question: "Do master numbers 11 and 22 apply to Bhagyank?",
         answer:
-          "In most Indian numerology traditions, yes: a Bhagyank total of 11 or 22 is often kept unreduced and treated as a master number carrying amplified potential and responsibility, rather than being reduced further to 2 or 4.",
+          "Classical Vedic Ank Shastra reduces every birth-date total down to a single digit from 1 to 9 because each number maps directly to one of the nine Navagraha planets. Keeping Master Numbers 11, 22, or 33 unreduced comes primarily from Western/Pythagorean numerology, though some modern Indian numerologists note them as secondary layers alongside the reduced 1–9 digit.",
       },
     ],
   },
