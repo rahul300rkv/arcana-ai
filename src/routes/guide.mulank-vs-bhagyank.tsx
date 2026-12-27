@@ -4,12 +4,22 @@ import { buildContentJsonLd, buildContentMeta } from "@/lib/content-seo";
 import { getAllHreflangLinks } from "@/locales";
 
 const PATH = "/guide/mulank-vs-bhagyank";
-const TITLE = "Mulank & Bhagyank: Root & Destiny Numbers";
+const TITLE = "What Is Mulank & Bhagyank? How to Calculate";
 const DESCRIPTION =
-  "Mulank and Bhagyank explained with a free calculator, formulas, examples & 1–9 Navagraha planetary meanings. Compare Root vs Destiny Numbers.";
+  "What is Mulank and Bhagyank? Learn how to calculate both numbers from your birth date with a free calculator, formulas, examples & 1–9 Navagraha traits.";
 const UPDATED = "2026-12-27";
 
 const FAQS = [
+  {
+    question: "What is Mulank and Bhagyank?",
+    answer:
+      "Mulank (Root or Birth Number) comes from the calendar day you were born (1–31) and describes your core personality and natural instincts. Bhagyank (Destiny Number) comes from your full date of birth (DD + MM + YYYY) and reflects your broader life path, career arc, and long-term direction.",
+  },
+  {
+    question: "How to calculate Mulank and Bhagyank from your date of birth?",
+    answer:
+      "To calculate Mulank, add only the digits of your birth day until one digit (1–9) remains—for example, born on the 28th: 2 + 8 = 10, then 1 + 0 = 1. To calculate Bhagyank, add every digit of your full date of birth—for example, 28/11/1994: 2+8+1+1+1+9+9+4 = 35, then 3+5 = 8.",
+  },
   {
     question: "What is the difference between Mulank and Bhagyank?",
     answer:
@@ -44,12 +54,15 @@ export const Route = createFileRoute("/guide/mulank-vs-bhagyank")({
       title: TITLE,
       description: DESCRIPTION,
       keywords: [
+        "what is mulank and bhagyank",
+        "how to calculate bhagyank and mulank",
+        "how to calculate mulank and bhagyank",
+        "what is bhagyank and mulank",
         "mulank vs bhagyank",
         "indian numerology",
         "vedic numerology",
         "moolank calculation",
         "bhagyank calculation",
-        "destiny number numerology",
         "birth number vs destiny number",
       ],
     }),
