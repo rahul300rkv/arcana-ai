@@ -114,6 +114,10 @@ const KEYWORD_OVERRIDES: Record<string, { upright: string[]; reversed: string[] 
     upright: ["Mutual attraction", "Aligned values", "Choice", "Partnership", "Heartfelt union"],
     reversed: ["Disharmony", "Misaligned values", "Indecision", "Cold feet", "Imbalance"],
   },
+  "major-08": {
+    upright: ["Courage", "Inner strength", "Compassion", "Patience", "Quiet confidence", "Self-control"],
+    reversed: ["Self-doubt", "Inner weakness", "Insecurity", "Low energy", "Raw emotion", "Impatience"],
+  },
   "major-11": {
     upright: ["Fairness", "Truth", "Cause and effect", "Accountability", "Objective balance"],
     reversed: ["Unfairness", "Bias", "Dodging accountability", "Dishonesty", "Legal delay"],
@@ -349,7 +353,7 @@ function buildPage(card: TarotCard, all: TarotCard[]): TarotPage {
     slug === "wheel-of-fortune"
       ? "Wheel of Fortune: Meaning, Card of the Day & Yes/No"
       : slug === "strength"
-        ? "Strength (8 Tarot Card) Meaning, Love & Yes/No"
+        ? "Strength (8) Reversed Keywords, Meaning & Yes/No"
         : altName
           ? pickCardTitle([
               `${card.name} (${altName}): Meaning & Yes/No`,
@@ -368,11 +372,13 @@ function buildPage(card: TarotCard, all: TarotCard[]): TarotPage {
   const candidate2 = `${displayPair} tarot meaning, Card of the Day, upright & reversed keywords (${card.reversedMeaning.toLowerCase()}), love & Yes/No.`;
   const candidate3 = `${displayPair} tarot meaning, Card of the Day, love, career, upright & reversed keywords & Yes/No.`;
   let description =
-    candidate1.length <= 158
-      ? candidate1
-      : candidate2.length <= 158
-        ? candidate2
-        : candidate3;
+    slug === "strength"
+      ? "Strength (8) tarot card meaning & reversed keywords: self-doubt, inner weakness, insecurity, low energy, raw emotion, impatience. Love, career & Yes/No."
+      : candidate1.length <= 158
+        ? candidate1
+        : candidate2.length <= 158
+          ? candidate2
+          : candidate3;
   if (description.length > 158) {
     const cut = description.slice(0, 157);
     const sp = cut.lastIndexOf(" ");
