@@ -643,7 +643,7 @@ const STATIC_LOCALIZED_SEO: Record<string, StaticMetaInput> = {
   "guide/mulank-vs-bhagyank": {
     sectionKey: "numerologyGuides",
     title: {
-      en: "Mulank vs Bhagyank: Difference & Formula | AstroFree",
+      en: "Mulank & Bhagyank: Root & Destiny Numbers | AstroFree",
       hi: "मूलांक और भाग्यांक में अंतर: सूत्र व अर्थ | AstroFree",
       hinglish: "Mulank vs Bhagyank: Difference & Formula | AstroFree",
       bn: "মূলাঙ্ক ও ভাগ্যাঙ্কের পার্থক্য ও হিসাব | AstroFree",
@@ -658,7 +658,7 @@ const STATIC_LOCALIZED_SEO: Record<string, StaticMetaInput> = {
       as: "মূলাংক আৰু ভাগ্যাংকৰ পাৰ্থক্য: সূত্ৰ আৰু অৰ্থ | AstroFree",
     },
     description: {
-      en: "Mulank vs Bhagyank explained simply: Mulank comes from your birth day (1–31), Bhagyank from your full DOB. Compare formula, meaning & which matters more.",
+      en: "Mulank and Bhagyank explained with a free calculator, formulas, examples & 1–9 Navagraha planetary meanings. Compare Root vs Destiny Numbers.",
       hi: "मूलांक जन्म की तारीख (1–31) से और भाग्यांक पूरी जन्मतिथि से निकलता है। जानें दोनों कैसे निकालें, मुख्य अंतर और जीवन पर प्रभाव।",
       hinglish: "Mulank aur Bhagyank kaise nikalein aur dono mein kya antar hota hai? Birth date formula aur simple examples ke saath samjhein.",
       bn: "মূলাঙ্ক জন্মের তারিখ (১–৩১) থেকে এবং ভাগ্যাঙ্ক সম্পূর্ণ জন্মতারিখ থেকে হয়। হিসাবের সূত্র, পার্থক্য ও কোনটি বেশি গুরুত্বপূর্ণ জানুন।",
