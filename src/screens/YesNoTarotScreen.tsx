@@ -422,12 +422,88 @@ function InteractiveYesNoOracle() {
 
 type TableFilter = "major" | "yes" | "no" | "maybe" | "all";
 
+const QUICK_PICK_GROUPS: {
+  tone: YesNo;
+  titleEn: string;
+  noteEn: string;
+  cardIds: string[];
+}[] = [
+  {
+    tone: "yes",
+    titleEn: "Strong Yes Cards (Upright)",
+    noteEn: "Clear momentum, fulfillment, and supportive timing.",
+    cardIds: [
+      "major-19",
+      "major-17",
+      "major-21",
+      "major-10",
+      "wands-six",
+      "cups-nine",
+      "cups-ten",
+      "pentacles-ten",
+    ],
+  },
+  {
+    tone: "no",
+    titleEn: "Strong No Cards (Upright)",
+    noteEn: "Friction, disruption, or a signal to pause first.",
+    cardIds: [
+      "major-16",
+      "major-15",
+      "swords-three",
+      "swords-nine",
+      "swords-ten",
+      "pentacles-five",
+      "cups-five",
+      "wands-ten",
+    ],
+  },
+  {
+    tone: "maybe",
+    titleEn: "Conditional Maybe Cards",
+    noteEn: "Wait for clearer facts, patience, or better timing.",
+    cardIds: [
+      "major-02",
+      "major-09",
+      "major-11",
+      "cups-seven",
+      "swords-two",
+      "swords-four",
+      "pentacles-two",
+      "pentacles-seven",
+    ],
+  },
+];
+
 function YesNoReferenceTable() {
   const [language] = useLanguage();
   const quickReady = useQuickDeck(language);
   const t = useTranslate();
   const ui = getYesNoUi(language);
   const [filter, setFilter] = useState<TableFilter>("major");
+
+  const quickGroups = useMemo(() => {
+    const labelByTone: Record<YesNo, string> = {
+      yes: t("tarotUi.yes"),
+      no: t("tarotUi.no"),
+      maybe: t("tarotUi.maybe"),
+    };
+    return QUICK_PICK_GROUPS.map((group) => ({
+      ...group,
+      label: language === "en" ? group.titleEn : labelByTone[group.tone],
+      cards: group.cardIds
+        .map((id) => getCardById(id))
+        .filter((card): card is TarotCardModel => Boolean(card))
+        .map((card) => {
+          const slug = cardSlug(card.name);
+          return {
+            id: card.id,
+            slug,
+            name: getLocalizedCardNameBySlug(slug, card.name, language),
+          };
+        }),
+    }));
+  }, [language, t]);
 
   const rows = useMemo(() => {
     const verdictLabel = (v: YesNo) =>
@@ -496,7 +572,47 @@ function YesNoReferenceTable() {
         {ui.tableSub}
       </p>
 
-      <div className="mt-5 flex flex-wrap gap-2" role="tablist" aria-label={ui.tableHeading}>
+      <div className="mt-5 grid gap-4 md:grid-cols-3">
+        {quickGroups.map((group) => (
+          <div
+            key={group.tone}
+            className="rounded-xl border border-white/10 bg-white/[0.025] p-4"
+          >
+            <h3 className="flex items-center gap-2 font-display text-base text-foreground">
+              <span
+                className={`inline-flex items-center rounded-md border px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider ${MINI_BADGE_CLASSES[group.tone]}`}
+              >
+                {group.tone === "yes"
+                  ? t("tarotUi.yes")
+                  : group.tone === "no"
+                    ? t("tarotUi.no")
+                    : t("tarotUi.maybe")}
+              </span>
+              {language === "en" && <span>{group.label.replace(/\s*\(Upright\)/, "")}</span>}
+            </h3>
+            {language === "en" && (
+              <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
+                {group.noteEn}
+              </p>
+            )}
+            <ul className="mt-3 flex flex-wrap gap-x-3 gap-y-1.5 text-xs">
+              {group.cards.map((card) => (
+                <li key={card.id}>
+                  <Link
+                    to="/tarot/$slug"
+                    params={{ slug: card.slug }}
+                    className="text-foreground/90 underline-offset-4 hover:text-[color:var(--gold)] hover:underline"
+                  >
+                    {card.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+
+      <div className="mt-6 flex flex-wrap gap-2" role="tablist" aria-label={ui.tableHeading}>
         {filterButtons.map((btn) => (
           <button
             key={btn.key}
