@@ -280,9 +280,9 @@ const STATIC_LOCALIZED_SEO: Record<string, StaticMetaInput> = {
   "yes-no-tarot": {
     sectionKey: "tarotSpreads",
     title: {
-      en: "Yes or No Tarot Oracle — Instant Free Answer | AstroFree",
+      en: "Yes or No Tarot Reading — Instant Free Answer | AstroFree",
       hi: "हां या ना टैरो रीडिंग: मुफ्त तुरंत उत्तर ओरेकल | AstroFree",
-      hinglish: "Yes or No Tarot Oracle in Hindi — Instant Answer | AstroFree",
+      hinglish: "Yes or No Tarot Reading in Hindi — Free Answer | AstroFree",
       bn: "হ্যাঁ বা না ট্যারো রিডিং: ফ্রি তাৎক্ষণিক উত্তর | AstroFree",
       te: "అవును లేదా కాదు టారో రీడింగ్: ఉచిత తక్షణ సమాధానం | AstroFree",
       mr: "होय किंवा नाही टॅरो वाचन: मोफत झटपट उत्तर | AstroFree",
@@ -295,7 +295,7 @@ const STATIC_LOCALIZED_SEO: Record<string, StaticMetaInput> = {
       as: "হয় নে নহয় টেৰো ৰিডিং: বিনামূলীয়া তাৎক্ষণিক উত্তৰ | AstroFree",
     },
     description: {
-      en: "Ask the Yes or No Tarot Oracle: pull an instant card for accurate Yes, No, or Maybe answers & astrology insights—100% free, no signup.",
+      en: "Get a free tarot yes or no reading: pull an instant card or 3-card spread for Yes, No, or Maybe answers with astrology insight—no signup.",
       hi: "प्रेम, करियर और जीवन के जरूरी फैसलों पर तुरंत हां, ना या शायद उत्तर पाने के लिए एक मुफ्त टैरो कार्ड निकालें और सलाह पढ़ें।",
       hinglish: "Love, career aur important decisions par instant Yes, No ya Maybe clarity aur upright/reversed insight ke liye ek free tarot card pull karein.",
       bn: "প্রেম, ক্যারিয়ার ও জরুরি সিদ্ধান্তের জন্য হ্যাঁ, না বা হয়তো তাৎক্ষণিক উত্তর এবং কার্ডের গভীর ব্যাখ্যা পেতে ফ্রি ট্যারো কার্ড তুলুন।",

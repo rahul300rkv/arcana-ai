@@ -272,7 +272,7 @@ const LANDING_META: Record<
   },
   "yes-no": {
     eyebrow: {
-      en: "Free Yes or No Tarot Oracle", hi: "हां या ना टैरो रीडिंग", hinglish: "Yes or No Tarot Reading",
+      en: "Free Yes or No Tarot Reading", hi: "हां या ना टैरो रीडिंग", hinglish: "Yes or No Tarot Reading",
       bn: "হ্যাঁ বা না ট্যারো রিডিং", te: "అవును లేదా కాదు టారో", mr: "होय किंवा नाही टॅरो वाचन",
       ta: "ஆம் அல்லது இல்லை டாரோட்", gu: "હા કે ના ટેરો રીડિંગ", kn: "ಹೌದು ಅಥವಾ ಇಲ್ಲ ಟ್ಯಾರೋ",
       ml: "അതെ അല്ലെങ്കിൽ ഇല്ല ടാരോ", pa: "ਹਾਂ ਜਾਂ ਨਾਂਹ ਟੈਰੋ ਰੀਡਿੰਗ", or: "ହଁ କିମ୍ବା ନା ଟ୍ୟାରୋ ରିଡିଂ",
@@ -286,7 +286,7 @@ const LANDING_META: Record<
       as: "বিনামূলীয়া হয় নে নহয় টেৰো ৰিডিং",
     },
     intro: {
-      en: "Ask a direct question and pull an instant card—or a 3-card confirmation spread—for a free Yes, No, or Maybe prediction online. Every draw pairs 1909 Rider-Waite-Smith symbolism with planetary astrology rulers so you get clear reasoning in seconds, with no signup required.",
+      en: "Ask a clear question and pull an instant card—or a 3-card confirmation spread—for a free tarot yes or no reading online. Every draw pairs 1909 Rider-Waite-Smith symbolism with planetary astrology rulers for a clear Yes, No, or Maybe answer in seconds, with no signup required.",
       hi: "प्रेम, करियर या किसी महत्वपूर्ण निर्णय पर सीधा हां, ना या शायद (Yes / No / Maybe) उत्तर और ज्योतिषीय संकेत पाने के लिए एक या तीन कार्ड चुनें।",
       hinglish: "Love, career ya kisi faisle par instant Yes, No ya Maybe jawab aur astrology cues paane ke liye ek ya 3 cards pull karein.",
       bn: "প্রেম, ক্যারিয়ার বা যেকোনো সিদ্ধান্তের জন্য হ্যাঁ, না বা হতে পারে উত্তর ও জ্যোতিষীয় নির্দেশনা পেতে কার্ড তুলুন।",
@@ -309,7 +309,7 @@ const LANDING_META: Record<
     },
     sectionTitles: {
       "how-it-works": {
-        en: "How our free instant Yes or No tarot oracle works", hi: "हां या ना टैरो रीडिंग कैसे काम करती है", hinglish: "Yes or No Tarot Kaise Kaam Karta Hai",
+        en: "How a tarot yes or no reading works", hi: "हां या ना टैरो रीडिंग कैसे काम करती है", hinglish: "Yes or No Tarot Kaise Kaam Karta Hai",
         bn: "হ্যাঁ বা না ট্যারো কীভাবে কাজ করে", te: "అవును లేదా కాదు టారో ఎలా పనిచేస్తుంది", mr: "होय किंवा नाही टॅरो कसे कार्य करते",
         ta: "ஆம்/இல்லை டாரோட் எவ்வாறு செயல்படுகிறது", gu: "હા કે ના ટેરો કેવી રીતે કામ કરે છે", kn: "ಹೌದು ಅಥವಾ ಇಲ್ಲ ಟ್ಯಾರೋ ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ",
         ml: "അതെ അല്ലെങ്കിൽ ഇല്ല ടാരോ എങ്ങനെ പ്രവർത്തിക്കുന്നു", pa: "ਹਾਂ ਜਾਂ ਨਾਂਹ ਟੈਰੋ ਕਿਵੇਂ ਕੰਮ ਕਰਦਾ ਹੈ", or: "ହଁ କିମ୍ବା ନା ଟ୍ୟାରୋ କିପରି କାମ କରେ",
@@ -367,7 +367,7 @@ const LANDING_META: Record<
         as: "মেজৰ বনাম মাইনৰ আৰ্কানাৰ গুৰুত্ব",
       },
       "framing-questions": {
-        en: "How to phrase clear yes or no questions", hi: "सटीक हां या ना सवाल कैसे पूछें", hinglish: "Clear Yes/No Sawal Kaise Poochein",
+        en: "What to ask a tarot card reading (yes or no)", hi: "सटीक हां या ना सवाल कैसे पूछें", hinglish: "Clear Yes/No Sawal Kaise Poochein",
         bn: "সঠিকভাবে হ্যাঁ বা না প্রশ্ন করার নিয়ম", te: "స్పష్టమైన అవును లేదా కాదు ప్రశ్నలు ఎలా అడగాలి", mr: "स्पष्ट होय किंवा नाही प्रश्न कसा विचारावा",
         ta: "தெளிவான ஆம்/இல்லை கேள்விகளைக் கேட்பது எப்படி", gu: "સ્પષ્ટ હા કે ના પ્રશ્ન કેવી રીતે પૂછવો", kn: "ಸ್ಪಷ್ಟ ಹೌದು/ಇಲ್ಲ ಪ್ರಶ್ನೆ ಕೇಳುವ ವಿಧಾನ",
         ml: "വ്യക്തമായ അതെ/ഇല്ല ചോദ്യങ്ങൾ ചോദിക്കേണ്ട വിധം", pa: "ਸਪਸ਼ਟ ਹਾਂ ਜਾਂ ਨਾਂਹ ਸਵਾਲ ਕਿਵੇਂ ਪੁੱਛੀਏ", or: "ସ୍ପଷ୍ଟ ହଁ କିମ୍ବା ନା ପ୍ରଶ୍ନ କିପରି ପଚାରିବେ",
