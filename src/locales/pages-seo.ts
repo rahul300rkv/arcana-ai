@@ -643,9 +643,9 @@ const STATIC_LOCALIZED_SEO: Record<string, StaticMetaInput> = {
   "guide/mulank-vs-bhagyank": {
     sectionKey: "numerologyGuides",
     title: {
-      en: "Mulank & Bhagyank: Root & Destiny Numbers | AstroFree",
+      en: "What Is Mulank & Bhagyank? How to Calculate | AstroFree",
       hi: "मूलांक और भाग्यांक में अंतर: सूत्र व अर्थ | AstroFree",
-      hinglish: "Mulank vs Bhagyank: Difference & Formula | AstroFree",
+      hinglish: "Mulank aur Bhagyank Kya Hota Hai? Kaise Nikale | AstroFree",
       bn: "মূলাঙ্ক ও ভাগ্যাঙ্কের পার্থক্য ও হিসাব | AstroFree",
       te: "మూలాంకం vs భాగ్యాంకం: తేడా & ఫార్ములా | AstroFree",
       mr: "मूलांक व भाग्यांक मधील फरक: सूत्र व अर्थ | AstroFree",
@@ -658,9 +658,9 @@ const STATIC_LOCALIZED_SEO: Record<string, StaticMetaInput> = {
       as: "মূলাংক আৰু ভাগ্যাংকৰ পাৰ্থক্য: সূত্ৰ আৰু অৰ্থ | AstroFree",
     },
     description: {
-      en: "Mulank and Bhagyank explained with a free calculator, formulas, examples & 1–9 Navagraha planetary meanings. Compare Root vs Destiny Numbers.",
+      en: "What is Mulank and Bhagyank? Learn how to calculate both numbers from your birth date with a free calculator, formulas, examples & 1–9 Navagraha traits.",
       hi: "मूलांक जन्म की तारीख (1–31) से और भाग्यांक पूरी जन्मतिथि से निकलता है। जानें दोनों कैसे निकालें, मुख्य अंतर और जीवन पर प्रभाव।",
-      hinglish: "Mulank aur Bhagyank kaise nikalein aur dono mein kya antar hota hai? Birth date formula aur simple examples ke saath samjhein.",
+      hinglish: "Mulank or Bhagyank kya hota hai aur apni birth date se kaise nikalein? Free calculator, simple formula, examples aur 1–9 Navagraha traits yahan dekhein.",
       bn: "মূলাঙ্ক জন্মের তারিখ (১–৩১) থেকে এবং ভাগ্যাঙ্ক সম্পূর্ণ জন্মতারিখ থেকে হয়। হিসাবের সূত্র, পার্থক্য ও কোনটি বেশি গুরুত্বপূর্ণ জানুন।",
       te: "మూలాంకం పుట్టిన రోజు (1–31) నుండి, భాగ్యాంకం పూర్తి పుట్టిన తేదీ నుండి వస్తాయి. రెండింటి మధ్య తేడా మరియు లెక్కింపు ఉదాహరణలు చూడండి.",
       mr: "मूलांक जन्म तारखेवरून (१–३१) तर भाग्यांक संपूर्ण जन्मतारखेवरून निघतो. दोन्ही कसे काढावे, मुख्य फरक व जीवनावरील प्रभाव सोप्या उदाहरणांसह पहा.",

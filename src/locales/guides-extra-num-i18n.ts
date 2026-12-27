@@ -426,6 +426,16 @@ export const GUIDE_VS_PROSE: Record<LocaleCode, GuideVsProse> = {
     ],
     faqs: [
       {
+        question: "What is Mulank and Bhagyank?",
+        answer:
+          "Mulank (Root or Birth Number) comes from the calendar day you were born (1–31) and describes your core personality and natural instincts. Bhagyank (Destiny Number) comes from your full date of birth (DD + MM + YYYY) and reflects your broader life path, career arc, and long-term direction.",
+      },
+      {
+        question: "How to calculate Mulank and Bhagyank from your date of birth?",
+        answer:
+          "To calculate Mulank, add only the digits of your birth day until one digit (1–9) remains—for example, born on the 28th: 2 + 8 = 10, then 1 + 0 = 1. To calculate Bhagyank, add every digit of your full date of birth—for example, 28/11/1994: 2+8+1+1+1+9+9+4 = 35, then 3+5 = 8.",
+      },
+      {
         question: "What is the difference between Mulank and Bhagyank?",
         answer:
           "Mulank (also called Moolank) is calculated only from your day of birth and describes your core personality and instinctive nature. Bhagyank is calculated from your full date of birth and describes your life path, destiny, and the larger arc your life tends to follow.",
@@ -514,6 +524,16 @@ export const GUIDE_VS_PROSE: Record<LocaleCode, GuideVsProse> = {
     ],
     faqs: [
       {
+        question: "Mulank or Bhagyank kya hota hai?",
+        answer:
+          "Mulank (Root Number) sirf aapki birth date ke day (1–31) se nikalta hai aur aapki natural personality aur aadat batata hai. Bhagyank (Destiny Number) poori birth date (Day + Month + Year) se banta hai aur life path, career aur kismat ki lambi disha dikhata hai.",
+      },
+      {
+        question: "Birth date se Mulank aur Bhagyank kaise nikalein?",
+        answer:
+          "Mulank ke liye sirf janm din ke digits jodein (jaise 28 tareekh: 2+8 = 10, phir 1+0 = 1). Bhagyank ke liye poori birth date ke sabhi digits jodein (jaise 28/11/1994: 2+8+1+1+1+9+9+4 = 35, phir 3+5 = 8).",
+      },
+      {
         question: "Mulank aur Bhagyank mein kya antar hai?",
         answer:
           "Mulank sirf birth day se nikalta hai aur natural personality batata hai. Bhagyank poori birth date ke total se banta hai aur life path wa destiny dikhata hai.",
@@ -521,7 +541,7 @@ export const GUIDE_VS_PROSE: Record<LocaleCode, GuideVsProse> = {
       {
         question: "Mulank aur Bhagyank mein kaunsa zyada zaroori hai?",
         answer:
-          "Dono apni jagah barabar important hain. Mulank daily behavior aur decision style dikhata hai, jabki Bhagyank long-term career, major turning points aur life direction तय karta hai.",
+          "Dono apni jagah barabar important hain. Mulank daily behavior aur decision style dikhata hai, jabki Bhagyank long-term career, major turning points aur life direction tay karta hai.",
       },
       {
         question: "Kya Mulank aur Bhagyank ek hi number ho sakte hain?",
@@ -536,7 +556,7 @@ export const GUIDE_VS_PROSE: Record<LocaleCode, GuideVsProse> = {
       {
         question: "Kya Master Numbers 11 aur 22 Bhagyank par laagu hote hain?",
         answer:
-          "Haan, agar full birth date ka sum 11 ya 22 aaye toh kai readers ise Master Number ki tarah extra responsibility aur intuition ke saath dekhte hain.",
+          "Classical Vedic Ank Shastra mein sabhi numbers ko 1–9 Navagraha digits mein reduce kiya jaata hai. Master Numbers 11, 22 aur 33 rakhne ka rule mainly Western/Pythagorean numerology se aata hai, jise kuch modern Indian numerologists alag se dekhte hain.",
       },
     ],
   },
