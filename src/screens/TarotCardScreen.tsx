@@ -357,6 +357,12 @@ export function TarotCardScreen() {
         <div className="grid gap-6 md:grid-cols-2">
           <GlassCard className="p-6">
             <h3 className="font-display text-lg text-[var(--gold)]">{t("tarotUi.uprightMeaning")}</h3>
+            <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+              <span className="font-semibold uppercase tracking-[0.14em] text-[color:var(--gold)]">
+                {extra.keywordsLabel}:
+              </span>{" "}
+              <span className="text-foreground/90">{uprightKeywords.join(", ")}</span>
+            </p>
             <div className="mt-3 space-y-3 text-base sm:text-[15px] leading-relaxed text-muted-foreground">
               {upright.map((p, i) => (
                 <p key={i}>{p}</p>
@@ -364,10 +370,16 @@ export function TarotCardScreen() {
             </div>
           </GlassCard>
           <GlassCard className="p-6">
-            <h3 className="flex items-center gap-2 font-display text-lg">
+            <h3 className="flex items-center gap-2 font-display text-lg text-[color:var(--aurora-1)]">
               <RefreshCw className="h-4 w-4" aria-hidden />
               {t("tarotUi.reversedMeaning")}
             </h3>
+            <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+              <span className="font-semibold uppercase tracking-[0.14em] text-[color:var(--aurora-1)]">
+                {extra.keywordsLabel}:
+              </span>{" "}
+              <span className="text-foreground/90">{reversedKeywords.join(", ")}</span>
+            </p>
             <div className="mt-3 space-y-3 text-base sm:text-[15px] leading-relaxed text-muted-foreground">
               {reversed.map((p, i) => (
                 <p key={i}>{p}</p>
