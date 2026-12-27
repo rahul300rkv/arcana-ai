@@ -4,10 +4,10 @@ import { buildContentJsonLd, buildContentMeta } from "@/lib/content-seo";
 import { getAllHreflangLinks } from "@/locales";
 
 const PATH = "/guide/mulank-vs-bhagyank";
-const TITLE = "Mulank vs Bhagyank: Difference, Formula & Examples";
+const TITLE = "Mulank & Bhagyank: Root & Destiny Numbers";
 const DESCRIPTION =
-  "Mulank vs Bhagyank explained simply: Mulank comes from your birth day (1–31), Bhagyank from your full DOB. Compare formula, meaning & which matters more.";
-const UPDATED = "2026-12-07";
+  "Mulank and Bhagyank explained with a free calculator, formulas, examples & 1–9 Navagraha planetary meanings. Compare Root vs Destiny Numbers.";
+const UPDATED = "2026-12-27";
 
 const FAQS = [
   {
@@ -33,7 +33,7 @@ const FAQS = [
   {
     question: "Do master numbers 11 and 22 apply to Bhagyank?",
     answer:
-      "In most Indian numerology traditions, yes: a Bhagyank total of 11 or 22 is often kept unreduced and treated as a master number carrying amplified potential and responsibility, rather than being reduced further to 2 or 4.",
+      "Classical Vedic Ank Shastra reduces every birth-date total down to a single digit from 1 to 9 because each number maps directly to one of the nine Navagraha planets. Keeping Master Numbers 11, 22, or 33 unreduced comes primarily from Western/Pythagorean numerology, though some modern Indian numerologists note them as secondary layers alongside the reduced 1–9 digit.",
   },
 ];
 

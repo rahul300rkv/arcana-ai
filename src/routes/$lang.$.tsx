@@ -340,10 +340,10 @@ const STATIC_SCREEN_SEO: Record<
     section: "Tarot Guides",
   },
   "guide/mulank-vs-bhagyank": {
-    title: "Mulank vs Bhagyank: Key Differences Explained | AstroFree",
+    title: "Mulank & Bhagyank: Root & Destiny Numbers | AstroFree",
     description:
-      "Understand the difference between Mulank (Birth Number) and Bhagyank (Destiny Number) in Vedic Ank Shastra.",
-    keywords: ["mulank vs bhagyank", "birth number vs destiny number", "ank shastra comparison"],
+      "Mulank and Bhagyank explained with a free calculator, formulas, examples & 1–9 Navagraha planetary meanings. Compare Root vs Destiny Numbers.",
+    keywords: ["mulank and bhagyank", "mulank vs bhagyank", "root number vs destiny number", "ank shastra navagraha"],
     section: "Numerology Guides",
   },
   "guide/numerology": {
