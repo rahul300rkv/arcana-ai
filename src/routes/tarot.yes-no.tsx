@@ -3,9 +3,9 @@ import { buildContentMeta, buildContentJsonLd } from "@/lib/content-seo";
 import { getAllHreflangLinks } from "@/locales";
 
 const CANONICAL_PATH = "/yes-no-tarot";
-const TITLE = "Yes or No Tarot Oracle — Instant Free Answer | AstroFree";
+const TITLE = "Yes or No Tarot Reading — Instant Free Answer | AstroFree";
 const DESCRIPTION =
-  "Ask the Yes or No Tarot Oracle: pull an instant card for accurate Yes, No, or Maybe answers & astrology insights—100% free, no signup.";
+  "Get a free tarot yes or no reading: pull an instant card or 3-card spread for Yes, No, or Maybe answers with astrology insight—no signup.";
 
 export const Route = createFileRoute("/tarot/yes-no")({
   loader: async () => {
@@ -23,10 +23,12 @@ export const Route = createFileRoute("/tarot/yes-no")({
       description: DESCRIPTION,
       exactTitle: true,
       keywords: [
+        "tarot yes or no",
+        "tarot card reading yes or no",
+        "tarot card yes or no",
+        "tarot yes no",
+        "tarot reading yes or no",
         "free yes or no tarot reading online",
-        "yes or no tarot accurate free",
-        "instant tarot yes no",
-        "yes no oracle",
         "astrology yes or no",
       ],
     }),
@@ -43,14 +45,14 @@ export const Route = createFileRoute("/tarot/yes-no")({
             title: TITLE,
             description: DESCRIPTION,
             published: loaderData?.published ?? "2026-08-16",
-            updated: loaderData?.updated ?? "2026-12-07",
+            updated: loaderData?.updated ?? "2026-12-27",
             section: "Tarot Spreads",
             crumbs: [
               { name: "Tarot", path: "/tarot" },
-              { name: "Free Yes or No Tarot Reading", path: CANONICAL_PATH },
+              { name: "Yes or No Tarot Reading", path: CANONICAL_PATH },
             ],
             faqs: loaderData?.faqs ?? [],
-            webApp: { name: "Free Online Yes or No Tarot Oracle" },
+            webApp: { name: "Free Online Yes or No Tarot Reading" },
           }),
         ),
       },

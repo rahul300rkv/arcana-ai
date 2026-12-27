@@ -3,19 +3,19 @@ import { buildContentMeta, buildContentJsonLd } from "@/lib/content-seo";
 import { getAllHreflangLinks } from "@/locales";
 
 const PATH = "/yes-no-tarot";
-const TITLE = "Yes or No Tarot Oracle — Instant Free Answer | AstroFree";
+const TITLE = "Yes or No Tarot Reading — Instant Free Answer | AstroFree";
 const DESCRIPTION =
-  "Ask the Yes or No Tarot Oracle: pull an instant card for accurate Yes, No, or Maybe answers & astrology insights—100% free, no signup.";
+  "Get a free tarot yes or no reading: pull an instant card or 3-card spread for Yes, No, or Maybe answers with astrology insight—no signup.";
 
 const KEYWORDS = [
+  "tarot yes or no",
+  "tarot card reading yes or no",
+  "tarot card yes or no",
+  "tarot yes no",
+  "tarot reading yes or no",
   "free yes or no tarot reading online",
   "yes or no tarot accurate free",
-  "free tarot reading yes no",
-  "instant tarot yes no",
-  "yes no oracle",
-  "yes no predictions free",
   "astrology yes or no",
-  "tarot yes or no free online",
 ];
 
 export const Route = createFileRoute("/yes-no-tarot")({
@@ -48,22 +48,22 @@ export const Route = createFileRoute("/yes-no-tarot")({
             title: TITLE,
             description: DESCRIPTION,
             published: loaderData?.published ?? "2026-08-16",
-            updated: loaderData?.updated ?? "2026-12-07",
+            updated: loaderData?.updated ?? "2026-12-27",
             section: "Tarot Spreads",
             keywords: KEYWORDS,
             about: [
-              "Free Yes or No Tarot Reading",
-              "Instant Tarot Yes No Oracle",
-              "Yes No Predictions",
+              "Tarot Yes or No Reading",
+              "Free Yes or No Tarot Card Reading",
+              "Yes No Maybe Tarot Predictions",
               "Astrology Yes or No Correspondence",
               "Rider-Waite-Smith Tarot",
             ],
             crumbs: [
               { name: "Tarot", path: "/tarot" },
-              { name: "Free Yes or No Tarot Reading", path: PATH },
+              { name: "Yes or No Tarot Reading", path: PATH },
             ],
             faqs: loaderData?.faqs ?? [],
-            webApp: { name: "Free Online Yes or No Tarot Oracle" },
+            webApp: { name: "Free Online Yes or No Tarot Reading" },
           }),
         ),
       },
