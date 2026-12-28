@@ -60,7 +60,7 @@ export interface MulankPage {
   updated: string;
 }
 
-export const MULANK_UPDATED = "2026-08-08";
+export const MULANK_UPDATED = "2026-12-27";
 
 interface MulankSeed {
   number: number;
@@ -1198,36 +1198,36 @@ const bySlug = new Map(MULANK_PAGES.map((p) => [p.slug, p]));
 export const getMulankPage = (slug: string): MulankPage | undefined => bySlug.get(slug);
 export const MULANK_SLUGS = MULANK_PAGES.map((p) => p.slug);
 
-/** FAQs shown on the `/numerology/mulank` hub page. */
+/** FAQs shown on the `/numerology/mulank` hub page (kept in sync with `numHub.faq1/2/4/5/6/7`). */
 export const MULANK_HUB_FAQS: MulankFaq[] = [
   {
-    question: "What is Mulank in numerology?",
+    question: "What is Mulank called in English?",
     answer:
-      "Mulank (also called the birth number, driver number, radical number or psychic number) is the single digit obtained by reducing the day of the month you were born. Someone born on the 23rd has Mulank 5 (2+3), and someone born on the 28th has Mulank 1 (2+8=10, 1+0=1).",
+      "Mulank is called the Psychic Number, Birth Number, Driver Number, or Radical Number, based strictly on the calendar day of birth (1 to 31).",
   },
   {
-    question: "How do I calculate my Mulank?",
+    question: "How to calculate Mulank and Bhagyank?",
     answer:
-      "Take only the day of birth and add its digits until one digit remains. 7 stays 7; 14 becomes 1+4=5; 29 becomes 2+9=11, then 1+1=2. The month and year are ignored: those belong to the Life Path calculation.",
+      "Add only your birth day digits (1 to 31) and reduce to 1–9 for Mulank. For Bhagyank (Destiny Number), add all digits of DD + MM + YYYY; keeping 11, 22, and 33 unreduced is a common convention in Pythagorean and modern Indian numerology rather than a universal rule in every tradition.",
   },
   {
-    question: "Is Mulank reduced to 11 or 22 as a master number?",
+    question: "Is Mulank different from a zodiac sign?",
     answer:
-      "No. Unlike the Life Path number, Mulank is always reduced to a single digit from 1 to 9, because the day of the month can only produce values from 1 to 31. Master numbers apply to the full-date calculation, not the birth number.",
+      "Yes. Western astrology assigns Sun signs using solar date ranges, while Vedic astrology emphasizes the Moon sign (Rashi / Chandra Rashi) calculated from birth time and place. Mulank comes purely from reducing the calendar day of birth and mapping 1–9 to symbolic planetary rulers.",
   },
   {
-    question: "What is the difference between Mulank and Bhagyank?",
+    question: "Can two people have the same Mulank?",
     answer:
-      "Mulank comes from the day of birth and describes your visible personality. Bhagyank (the destiny or Life Path number) comes from the full date of birth and describes your longer life direction. Reading them together is more accurate than reading either alone.",
+      "Yes. Sharing a Mulank highlights similar instinctive tendencies, though different Bhagyank values, Personal Year cycles, upbringing, and choices shape every life uniquely.",
   },
   {
-    question: "Can two people with the same Mulank be very different?",
+    question: "Which Mulank is considered lucky?",
     answer:
-      "Yes. Mulank is one layer of a numerology chart. Your Bhagyank, Personal Year, name number and lived circumstances all modify how the birth number expresses itself, which is why two people born on the 9th can look nothing alike.",
+      "No single Mulank is universally lucky. Every number 1 through 9 carries distinct strengths and growth lessons rather than guaranteed fortune.",
   },
   {
-    question: "Is Mulank the same as astrology?",
+    question: "How is Personal Year calculated?",
     answer:
-      "No, though they overlap. Mulank assigns a ruling planet to each number (Sun to 1, Moon to 2, Jupiter to 3 and so on) but it is calculated from your birth date arithmetic rather than from planetary positions at birth.",
+      "Add birth day + birth month + target calendar year and reduce to 1–9. For example, for someone born 23 July looking at 2027: 2 + 3 + 7 + 2 + 0 + 2 + 7 = 23, then 2 + 3 = 5 (Personal Year 5). It shifts annually and never changes your Mulank.",
   },
 ];
