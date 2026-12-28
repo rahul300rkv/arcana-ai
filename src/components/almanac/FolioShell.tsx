@@ -272,9 +272,8 @@ export function FolioShell({
             </div>
 
             {/* Live reading progress bar */}
-            <div className="flex flex-col gap-1.5">
-              <div className="flex items-center justify-between text-[11px] text-[#d6bfa3] tabular-nums">
-                <span>Reading</span>
+            <div className="flex flex-col gap-1.5" aria-hidden="true">
+              <div className="flex items-center justify-end text-[11px] text-[#d6bfa3] tabular-nums">
                 <span className="font-mono">{progressPercent}%</span>
               </div>
               <div className="h-px w-full bg-[#f5e7d0]/15 overflow-hidden">
@@ -407,14 +406,9 @@ export function FolioShell({
                   </span>
                 </>
               ) : (
-                <>
-                  <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#ead9c3] tabular-nums block">
-                    {progressPercent}%
-                  </span>
-                  <span className="text-xs font-medium text-[#faf2e4] mt-1 block">
-                    Folio
-                  </span>
-                </>
+                <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#ead9c3] tabular-nums block">
+                  {progressPercent}%
+                </span>
               )}
             </div>
 
