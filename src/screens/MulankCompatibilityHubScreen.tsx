@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { Link } from "@/components/LocalizedLink";
-import { ArrowRight, Compass, HeartHandshake, HelpCircle } from "@/components/icons";
+import { ArrowRight, Compass, HeartHandshake, HelpCircle, Sparkles } from "@/components/icons";
 import { ArticleLayout } from "@/components/content/ArticleLayout";
 import { ContentSection } from "@/components/content/ContentSection";
 import { FAQAccordion } from "@/components/content/FAQAccordion";
@@ -19,12 +19,19 @@ import { SITE_URL } from "@/lib/site";
 import { getLocalizedPlanet } from "@/locales/card-terms";
 import { getNumerologyNumUi } from "@/locales/guides-num-i18n";
 import {
+  BEST_COMBINATION_KEYS,
+  getBestCombinationsUi,
   getLocalizedCompatHubContent,
   getLocalizedMulankBhagyankPair,
 } from "@/locales/mulank-pairs-i18n";
 import { BREADCRUMB_LABELS } from "@/locales/pages-seo";
 
 export const COMPATIBILITY_HUB_FAQS = [
+  {
+    question: "What is the best Mulank and Bhagyank combination?",
+    answer:
+      "There is no single best pair for everyone, but traditionally harmonious 92/100 combinations include 1×3 (Sun–Jupiter) for leadership and wisdom, 1×9 (Sun–Mars) for decisive action, 3×6 (Jupiter–Venus) for creativity and teaching, 5×6 (Mercury–Venus) for business and communication, 4×5 (Rahu–Mercury) for innovation and tech, and 2×7 (Moon–Ketu) for intuition and research.",
+  },
   {
     question: "What does a Mulank and Bhagyank combination tell you?",
     answer:
@@ -67,6 +74,18 @@ export function MulankCompatibilityHubScreen() {
     [selectedMulank, selectedBhagyank, language],
   );
   const compatContent = useMemo(() => getLocalizedCompatHubContent(language), [language]);
+  const bestUi = useMemo(() => getBestCombinationsUi(language), [language]);
+  const bestPairs = useMemo(
+    () =>
+      BEST_COMBINATION_KEYS.map(([m, b]) => {
+        const pair = buildMulankBhagyankPair(m, b);
+        return {
+          ...pair,
+          note: bestUi.pairNotes[`${m}-${b}`] ?? "",
+        };
+      }),
+    [bestUi],
+  );
 
   const harmonyLabel =
     livePair.harmony === "synergy"
@@ -86,8 +105,9 @@ export function MulankCompatibilityHubScreen() {
       intro={ui.compatIntro}
       url={`${SITE_URL}/numerology/compatibility`}
       updated={PAIRS_UPDATED}
-      readingMinutes={8}
-      wordCount={1200}
+      readingMinutes={9}
+      wordCount={1450}
+      sourceDomain="numerology"
       aside={
         <GlassCard className="grid aspect-square place-items-center p-6 text-center">
           <div>
@@ -228,6 +248,52 @@ export function MulankCompatibilityHubScreen() {
             </GlassCard>
           ))}
         </div>
+      </ContentSection>
+
+      <ContentSection
+        id="best-combinations"
+        title={bestUi.sectionTitle}
+        icon={Sparkles}
+        paragraphs={[bestUi.intro]}
+      >
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {bestPairs.map((pair) => (
+            <Link
+              key={pair.slug}
+              to="/numerology/$slug"
+              params={{ slug: pair.slug }}
+              className="block h-full"
+            >
+              <GlassCard className="flex h-full flex-col justify-between gap-3 p-5 transition-colors hover:border-[color:var(--gold)]/55">
+                <div>
+                  <div className="flex items-start justify-between gap-2">
+                    <h3 className="font-display text-base leading-snug text-foreground">
+                      {BREADCRUMB_LABELS.mulank[language]} {pair.mulank} ×{" "}
+                      {BREADCRUMB_LABELS.bhagyank[language]} {pair.bhagyank}
+                    </h3>
+                    <span
+                      className={`shrink-0 rounded-full border px-2 py-0.5 text-[11px] font-semibold ${HARMONY_BADGE[pair.harmony]}`}
+                    >
+                      {pair.score}/100
+                    </span>
+                  </div>
+                  <p className="mt-1 text-xs text-[color:var(--gold)]">
+                    {getLocalizedPlanet(pair.mulankPlanet, language)} ×{" "}
+                    {getLocalizedPlanet(pair.bhagyankPlanet, language)}
+                  </p>
+                  <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+                    {pair.note}
+                  </p>
+                </div>
+                <span className="inline-flex items-center gap-1 text-xs font-semibold text-[color:var(--gold)]">
+                  {t("calcUi.friendly")}
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+                </span>
+              </GlassCard>
+            </Link>
+          ))}
+        </div>
+        <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{bestUi.note}</p>
       </ContentSection>
 
       <InArticleAd />
