@@ -4,9 +4,9 @@ import { SITE_URL } from "@/lib/site";
 import { getAllHreflangLinks } from "@/locales";
 
 const PATH = "/numerology/compatibility";
-const TITLE = "Mulank & Bhagyank Compatibility: All 81 Pairs";
+const TITLE = "Best Mulank & Bhagyank Combinations (81 Pairs)";
 const DESCRIPTION =
-  "Check Vedic Mulank and Bhagyank compatibility across all 81 planetary pairs. Interactive matcher for career, marriage, tarot match, and remedies.";
+  "Explore the best Mulank and Bhagyank combinations (1×3, 1×9, 3×6, 5×6, 4×5, 2×7) plus an interactive compatibility matrix for all 81 Vedic pairs.";
 
 export const Route = createFileRoute("/numerology/compatibility")({
   loader: async () => {
@@ -22,6 +22,8 @@ export const Route = createFileRoute("/numerology/compatibility")({
       title: TITLE,
       description: DESCRIPTION,
       keywords: [
+        "best mulank and bhagyank combination",
+        "best mulank bhagyank combination",
         "mulank bhagyank compatibility",
         "mulank and bhagyank combination chart",
         "81 numerology combinations",
@@ -41,9 +43,10 @@ export const Route = createFileRoute("/numerology/compatibility")({
             path: PATH,
             title: TITLE,
             description: DESCRIPTION,
-            updated: loaderData?.updated ?? "2026-11-19",
+            updated: loaderData?.updated ?? "2026-12-27",
             section: "Vedic Numerology Compatibility",
             keywords: [
+              "best mulank and bhagyank combination",
               "mulank bhagyank compatibility",
               "81 numerology combinations",
               "vedic compatibility chart",

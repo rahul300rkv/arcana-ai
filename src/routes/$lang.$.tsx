@@ -296,10 +296,15 @@ const STATIC_SCREEN_SEO: Record<
     section: "Tarot",
   },
   "numerology/compatibility": {
-    title: "Mulank & Bhagyank Compatibility Matrix (81 Pairs) | AstroFree",
+    title: "Best Mulank & Bhagyank Combinations (81 Pairs) | AstroFree",
     description:
-      "Check how your Mulank (Birth Number) and Bhagyank (Destiny Number) interact across all 81 Vedic numerology combinations.",
-    keywords: ["mulank bhagyank compatibility", "81 numerology combinations", "vedic compatibility chart"],
+      "Explore the best Mulank and Bhagyank combinations (1×3, 1×9, 3×6, 5×6, 4×5, 2×7) plus an interactive compatibility matrix for all 81 Vedic pairs.",
+    keywords: [
+      "best mulank and bhagyank combination",
+      "mulank bhagyank compatibility",
+      "81 numerology combinations",
+      "vedic compatibility chart",
+    ],
     section: "Numerology",
   },
   "numerology/bhagyank": {
