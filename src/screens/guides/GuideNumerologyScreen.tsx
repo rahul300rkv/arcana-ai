@@ -19,7 +19,9 @@ import { ARCHETYPES, PACING, reduceToSingleDigit } from "@/lib/numerology/engine
 import type { RootNumber, Pacing } from "@/lib/numerology/types";
 import { Breadcrumb } from "@/components/content/Breadcrumb";
 import { KeepExploring } from "@/components/content/KeepExploring";
+import { FAQAccordion } from "@/components/content/FAQAccordion";
 import { AuthorCard } from "@/components/AuthorCard";
+import { GUIDE_NUMEROLOGY_FAQS } from "@/data/guide-numerology-faqs";
 import { InArticleAd } from "@/components/ads/InArticleAd";
 import { DisplayAd } from "@/components/ads/DisplayAd";
 import { getBcp47, useLanguage, useTranslate } from "@/lib/i18n";
@@ -666,6 +668,17 @@ export function GuideNumerologyScreen() {
           </GlassCard>
         </motion.div>
 
+        {language === "en" && (
+          <section aria-labelledby="guide-faq-heading" className="mt-14">
+            <h2 id="guide-faq-heading" className="font-display text-2xl sm:text-3xl">
+              {t("common.faqHeading")}
+            </h2>
+            <div className="mt-5">
+              <FAQAccordion items={GUIDE_NUMEROLOGY_FAQS} />
+            </div>
+          </section>
+        )}
+
         <div className="mt-14">
           <KeepExploring links={loc.keepLinks as any} />
         </div>
@@ -676,6 +689,7 @@ export function GuideNumerologyScreen() {
             lastUpdated="2026-11-16"
             category={loc.category}
             readingTime={`9 ${t("common.minRead")}`}
+            sourceDomain="numerology"
           />
         </div>
 
