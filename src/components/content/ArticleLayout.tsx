@@ -23,12 +23,14 @@ interface Props {
   aside?: ReactNode;
   /** Optional high-contrast reference block placed directly below the H1 and aside image. */
   afterHeader?: ReactNode;
+  /** Optional reference domain to filter colophon citations. */
+  sourceDomain?: "tarot" | "numerology" | "all";
   children: ReactNode;
 }
 
 const AUTHOR = {
   name: "The AstroFree Editorial Desk",
-  bio: "Written and reviewed by the AstroFree editorial team, practising tarot readers and numerologists who maintain our 78-card and 11-number reference library. Our interpretations follow the Rider-Waite-Smith tradition and classical Pythagorean numerology. Readings are for reflection and entertainment, and are not a substitute for medical, legal, or financial advice.",
+  bio: "Written and reviewed by the AstroFree editorial team, practising tarot readers and numerologists who maintain our 78-card and core-number reference library. Our interpretations follow the Rider-Waite-Smith tradition alongside Indian Navagraha and classical Pythagorean numerology conventions. Readings are for reflection and education, and are not a substitute for medical, legal, or financial advice.",
 };
 
 function formatDate(iso: string, locale: string): string {
@@ -53,6 +55,7 @@ export function ArticleLayout({
   wordCount,
   aside,
   afterHeader,
+  sourceDomain,
   children,
 }: Props) {
   const t = useTranslate();
@@ -118,7 +121,9 @@ export function ArticleLayout({
 
           {aside && (
             <div className="mx-auto w-full max-w-[232px] sm:mx-0 rounded-2xl liquid-chrome-card overflow-hidden">
-              <FolioPlateHeader left="Plate" right="Reference" className="px-3.5 py-2" />
+              {language === "en" && (
+                <FolioPlateHeader left="Plate" right="Reference" className="px-3.5 py-2" />
+              )}
               <div className="p-3">{aside}</div>
             </div>
           )}
@@ -135,6 +140,7 @@ export function ArticleLayout({
           lastUpdated={updated}
           category={eyebrow}
           readingTime={`${readingMinutes} ${t("common.minRead")}`}
+          sourceDomain={sourceDomain}
         />
       </div>
     </FolioShell>
