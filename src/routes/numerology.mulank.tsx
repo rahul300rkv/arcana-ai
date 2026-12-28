@@ -40,7 +40,7 @@ export const Route = createFileRoute("/numerology/mulank")({
             path: PATH,
             title: TITLE,
             description: DESCRIPTION,
-            updated: loaderData?.updated ?? "2026-08-04",
+            updated: loaderData?.updated ?? "2026-12-27",
             crumbs: [
               { name: "Numerology", path: "/numerology" },
               { name: "Mulank", path: PATH },
