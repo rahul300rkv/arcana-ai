@@ -32,6 +32,16 @@ import { BREADCRUMB_LABELS } from "@/locales/pages-seo";
 import { getNumerologyNumUi } from "@/locales/guides-num-i18n";
 import { getLocalizedMulankFaqs } from "@/locales/faqs-i18n";
 import { localizeColours, localizeDays } from "@/locales/mulank-pairs-i18n";
+import { MulankReferenceSections } from "@/components/numerology/MulankReferenceSections";
+import {
+  MULANK_GRAHA_CORE,
+  MULANK_PLANET_SHORT,
+  MULANK_RASHI,
+  MULANK_REF_UI,
+  buildMergedMulankFaqs,
+  estimateMulankReferenceWordBonus,
+  getMulankMantra,
+} from "@/data/mulank-reference";
 import type { LocalizedMulankEntry } from "@/locales/mulank-pages/types";
 
 /** Full article body for a single `/numerology/mulank-N` page. */
@@ -81,11 +91,16 @@ export function MulankArticle({
   const famous = localized?.famous ?? page.famous;
   const journalPrompts = localized?.journalPrompts ?? page.journalPrompts;
   const affirmation = localized?.affirmation ?? page.affirmation;
-  const faqs = localized?.faqs ?? getLocalizedMulankFaqs(page, lang);
-  const wordCount = wordCountOverride ?? page.wordCount;
+  const baseFaqs = localized?.faqs ?? getLocalizedMulankFaqs(page, lang);
+  const faqs = buildMergedMulankFaqs(page.number, baseFaqs, lang);
+  const grahaCore = MULANK_GRAHA_CORE[page.number];
+  const refUi = MULANK_REF_UI[lang];
+  const localPlanetShort = MULANK_PLANET_SHORT[page.number][lang];
+  const wordCount =
+    (wordCountOverride ?? page.wordCount) + estimateMulankReferenceWordBonus(page.number, lang);
   const readingMinutes = localized
     ? Math.max(5, Math.round(wordCount / 200))
-    : page.readingMinutes;
+    : Math.max(page.readingMinutes, Math.round(wordCount / 200));
 
   const path = `/numerology/${page.slug}`;
   const index = MULANK_PAGES.findIndex((p) => p.slug === page.slug);
@@ -103,7 +118,7 @@ export function MulankArticle({
         { label: localLabel },
       ]}
       eyebrow={ui.mulankEyebrow}
-      title={`${localLabel}: ${archetype}`}
+      title={`${localLabel} (${localPlanetShort}): ${archetype}`}
       intro={hero}
       url={`${SITE_URL}${path}`}
       updated={page.updated}
@@ -194,6 +209,12 @@ export function MulankArticle({
             { label: ui.birthDates, value: page.dates.join(", ") },
             { label: t("calcUi.luckyColours"), value: localizeColours(page.luckyColours, lang).join(", ") },
             { label: t("calcUi.luckyDays"), value: localizeDays(page.luckyDays, lang).join(", ") },
+            { label: refUi.rashi, value: MULANK_RASHI[page.number][lang] },
+            { label: refUi.friendlyNumbers, value: grahaCore.friends.join(", ") },
+            { label: refUi.neutralNumbers, value: grahaCore.neutral.join(", ") },
+            { label: refUi.enemyNumbers, value: grahaCore.challenges.join(", ") },
+            { label: refUi.favorableAges, value: grahaCore.luckyAges.join(", ") },
+            { label: refUi.mantra, value: getMulankMantra(page.number, lang) },
           ]}
         />
       </ContentSection>
@@ -284,6 +305,8 @@ export function MulankArticle({
           ))}
         </div>
       </ContentSection>
+
+      <MulankReferenceSections number={page.number} lang={lang} />
 
       <ContentSection
         id="health"
