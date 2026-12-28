@@ -1,31 +1,38 @@
 import { createFileRoute, lazyRouteComponent } from "@tanstack/react-router";
-import { SITE_URL } from "@/lib/site";
+import { SITE_NAME, SITE_URL } from "@/lib/site";
 import { buildPageJsonLd } from "@/lib/content-seo";
 import { getAllHreflangLinks } from "@/locales";
+import { GUIDE_NUMEROLOGY_FAQS } from "@/data/guide-numerology-faqs";
+
+const PAGE_TITLE = "How to Calculate Mulank, Personal Year & Month | AstroFree";
+const PAGE_DESC =
+  "Step-by-step Vedic numerology guide: learn what Mulank is, how to calculate it from your birth day, digit reduction rules, and Personal Year/Month formulas.";
+const PAGE_URL = `${SITE_URL}/guide/numerology`;
 
 export const Route = createFileRoute("/guide/numerology")({
   head: () => ({
     meta: [
-      { title: "Mulank Numerology Guide: Personal Year & Month | AstroFree" },
-      {
-        name: "description",
-        content:
-          "Learn Mulank numerology: how to calculate your root number, Personal Year, and Personal Month from your birth date with worked examples 1–9.",
-      },
+      { title: PAGE_TITLE },
+      { name: "description", content: PAGE_DESC },
       {
         name: "keywords",
         content:
-          "mulank numerology guide, how to calculate mulank, personal year number calculation, personal month number calculation, root number numerology, numerology meanings 1 to 9",
+          "how to calculate mulank, what is mulank, digit reduction numerology, personal year number calculation, personal month number calculation, mulank vs bhagyank, mulank numerology guide",
       },
-      {
-        property: "og:title",
-        content: "Mulank Numerology Guide: Personal Year & Month",
-      },
-      { property: "og:url", content: `${SITE_URL}/guide/numerology` },
+      { name: "robots", content: "index, follow, max-image-preview:large" },
+      { property: "og:title", content: PAGE_TITLE },
+      { property: "og:description", content: PAGE_DESC },
+      { property: "og:type", content: "article" },
+      { property: "og:url", content: PAGE_URL },
+      { property: "og:site_name", content: SITE_NAME },
+      { property: "og:locale", content: "en_IN" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: PAGE_TITLE },
+      { name: "twitter:description", content: PAGE_DESC },
     ],
     links: [
-      { rel: "canonical", href: `https://astrofree.vercel.app/guide/numerology` },
-      ...getAllHreflangLinks("/guide/numerology", "https://astrofree.vercel.app"),
+      { rel: "canonical", href: PAGE_URL },
+      ...getAllHreflangLinks("/guide/numerology", SITE_URL),
     ],
     scripts: [
       {
@@ -33,9 +40,17 @@ export const Route = createFileRoute("/guide/numerology")({
         children: JSON.stringify(
           buildPageJsonLd({
             path: "/guide/numerology",
-            title: "Mulank Numerology Guide | How Personal Year & Month Are Calculated",
-            description:
-              "A free guide to Mulank (root number) numerology: how your Mulank, Personal Year, and Personal Month numbers are calculated, with worked examples.",
+            title: PAGE_TITLE,
+            description: PAGE_DESC,
+            inLanguage: "en",
+            homeLabel: "Home",
+            about: [
+              "Mulank",
+              "Digit Reduction",
+              "Personal Year Number",
+              "Personal Month Number",
+              "Vedic Numerology",
+            ],
             crumbs: [
               {
                 name: "Guides",
@@ -46,28 +61,7 @@ export const Route = createFileRoute("/guide/numerology")({
                 path: "/guide/numerology",
               },
             ],
-            faqs: [
-              {
-                question: "What is a Mulank number?",
-                answer:
-                  "Your Mulank, or root number, is the single digit you get by reducing your day of birth. Born on the 28th? 2+8=10, then 1+0=1, so your Mulank is 1.",
-              },
-              {
-                question: "How is a Personal Year number calculated?",
-                answer:
-                  "Add your birth day and birth month to the target year, then reduce the total to a single digit. That number describes the theme of that year for you.",
-              },
-              {
-                question: "How is a Personal Month number calculated?",
-                answer:
-                  "Add your Personal Year number to the calendar month number and reduce the result to a single digit.",
-              },
-              {
-                question: "Are master numbers 11 and 22 reduced?",
-                answer:
-                  "In this guide the final Mulank is reduced to 1-9, while 11 and 22 are treated as master life path numbers with their own dedicated pages.",
-              },
-            ],
+            faqs: GUIDE_NUMEROLOGY_FAQS,
             article: {
               published: "2026-08-07",
               updated: "2026-11-16",

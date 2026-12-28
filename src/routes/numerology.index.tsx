@@ -4,9 +4,9 @@ import { t } from "@/lib/i18n";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 import { getAllHreflangLinks } from "@/locales";
 
-const PAGE_TITLE = "Mulank Calculator: Free Mulank & Bhagyank by DOB | AstroFree";
+const PAGE_TITLE = "Mulank Calculator: Free Moolank by Date of Birth | AstroFree";
 const PAGE_DESC =
-  "Free Mulank calculator by date of birth: instantly check your Mulank (Psychic Number), Bhagyank (Destiny Number), ruling planet, and 1–31 chart.";
+  "Free Mulank calculator by date of birth: reduce your birth day (1–31) to find your Mulank (Moolank / Psychic Number), ruling planet, and Bhagyank.";
 const PAGE_URL = `${SITE_URL}/numerology`;
 
 export const Route = createFileRoute("/numerology/")({
@@ -30,7 +30,7 @@ export const Route = createFileRoute("/numerology/")({
       {
         name: "keywords",
         content:
-          "mulank calculator, mulank calculator by date of birth, bhagyank calculator, moolank checker, psychic number, destiny number, vedic numerology calculator, ank shastra",
+          "mulank calculator, mulank calculator by date of birth, moolank calculator, birth number calculator, free mulank calculator, calculate mulank online, psychic number calculator, bhagyank calculator, vedic numerology calculator",
       },
       { name: "robots", content: "index, follow, max-image-preview:large" },
       { property: "og:title", content: PAGE_TITLE },
@@ -70,7 +70,7 @@ export const Route = createFileRoute("/numerology/")({
               section: "Numerology",
             },
             webApp: {
-              name: "Mulank & Bhagyank Calculator",
+              name: "Mulank Calculator",
               category: "LifestyleApplication",
             },
             faqs: [
