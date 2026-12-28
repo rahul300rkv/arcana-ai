@@ -1027,6 +1027,21 @@ export function NumerologyIndexScreen() {
               <p className="text-sm leading-relaxed text-muted-foreground">
                 {t("numHub.formulaBody")}
               </p>
+              <div className="rounded-xl border border-[color:var(--gold)]/25 bg-[color:var(--gold)]/[0.04] p-3.5 text-xs">
+                <p className="text-[10px] uppercase tracking-[0.22em] text-[color:var(--gold)]">
+                  {t("numHub.exampleA")}
+                </p>
+                <p className="mt-1.5 font-mono text-sm text-foreground">
+                  24-08-1999 → 2 + 4 = <strong className="text-[color:var(--gold)]">6</strong>{" "}
+                  <span className="text-muted-foreground">({t("numHub.colMulank")})</span>
+                </p>
+                <Link
+                  to="/guide/numerology"
+                  className="mt-2 inline-flex items-center gap-1 font-medium text-[color:var(--gold)] underline underline-offset-4 hover:opacity-85"
+                >
+                  {t("guideHub.g3Title")} <ArrowRight className="h-3 w-3" />
+                </Link>
+              </div>
               <div className="rounded-xl border border-white/10 bg-white/[0.02] p-3.5 text-xs text-muted-foreground">
                 <p className="font-medium text-foreground">{t("numHub.featuredTitle")}</p>
                 <div className="mt-2.5 flex flex-wrap gap-2">
@@ -1941,8 +1956,8 @@ export function NumerologyIndexScreen() {
             {[
               {
                 to: "/guide/numerology" as const,
-                title: t("numHub.rel1Title"),
-                body: t("numHub.rel1Body"),
+                title: t("guideHub.g3Title"),
+                body: t("guideHub.g3Body"),
               },
               {
                 to: "/bhagyank-calculator" as const,
@@ -2012,9 +2027,10 @@ export function NumerologyIndexScreen() {
 
         <AuthorCard
           published="2026-07-15"
-          lastUpdated="2026-11-18"
+          lastUpdated="2026-12-18"
           category={t("numHub.headerKicker")}
           readingTime={`14 ${t("common.minRead")}`}
+          sourceDomain="numerology"
         />
       </section>
     </AppShell>

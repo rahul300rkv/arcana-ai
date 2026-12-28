@@ -132,7 +132,7 @@ export function LoShuCalculatorScreen() {
           {
             to: "/numerology/mulank",
             label: t("mulankHub.title"),
-            blurb: t("numHub.rel1Body"),
+            blurb: t("mulankHub.intro"),
           },
           {
             to: "/numerology/compatibility",
