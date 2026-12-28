@@ -23,6 +23,16 @@ import { GlassCard } from "@/components/arcana/GlassCard";
 import { VedicRemedyTable } from "@/components/numerology/VedicRemedyTable";
 import { InArticleAd } from "@/components/ads/InArticleAd";
 import { HI_MULANK_PAGES, type HindiMulankPage } from "@/data/hi-mulank";
+import { MulankReferenceSections } from "@/components/numerology/MulankReferenceSections";
+import {
+  MULANK_GRAHA_CORE,
+  MULANK_PLANET_SHORT,
+  MULANK_RASHI,
+  MULANK_REF_UI,
+  buildMergedMulankFaqs,
+  estimateMulankReferenceWordBonus,
+  getMulankMantra,
+} from "@/data/mulank-reference";
 import { LocaleProvider, setLanguage } from "@/lib/language";
 import { SITE_URL } from "@/lib/site";
 
@@ -39,6 +49,12 @@ export function HindiMulankNumberScreen() {
   const prev = index > 0 ? HI_MULANK_PAGES[index - 1] : undefined;
   const next = index >= 0 && index < HI_MULANK_PAGES.length - 1 ? HI_MULANK_PAGES[index + 1] : undefined;
 
+  const grahaCore = MULANK_GRAHA_CORE[page.number];
+  const refUi = MULANK_REF_UI.hi;
+  const hiPlanetShort = MULANK_PLANET_SHORT[page.number].hi;
+  const mergedFaqs = buildMergedMulankFaqs(page.number, page.faqs, "hi");
+  const totalWords = page.wordCount + estimateMulankReferenceWordBonus(page.number, "hi");
+
   return (
     <LocaleProvider lang="hi">
       <ArticleLayout
@@ -48,12 +64,12 @@ export function HindiMulankNumberScreen() {
         { label: page.label },
       ]}
       eyebrow={`अंक ज्योतिष · ${page.planet}`}
-      title={`${page.label}: ${page.archetype}`}
+      title={`${page.label} (${hiPlanetShort}): ${page.archetype}`}
       intro={page.hero}
       url={`${SITE_URL}${path}`}
       updated={page.updated}
-      readingMinutes={page.readingMinutes}
-      wordCount={page.wordCount}
+      readingMinutes={Math.max(page.readingMinutes, Math.round(totalWords / 200))}
+      wordCount={totalWords}
       aside={
         <GlassCard className="grid aspect-square place-items-center p-6">
           <span className="font-display text-6xl aurora-text">{page.number}</span>
@@ -99,7 +115,12 @@ export function HindiMulankNumberScreen() {
             { label: "रत्न (सलाह से)", value: page.gemstone },
             { label: "शुभ रंग", value: page.luckyColours.join(", ") },
             { label: "शुभ दिन", value: page.luckyDays.join(", ") },
-            { label: "मित्र अंक", value: page.luckyNumbers.join(", ") },
+            { label: refUi.friendlyNumbers, value: grahaCore.friends.join(", ") },
+            { label: refUi.neutralNumbers, value: grahaCore.neutral.join(", ") },
+            { label: refUi.enemyNumbers, value: grahaCore.challenges.join(", ") },
+            { label: refUi.rashi, value: MULANK_RASHI[page.number].hi },
+            { label: refUi.favorableAges, value: grahaCore.luckyAges.join(", ") },
+            { label: refUi.mantra, value: getMulankMantra(page.number, "hi") },
           ]}
         />
       </ContentSection>
@@ -165,6 +186,8 @@ export function HindiMulankNumberScreen() {
         </div>
       </ContentSection>
 
+      <MulankReferenceSections number={page.number} lang="hi" />
+
       <ContentSection id="health" title="स्वास्थ्य और दिनचर्या" icon={HeartPulse} paragraphs={page.health} />
       <ContentSection id="money" title="आर्थिक स्थिति और धन" icon={Coins} paragraphs={page.money} />
 
@@ -196,7 +219,7 @@ export function HindiMulankNumberScreen() {
       </ContentSection>
 
       <ContentSection id="faq" title="अक्सर पूछे जाने वाले प्रश्न" icon={HelpCircle}>
-        <FAQAccordion items={page.faqs} />
+        <FAQAccordion items={mergedFaqs} />
       </ContentSection>
 
       <nav aria-label="अन्य मूलांक" className="grid gap-4 sm:grid-cols-2">
