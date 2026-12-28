@@ -48,7 +48,7 @@ export interface HindiMulankPage {
   updated: string;
 }
 
-export const HI_MULANK_UPDATED = "2026-11-19";
+export const HI_MULANK_UPDATED = "2026-12-28";
 
 export const HI_MULANK_HUB_FAQS: HindiMulankFaq[] = [
   {
@@ -80,7 +80,7 @@ export const HI_MULANK_PAGES: HindiMulankPage[] = [
     label: "मूलांक 1",
     enSlug: "mulank-1",
     archetype: "सूर्य का नेतृत्व (The Sovereign)",
-    title: "मूलांक 1 का भविष्यफल: सूर्य ग्रह, करियर व प्रेम",
+    title: "मूलांक 1 (सूर्य): स्वभाव, शुभ व शत्रु अंक",
     description:
       "1, 10, 19 या 28 तारीख वाले मूलांक 1 के स्वामी ग्रह सूर्य (Sun planet) हैं। जानें मूलांक 1 का भविष्यफल, स्वभाव, करियर, विवाह, मित्र अंक और सरल उपाय।",
     keywords: [
@@ -176,7 +176,7 @@ export const HI_MULANK_PAGES: HindiMulankPage[] = [
     label: "मूलांक 2",
     enSlug: "mulank-2",
     archetype: "चंद्र की संवेदनशीलता (The Diplomat)",
-    title: "मूलांक 2 (Mulank 2) का स्वभाव, करियर, प्रेम व उपाय",
+    title: "मूलांक 2 (चंद्र): स्वभाव, शुभ व शत्रु अंक",
     description:
       "किसी भी माह की 2, 11, 20 या 29 तारीख को जन्मे लोगों का मूलांक 2 होता है। जानें चंद्र प्रधान मूलांक 2 की विशेषताएं, करियर, विवाह, मित्र अंक और उपाय।",
     keywords: ["मूलांक 2", "mulank 2 in hindi", "अंक ज्योतिष मूलांक 2", "2 11 20 29 जन्म तारीख"],
@@ -258,7 +258,7 @@ export const HI_MULANK_PAGES: HindiMulankPage[] = [
     label: "मूलांक 3",
     enSlug: "mulank-3",
     archetype: "गुरु का ज्ञान और विस्तार (The Catalyst)",
-    title: "मूलांक 3 (Mulank 3) का स्वभाव, करियर, प्रेम व उपाय",
+    title: "मूलांक 3 (बृहस्पति): स्वभाव, शुभ व शत्रु अंक",
     description:
       "किसी भी माह की 3, 12, 21 या 30 तारीख को जन्मे लोगों का मूलांक 3 होता है। जानें बृहस्पति (गुरु) प्रधान मूलांक 3 का व्यक्तित्व, धन, करियर और उपाय।",
     keywords: ["मूलांक 3", "mulank 3 in hindi", "अंक ज्योतिष मूलांक 3", "3 12 21 30 जन्म तारीख"],
@@ -339,7 +339,7 @@ export const HI_MULANK_PAGES: HindiMulankPage[] = [
     label: "मूलांक 4",
     enSlug: "mulank-4",
     archetype: "राहु की व्यावहारिक दृष्टि (The Architect)",
-    title: "मूलांक 4 (Mulank 4) का स्वभाव, करियर, प्रेम व उपाय",
+    title: "मूलांक 4 (राहु): स्वभाव, शुभ व शत्रु अंक",
     description:
       "किसी भी माह की 4, 13, 22 या 31 तारीख को जन्मे लोगों का मूलांक 4 होता है। जानें राहु प्रधान मूलांक 4 की अनूठी सोच, संघर्ष, सफलता और उपाय।",
     keywords: ["मूलांक 4", "mulank 4 in hindi", "अंक ज्योतिष मूलांक 4", "4 13 22 31 जन्म तारीख"],
@@ -420,7 +420,7 @@ export const HI_MULANK_PAGES: HindiMulankPage[] = [
     label: "मूलांक 5",
     enSlug: "mulank-5",
     archetype: "बुध की चंचल बुद्धिमत्ता (The Messenger)",
-    title: "मूलांक 5 (Mulank 5) का स्वभाव, करियर, प्रेम व उपाय",
+    title: "मूलांक 5 (बुध): स्वभाव, शुभ व शत्रु अंक",
     description:
       "किसी भी माह की 5, 14 या 23 तारीख को जन्मे लोगों का मूलांक 5 होता है। जानें बुध प्रधान मूलांक 5 का व्यापारिक कौशल, स्वभाव, करियर और उपाय।",
     keywords: ["मूलांक 5", "mulank 5 in hindi", "अंक ज्योतिष मूलांक 5", "5 14 23 जन्म तारीख"],
@@ -499,7 +499,7 @@ export const HI_MULANK_PAGES: HindiMulankPage[] = [
     label: "मूलांक 6",
     enSlug: "mulank-6",
     archetype: "शुक्र का सौंदर्य और प्रेम (The Harmonizer)",
-    title: "मूलांक 6 (Mulank 6) का स्वभाव, करियर, प्रेम व उपाय",
+    title: "मूलांक 6 (शुक्र): स्वभाव, शुभ व शत्रु अंक",
     description:
       "किसी भी माह की 6, 15 या 24 तारीख को जन्मे लोगों का मूलांक 6 होता है। जानें शुक्र प्रधान मूलांक 6 का आकर्षण, वैवाहिक जीवन, धन और उपाय।",
     keywords: ["मूलांक 6", "mulank 6 in hindi", "अंक ज्योतिष मूलांक 6", "6 15 24 जन्म तारीख"],
@@ -578,7 +578,7 @@ export const HI_MULANK_PAGES: HindiMulankPage[] = [
     label: "मूलांक 7",
     enSlug: "mulank-7",
     archetype: "केतु की गहन अंतर्दृष्टि (The Seeker)",
-    title: "मूलांक 7 का भविष्यफल: केतु ग्रह, प्रेम व करियर",
+    title: "मूलांक 7 (केतु): स्वभाव, शुभ व शत्रु अंक",
     description:
       "7, 16 या 25 तारीख (7 number) के स्वामी ग्रह केतु (Ketu) हैं। जानें मूलांक 7 का भविष्यफल, आध्यात्मिक गहराई, शोध क्षमता, प्रेम जीवन, करियर और उपाय।",
     keywords: ["मूलांक 7 का भविष्यफल", "7 number kis grah ka hai", "मूलांक 7", "mulank 7 in hindi", "7 16 25 जन्म तारीख"],
@@ -657,7 +657,7 @@ export const HI_MULANK_PAGES: HindiMulankPage[] = [
     label: "मूलांक 8",
     enSlug: "mulank-8",
     archetype: "शनि का कर्म और न्याय (The Authority)",
-    title: "मूलांक 8 (Mulank 8) का स्वभाव, करियर, प्रेम व उपाय",
+    title: "मूलांक 8 (शनि): स्वभाव, शुभ व शत्रु अंक",
     description:
       "किसी भी माह की 8, 17 या 26 तारीख को जन्मे लोगों का मूलांक 8 होता है। जानें शनि प्रधान मूलांक 8 के संघर्ष, अपार सफलता के नियम, करियर और उपाय।",
     keywords: ["मूलांक 8", "mulank 8 in hindi", "अंक ज्योतिष मूलांक 8", "8 17 26 जन्म तारीख"],
@@ -737,7 +737,7 @@ export const HI_MULANK_PAGES: HindiMulankPage[] = [
     label: "मूलांक 9",
     enSlug: "mulank-9",
     archetype: "मंगल का साहस और करुणा (The Humanitarian)",
-    title: "मूलांक 9 (Mulank 9) का स्वभाव, करियर, प्रेम व उपाय",
+    title: "मूलांक 9 (मंगल): स्वभाव, शुभ व शत्रु अंक",
     description:
       "किसी भी माह की 9, 18 या 27 तारीख को जन्मे लोगों का मूलांक 9 होता है। जानें मंगल प्रधान मूलांक 9 की ऊर्जा, साहस, करियर, प्रेम और उपाय।",
     keywords: ["मूलांक 9", "mulank 9 in hindi", "अंक ज्योतिष मूलांक 9", "9 18 27 जन्म तारीख"],

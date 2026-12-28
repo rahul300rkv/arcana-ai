@@ -60,7 +60,7 @@ export interface MulankPage {
   updated: string;
 }
 
-export const MULANK_UPDATED = "2026-12-27";
+export const MULANK_UPDATED = "2026-12-28";
 
 interface MulankSeed {
   number: number;
@@ -1120,16 +1120,20 @@ function buildPage(seed: MulankSeed): MulankPage {
     number: n,
     label,
     archetype: seed.archetype,
-    title: `Mulank ${n} (Born ${seed.dates.join(", ")}): Nature, Career & Love`,
-    description: seed.description,
+    title: `Mulank ${n} (${seed.planet.replace(/\s*\(.*\)$/, "")}): Personality, Lucky & Enemy Numbers`,
+    description: `Mulank ${n} (born ${seed.dates.join(", ")}, ruled by ${seed.planet}): personality, lucky & enemy numbers, rashi, lucky ages, career, love, mantra, remedies & FAQs.`,
     keywords: [
       `mulank ${n}`,
+      `mulank ${n} personality`,
+      `mulank ${n} lucky number`,
+      `mulank ${n} enemy number`,
+      `mulank ${n} rashi`,
+      `mulank ${n} lucky years`,
+      `mulank ${n} mantra`,
       `birth number ${n}`,
       `radical number ${n}`,
-      `mulank ${n} personality`,
       `mulank ${n} career`,
       `mulank ${n} compatibility`,
-      `born on ${dates[0]} numerology`,
       `psychic number ${n}`,
     ],
     hero: seed.hero,
