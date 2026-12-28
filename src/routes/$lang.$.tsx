@@ -42,6 +42,7 @@ import {
   getLocalizedTarotCopy,
 } from "@/locales/tarot-cards";
 import { countLocalizedMulankWords, loadLocalizedMulankMap } from "@/locales/mulank-pages";
+import { buildMergedMulankFaqs, estimateMulankReferenceWordBonus } from "@/data/mulank-reference";
 import type { SpreadId } from "@/lib/tarot/types";
 
 const VALID_SPREADS = new Set<string>([
@@ -831,10 +832,12 @@ export const Route = createFileRoute("/$lang/$" as any)({
                 Object.entries(localMap).map(([num, entry]) => [Number(num), entry.archetype]),
               )
             : undefined;
-          const localizedFaqs = localizedMulank?.faqs ?? getLocalizedMulankFaqs(mulank, code);
-          const wordCount = localizedMulank
-            ? countLocalizedMulankWords(localizedMulank, localizedFaqs)
-            : undefined;
+          const baseFaqs = localizedMulank?.faqs ?? getLocalizedMulankFaqs(mulank, code);
+          const localizedFaqs = buildMergedMulankFaqs(mulank.number, baseFaqs, code);
+          const wordCount =
+            (localizedMulank
+              ? countLocalizedMulankWords(localizedMulank, baseFaqs)
+              : mulank.wordCount) + estimateMulankReferenceWordBonus(mulank.number, code);
           return {
             locale,
             kind: "numerology" as const,

@@ -13,6 +13,7 @@ import {
   getLocalizedNamankHubFaqs,
   getLocalizedNumerologyFaqs,
 } from "@/locales/faqs-i18n";
+import { buildMergedMulankFaqs, estimateMulankReferenceWordBonus } from "@/data/mulank-reference";
 
 let cachedHindiMulankScreen: ComponentType | null = null;
 let cachedNumerologyNumberScreen: ComponentType | null = null;
@@ -220,7 +221,9 @@ export const Route = createFileRoute("/hi/numerology/$slug")({
                   { name: "मूलांक", path: "/hi/numerology/mulank" },
                   { name: page.label, path },
                 ],
-                faqs: page.faqs,
+                faqs: buildMergedMulankFaqs(page.number, page.faqs, "hi"),
+                wordCount: page.wordCount + estimateMulankReferenceWordBonus(page.number, "hi"),
+                isAccessibleForFree: true,
               }),
             ),
           },

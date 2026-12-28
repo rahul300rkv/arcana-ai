@@ -3,6 +3,7 @@ import { buildContentJsonLd, buildContentMeta } from "@/lib/content-seo";
 import { SITE_URL } from "@/lib/site";
 import { getAllHreflangLinks } from "@/locales";
 import { buildMulankPairExtras, countMulankPairWords } from "@/locales/mulank-pair-extras-i18n";
+import { buildMergedMulankFaqs, estimateMulankReferenceWordBonus } from "@/data/mulank-reference";
 
 export const Route = createFileRoute("/numerology/$slug")({
   loader: async ({ params }) => {
@@ -104,7 +105,9 @@ export const Route = createFileRoute("/numerology/$slug")({
                   { name: "Mulank", path: "/numerology/mulank" },
                   { name: mulank.label, path: mPath },
                 ],
-                faqs: mulank.faqs,
+                faqs: buildMergedMulankFaqs(mulank.number, mulank.faqs, "en"),
+                wordCount: mulank.wordCount + estimateMulankReferenceWordBonus(mulank.number, "en"),
+                isAccessibleForFree: true,
               }),
             ),
           },
