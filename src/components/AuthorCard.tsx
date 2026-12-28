@@ -3,13 +3,14 @@ import { cn } from "@/lib/utils";
 import { useLanguage, useTranslate } from "@/lib/i18n";
 import { getBcp47 } from "@/lib/language";
 import { localizePath } from "@/locales";
-import { HISTORICAL_SOURCES, getSourcesUi } from "@/data/sources";
+import { getSourcesForDomain, getSourcesUi } from "@/data/sources";
 
 interface AuthorCardProps {
   published?: string;
   lastUpdated: string;
   category: string;
   readingTime: string;
+  sourceDomain?: "tarot" | "numerology" | "all";
   className?: string;
 }
 
@@ -27,11 +28,13 @@ export function AuthorCard({
   lastUpdated,
   category,
   readingTime,
+  sourceDomain,
   className,
 }: AuthorCardProps) {
   const t = useTranslate();
   const [language] = useLanguage();
   const locale = getBcp47(language);
+  const sources = getSourcesForDomain(sourceDomain ?? "all").slice(0, sourceDomain ? 3 : 4);
 
   return (
     <footer
@@ -81,7 +84,7 @@ export function AuthorCard({
           <span className="font-mono text-[11px] uppercase tracking-wider text-[#ead9c3]">
             {getSourcesUi(language).compactLabel}
           </span>
-          {HISTORICAL_SOURCES.slice(0, 4).map((src) => (
+          {sources.map((src) => (
             <a
               key={src.id}
               href={src.url}
