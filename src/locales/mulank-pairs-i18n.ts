@@ -2702,6 +2702,9 @@ export function getLocalizedMulankBhagyankPair(mulank: number, bhagyank: number,
     loveDynamics: [c.love, "Compatibility depends on the people, communication and shared expectations—not these two numbers alone."],
     moneyAndTiming: [c.money, p.moneyAndTiming[1] ?? ""],
     faqs: p.faqs.map((f, i) => i === 0 ? { question: f.question, answer: c.faq } : f),
-    description: lang === "en" ? "Understand Mulank 8 and Bhagyank 3: Saturn and Jupiter themes, personality, career, love and a balanced numerology interpretation." : p.description,
+    title: lang === "en" ? "Mulank 8 and Bhagyank 3: Meaning, Career, Love & Compatibility | AstroFree" : p.title,
+    headline: lang === "en" ? "Mulank 8 and Bhagyank 3: Meaning, Personality, Career & Love" : p.headline,
+    keywords: lang === "en" ? ["mulank 8 and bhagyank 3", "mulank 8 bhagyank 3 combination", "mulank 8 and bhagyank 3 meaning", "mulank 8 and bhagyank 3 career", "mulank 8 and bhagyank 3 love life", "mulank 8 and bhagyank 3 compatibility", "bhagyank 3 mulank 8"] : p.keywords,
+    description: lang === "en" ? "Discover the meaning of Mulank 8 and Bhagyank 3. Explore Saturn and Jupiter influences, personality, career, relationships, compatibility and practical guidance." : p.description,
   };
 }
