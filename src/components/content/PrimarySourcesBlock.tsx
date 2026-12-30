@@ -1,6 +1,6 @@
 import { BookOpen } from "@/components/icons";
 import { FolioPlateHeader } from "@/components/almanac/FolioShell";
-import { getSourcesForDomain, getSourcesUi } from "@/data/sources";
+import { getLocalizedSourceNote, getSourcesForDomain, getSourcesUi } from "@/data/sources";
 import { useLanguage } from "@/lib/i18n";
 
 export function PrimarySourcesBlock({
@@ -23,7 +23,7 @@ export function PrimarySourcesBlock({
             <span>{ui.heading}</span>
           </span>
         }
-        right={`${sources.length} Citations`}
+        right={`${sources.length} ${ui.citationsWord}`}
       />
       <div className="px-6 py-4 border-b border-[#f5e7d0]/15 text-sm leading-relaxed text-[#e3cfb6]/90">
         {ui.intro}
@@ -39,7 +39,9 @@ export function PrimarySourcesBlock({
             >
               {s.citation}
             </a>
-            <p className="mt-1 text-xs leading-relaxed text-[#d6bfa3]">{s.note}</p>
+            <p className="mt-1 text-xs leading-relaxed text-[#d6bfa3]">
+              {getLocalizedSourceNote(s, language)}
+            </p>
           </li>
         ))}
       </ul>
