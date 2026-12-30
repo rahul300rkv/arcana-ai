@@ -25,6 +25,8 @@ import {
   stripLocalePrefix,
   type TranslationKey,
 } from "@/locales";
+import { getLocalizedCardNameBySlug } from "@/locales/card-terms";
+import { getHomeExtraUi, getShellUi } from "@/locales/shell-home-i18n";
 
 const CHAPTERS = [
   { id: "sanctuary", num: "01", label: "Sanctuary" },
@@ -194,6 +196,8 @@ export function AlmanacHome({ faqs }: AlmanacHomeProps) {
   const pathLocale = getLocaleFromPath(pathname);
   const selectValue: Language =
     pathLocale.meta.routePrefix !== null ? pathLocale.meta.code : language;
+  const shellUi = getShellUi(selectValue);
+  const homeUi = getHomeExtraUi(selectValue);
 
   const [activeChapter, setActiveChapter] = useState<string>("sanctuary");
   const [scrollProgress, setScrollProgress] = useState<number>(0);
@@ -315,7 +319,7 @@ export function AlmanacHome({ faqs }: AlmanacHomeProps) {
             {/* Subtle scroll-progress line */}
             <div className="flex flex-col gap-1.5">
               <div className="flex items-center justify-between text-[11px] text-[#d6bfa3] tabular-nums">
-                <span>Reading</span>
+                <span>{shellUi.readingProgress}</span>
                 <span className="font-mono">{progressPercent}%</span>
               </div>
               <div className="h-px w-full bg-[#f5e7d0]/15 overflow-hidden">
@@ -326,9 +330,10 @@ export function AlmanacHome({ faqs }: AlmanacHomeProps) {
               </div>
             </div>
 
-            <nav aria-label="Chapter Index" className="flex flex-col gap-0.5">
+            <nav aria-label={shellUi.pageSectionsAria} className="flex flex-col gap-0.5">
               {CHAPTERS.map((ch) => {
                 const isActive = activeChapter === ch.id;
+                const chLabel = homeUi.chapters[ch.id === "numerology-matrix" ? "matrix" : ch.id === "sacred-ritual" ? "ritual" : ch.id === "tarot-architecture" ? "arcana" : ch.id];
                 return (
                   <a
                     key={ch.id}
@@ -342,7 +347,7 @@ export function AlmanacHome({ faqs }: AlmanacHomeProps) {
                     <span className="font-mono text-[11px] tabular-nums opacity-75">
                       {ch.num}
                     </span>
-                    <span>{ch.label}</span>
+                    <span>{chLabel}</span>
                   </a>
                 );
               })}
@@ -352,10 +357,10 @@ export function AlmanacHome({ faqs }: AlmanacHomeProps) {
             <div className="pt-4 border-t border-[#f5e7d0]/15 flex flex-col gap-2.5">
               <label className="flex flex-col gap-1">
                 <span className="text-[11px] uppercase tracking-[0.12em] text-[#d6bfa3]/80">
-                  Language
+                  {t("lnav.language")}
                 </span>
                 <select
-                  aria-label="Language"
+                  aria-label={t("lnav.language")}
                   value={selectValue}
                   onChange={(e) => handleLanguageChange(e.target.value as Language)}
                   className="w-full rounded-xl border border-[#f5e7d0]/20 bg-[#2e0913]/80 px-2.5 py-1.5 text-xs text-[#faf2e4] focus:border-[#f5e7d0] focus:outline-none"
@@ -376,9 +381,9 @@ export function AlmanacHome({ faqs }: AlmanacHomeProps) {
                 type="button"
                 onClick={() => toggleTheme()}
                 className="w-full inline-flex items-center justify-between gap-2 rounded-xl border border-[#f5e7d0]/20 bg-[#2e0913]/65 px-2.5 py-1.5 text-xs font-medium text-[#faf2e4] hover:border-[#f5e7d0]/45 transition-colors whitespace-nowrap"
-                aria-label={`Switch to ${resolvedTheme === "light" ? "dark" : "light"} mode`}
+                aria-label={resolvedTheme === "light" ? shellUi.switchToDark : shellUi.switchToLight}
               >
-                <span>{resolvedTheme === "light" ? "Dark Mode" : "Light Mode"}</span>
+                <span>{resolvedTheme === "light" ? shellUi.darkMode : shellUi.lightMode}</span>
                 {resolvedTheme === "light" ? (
                   <Moon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 ) : (
@@ -389,9 +394,9 @@ export function AlmanacHome({ faqs }: AlmanacHomeProps) {
 
             <div className="pt-3 border-t border-[#f5e7d0]/15 flex flex-col gap-1.5">
               <span className="text-[11px] uppercase tracking-[0.14em] text-[#d6bfa3]/80">
-                Privacy
+                {shellUi.privacyLabel}
               </span>
-              <span className="text-xs text-[#e3cfb6]/90">Local · No signup</span>
+              <span className="text-xs text-[#e3cfb6]/90">{shellUi.privacyValue}</span>
             </div>
           </div>
         </aside>
@@ -441,7 +446,7 @@ export function AlmanacHome({ faqs }: AlmanacHomeProps) {
 
             <div className="relative z-10 w-full max-w-3xl mx-auto sm:flex-1 flex flex-col items-center justify-center text-center gap-5 sm:gap-6">
               <div className="alm-reveal-1 w-full">
-                <FleuronKicker label="Ancient Wisdom · Vedic Numerology · AI" />
+                <FleuronKicker label={homeUi.introKicker} />
               </div>
 
               <div className="alm-reveal-2 flex flex-col items-center gap-2.5 sm:gap-3 w-full">
@@ -471,7 +476,7 @@ export function AlmanacHome({ faqs }: AlmanacHomeProps) {
                   href="#sanctuary"
                   className="liquid-chrome-btn inline-flex min-h-12 w-full sm:w-auto max-w-full items-center justify-center gap-2 rounded-full px-6 sm:px-7 py-3 text-center text-sm font-bold tracking-wide"
                 >
-                  <span>Enter Sanctuary</span>
+                  <span>{homeUi.enterSanctuary}</span>
                   <ArrowDown className="h-4 w-4 shrink-0" aria-hidden="true" />
                 </a>
                 <Link
@@ -488,7 +493,7 @@ export function AlmanacHome({ faqs }: AlmanacHomeProps) {
                   to={localizePath("/numerology/mulank", selectValue) as any}
                   className="rounded-full border border-[#f5e7d0]/15 bg-[#f5e7d0]/[0.04] px-3 py-2 text-center hover:text-[#faf2e4] hover:border-[#f5e7d0]/35 sm:rounded-none sm:border-0 sm:bg-transparent sm:p-0 sm:hover:underline underline-offset-4 transition-colors"
                 >
-                  Mulank Calculator
+                  {homeUi.quickMulank}
                 </Link>
                 <span className="hidden sm:inline text-[#f5e7d0]/30" aria-hidden="true">
                   ·
@@ -497,7 +502,7 @@ export function AlmanacHome({ faqs }: AlmanacHomeProps) {
                   to={localizePath("/tarot/celtic-cross", selectValue) as any}
                   className="rounded-full border border-[#f5e7d0]/15 bg-[#f5e7d0]/[0.04] px-3 py-2 text-center hover:text-[#faf2e4] hover:border-[#f5e7d0]/35 sm:rounded-none sm:border-0 sm:bg-transparent sm:p-0 sm:hover:underline underline-offset-4 transition-colors"
                 >
-                  Celtic Cross
+                  {homeUi.quickCeltic}
                 </Link>
                 <span className="hidden sm:inline text-[#f5e7d0]/30" aria-hidden="true">
                   ·
@@ -506,7 +511,7 @@ export function AlmanacHome({ faqs }: AlmanacHomeProps) {
                   to={localizePath("/major-arcana-tarot-cards-meanings", selectValue) as any}
                   className="rounded-full border border-[#f5e7d0]/15 bg-[#f5e7d0]/[0.04] px-3 py-2 text-center hover:text-[#faf2e4] hover:border-[#f5e7d0]/35 sm:rounded-none sm:border-0 sm:bg-transparent sm:p-0 sm:hover:underline underline-offset-4 transition-colors"
                 >
-                  Major Arcana
+                  {homeUi.quickMajor}
                 </Link>
                 <span className="hidden sm:inline text-[#f5e7d0]/30" aria-hidden="true">
                   ·
@@ -515,7 +520,7 @@ export function AlmanacHome({ faqs }: AlmanacHomeProps) {
                   to={localizePath("/yes-no-tarot", selectValue) as any}
                   className="rounded-full border border-[#f5e7d0]/15 bg-[#f5e7d0]/[0.04] px-3 py-2 text-center hover:text-[#faf2e4] hover:border-[#f5e7d0]/35 sm:rounded-none sm:border-0 sm:bg-transparent sm:p-0 sm:hover:underline underline-offset-4 transition-colors"
                 >
-                  Yes / No Tarot
+                  {homeUi.quickYesNo}
                 </Link>
               </div>
             </div>
@@ -525,7 +530,7 @@ export function AlmanacHome({ faqs }: AlmanacHomeProps) {
               href="#sanctuary"
               className="alm-reveal-5 relative z-10 mt-1 sm:mt-10 inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-[#ead9c3] hover:text-[#faf2e4] transition-colors"
             >
-              <span>Scroll</span>
+              <span>{homeUi.scrollCue}</span>
               <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />
             </a>
           </section>
@@ -536,7 +541,7 @@ export function AlmanacHome({ faqs }: AlmanacHomeProps) {
             className="px-4 sm:px-6 lg:px-10 py-10 sm:py-20 border-b border-[#f5e7d0]/15"
           >
             <div className="max-w-5xl mx-auto flex flex-col gap-7 sm:gap-10">
-              <FleuronKicker label="Unveil What the Stars & Arcana Whisper" />
+              <FleuronKicker label={homeUi.sanctuaryKicker} />
 
               <div className="flex flex-col items-center text-center gap-4 sm:gap-5">
                 <h2 className="font-display text-2xl sm:text-5xl font-extrabold tracking-tight leading-tight text-[#faf2e4] max-w-4xl [text-wrap:balance]">
@@ -545,9 +550,7 @@ export function AlmanacHome({ faqs }: AlmanacHomeProps) {
                     : t("lhero.head2")}
                 </h2>
                 <p className="text-[15px] sm:text-lg leading-relaxed text-[#e3cfb6]/90 max-w-prose [text-wrap:pretty]">
-                  Step into an intuitive sanctuary for 78-card tarot divination and Vedic
-                  numerology archetypes. Guided by modern AI and rooted in sacred tradition,
-                  every reading stays private, reflective, and free.
+                  {homeUi.sanctuaryDesc}
                 </p>
 
                 <div className="flex w-full max-w-xs flex-col items-stretch justify-center gap-3 pt-1 sm:max-w-none sm:w-auto sm:flex-row sm:items-center sm:gap-4">
@@ -556,13 +559,13 @@ export function AlmanacHome({ faqs }: AlmanacHomeProps) {
                     className="liquid-chrome-btn inline-flex min-h-12 w-full sm:w-auto max-w-full items-center justify-center gap-2 rounded-full px-5 sm:px-6 py-3 text-center text-sm font-bold"
                   >
                     <Sparkles className="h-4 w-4 shrink-0" aria-hidden="true" />
-                    <span>Begin Sacred Tarot Reading</span>
+                    <span>{homeUi.sanctuaryPrimaryCta}</span>
                   </Link>
                   <a
                     href="#numerology-matrix"
                     className="inline-flex min-h-12 w-full sm:w-auto max-w-full items-center justify-center rounded-full border border-[#f5e7d0]/30 bg-[#3a0c18]/75 px-5 sm:px-6 py-3 text-center text-sm font-semibold text-[#faf2e4] hover:border-[#f5e7d0]/60 transition-colors"
                   >
-                    Calculate Vedic Numerology
+                    {homeUi.sanctuarySecondaryCta}
                   </a>
                 </div>
               </div>
@@ -571,10 +574,10 @@ export function AlmanacHome({ faqs }: AlmanacHomeProps) {
               <figure className="rounded-3xl liquid-chrome-card overflow-hidden">
                 <div className="px-4 sm:px-5 py-3 border-b border-[#f5e7d0]/15 flex flex-wrap items-center justify-between gap-2 text-xs text-[#ead9c3]">
                   <span className="font-semibold uppercase tracking-[0.16em]">
-                    Altar Plate · Major &amp; Minor Arcana
+                    {homeUi.altarPlateLabel}
                   </span>
                   <span className="font-mono uppercase tracking-wider tabular-nums">
-                    78 Cards · 13 Languages
+                    {homeUi.altarPlateMeta}
                   </span>
                 </div>
                 <div className="p-3 sm:p-4">
@@ -585,17 +588,15 @@ export function AlmanacHome({ faqs }: AlmanacHomeProps) {
                         if (heroSrc !== HERO_IMG_FALLBACK) setHeroSrc(HERO_IMG_FALLBACK);
                       }}
                       referrerPolicy="no-referrer"
-                      alt="Sunlit altar of fanned botanical tarot cards, brushed brass astrolabe, and dried marigold petals on archival ivory paper"
+                      alt={homeUi.altarImgAlt}
                       className="w-full h-[260px] sm:h-[380px] object-cover"
                     />
                   </div>
                 </div>
                 <figcaption className="px-5 py-3 border-t border-[#f5e7d0]/15 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-[#dfd0bc]">
-                  <span>
-                    Private, reflective, and free — no account or payment required
-                  </span>
+                  <span>{homeUi.altarCaption}</span>
                   <span className="font-mono text-xs text-[#ead9c3] tabular-nums">
-                    Edition 2026
+                    {homeUi.altarEdition}
                   </span>
                 </figcaption>
               </figure>
@@ -613,13 +614,13 @@ export function AlmanacHome({ faqs }: AlmanacHomeProps) {
                     } ${idx === 0 || idx === 2 ? "sm:border-r" : ""}`}
                   >
                     <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#ead9c3] tabular-nums">
-                      Major Arcana · {card.roman}
+                      {homeUi.majorArcanaPrefix} · {card.roman}
                     </span>
                     <span className="font-display text-lg font-bold text-[#faf2e4]">
-                      {card.name}
+                      {isEn ? card.name : getLocalizedCardNameBySlug(card.slug, card.name, selectValue)}
                     </span>
                     <span className="text-xs leading-snug text-[#dfd0bc]/90">
-                      {card.desc}
+                      {homeUi.featuredDescs[card.slug]}
                     </span>
                   </Link>
                 ))}
@@ -652,106 +653,40 @@ export function AlmanacHome({ faqs }: AlmanacHomeProps) {
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
                 {/* Left stacked ruled capability rows */}
                 <div className="lg:col-span-7 rounded-3xl liquid-chrome-card divide-y divide-white/10">
-                  <article className="p-6 sm:p-7 flex flex-col gap-2.5">
-                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#ead9c3]">
-                      <span className="uppercase tracking-[0.14em]">
-                        The Oracle&apos;s Altar
-                      </span>
-                      <span className="font-mono uppercase tabular-nums">
-                        78 Hand-crafted Arcana
-                      </span>
-                    </div>
-                    <h3 className="font-display text-xl sm:text-2xl font-bold text-[#faf2e4]">
-                      8 Sacred Tarot Spreads for Every Seeking
-                    </h3>
-                    <p className="text-[15px] leading-relaxed text-[#e3cfb6]/90">
-                      Whether you seek the comprehensive 10-position Celtic Cross, romantic
-                      clarity with the Love &amp; Soulmate spread, or concise daily direction,
-                      each card draw honors traditional position symbolism and archetypal
-                      resonance.
-                    </p>
-                    <Link
-                      to={localizePath("/tarot", selectValue) as any}
-                      className="mt-1 inline-flex items-center gap-1.5 text-sm font-semibold text-[#faf2e4] hover:underline underline-offset-4 w-fit"
-                    >
-                      <span>Explore All Spreads</span>
-                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                    </Link>
-                  </article>
-
-                  <article className="p-6 sm:p-7 flex flex-col gap-2.5">
-                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#ead9c3]">
-                      <span className="uppercase tracking-[0.14em]">Vedic Mathematics</span>
-                      <span className="font-mono uppercase tabular-nums">Numbers 1–9</span>
-                    </div>
-                    <h3 className="font-display text-xl sm:text-2xl font-bold text-[#faf2e4]">
-                      Mulank, Bhagyank &amp; Namank
-                    </h3>
-                    <p className="text-[15px] leading-relaxed text-[#e3cfb6]/90">
-                      Reveal your root number, planetary lord, life destiny path, and name
-                      vibration, mapped directly to corresponding Major Arcana tarot cards.
-                    </p>
-                    <Link
-                      to={localizePath("/numerology", selectValue) as any}
-                      className="mt-1 inline-flex items-center gap-1.5 text-sm font-semibold text-[#faf2e4] hover:underline underline-offset-4 w-fit"
-                    >
-                      <span>Calculate Your Numbers</span>
-                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                    </Link>
-                  </article>
-
-                  <article className="p-6 sm:p-7 flex flex-col gap-2.5">
-                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#ead9c3]">
-                      <span className="uppercase tracking-[0.14em]">Modern Intelligence</span>
-                      <span className="font-mono uppercase tabular-nums">13 Languages</span>
-                    </div>
-                    <h3 className="font-display text-xl sm:text-2xl font-bold text-[#faf2e4]">
-                      Deep Contextual AI Synthesis
-                    </h3>
-                    <p className="text-[15px] leading-relaxed text-[#e3cfb6]/90">
-                      Readings weave together your question, card upright or reversed
-                      positions, and Vedic energy pacing into grounded, empathetic insights in
-                      13 languages.
-                    </p>
-                    <Link
-                      to={localizePath("/reading", selectValue) as any}
-                      className="mt-1 inline-flex items-center gap-1.5 text-sm font-semibold text-[#faf2e4] hover:underline underline-offset-4 w-fit"
-                    >
-                      <span>Ask The Oracle</span>
-                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                    </Link>
-                  </article>
-
-                  <article className="p-6 sm:p-7 flex flex-col gap-2.5">
-                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#ead9c3]">
-                      <span className="uppercase tracking-[0.14em]">Sacred Rituals</span>
-                      <span className="font-mono uppercase">Client-Side Storage</span>
-                    </div>
-                    <h3 className="font-display text-xl sm:text-2xl font-bold text-[#faf2e4]">
-                      Private Journal &amp; Daily Card Ritual
-                    </h3>
-                    <p className="text-[15px] leading-relaxed text-[#e3cfb6]/90">
-                      Begin each morning by drawing a single card to anchor your intention.
-                      Review your personal reading history, spot recurring archetypes, and
-                      observe your cycles over months and years, stored privately in your
-                      browser.
-                    </p>
-                    <Link
-                      to={localizePath("/journal", selectValue) as any}
-                      className="mt-1 inline-flex items-center gap-1.5 text-sm font-semibold text-[#faf2e4] hover:underline underline-offset-4 w-fit"
-                    >
-                      <span>Open Sanctuary Journal</span>
-                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                    </Link>
-                  </article>
+                  {([
+                    { to: "/tarot", item: homeUi.capCards[0] },
+                    { to: "/numerology", item: homeUi.capCards[1] },
+                    { to: "/reading", item: homeUi.capCards[2] },
+                    { to: "/journal", item: homeUi.capCards[3] },
+                  ] as const).map(({ to, item }) => (
+                    <article key={to} className="p-6 sm:p-7 flex flex-col gap-2.5">
+                      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#ead9c3]">
+                        <span className="uppercase tracking-[0.14em]">{item.eye}</span>
+                        <span className="font-mono uppercase tabular-nums">{item.badge}</span>
+                      </div>
+                      <h3 className="font-display text-xl sm:text-2xl font-bold text-[#faf2e4]">
+                        {item.title}
+                      </h3>
+                      <p className="text-[15px] leading-relaxed text-[#e3cfb6]/90">
+                        {item.body}
+                      </p>
+                      <Link
+                        to={localizePath(to, selectValue) as any}
+                        className="mt-1 inline-flex items-center gap-1.5 text-sm font-semibold text-[#faf2e4] hover:underline underline-offset-4 w-fit"
+                      >
+                        <span>{item.cta}</span>
+                        <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                      </Link>
+                    </article>
+                  ))}
                 </div>
 
                 {/* Right Archival Plates with Ruled Headers */}
                 <div className="lg:col-span-5 flex flex-col gap-6">
                   <figure className="rounded-3xl liquid-chrome-card overflow-hidden">
                     <div className="px-4 py-2.5 border-b border-[#f5e7d0]/15 flex items-center justify-between text-[11px] font-mono uppercase tracking-wider text-[#ead9c3]">
-                      <span>Plate I</span>
-                      <span>Oracle Draw</span>
+                      <span>{homeUi.plate1Label}</span>
+                      <span>{homeUi.plate1Right}</span>
                     </div>
                     <div className="p-3">
                       <div className="overflow-hidden rounded-2xl border border-[#f5e7d0]/15">
@@ -761,20 +696,20 @@ export function AlmanacHome({ faqs }: AlmanacHomeProps) {
                             if (plate1Src !== PLATE_1_FALLBACK) setPlate1Src(PLATE_1_FALLBACK);
                           }}
                           referrerPolicy="no-referrer"
-                          alt="Hands gently drawing an illustrated vintage tarot card on a sunlit linen table"
+                          alt={homeUi.plate1Alt}
                           className="w-full h-56 object-cover"
                         />
                       </div>
                     </div>
                     <figcaption className="px-4 pb-3.5 text-xs italic text-[#dfd0bc]">
-                      Reflective oracle draw honoring upright and reversed orientations.
+                      {homeUi.plate1Caption}
                     </figcaption>
                   </figure>
 
                   <figure className="rounded-3xl liquid-chrome-card overflow-hidden">
                     <div className="px-4 py-2.5 border-b border-[#f5e7d0]/15 flex items-center justify-between text-[11px] font-mono uppercase tracking-wider text-[#ead9c3]">
-                      <span>Plate II</span>
-                      <span>Navagraha Yantra</span>
+                      <span>{homeUi.plate2Label}</span>
+                      <span>{homeUi.plate2Right}</span>
                     </div>
                     <div className="p-3">
                       <div className="overflow-hidden rounded-2xl border border-[#f5e7d0]/15">
@@ -784,13 +719,13 @@ export function AlmanacHome({ faqs }: AlmanacHomeProps) {
                             if (plate2Src !== PLATE_2_FALLBACK) setPlate2Src(PLATE_2_FALLBACK);
                           }}
                           referrerPolicy="no-referrer"
-                          alt="Vedic numerology sacred geometry yantra wheel mapping numbers 1 through 9 to Navagraha planetary lords"
+                          alt={homeUi.plate2Alt}
                           className="w-full h-56 object-cover"
                         />
                       </div>
                     </div>
                     <figcaption className="px-4 pb-3.5 text-xs italic text-[#dfd0bc]">
-                      Sacred geometry wheel mapping numbers 1 through 9 to Navagraha lords.
+                      {homeUi.plate2Caption}
                     </figcaption>
                   </figure>
                 </div>
@@ -822,9 +757,9 @@ export function AlmanacHome({ faqs }: AlmanacHomeProps) {
                 <div className="px-6 py-4 border-b border-[#f5e7d0]/15 flex flex-wrap items-center justify-between gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#ead9c3]">
                   <span className="inline-flex items-center gap-2">
                     <Calendar className="h-4 w-4 text-[#faf2e4]" aria-hidden="true" />
-                    <span>Interactive Birth Date Test · Select Your Date of Birth</span>
+                    <span>{homeUi.matrixBarLeft}</span>
                   </span>
-                  <span className="font-mono">Ank Shastra Engine</span>
+                  <span className="font-mono">{homeUi.matrixBarRight}</span>
                 </div>
 
                 {/* Controls */}
@@ -892,7 +827,7 @@ export function AlmanacHome({ faqs }: AlmanacHomeProps) {
                 <div className="grid grid-cols-1 md:grid-cols-3 border-b border-[#f5e7d0]/15">
                   <div className="p-6 sm:p-8 border-b md:border-b-0 md:border-r border-[#f5e7d0]/15 flex flex-col gap-1">
                     <span className="text-xs font-semibold uppercase tracking-wider text-[#ead9c3]">
-                      Mulank (Root)
+                      {homeUi.mulankRootLabel}
                     </span>
                     <span className="font-display text-5xl font-extrabold chrome-text tabular-nums my-1">
                       {mulank}
@@ -904,25 +839,25 @@ export function AlmanacHome({ faqs }: AlmanacHomeProps) {
 
                   <div className="p-6 sm:p-8 border-b md:border-b-0 md:border-r border-[#f5e7d0]/15 flex flex-col gap-1">
                     <span className="text-xs font-semibold uppercase tracking-wider text-[#ead9c3]">
-                      Bhagyank (Destiny)
+                      {homeUi.bhagyankDestinyLabel}
                     </span>
                     <span className="font-display text-5xl font-extrabold chrome-text tabular-nums my-1">
                       {bhagyank}
                     </span>
                     <span className="text-sm font-medium text-[#faf2e4]">
-                      Full Life Path
+                      {homeUi.fullLifePathLabel}
                     </span>
                   </div>
 
                   <div className="p-6 sm:p-8 flex flex-col gap-1 justify-between">
                     <span className="text-xs font-semibold uppercase tracking-wider text-[#ead9c3]">
-                      Tarot Archetype
+                      {homeUi.tarotArchetypeLabel}
                     </span>
                     <span className="font-display text-3xl font-bold text-[#faf2e4] leading-tight">
                       {archetype.tarot}
                     </span>
                     <span className="text-sm font-mono text-[#dfd0bc] tabular-nums">
-                      Major Arcana {mulank}
+                      {homeUi.majorArcanaWord} {mulank}
                     </span>
                   </div>
                 </div>
@@ -934,8 +869,9 @@ export function AlmanacHome({ faqs }: AlmanacHomeProps) {
                       {archetype.name}
                     </h3>
                     <p className="text-[15px] leading-relaxed text-[#e3cfb6]/90">
-                      Governed by {archetype.planet} and attuned to the archetype of{" "}
-                      {archetype.tarot}. Core traits: {archetype.traits}.
+                      {homeUi.matrixSummaryLead} {archetype.planet}{" "}
+                      {homeUi.matrixSummaryMid} {archetype.tarot}.{" "}
+                      {homeUi.matrixSummaryTraits} {archetype.traits}.
                     </p>
                   </div>
                   <div className="flex flex-wrap items-center gap-3 sm:gap-4 min-w-0">
@@ -948,13 +884,13 @@ export function AlmanacHome({ faqs }: AlmanacHomeProps) {
                       }
                       className="text-sm font-semibold text-[#faf2e4] hover:underline underline-offset-4 tabular-nums"
                     >
-                      Read {mulank} × {bhagyank} Match →
+                      {homeUi.readMatchBtn(mulank, bhagyank)}
                     </Link>
                     <Link
                       to={localizePath("/numerology", selectValue) as any}
                       className="liquid-chrome-btn inline-flex max-w-full items-center justify-center rounded-full px-5 py-2.5 text-center text-xs font-bold uppercase tracking-wider"
                     >
-                      Complete Forecast
+                      {homeUi.completeForecastCta}
                     </Link>
                   </div>
                 </div>
@@ -974,48 +910,24 @@ export function AlmanacHome({ faqs }: AlmanacHomeProps) {
                   {isEn ? "How AstroFree Divines Your Path" : t("lhow.title")}
                 </h2>
                 <p className="text-base text-[#e3cfb6]/90 max-w-prose">
-                  Three mindful steps designed to quiet modern noise and channel inner
-                  clarity.
+                  {homeUi.ritualSub}
                 </p>
               </div>
 
               <div className="rounded-3xl liquid-chrome-card overflow-hidden grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-white/10">
-                <div className="p-7 sm:p-8 flex flex-col gap-3">
-                  <span className="font-display text-4xl font-extrabold chrome-text tabular-nums">
-                    01
-                  </span>
-                  <h3 className="font-display text-xl font-bold text-[#faf2e4]">
-                    Frame Your Sacred Intention
-                  </h3>
-                  <p className="text-[15px] leading-relaxed text-[#e3cfb6]/90">
-                    Pause with an open question about love, work, or direction so the spread
-                    acts as a focused mirror rather than noise.
-                  </p>
-                </div>
-                <div className="p-7 sm:p-8 flex flex-col gap-3">
-                  <span className="font-display text-4xl font-extrabold chrome-text tabular-nums">
-                    02
-                  </span>
-                  <h3 className="font-display text-xl font-bold text-[#faf2e4]">
-                    Shuffle &amp; Draw Sacred Cards
-                  </h3>
-                  <p className="text-[15px] leading-relaxed text-[#e3cfb6]/90">
-                    Select from 8 traditional spreads across the full 78-card deck, honoring
-                    upright and reversed orientations authentically.
-                  </p>
-                </div>
-                <div className="p-7 sm:p-8 flex flex-col gap-3">
-                  <span className="font-display text-4xl font-extrabold chrome-text tabular-nums">
-                    03
-                  </span>
-                  <h3 className="font-display text-xl font-bold text-[#faf2e4]">
-                    Synthesize Divine Clarity
-                  </h3>
-                  <p className="text-[15px] leading-relaxed text-[#e3cfb6]/90">
-                    Receive calm, contextual interpretations weaving every card position
-                    together in your preferred language.
-                  </p>
-                </div>
+                {homeUi.ritualSteps.map((step, idx) => (
+                  <div key={step.title} className="p-7 sm:p-8 flex flex-col gap-3">
+                    <span className="font-display text-4xl font-extrabold chrome-text tabular-nums">
+                      0{idx + 1}
+                    </span>
+                    <h3 className="font-display text-xl font-bold text-[#faf2e4]">
+                      {step.title}
+                    </h3>
+                    <p className="text-[15px] leading-relaxed text-[#e3cfb6]/90">
+                      {step.body}
+                    </p>
+                  </div>
+                ))}
               </div>
 
               <div className="flex justify-center">
@@ -1023,7 +935,7 @@ export function AlmanacHome({ faqs }: AlmanacHomeProps) {
                   to={localizePath("/reading", selectValue) as any}
                   className="liquid-chrome-btn inline-flex min-h-12 items-center justify-center rounded-full px-7 py-3 text-sm font-bold whitespace-nowrap"
                 >
-                  Begin Your Personal Ritual
+                  {homeUi.ritualCta}
                 </Link>
               </div>
             </div>
@@ -1048,7 +960,7 @@ export function AlmanacHome({ faqs }: AlmanacHomeProps) {
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                {SPREAD_META.map((s) => (
+                {SPREAD_META.map((s, idx) => (
                   <article
                     key={s.to}
                     className="rounded-3xl liquid-chrome-card liquid-chrome-card-hover p-6 sm:p-7 flex flex-col justify-between gap-5"
@@ -1072,7 +984,7 @@ export function AlmanacHome({ faqs }: AlmanacHomeProps) {
                         to={localizePath(s.to, selectValue) as any}
                         className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#faf2e4] hover:underline underline-offset-4"
                       >
-                        <span>{s.cta}</span>
+                        <span>{homeUi.spreadCtas[idx]}</span>
                         <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
                       </Link>
                     </div>
@@ -1126,7 +1038,7 @@ export function AlmanacHome({ faqs }: AlmanacHomeProps) {
                   <div className="flex items-center gap-2.5 text-[#ead9c3]">
                     <Sparkles className="h-4 w-4" aria-hidden="true" />
                     <span className="text-xs font-semibold uppercase tracking-wider">
-                      22 Archetypal Keys
+                      {homeUi.archMajorBadge}
                     </span>
                   </div>
                   <h3 className="font-display text-2xl font-bold text-[#faf2e4]">
@@ -1165,7 +1077,7 @@ export function AlmanacHome({ faqs }: AlmanacHomeProps) {
                   <div className="flex items-center gap-2.5 text-[#ead9c3]">
                     <Compass className="h-4 w-4" aria-hidden="true" />
                     <span className="text-xs font-semibold uppercase tracking-wider">
-                      56 Cards · Four Elemental Planes
+                      {homeUi.archMinorBadge}
                     </span>
                   </div>
                   <h3 className="font-display text-2xl font-bold text-[#faf2e4]">
@@ -1343,7 +1255,7 @@ export function AlmanacHome({ faqs }: AlmanacHomeProps) {
                     {t("lhome.lordsTitle")}
                   </h3>
                   <span className="font-mono text-xs uppercase tracking-wider text-[#ead9c3] tabular-nums">
-                    Navagraha · 1–9
+                    {homeUi.navagrahaRight}
                   </span>
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-3">
@@ -1499,10 +1411,10 @@ export function AlmanacHome({ faqs }: AlmanacHomeProps) {
               <div className="rounded-2xl liquid-chrome-card px-6 py-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
                 <div className="flex flex-col gap-0.5">
                   <span className="text-sm font-semibold text-[#faf2e4]">
-                    AstroFree Editorial Desk · Tarot &amp; Numerology Research
+                    {homeUi.colophonTeam}
                   </span>
                   <span className="text-xs text-[#d6bfa3] tabular-nums">
-                    Published Jul 15, 2026 · Updated Dec 11, 2026 · {t("lhome.authorReadTime")}
+                    {homeUi.colophonPublished} · {t("lhome.authorReadTime")}
                   </span>
                 </div>
                 <div className="flex items-center gap-5 text-xs font-semibold shrink-0">
@@ -1510,13 +1422,13 @@ export function AlmanacHome({ faqs }: AlmanacHomeProps) {
                     to={localizePath("/editorial-policy", selectValue) as any}
                     className="text-[#faf2e4] hover:underline underline-offset-4 whitespace-nowrap"
                   >
-                    Editorial Policy
+                    {homeUi.editorialPolicy}
                   </Link>
                   <Link
                     to={localizePath("/about", selectValue) as any}
                     className="text-[#ead9c3] hover:text-[#faf2e4] hover:underline underline-offset-4 whitespace-nowrap"
                   >
-                    Methodology
+                    {homeUi.methodology}
                   </Link>
                 </div>
               </div>
@@ -1532,7 +1444,7 @@ export function AlmanacHome({ faqs }: AlmanacHomeProps) {
                 {activeChapterMeta.num} / 09
               </span>
               <span className="text-xs font-medium text-[#faf2e4] mt-1 block">
-                {activeChapterMeta.label}
+                {homeUi.chapters[activeChapterMeta.id === "numerology-matrix" ? "matrix" : activeChapterMeta.id === "sacred-ritual" ? "ritual" : activeChapterMeta.id === "tarot-architecture" ? "arcana" : activeChapterMeta.id]}
               </span>
             </div>
 
@@ -1541,7 +1453,7 @@ export function AlmanacHome({ faqs }: AlmanacHomeProps) {
                 ✽
               </span>
               <span className="text-[11px] uppercase tracking-[0.1em] text-[#d6bfa3] leading-tight">
-                78 Keys · 13 Langs
+                {shellUi.rightTag}
               </span>
             </div>
 
@@ -1558,13 +1470,13 @@ export function AlmanacHome({ faqs }: AlmanacHomeProps) {
                 }
                 className="w-full rounded-full border border-[#f5e7d0]/30 bg-[#3a0c18]/75 py-2 px-2 text-[11px] font-semibold uppercase tracking-wider text-[#faf2e4] hover:border-[#f5e7d0]/60 transition-colors"
               >
-                View Match
+                {homeUi.viewMatch}
               </Link>
               <a
                 href="#numerology-matrix"
                 className="text-[11px] text-[#d6bfa3] hover:text-[#faf2e4] hover:underline underline-offset-4"
               >
-                Live Matrix
+                {homeUi.liveMatrix}
               </a>
             </div>
           </div>

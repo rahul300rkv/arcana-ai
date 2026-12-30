@@ -15,6 +15,7 @@ import {
   localizePath,
   stripLocalePrefix,
 } from "@/locales";
+import { getShellUi } from "@/locales/shell-home-i18n";
 import { cn } from "@/lib/utils";
 
 export interface FolioChapter {
@@ -99,12 +100,12 @@ interface FolioShellProps {
 }
 
 const DEFAULT_SHORTCUTS = [
-  { to: "/", num: "01", label: "Sanctuary" },
-  { to: "/tarot", num: "02", label: "Tarot" },
-  { to: "/tarot/celtic-cross", num: "03", label: "Spreads" },
-  { to: "/numerology", num: "04", label: "Numerology" },
-  { to: "/guide", num: "05", label: "Guides" },
-  { to: "/reading", num: "06", label: "Reading" },
+  { to: "/", num: "01", key: "navSanctuary" },
+  { to: "/tarot", num: "02", key: "navTarot" },
+  { to: "/tarot/celtic-cross", num: "03", key: "navSpreads" },
+  { to: "/numerology", num: "04", key: "navNumerology" },
+  { to: "/guide", num: "05", key: "navGuides" },
+  { to: "/reading", num: "06", key: "navReading" },
 ] as const;
 
 function shortenHeading(text: string): string {
@@ -145,6 +146,8 @@ export function FolioShell({
   const pathLocale = getLocaleFromPath(pathname);
   const selectValue: Language =
     pathLocale.meta.routePrefix !== null ? pathLocale.meta.code : language;
+  const shellUi = getShellUi(selectValue);
+  const resolvedRightTag = rightTag === "78 Keys · 13 Langs" ? shellUi.rightTag : rightTag;
 
   const [discoveredChapters, setDiscoveredChapters] = useState<FolioChapter[]>([]);
   const [activeId, setActiveId] = useState<string>("");
@@ -285,7 +288,7 @@ export function FolioShell({
             </div>
 
             {chapters.length > 0 ? (
-              <nav aria-label="Page sections" className="flex flex-col gap-0.5">
+              <nav aria-label={shellUi.pageSectionsAria} className="flex flex-col gap-0.5">
                 {chapters.map((ch) => {
                   const isActive = activeMeta?.id === ch.id;
                   return (
@@ -308,7 +311,7 @@ export function FolioShell({
                 })}
               </nav>
             ) : (
-              <nav aria-label="Sanctuary navigation" className="flex flex-col gap-0.5">
+              <nav aria-label={shellUi.sanctuaryNavAria} className="flex flex-col gap-0.5">
                 {DEFAULT_SHORTCUTS.map((item) => {
                   const target = localizePath(item.to, selectValue);
                   const isActive = stripLocalePrefix(pathname) === item.to;
@@ -326,7 +329,7 @@ export function FolioShell({
                       <span className="font-mono text-[11px] tabular-nums opacity-75 shrink-0">
                         {item.num}
                       </span>
-                      <span>{item.label}</span>
+                      <span>{shellUi[item.key]}</span>
                     </Link>
                   );
                 })}
@@ -361,9 +364,9 @@ export function FolioShell({
                 type="button"
                 onClick={() => toggleTheme()}
                 className="w-full inline-flex items-center justify-between gap-2 rounded-xl border border-[#f5e7d0]/20 bg-[#2e0913]/65 px-2.5 py-1.5 text-xs font-medium text-[#faf2e4] hover:border-[#f5e7d0]/45 transition-colors whitespace-nowrap"
-                aria-label={`Switch to ${resolvedTheme === "light" ? "dark" : "light"} mode`}
+                aria-label={resolvedTheme === "light" ? shellUi.switchToDark : shellUi.switchToLight}
               >
-                <span>{resolvedTheme === "light" ? "Dark Mode" : "Light Mode"}</span>
+                <span>{resolvedTheme === "light" ? shellUi.darkMode : shellUi.lightMode}</span>
                 {resolvedTheme === "light" ? (
                   <Moon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 ) : (
@@ -417,7 +420,7 @@ export function FolioShell({
                 ✽
               </span>
               <span className="text-[11px] uppercase tracking-[0.1em] text-[#d6bfa3] leading-tight">
-                {rightTag}
+                {resolvedRightTag}
               </span>
             </div>
 
@@ -431,13 +434,13 @@ export function FolioShell({
                   to={localizePath("/reading", selectValue) as any}
                   className="w-full rounded-full border border-[#f5e7d0]/30 bg-[#3a0c18]/75 py-2 px-2 text-[11px] font-semibold uppercase tracking-wider text-[#faf2e4] hover:border-[#f5e7d0]/60 transition-colors"
                 >
-                  Draw Card
+                  {shellUi.drawCard}
                 </Link>
                 <Link
                   to={localizePath("/numerology", selectValue) as any}
                   className="text-[11px] text-[#d6bfa3] hover:text-[#faf2e4] hover:underline underline-offset-4"
                 >
-                  Calculator
+                  {shellUi.calculator}
                 </Link>
                 <button
                   type="button"
@@ -445,7 +448,7 @@ export function FolioShell({
                   className="mt-1 inline-flex items-center justify-center gap-1 text-[11px] text-[#d6bfa3] hover:text-[#faf2e4] transition-colors"
                 >
                   <ArrowDown className="h-3 w-3 rotate-180" aria-hidden="true" />
-                  <span>Top</span>
+                  <span>{shellUi.top}</span>
                 </button>
               </div>
             )}
