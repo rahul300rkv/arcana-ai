@@ -255,7 +255,7 @@ export function MulankBhagyankTarotBridge({
   const birthCardSlug = calc.birthCard.card ? cardSlug(calc.birthCard.card.name) : "the-fool";
   const birthCardLoc = calc.birthCard.card
     ? getLocalizedCardNameBySlug(birthCardSlug, calc.birthCard.card.name, language)
-    : "The Fool";
+    : getLocalizedCardNameBySlug("the-fool", "The Fool", language);
   const pyCardLoc = getLocalizedCardNameBySlug(
     calc.pySpec.primarySlug,
     calc.pySpec.primaryName,
