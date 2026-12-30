@@ -241,12 +241,18 @@ const ESSENCE: Record<number, NumberEssence> = {
 };
 
 function getHarmony(m: number, b: number): { harmony: PairHarmony; label: string; score: number } {
-  if (m === 8 && b === 3) return { harmony: "balanced", label: "Balanced Neutrality", score: 78 };
   if (m === b) {
     return {
       harmony: "synergy",
       label: "Pure Amplification (Same Planet)",
       score: 88,
+    };
+  }
+  if (m === 8 && b === 3) {
+    return {
+      harmony: "balanced",
+      label: "Balanced Neutrality",
+      score: 78,
     };
   }
   const mEss = ESSENCE[m];
