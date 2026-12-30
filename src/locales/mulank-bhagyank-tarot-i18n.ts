@@ -1,4 +1,6 @@
 import type { LocaleCode } from "./types";
+import { TAROT_BRIDGE_REGIONAL_A } from "./mulank-bhagyank-tarot-regional-a";
+import { TAROT_BRIDGE_REGIONAL_B } from "./mulank-bhagyank-tarot-regional-b";
 
 export interface TarotSpreadPositionDef {
   position: number;
@@ -542,9 +544,14 @@ const REGIONAL_HEADINGS: Record<
   },
 };
 
+const ALL_REGIONAL_UI: Record<Exclude<LocaleCode, "en" | "hi" | "hinglish">, TarotBridgeUi> = {
+  ...TAROT_BRIDGE_REGIONAL_A,
+  ...TAROT_BRIDGE_REGIONAL_B,
+};
+
 export function getTarotBridgeUi(lang: LocaleCode): TarotBridgeUi {
   if (lang === "hi") return HI_UI;
   if (lang === "hinglish") return HINGLISH_UI;
   if (lang === "en") return EN_UI;
-  return { ...EN_UI, ...REGIONAL_HEADINGS[lang] };
+  return { ...ALL_REGIONAL_UI[lang], ...REGIONAL_HEADINGS[lang] };
 }

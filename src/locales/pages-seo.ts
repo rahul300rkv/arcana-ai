@@ -882,7 +882,11 @@ export function getLocalizedCardSeo(
   }
   const el = stripParensForTitle(getLocalizedElement(page.element, lang));
   const pl = stripParensForTitle(getLocalizedPlanet(page.planet, lang));
-  const shortCard = stripParensForTitle(cardName);
+  const rawShortCard = stripParensForTitle(cardName);
+  const shortCard =
+    lang === "hi"
+      ? rawShortCard.replace("पेंटाकल्स / सिक्के", "सिक्के")
+      : rawShortCard;
   const enRef = page.altName ?? page.name;
 
   const buildTitle = (name: string): string => {
@@ -948,6 +952,8 @@ export function getLocalizedCardSeo(
         `${enRef} Meaning in Hindi (${shortCard}) | AstroFree`,
         `${enRef} (${shortCard}) टैरो अर्थ व हां/ना | AstroFree`,
         `${enRef} (${shortCard}) टैरो अर्थ | AstroFree`,
+        `${shortCard} (${enRef}) टैरो अर्थ | AstroFree`,
+        `${shortCard}: टैरो अर्थ | AstroFree`,
         `${enRef} Tarot Meaning in Hindi | AstroFree`,
       );
     } else if (lang === "hinglish") {
@@ -969,13 +975,15 @@ export function getLocalizedCardSeo(
         `${enRef} Meaning in ${langEn} (${shortCard}) | AstroFree`,
         `${enRef} (${shortCard}) ${nativeWord} | AstroFree`,
         `${shortCard} (${enRef}) ${nativeWord} | AstroFree`,
+        `${shortCard} — ${nativeWord} | AstroFree`,
+        `${enRef} (${shortCard}) | AstroFree`,
         `${enRef} Meaning in ${langEn} | AstroFree`,
       );
     }
     return pickTitle([...bilingualPreferred, rich[lang], compact[lang], minimal[lang]]);
   };
 
-  const title = pickTitle([buildTitle(cardName), buildTitle(shortCard)]);
+  const title = pickTitle([buildTitle(shortCard), buildTitle(cardName)]);
 
   const hinglishDescRef = page.altName ? `${page.name} (${page.altName})` : page.name;
   const descMap: LocaleMap = {
