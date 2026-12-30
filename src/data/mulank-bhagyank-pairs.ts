@@ -241,6 +241,7 @@ const ESSENCE: Record<number, NumberEssence> = {
 };
 
 function getHarmony(m: number, b: number): { harmony: PairHarmony; label: string; score: number } {
+  if (m === 8 && b === 3) return { harmony: "balanced", label: "Balanced Neutrality", score: 78 };
   if (m === b) {
     return {
       harmony: "synergy",
@@ -321,7 +322,7 @@ export function buildMulankBhagyankPair(mulank: number, bhagyank: number): Mulan
       ]
     : [
         `Your Mulank ${mulank} (birth dates ${m.dates}) drives your quick, instinctive reactions—leaning naturally toward ${m.innerDrive}.`,
-        `Between ages 28 and 34, Bhagyank ${bhagyank} takes greater weight over major decisions, pulling life toward ${b.destinyPull}. Letting both sides inform each other unlocks the best of this chart.`,
+        `Bhagyank ${bhagyank} describes a broader direction shaped by ${b.destinyPull}. It does not activate at a fixed age; your choices, circumstances and experience shape how these qualities develop.`,
       ];
 
   const careerAlignment = isSame
@@ -333,7 +334,7 @@ export function buildMulankBhagyankPair(mulank: number, bhagyank: number): Mulan
         `You perform strongest in roles that let ${m.shortPlanet}'s day-to-day instincts support ${b.shortPlanet}'s long-term path.`,
         harmony === "dynamic"
           ? `Early friction often comes from choosing work that suits only Mulank ${mulank} while ignoring Bhagyank ${bhagyank}. Hybrid roles bridging both lists below turn that contrast into an edge.`
-          : `Both sides cooperate smoothly, so launches and promotions build steady traction when scheduled on ${m.days[0]} or ${b.days[0]}.`,
+          : `The two themes can complement each other when disciplined execution supports learning and growth. Choose important dates for practical reasons rather than treating a weekday as a guarantee.`,
       ];
 
   const careerRoles = Array.from(new Set([...m.careers, ...b.careers]));
@@ -346,7 +347,7 @@ export function buildMulankBhagyankPair(mulank: number, bhagyank: number): Mulan
   ];
 
   const moneyAndTiming = [
-    `Finances stabilize noticeably in your late twenties and thirties as Bhagyank ${bhagyank} matures. Consistency and patience compound far better than rushed bets.`,
+    `Financial progress is not tied to a guaranteed age or numerology cycle. A realistic budget, steady saving and informed decisions matter more than rushed bets.`,
     `Schedule key deals or fresh starts around ${m.days[0]} and ${b.days[0]} when your focus feels clearest.`,
   ];
 
@@ -410,7 +411,7 @@ export function buildMulankBhagyankPair(mulank: number, bhagyank: number): Mulan
           harmony === "synergy"
             ? `Yes. In Vedic Ank Shastra, ${m.planet} (Mulank ${mulank}) and ${b.planet} (Bhagyank ${bhagyank}) share a ${label.toLowerCase()} bond (compatibility index ${score}/100), allowing daily habits and long-term destiny to support each other.`
             : harmony === "balanced"
-              ? `Yes, it is a balanced ${score}/100 combination. ${m.planet} and ${b.planet} work neutrally together, meaning steady discipline yields clean results without extreme volatility.`
+              ? `In this numerology interpretation, it is a balanced pairing. ${m.planet} and ${b.planet} are considered neutral in the conventional natural-friendship framework; the numbers alone cannot predict outcomes.`
               : `It is a high-growth ${score}/100 combination. Because ${m.planet} and ${b.planet} carry contrasting lessons, early patience pays off hugely once you blend ${m.shortPlanet}'s drive with ${b.shortPlanet}'s long view.`,
       },
       {
