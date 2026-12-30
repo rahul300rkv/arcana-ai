@@ -333,7 +333,7 @@ const HARMONY_LABELS: Record<
     kn: "ಸಮತೋಲಿತ ತಟಸ್ಥತೆ",
     ml: "സന്തുലിത നിഷ്പക്ഷത",
     pa: "ਸੰਤੁਲਿਤ ਨਿਰਪੱਖਤਾ",
-    or: "ସନ୍ତୁଳਿਤ ନିରପେକ୍ଷତା",
+    or: "ସନ୍ତୁଳିତ ନିରପେକ୍ଷତା",
     as: "ভাৰসাম্যপূৰ্ণ নিৰপেক্ষতা",
   },
 };
@@ -935,7 +935,7 @@ const ESSENCE_I18N: Record<Exclude<LocaleCode, "en">, Record<number, LocalEssenc
       innerDrive: "ಸ್ವಾಯತ್ತತೆ, ದೃಢವಾದ ಉಪಕ್ರಮ ಮತ್ತು ಸ್ಪಷ್ಟ ವೈಯಕ್ತಿಕ ಜವಾಬ್ದಾರಿ",
       destinyPull: "ಸ್ವತಂತ್ರ ನಾಯಕತ್ವ ಮತ್ತು ಹೊಸ ಕ್ಷೇತ್ರಗಳಲ್ಲಿ ಮುನ್ನಡೆಯುವುದು",
       gift: "ಸ್ಪಷ್ಟ ಕಾರ್ಯನಿರ್ವಾಹಕ ಧೈರ್ಯ ಮತ್ತು ಸ್ವಂತ ದಾರಿ ಕಂಡುಕೊಳ್ಳುವ ಛಲ",
-      blindSpot: "ನಿಧಾನಗತಿಯ ಸಹೋದ್ಯೋಗಿಗಳ ಮೇಲೆ ಅಸಹನೆ ಮತ್ತು ಮನ್ನಣೆ ಸಿగದಿದ್ದಾಗ ಅಹಂಕಾರ",
+      blindSpot: "ನಿಧಾನಗತಿಯ ಸಹೋದ್ಯೋಗಿಗಳ ಮೇಲೆ ಅಸಹನೆ ಮತ್ತು ಮನ್ನಣೆ ಸಿಗದಿದ್ದಾಗ ಅಹಂಕಾರ",
       careers: ["ಸಂಸ್ಥಾಪಕ & ವ್ಯವಸ್ಥಾಪಕ ನಿರ್ದೇಶಕ", "ಆಡಳಿತಾತ್ಮಕ ನಾಯಕತ್ವ", "ವೈದ್ಯಕೀಯ ಮುಖ್ಯಸ್ಥರು"],
       loveNeed: "ನೇರ ಗೌರವ, ನಿಷ್ಠಾವಂತ ಪ್ರೀತಿ ಮತ್ತು ಸ್ಪಷ್ಟ ಮಿತಿಗಳು",
       remedy: "ಭಾನುವಾರ ಬೆಳಿಗ್ಗೆ ತಾಮ್ರದ ಪಾತ್ರೆಯಿಂದ ಸೂರ್ಯನಿಗೆ ನೀರು ಅರ್ಪಿಸಿ ಮತ್ತು ತಂಡದೊಂದಿಗೆ ಯಶಸ್ಸು ಹಂಚಿಕೊಳ್ಳಿ.",
@@ -2098,6 +2098,9 @@ export function getLocalizedMulankBhagyankPair(
   const essences = ESSENCE_I18N[lang] ?? ESSENCE_I18N.hi;
   const m = essences[mulank];
   const b = essences[bhagyank];
+  const mBase = getNumberEssence(mulank);
+  const bBase = getNumberEssence(bhagyank);
+  const mDates = mBase.dates;
   const mWord = MULANK_WORD[lang];
   const bWord = BHAGYANK_WORD[lang];
   const mShort = SHORT_PLANET[mulank][lang];
@@ -2108,6 +2111,8 @@ export function getLocalizedMulankBhagyankPair(
   const bCard = getLocalizedCardNameBySlug(base.tarotBridge.bhagyankTarotSlug, base.tarotBridge.bhagyankCard, lang);
   const localDays = localizeDays(base.luckyDays, lang);
   const localColours = localizeColours(base.luckyColours, lang);
+  const mPrimaryDay = localizeDays([mBase.days[0]], lang)[0];
+  const bPrimaryDay = localizeDays([bBase.days[0]], lang)[0];
   const isSame = mulank === bhagyank;
 
   const harmonyKey: keyof typeof HARMONY_LABELS = isSame
@@ -2124,7 +2129,7 @@ export function getLocalizedMulankBhagyankPair(
   const harmonyLabel = HARMONY_LABELS[harmonyKey][lang];
   const careerRoles = Array.from(new Set([...m.careers, ...b.careers]));
 
-  // Native full-prose builders for Marathi, Hindi, Hinglish, and clean localized builders for all remaining regional languages:
+  // Native full-prose builders for Marathi, Hindi, Hinglish, and all remaining regional languages:
   if (lang === "mr") {
     const archetypeTitle = isSame
       ? `दुहेरी ${mShort} प्रभाव`
@@ -2133,15 +2138,17 @@ export function getLocalizedMulankBhagyankPair(
     const description = `Mulank ${mulank} Bhagyank ${bhagyank} in Marathi (${mWord} ${mulank} आणि ${bWord} ${bhagyank}, ${mShort} × ${bShort}, ${base.score}/100): स्वभाव, प्रेम, लग्न, करिअर आणि उपाय मराठीत वाचा.`;
     const summary = isSame
       ? `जेव्हा तुमचा ${mWord} (${mulank}) आणि ${bWord} (${bhagyank}) दोन्ही एकाच ${mPlanet} ऊर्जेशी जोडलेले असतात, तेव्हा तुमची आंतरिक प्रवृत्ती आणि बाह्य दिशा एकाच दिशेने काम करतात. क्षमता दुप्पट वेगाने वाढतात, त्यामुळे ${m.blindSpot} यावर नियंत्रण ठेवणे शांततेसाठी सर्वात महत्त्वाचे ठरते.`
-      : `${mWord} ${mulank} (${mPlanet}) आणि ${bWord} ${bhagyank} (${bPlanet}) यांचा संयोग "${harmonyLabel}" (${base.score}/100) दर्शवतो. तुमची दैनंदिन कार्यशैली (${m.innerDrive}) हळूहळू तुमच्या दीर्घकालीन ध्येयाशी (${b.destinyPull}) जुळते.`;
+      : base.harmony === "dynamic"
+        ? `हा संयोग ${mShort} आणि ${bShort} यांच्या विरोधाभासी ऊर्जांना एकत्र आणतो ("${harmonyLabel}" · ${base.score}/100). सुरुवातीला थोडे घर्षण जाणवू शकते, परंतु वेळेनुसार हीच तफावत मोठी प्रगती घडवते. खाली करिअर, नातेसंबंध, आगामी वर्षे आणि संतुलन उपाय दिले आहेत.`
+        : `${mWord} ${mulank} (${mPlanet}) आणि ${bWord} ${bhagyank} (${bPlanet}) यांचा संयोग "${harmonyLabel}" (${base.score}/100) दर्शवतो. तुमची दैनंदिन कार्यशैली (${m.innerDrive}) हळूहळू तुमच्या दीर्घकालीन ध्येयाशी (${b.destinyPull}) जुळते.`;
     const innerVsOuter = isSame
       ? [
-          `एकाच ${mPlanet}च्या प्रभावामुळे लोक पहिल्या भेटीपासूनच तुमच्या स्वभावात सातत्य अनुभवतात. ${m.innerDrive} हे तुमचे मूळ रूप स्पष्ट दिसते.`,
+          `महिन्याच्या ${mDates} या तारखांना जन्म आणि एकूण भाग्यांक ${bhagyank} असल्याने एकाच ${mPlanet}च्या प्रभावामुळे लोक पहिल्या भेटीपासूनच तुमच्या स्वभावात सातत्य अनुभवतात. ${m.innerDrive} हे तुमचे मूळ रूप स्पष्ट दिसते.`,
           `तुमची मुख्य ताकद म्हणजे ${m.gift}; मात्र तणावाखाली ${m.blindSpot} वाढू शकतो, त्यामुळे विश्वासू सहकाऱ्यांचे मत ऐकणे लाभदायक ठरते.`,
         ]
       : [
-          `तुमचा ${mWord} ${mulank} (${mPlanet}) तात्काळ निर्णयांमध्ये आणि दैनंदिन स्वभावात ${m.innerDrive} दर्शवतो.`,
-          `वयाच्या २८ ते ३४ दरम्यान ${bWord} ${bhagyank} (${bPlanet}) प्रबळ होतो आणि जीवनाला ${b.destinyPull} या दिशेने नेतो. ${mShort} ची ${m.gift} आणि ${bShort} चा समतोल एकत्र आणल्यास मोठे यश मिळते.`,
+          `तुमचा ${mWord} ${mulank} (जन्मतारीख ${mDates}, ${mPlanet}) तात्काळ निर्णयांमध्ये आणि दैनंदिन स्वभावात ${m.innerDrive} दर्शवतो.`,
+          `${bWord} ${bhagyank} (${bPlanet}) ही ${b.destinyPull} या दिशेने जाणारी व्यापक वाटचाल दर्शवतो. तो कोणत्याही ठराविक वयात सक्रिय होत नाही; तुमचे निर्णय, परिस्थिती आणि अनुभव यावरून हे गुण कसे विकसित होतील हे ठरते.`,
         ];
     const careerAlignment = isSame
       ? [
@@ -2150,23 +2157,27 @@ export function getLocalizedMulankBhagyankPair(
         ]
       : [
           `जेव्हा ${mShort} ची ${m.innerDrive} आणि ${bShort} चा ${b.destinyPull} एकत्र काम करतात, तेव्हा करिअरमध्ये उत्तम यश मिळते.`,
-          `महत्त्वाच्या कामांची सुरुवात किंवा निर्णय ${localDays.join(", ")} या दिवशी करणे अनुकूल ठरते.`,
+          base.harmony === "dynamic"
+            ? `सुरुवातीला फक्त ${mWord} ${mulank} ला अनुरूप काम निवडून ${bWord} ${bhagyank} कडे दुर्लक्ष केल्यास घर्षण जाणवते. खालील दोन्ही याद्यांचा संगम साधणाऱ्या संमिश्र भूमिका ही तफावत तुमची ताकद बनवतात.`
+            : `शिस्तबद्ध अंमलबजावणी शिक्षण आणि विकासाला पूरक ठरली तर या दोन्ही बाजू एकमेकींना साथ देऊ शकतात. एखादा वार हमी म्हणून न मानता व्यावहारिक कारणांवरून महत्त्वाच्या तारखा निवडा.`,
         ];
     const loveDynamics = [
       `नातेसंबंधांत तुमचा ${mWord} ${mulank} स्वभाव ${m.loveNeed} अपेक्षा ठेवतो, तर ${bWord} ${bhagyank} दीर्घकाळात ${b.loveNeed} घडवतो.`,
       base.harmony === "dynamic"
-        ? `${mShort} आणि ${bShort} यांच्यातील वेगळ्या स्वभावामुळे संवाद मोकळा ठेवणे महत्त्वाचे आहे; त्यामुळे गैरसमज टळून नाते अधिक घट्ट होते.`
+        ? `कामाच्या वेळची ${mShort} ची वेगवान शैली आणि घरातील ${bShort} ची शांत गरज यात जोडीदाराला बदल जाणवू शकतो. अपेक्षा सुरुवातीलाच स्पष्ट सांगितल्यास गैरसमज टळून नाते अधिक घट्ट होते.`
         : `परस्पर आदर आणि दीर्घकालीन ध्येयांची स्पष्टता ठेवल्यास वैवाहिक आणि कौटुंबिक जीवन सुखी राहते.`,
     ];
     const moneyAndTiming = [
-      `तिशीकडे वाटचाल करताना ${bWord} ${bhagyank} स्थिरावतो आणि आर्थिक स्थिती मजबूत होते. ${m.blindSpot} टाळून सातत्य ठेवल्यास संपत्ती टिकते.`,
-      `या जोडीसाठी ${localDays.join(", ")} हे शुभ वार असून ${localColours.join(", ")} हे अनुकूल रंग आहेत.`,
+      `आर्थिक प्रगती कोणत्याही ठराविक वयाशी किंवा अंकशास्त्र चक्राशी बांधलेली नाही. घाईच्या जोखमींपेक्षा वास्तववादी बजेट, नियमित बचत आणि विचारपूर्वक घेतलेले निर्णय अधिक महत्त्वाचे ठरतात.`,
+      `महत्त्वाचे आर्थिक व्यवहार किंवा नवीन सुरुवात ${mPrimaryDay} आणि ${bPrimaryDay} या दिवशी करणे सर्वात स्पष्ट आणि अनुकूल ठरते.`,
     ];
     const remedies = Array.from(
       new Set([
         m.remedy,
         ...(isSame ? [] : [b.remedy]),
-        `${localDays[0]} आणि ${localDays[1] ?? localDays[0]} शांत नियोजनासाठी राखीव ठेवा आणि घाईचे निर्णय टाळा.`,
+        base.harmony === "dynamic"
+          ? `दर आठवड्याला कोणता निर्णय सहज प्रवृत्तीतून (${mulank}) घेतला आणि कोणता दीर्घकालीन ध्येयाकडे (${bhagyank}) नेणारा होता, याची नोंद ठेवून ${mShort} व ${bShort} यांच्यात जाणूनबुजून संतुलन साधा.`
+          : `${mPrimaryDay} आणि ${bPrimaryDay} शांत नियोजनासाठी राखीव ठेवा आणि घाईचे निर्णय टाळा.`,
       ]),
     );
     const synthesis = isSame
@@ -2175,7 +2186,12 @@ export function getLocalizedMulankBhagyankPair(
     const faqs = [
       {
         question: `${mWord} ${mulank} आणि ${bWord} ${bhagyank} ही जोडी चांगली आहे का?`,
-        answer: `${harmonyLabel} (${base.score}/100) असल्यामुळे ${mPlanet} आणि ${bPlanet} यांचा समतोल साधून करिअर आणि वैयक्तिक आयुष्यात उत्तम प्रगती करता येते.`,
+        answer:
+          base.harmony === "dynamic"
+            ? `ही उच्च प्रगतीची ${base.score}/100 जोडी आहे. ${mPlanet} आणि ${bPlanet} परस्परपूरक वेगळे धडे देत असल्याने सुरुवातीचा संयम ठेवून ${mShort} ची गती आणि ${bShort} ची दूरदृष्टी जोडल्यास मोठे यश मिळते.`
+            : base.harmony === "balanced"
+              ? `अंकशास्त्राच्या या अर्थानुसार ही एक संतुलित जोडी आहे. पारंपरिक नैसर्गिक मैत्री चौकटीत ${mPlanet} आणि ${bPlanet} हे तटस्थ मानले जातात; केवळ अंक परिणामांची भविष्यवाणी करू शकत नाहीत.`
+              : `${harmonyLabel} (${base.score}/100) असल्यामुळे ${mPlanet} आणि ${bPlanet} यांचा समतोल साधून करिअर आणि वैयक्तिक आयुष्यात उत्तम प्रगती करता येते.`,
       },
       {
         question: `${mWord} ${mulank} आणि ${bWord} ${bhagyank} साठी कोणते करिअर योग्य आहे?`,
@@ -2230,33 +2246,46 @@ export function getLocalizedMulankBhagyankPair(
     const headline = `${mWord} ${mulank} और ${bWord} ${bhagyank} का संयोग`;
     const summary = isSame
       ? `${mWord} ${mulank} ${bWord} ${bhagyank}: जब आपका ${mWord} ${mulank} और ${bWord} ${bhagyank} दोनों ${mPlanet} से जुड़े होते हैं, तो आपका आंतरिक स्वभाव और जीवन दिशा एक ही धारा में बहते हैं। इसलिए ${m.blindSpot} पर नियंत्रण रखना सबसे बड़ा लाभ देता है।`
-      : `${mWord} ${mulank} ${bWord} ${bhagyank} (${mWord} ${mulank} और ${bWord} ${bhagyank}) का संयोग ${mPlanet} व ${bPlanet} के साथ "${harmonyLabel}" (${base.score}/100) दर्शाता है। आपकी सहज प्रवृत्ति (${m.innerDrive}) धीरे-धीरे आपके बड़े लक्ष्य (${b.destinyPull}) से जुड़ती है।`;
+      : base.harmony === "dynamic"
+        ? `यह संयोग ${mShort} और ${bShort} की विपरीत ऊर्जाओं को जोड़ता है ("${harmonyLabel}" · ${base.score}/100)। शुरुआत में टकराव महसूस हो सकता है, पर समय के साथ यही अंतर बड़ी प्रगति दिलाता है। नीचे करियर, प्रेम, आगामी वर्ष और संतुलन उपाय पढ़ें।`
+        : `${mWord} ${mulank} ${bWord} ${bhagyank} (${mWord} ${mulank} और ${bWord} ${bhagyank}) का संयोग ${mPlanet} व ${bPlanet} के साथ "${harmonyLabel}" (${base.score}/100) दर्शाता है। आपकी सहज प्रवृत्ति (${m.innerDrive}) धीरे-धीरे आपके बड़े लक्ष्य (${b.destinyPull}) से जुड़ती है।`;
     const innerVsOuter = isSame
       ? [
-          `${mWord} ${mulank} और ${bWord} ${bhagyank} में ${mPlanet} के दोहरे प्रभाव के कारण लोग पहली मुलाकात से ही आपके व्यक्तित्व में स्पष्ट निरंतरता महसूस करते हैं।`,
+          `महीने की ${mDates} तारीख को जन्म और कुल भाग्यांक ${bhagyank} होने से ${mPlanet} के दोहरे प्रभाव के कारण लोग पहली मुलाकात से ही आपके व्यक्तित्व में स्पष्ट निरंतरता महसूस करते हैं।`,
           `आपकी मुख्य शक्ति ${m.gift} है, लेकिन दबाव में ${m.blindSpot} से बचना जरूरी है।`,
         ]
       : [
-          `आपका ${mWord} ${mulank} (${mPlanet}) रोजमर्रा के व्यवहार में ${m.innerDrive} को दर्शाता है।`,
-          `28 से 34 वर्ष की आयु के आसपास ${bWord} ${bhagyank} (${bPlanet}) सक्रिय होकर जीवन को ${b.destinyPull} की ओर मोड़ता है।`,
+          `आपका ${mWord} ${mulank} (जन्मतिथि ${mDates}, ${mPlanet}) रोजमर्रा के व्यवहार में ${m.innerDrive} को दर्शाता है।`,
+          `${bWord} ${bhagyank} (${bPlanet}) एक व्यापक दिशा बताता है जो ${b.destinyPull} से जुड़ी है। यह किसी निश्चित उम्र में सक्रिय नहीं होता; आपके निर्णय, परिस्थितियाँ और अनुभव तय करते हैं कि ये गुण कैसे विकसित होते हैं।`,
         ];
-    const careerAlignment = [
-      `जब ${mShort} की ${m.innerDrive} और ${bShort} का ${b.destinyPull} साथ मिलते हैं, तो पेशेवर जीवन में स्थायी सफलता मिलती है।`,
-      `नई शुरुआत या बड़े निर्णय ${localDays.join(", ")} को लेना विशेष लाभकारी रहता है।`,
-    ];
+    const careerAlignment = isSame
+      ? [
+          `आपकी प्रवृत्ति और बाहरी अवसर एक ही शक्ति को पुरस्कार देते हैं, इसलिए दिशा जल्दी स्पष्ट होती है। गहरी विशेषज्ञता अधिक फल देती है।`,
+          `जरूरत पड़ने पर बदलाव को स्वीकार करें और पूरक स्वभाव वाले साथियों के साथ मिलकर काम बढ़ाएँ।`,
+        ]
+      : [
+          `जब ${mShort} की ${m.innerDrive} और ${bShort} का ${b.destinyPull} साथ मिलते हैं, तो पेशेवर जीवन में स्थायी सफलता मिलती है।`,
+          base.harmony === "dynamic"
+            ? `शुरुआती उलझन अक्सर केवल ${mWord} ${mulank} के अनुकूल काम चुनने और ${bWord} ${bhagyank} को नज़रअंदाज़ करने से होती है। नीचे दोनों सूचियों का मेल बैठाने वाली हाइब्रिड भूमिकाएँ इस अंतर को आपकी ताकत बनाती हैं।`
+            : `जब अनुशासित अमल सीखने और विकास का साथ देता है, तो ये दोनों पहलू एक-दूसरे के पूरक बन सकते हैं। किसी वार को गारंटी मानने के बजाय व्यावहारिक कारणों से महत्वपूर्ण तारीखें चुनें।`,
+        ];
     const loveDynamics = [
       `रिश्तों में आपका ${mWord} ${mulank} स्वभाव ${m.loveNeed} चाहता है, जबकि ${bWord} ${bhagyank} समय के साथ ${b.loveNeed} को मजबूत करता है।`,
-      `स्पष्ट संवाद और आपसी सम्मान बनाए रखने से प्रेम व वैवाहिक जीवन में गहरा संतुलन रहता है।`,
+      base.harmony === "dynamic"
+        ? `काम के समय ${mShort} की तेज़ गति और घर पर ${bShort} की शांत ज़रूरत के बीच साथी को बदलाव महसूस हो सकता है। अपेक्षाएँ पहले ही स्पष्ट कहने से छोटी गलतफहमियाँ नहीं बढ़तीं।`
+        : `स्पष्ट संवाद और आपसी सम्मान बनाए रखने से प्रेम व वैवाहिक जीवन में गहरा संतुलन रहता है।`,
     ];
     const moneyAndTiming = [
-      `तीस वर्ष के बाद ${bWord} ${bhagyank} स्थिर होकर आर्थिक प्रगति को गति देता है; ${m.blindSpot} से बचे रहें।`,
-      `इस जोड़ी के लिए ${localDays.join(", ")} शुभ दिन तथा ${localColours.join(", ")} अनुकूल रंग हैं।`,
+      `आर्थिक प्रगति किसी निश्चित उम्र या अंक ज्योतिष चक्र से बंधी नहीं है। जल्दबाज़ी के दाँव से ज़्यादा यथार्थवादी बजट, नियमित बचत और समझदारी भरे निर्णय मायने रखते हैं।`,
+      `महत्वपूर्ण समझौते या नई शुरुआत ${mPrimaryDay} और ${bPrimaryDay} के आसपास तय करें जब आपकी एकाग्रता सबसे साफ हो।`,
     ];
     const remedies = Array.from(
       new Set([
         m.remedy,
         ...(isSame ? [] : [b.remedy]),
-        `${localDays[0]} और ${localDays[1] ?? localDays[0]} को शांत योजना बनाने के लिए चुनें।`,
+        base.harmony === "dynamic"
+          ? `हर सप्ताह यह लिखकर ${mShort} और ${bShort} में संतुलन साधें कि कौन सा कदम स्वाभाविक प्रवृत्ति (${mulank}) से था और किसने आपके बड़े लक्ष्य (${bhagyank}) को आगे बढ़ाया।`
+          : `${mPrimaryDay} और ${bPrimaryDay} को शांत योजना बनाने के लिए चुनें।`,
       ]),
     );
     const synthesis = isSame
@@ -2265,11 +2294,16 @@ export function getLocalizedMulankBhagyankPair(
     const faqs = [
       {
         question: `क्या ${mWord} ${mulank} ${bWord} ${bhagyank} (${mWord} ${mulank} और ${bWord} ${bhagyank}) का संयोग शुभ है?`,
-        answer: `यह ${harmonyLabel} (${base.score}/100) संयोग है, जिसमें ${mPlanet} और ${bPlanet} के संतुलन से करियर और रिश्तों में बढ़िया सफलता मिलती है।`,
+        answer:
+          base.harmony === "dynamic"
+            ? `यह उच्च विकास वाला ${base.score}/100 संयोग है। ${mPlanet} और ${bPlanet} अलग-अलग सबक देते हैं, इसलिए शुरुआती धैर्य के बाद ${mShort} की गति और ${bShort} की दूरदृष्टि मिलकर बड़ी सफलता देते हैं।`
+            : base.harmony === "balanced"
+              ? `इस अंक ज्योतिष व्याख्या में यह एक संतुलित जोड़ी है। पारंपरिक नैसर्गिक मैत्री व्यवस्था में ${mPlanet} और ${bPlanet} को तटस्थ माना जाता है; केवल अंक परिणामों की भविष्यवाणी नहीं कर सकते।`
+              : `यह ${harmonyLabel} (${base.score}/100) संयोग है, जिसमें ${mPlanet} और ${bPlanet} के संतुलन से करियर और रिश्तों में बढ़िया सफलता मिलती है।`,
       },
       {
         question: `${mWord} ${mulank} और ${bWord} ${bhagyank} के लिए कौन सा करियर उत्तम है?`,
-        answer: `${careerRoles.slice(0, 4).join(", ")} जैसे क्षेत्र आपकी क्षमताओं के लिए सबसे उपयुक्त रहते हैं।`,
+        answer: `${careerRoles.slice(0, 4).join(", ")} जैसे क्षेत्र आपकी क्षमताओं और ${b.destinyPull} के लिए सबसे उपयुक्त रहते हैं।`,
       },
       {
         question: `${mWord} ${mulank} + ${bWord} ${bhagyank} के शुभ रंग और दिन क्या हैं?`,
@@ -2320,28 +2354,41 @@ export function getLocalizedMulankBhagyankPair(
     const headline = `Mulank ${mulank} aur Bhagyank ${bhagyank} Jodi`;
     const summary = isSame
       ? `Mulank ${mulank} aur Bhagyank ${bhagyank} wale log kaise hote hain: jab aapka ${mWord} ${mulank} aur ${bWord} ${bhagyank} dono ${mShort} se jude hon, toh andaruni swabhav aur kismat ek hi disha mein chalte hain. ${m.blindSpot} ko control rakhna sabse badi key hai.`
-      : `Mulank ${mulank} aur Bhagyank ${bhagyank} wale log kaise hote hain: ${mShort} aur ${bShort} ka ye yog "${harmonyLabel}" (${base.score}/100) banata hai. Aapka rozana andaaz (${m.innerDrive}) dheere-dheere aapke bade lakshya (${b.destinyPull}) ko support karta hai.`;
-    const innerVsOuter = [
-      `Mulank ${mulank} Bhagyank ${bhagyank} combination mein aapka ${mWord} ${mulank} (${mPlanet}) daily habits mein ${m.innerDrive} dikhata hai aur aapki sabse badi strength ${m.gift} hai.`,
-      `Age 28–34 ke aaspaas ${bWord} ${bhagyank} (${bPlanet}) strong hota hai aur life ko ${b.destinyPull} ki taraf le jaata hai.`,
-    ];
+      : base.harmony === "dynamic"
+        ? `Yeh jodi ${mShort} aur ${bShort} ki contrasting energies ko jodti hai ("${harmonyLabel}" · ${base.score}/100). Shuru mein thoda friction aa sakta hai, lekin waqt ke saath yahi contrast strong growth deta hai. Neeche career, love, forecast aur simple upay padhein.`
+        : `Mulank ${mulank} aur Bhagyank ${bhagyank} wale log kaise hote hain: ${mShort} aur ${bShort} ka ye yog "${harmonyLabel}" (${base.score}/100) banata hai. Aapka rozana andaaz (${m.innerDrive}) dheere-dheere aapke bade lakshya (${b.destinyPull}) ko support karta hai.`;
+    const innerVsOuter = isSame
+      ? [
+          `Dates ${mDates} ko janm aur total ${bhagyank} hone ki wajah se aap mein pure ${mShort} energy hai—pehle din se aapka nature consistent lagta hai.`,
+          `Aapki sabse badi strength ${m.gift} hai; bas stress mein ${m.blindSpot} se bachkar balance rakhein.`,
+        ]
+      : [
+          `Mulank ${mulank} Bhagyank ${bhagyank} combination mein aapka ${mWord} ${mulank} (birth dates ${mDates}, ${mPlanet}) daily habits mein ${m.innerDrive} dikhata hai aur aapki sabse badi strength ${m.gift} hai.`,
+          `${bWord} ${bhagyank} (${bPlanet}) ek broader direction dikhata hai jo ${b.destinyPull} se juda hai. Yeh kisi fixed age par activate nahi hota; aapki choices, circumstances aur experience tay karte hain ki yeh qualities kaise develop hoti hain.`,
+        ];
     const careerAlignment = [
       `Jahan ${mShort} ki ${m.innerDrive} aur ${bShort} ka ${b.destinyPull} milte hain, wahan career mein sabse badi growth milti hai.`,
-      `Important launches ya meetings ${localDays.join(", ")} ko rakhna kaafi faydemand rehta hai.`,
+      base.harmony === "dynamic"
+        ? `Shuruati confusion aksar sirf ${mWord} ${mulank} ke hisaab se kaam chunne aur ${bWord} ${bhagyank} ko ignore karne se aati hai. Neeche dono lists ko blend karne wale hybrid roles aapki sabse badi edge ban jaate hain.`
+        : `Jab disciplined execution learning aur growth ko support kare, toh yeh dono themes ek-dusre ko complement kar sakte hain. Kisi weekday ko guarantee maan'ne ke bajay practical reasons se important dates chunein.`,
     ];
     const loveDynamics = [
       `Relationships mein aapka ${mWord} ${mulank} ${m.loveNeed} chahta hai, jabki ${bWord} ${bhagyank} samay ke saath ${b.loveNeed} build karta hai.`,
-      `Open communication aur mutual respect rakhne se rishte mein gehra bharosa bana rehta hai.`,
+      base.harmony === "dynamic"
+        ? `Workday mein aapki brisk ${mShort} speed aur ghar par ${bShort} ki calm need ke beech partner ko shift lag sakta hai. Expectations pehle clear bolne se chhoti misunderstandings nahi badhtin.`
+        : `Open communication aur mutual respect rakhne se rishte mein gehra bharosa bana rehta hai.`,
     ];
     const moneyAndTiming = [
-      `Late 20s ke baad ${bWord} ${bhagyank} financial stability badhata hai; ${m.blindSpot} se bachkar discipline rakhein.`,
-      `Shubh din ${localDays.join(", ")} hain aur lucky colours ${localColours.join(", ")} hain.`,
+      `Financial progress kisi guaranteed age ya numerology cycle se nahi judi hai. Rushed bets se zyada realistic budget, steady saving aur informed decisions matter karte hain.`,
+      `Key deals ya fresh starts ${mPrimaryDay} aur ${bPrimaryDay} ke aaspaas plan karein jab focus sabse clear ho.`,
     ];
     const remedies = Array.from(
       new Set([
         m.remedy,
         ...(isSame ? [] : [b.remedy]),
-        `${localDays[0]} aur ${localDays[1] ?? localDays[0]} ko calm planning aur reflection ke liye use karein.`,
+        base.harmony === "dynamic"
+          ? `Har hafte note likhkar ${mShort} aur ${bShort} ko balance karein—kya instinct (${mulank}) se hua aur kya bade goal (${bhagyank}) ko aage le gaya.`
+          : `${mPrimaryDay} aur ${bPrimaryDay} ko calm planning aur reflection ke liye use karein.`,
       ]),
     );
     const synthesis = isSame
@@ -2350,11 +2397,16 @@ export function getLocalizedMulankBhagyankPair(
     const faqs = [
       {
         question: `Mulank ${mulank} aur Bhagyank ${bhagyank} wale log kaise hote hain?`,
-        answer: `Ank shastra ke anusaar Mulank ${mulank} aur Bhagyank ${bhagyank} ki jodi ${harmonyLabel} (${base.score}/100) yog hai. ${mShort} aur ${bShort} ko balance karke aap career, shadi aur rishton mein badi safalta paa sakte hain.`,
+        answer:
+          base.harmony === "dynamic"
+            ? `Yeh high-growth ${base.score}/100 jodi hai. ${mShort} aur ${bShort} alag lessons dete hain, isliye shuruati patience ke saath ${mShort} ki drive aur ${bShort} ki long view milane par bada payoff milta hai.`
+            : base.harmony === "balanced"
+              ? `Is numerology interpretation mein yeh ek balanced jodi hai. Conventional natural-friendship framework mein ${mShort} aur ${bShort} neutral maane jaate hain; sirf numbers outcomes predict nahi kar sakte.`
+              : `Ank shastra ke anusaar Mulank ${mulank} aur Bhagyank ${bhagyank} ki jodi ${harmonyLabel} (${base.score}/100) yog hai. ${mShort} aur ${bShort} ko balance karke aap career, shadi aur rishton mein badi safalta paa sakte hain.`,
       },
       {
         question: `${mWord} ${mulank} aur ${bWord} ${bhagyank} ke liye best career kaunsa hai?`,
-        answer: `${careerRoles.slice(0, 4).join(", ")} jaise fields mein aapki ${m.gift} khoob chalti hai.`,
+        answer: `${careerRoles.slice(0, 4).join(", ")} jaise fields mein aapki ${m.gift} aur ${b.destinyPull} dono khoob chalti hain.`,
       },
       {
         question: `${mWord} ${mulank} aur ${bWord} ${bhagyank} ki jodi, shadi aur lucky din kya hain?`,
@@ -2395,8 +2447,7 @@ export function getLocalizedMulankBhagyankPair(
   }
 
   // Remaining regional Indian scripts (bn, te, ta, gu, kn, ml, pa, or, as):
-  // Compose cleanly from 100% localized planets, innerDrive, destinyPull, gift, blindSpot,
-  // careers, loveNeed, remedies, days, colours, and Tarot card names — zero raw English leaks!
+  // Full natural prose, dynamic/balanced/synergy branching, primary-day timing, bridging remedy, and 3 real FAQ Q&As matching English.
   const archetypeTitle = isSame ? `${mShort} × ${mShort}` : `${mShort} × ${bShort}`;
   const pairTitleTail: Record<string, { full: string; short: string; meta: string }> = {
     bn: { full: "প্রেম, বিবাহ ও ক্যারিয়ার", short: "প্রেম ও ক্যারিয়ার", meta: "স্বভাব, প্রেম, বিবাহ, ক্যারিয়ার ও প্রতিকার জানুন" },
@@ -2434,37 +2485,456 @@ export function getLocalizedMulankBhagyankPair(
       description = `${(lastSpace > 110 ? cut.slice(0, lastSpace) : cut).replace(/[.,;:\s]+$/, "")}.`;
     }
   }
-  const summary = `${mWord} ${mulank} (${mPlanet}): ${m.innerDrive}. ${bWord} ${bhagyank} (${bPlanet}): ${b.destinyPull}. (${harmonyLabel} · ${base.score}/100).`;
-  const innerVsOuter = [
-    `${mWord} ${mulank} (${mPlanet}): ${m.innerDrive} — ${m.gift}.`,
-    `${bWord} ${bhagyank} (${bPlanet}): ${b.destinyPull} (${m.blindSpot}).`,
-  ];
-  const careerAlignment = [
-    `${mShort} (${m.gift}) × ${bShort} (${b.destinyPull}): ${careerRoles.slice(0, 3).join(", ")}.`,
-    `${localDays.join(" · ")} — ${b.careers.join(", ")}.`,
-  ];
-  const loveDynamics = [
-    `${mWord} ${mulank}: ${m.loveNeed}.`,
-    `${bWord} ${bhagyank}: ${b.loveNeed}.`,
-  ];
-  const moneyAndTiming = [
-    `${bWord} ${bhagyank} (${bPlanet}): ${b.destinyPull} — ${m.blindSpot}.`,
-    `${localDays.join(", ")} · ${localColours.join(", ")}.`,
-  ];
-  const remedies = Array.from(new Set([m.remedy, ...(isSame ? [] : [b.remedy])]));
-  const synthesis = `${mCard} (${mWord} ${mulank}) × ${bCard} (${bWord} ${bhagyank}) — ${m.gift}.`;
+
+  const regionalCopy: Record<
+    string,
+    {
+      headlineWord: string;
+      summarySame: string;
+      summaryDynamic: string;
+      summarySupport: string;
+      innerSame: [string, string];
+      innerPair: [string, string];
+      careerSame: [string, string];
+      careerLead: string;
+      careerDynamic: string;
+      careerSupport: string;
+      lovePair: [string, string];
+      loveDynamic: string;
+      moneyPair: [string, string];
+      remedyDynamic: string;
+      remedySupport: string;
+      tarotSame: string;
+      tarotPair: string;
+      faq1Q: string;
+      faq1ADynamic: string;
+      faq1ABalanced: string;
+      faq1ASupport: string;
+      faq2Q: string;
+      faq2A: string;
+      faq3Q: string;
+      faq3A: string;
+    }
+  > = {
+    bn: {
+      headlineWord: "সংযোগ",
+      summarySame: `আপনার দৈনন্দিন স্বভাব ও জীবনপথ দুটোতেই দ্বিগুণ ${mShort} শক্তি কাজ করে (${harmonyLabel} · ${base.score}/100)। নিচে ক্যারিয়ার, সম্পর্ক, ৯ বছরের পূর্বাভাস ও সহজ প্রতিকার দেওয়া হলো।`,
+      summaryDynamic: `এই জুটি ${mShort} এবং ${bShort}-এর বিপরীতধর্মী শক্তিকে একত্র করে (${harmonyLabel} · ${base.score}/100)। শুরুতে কিছুটা টানাপোড়েন থাকলেও সময়ের সাথে এটিই বড় বিকাশ আনে। নিচে ক্যারিয়ার, প্রেম ও ভারসাম্যের প্রতিকার জানুন।`,
+      summarySupport: `${mWord} ${mulank} (${mShort}) এবং ${bWord} ${bhagyank} (${bShort}) পরস্পরকে সাহায্য করে (${harmonyLabel} · ${base.score}/100)। নিচে আপনার ক্যারিয়ার, সম্পর্ক ও শুভ সময়ের পূর্ণ নির্দেশিকা রয়েছে।`,
+      innerSame: [
+        `${mDates} তারিখে জন্ম হওয়ায় আপনার মধ্যে অবিচ্ছিন্ন ${mShort} প্রবাহ রয়েছে; ${m.innerDrive} আপনার স্বভাবের মূল পরিচয়।`,
+        `আপনার প্রধান শক্তি হলো ${m.gift}। মানসিক চাপে ${m.blindSpot} এড়িয়ে চলতে কাছের মানুষের পরামর্শ নিন।`,
+      ],
+      innerPair: [
+        `আপনার ${mWord} ${mulank} (জন্মতারিখ ${mDates}, ${mShort}) প্রতিদিনের স্বভাব ও সিদ্ধান্তে ${m.innerDrive} প্রকাশ করে।`,
+        `${bWord} ${bhagyank} (${bShort}) একটি বৃহত্তর দিক নির্দেশ করে যা ${b.destinyPull} দ্বারা গঠিত। এটি কোনো নির্দিষ্ট বয়সে সক্রিয় হয় না; আপনার সিদ্ধান্ত, পরিস্থিতি ও অভিজ্ঞতা এই গুণগুলোর বিকাশ ঠিক করে।`,
+      ],
+      careerSame: [
+        `আপনার প্রবৃত্তি ও সুযোগ একই শক্তিকে পুরস্কৃত করে, তাই ক্যারিয়ারের দিক দ্রুত স্পষ্ট হয়।`,
+        `একই অভ্যাস বারবার না করে প্রয়োজনে নতুন সহযোগিতা গ্রহণ করলে উন্নতি স্থায়ী হয়।`,
+      ],
+      careerLead: `যে কাজে ${mShort}-এর ${m.gift} এবং ${bShort}-এর ${b.destinyPull} একসঙ্গে কাজে লাগে, সেখানেই আপনি সবচেয়ে সফল হন।`,
+      careerDynamic: `শুরুতে কেবল ${mWord} ${mulank}-এর কাজ বেছে নিলে দ্বন্দ্ব দেখা দেয়। নিচের দুই তালিকা মিলিয়ে হাইব্রিড ভূমিকা নিলে এই বৈপরীত্যই আপনার শক্তি হয়ে ওঠে।`,
+      careerSupport: `শৃঙ্খলাবদ্ধ কাজ শেখা ও বৃদ্ধিতে সহায়ক হলে এই দুই দিক পরস্পরের পরিপূরক হতে পারে। কোনো বারকে নিশ্চয়তা না ভেবে ব্যবহারিক কারণে গুরুত্বপূর্ণ তারিখ বেছে নিন।`,
+      lovePair: [
+        `সম্পর্কে আপনার ${mWord} ${mulank} অংশটি চায় ${m.loveNeed}, আর দীর্ঘমেয়াদে ${bWord} ${bhagyank} চায় ${b.loveNeed}।`,
+        `পারস্পরিক সম্মান ও স্পষ্ট লক্ষ্য থাকলে এই জুটি উষ্ণ ও স্থির দাম্পত্য গড়ে তোলে।`,
+      ],
+      loveDynamic: `কাজের সময় ${mShort}-এর দ্রুত গতি এবং বাড়িতে ${bShort}-এর শান্ত চাহিদার মধ্যে পার্থক্য দেখা দিতে পারে। আগে থেকে প্রত্যাশা পরিষ্কার বললে ভুল বোঝাবুঝি দূর হয়।`,
+      moneyPair: [
+        `আর্থিক অগ্রগতি কোনো নির্দিষ্ট বয়স বা সংখ্যাতত্ত্ব চক্রের সাথে বাঁধা নয়। তাড়াহুড়োর চেয়ে বাস্তবসম্মত বাজেট, নিয়মিত সঞ্চয় এবং সচেতন সিদ্ধান্তই বেশি গুরুত্বপূর্ণ।`,
+        `গুরুত্বপূর্ণ চুক্তি বা নতুন শুরু ${mPrimaryDay} ও ${bPrimaryDay}-এ পরিকল্পনা করুন।`,
+      ],
+      remedyDynamic: `প্রতি সপ্তাহে লিখুন কোন কাজটি সহজাত প্রবৃত্তি (${mulank}) থেকে করেছেন আর কোনটি বড় লক্ষ্যকে (${bhagyank}) এগিয়েছে—এতে ${mShort} ও ${bShort}-এর ভারসাম্য বজায় থাকে।`,
+      remedySupport: `${mPrimaryDay} এবং ${bPrimaryDay} শান্ত পরিকল্পনা ও আত্মসমীক্ষার জন্য রাখুন।`,
+      tarotSame: `${mCard} এই চার্টে দুবার উপস্থিত—নিজের মূল শক্তিতে একাগ্রভাবে মনোনিবেশ করার স্পষ্ট বার্তা দেয়।`,
+      tarotPair: `${mCard} (${mWord} ${mulank}) আপনার তাৎক্ষণিক প্রবেশদ্বার, আর ${bCard} (${bWord} ${bhagyank}) জীবনের দীর্ঘমেয়াদি শিক্ষা তুলে ধরে।`,
+      faq1Q: `${mWord} ${mulank} ও ${bWord} ${bhagyank} কি শুভ সংযোগ?`,
+      faq1ADynamic: `এটি উচ্চ বিকাশের ${base.score}/100 সংযোগ। ${mShort} এবং ${bShort} ভিন্ন শিক্ষা দেয় বলে শুরুতে ধৈর্য ধরলে দীর্ঘমেয়াদে বড় সাফল্য আসে।`,
+      faq1ABalanced: `সংখ্যাতত্ত্বের এই ব্যাখ্যা অনুযায়ী এটি একটি ভারসাম্যপূর্ণ জুটি। প্রচলিত মিত্রতা কাঠামোয় ${mShort} ও ${bShort} নিরপেক্ষ হিসেবে ধরা হয়; কেবল সংখ্যা ভবিষ্যৎ নির্ধারণ করতে পারে না।`,
+      faq1ASupport: `হ্যাঁ, এটি ${harmonyLabel} (${base.score}/100) সংযোগ; ${mShort} ও ${bShort} একে অপরকে সমর্থন করে।`,
+      faq2Q: `${mWord} ${mulank} ও ${bWord} ${bhagyank}-এর জন্য কোন ক্যারিয়ার সবচেয়ে ভালো?`,
+      faq2A: `${careerRoles.slice(0, 4).join(", ")} ক্ষেত্রে আপনার ${m.gift} এবং ${b.destinyPull} সবচেয়ে ভালোভাবে কাজে লাগে।`,
+      faq3Q: `${mWord} ${mulank} ও ${bWord} ${bhagyank}-এর শুভ দিন ও রঙ কী?`,
+      faq3A: `সবচেয়ে শুভ দিন হলো ${localDays.join(", ")} এবং অনুকূল রঙ ${localColours.join(", ")}।`,
+    },
+    te: {
+      headlineWord: "కలయిక",
+      summarySame: `మీ రోజువారీ స్వభావం మరియు జీవిత దిశ రెండింటిలోనూ ${mShort} శక్తి రెట్టింపుగా ఉంది (${harmonyLabel} · ${base.score}/100). క్రింద కెరీర్, ప్రేమ, 9 ఏళ్ల అంచనా మరియు పరిహారాలు ఉన్నాయి.`,
+      summaryDynamic: `ఈ జంట ${mShort} మరియు ${bShort} అనే భిన్న శక్తులను కలుపుతుంది (${harmonyLabel} · ${base.score}/100). మొదట్లో ఘర్షణ ఉన్నా కాలక్రమేణా ఇది గొప్ప ఎదుగుదలను ఇస్తుంది. క్రింద కెరీర్, ప్రేమ, పరిహారాల వివరాలు చదవండి.`,
+      summarySupport: `${mWord} ${mulank} (${mShort}) మరియు ${bWord} ${bhagyank} (${bShort}) పరస్పరం సహకరిస్తాయి (${harmonyLabel} · ${base.score}/100). క్రింద మీ కెరీర్, ప్రేమ మరియు శుభ సమయాల పూర్తి మార్గదర్శి ఉంది.`,
+      innerSame: [
+        `${mDates} తేదీలలో జన్మించడం వల్ల మీలో నిరంతర ${mShort} శక్తి ప్రవహిస్తుంది; ${m.innerDrive} మీ సహజ స్వభావం.`,
+        `మీ ప్రధాన బలం ${m.gift}. ఒత్తిడి సమయంలో ${m.blindSpot} నివారించడానికి ఇతరుల సలహా తీసుకోండి.`,
+      ],
+      innerPair: [
+        `మీ ${mWord} ${mulank} (జన్మ తేదీలు ${mDates}, ${mShort}) రోజువారీ ఆలోచనల్లో ${m.innerDrive} చూపిస్తుంది.`,
+        `${bWord} ${bhagyank} (${bShort}) అనేది ${b.destinyPull} ద్వారా రూపొందే విస్తృత దిశను వివరిస్తుంది. ఇది ఒక నిర్దిష్ట వయస్సులో ప్రారంభం కాదు; మీ ఎంపికలు, పరిస్థితులు మరియు అనుభవం ఈ గుణాలు ఎలా అభివృద్ధి చెందుతాయో నిర్ణయిస్తాయి.`,
+      ],
+      careerSame: [
+        `మీ స్వభావం మరియు అవకాశాలు ఒకే బలానికి మద్దతు ఇవ్వడం వల్ల కెరీర్ దిశ త్వరగా స్పష్టమవుతుంది.`,
+        `ఒకే పద్ధతిలో అలసిపోకుండా అవసరమైనప్పుడు కొత్త సహకారాన్ని స్వీకరించండి.`,
+      ],
+      careerLead: `${mShort} యొక్క ${m.gift} మరియు ${bShort} యొక్క ${b.destinyPull} కలిసి పనిచేసే పాత్రలలో మీరు అద్భుతంగా రాణిస్తారు.`,
+      careerDynamic: `మొదట్లో కేవలం ${mWord} ${mulank} కు తగిన పనిని ఎంచుకుని ${bWord} ${bhagyank} ను విస్మరిస్తే ఘర్షణ వస్తుంది. క్రింది రెండు జాబితాలను కలిపే హైబ్రిడ్ పాత్రలు ఆ వైవిధ్యాన్ని మీ బలంగా మారుస్తాయి.`,
+      careerSupport: `క్రమశిక్షణతో కూడిన అమలు అభ్యాసం మరియు ఎదుగుదలకు మద్దతు ఇచ్చినప్పుడు ఈ రెండు అంశాలు ఒకదానికొకటి పూరకంగా ఉంటాయి. వారాన్ని హామీగా భావించకుండా ఆచరణాత్మక కారణాలతో ముఖ్యమైన తేదీలను ఎంచుకోండి.`,
+      lovePair: [
+        `సంబంధాలలో మీ ${mWord} ${mulank} కోరుకునేది ${m.loveNeed}, మరియు దీర్ఘకాలంలో ${bWord} ${bhagyank} కోరుకునేది ${b.loveNeed}.`,
+        `పరస్పర గౌరవం మరియు స్పష్టమైన లక్ష్యాలతో ఈ జంట ప్రశాంతమైన, స్థిరమైన బంధాన్ని నిర్మిస్తుంది.`,
+      ],
+      loveDynamic: `పని వేళల్లో ${mShort} వేగానికి, ఇంట్లో ${bShort} ప్రశాంత అవసరానికి మధ్య తేడా భాగస్వామికి కనిపించవచ్చు. అంచనాలను ముందే స్పష్టంగా చెబితే అపార్థాలు తొలగిపోతాయి.`,
+      moneyPair: [
+        `ఆర్థిక పురోగతి ఏదైనా ఖచ్చితమైన వయస్సు లేదా సంఖ్యాశాస్త్ర చక్రంతో ముడిపడి ఉండదు. తొందరపాటు నిర్ణయాల కంటే వాస్తవిక బడ్జెట్, క్రమబద్ధమైన పొదుపు మరియు ఆలోచనాత్మక నిర్ణయాలే ముఖ్యం.`,
+        `ముఖ్యమైన ఒప్పందాలు లేదా కొత్త ప్రారంభాలను ${mPrimaryDay} మరియు ${bPrimaryDay} రోజులలో ప్లాన్ చేయండి.`,
+      ],
+      remedyDynamic: `ప్రతి వారం ఏ నిర్ణయం సహజ ప్రవృత్తి (${mulank}) నుండి వచ్చిందో, ఏది మీ పెద్ద లక్ష్యాన్ని (${bhagyank}) ముందుకు తీసుకెళ్లిందో రాసుకుంటూ ${mShort}, ${bShort} మధ్య సమతుల్యం సాధించండి.`,
+      remedySupport: `${mPrimaryDay} మరియు ${bPrimaryDay} రోజులను ప్రశాంత ప్రణాళికకు కేటాయించండి.`,
+      tarotSame: `${mCard} ఈ చార్ట్‌లో రెండుసార్లు ఉండటం వల్ల ఒకే లక్ష్యంపై పూర్తి దృష్టి పెట్టాలని సూచిస్తుంది.`,
+      tarotPair: `${mCard} (${mWord} ${mulank}) మీ తక్షణ ప్రవేశ మార్గాన్ని చూపిస్తే, ${bCard} (${bWord} ${bhagyank}) జీవితకాలపు ముఖ్య పాఠాన్ని తెలియజేస్తుంది.`,
+      faq1Q: `${mWord} ${mulank} మరియు ${bWord} ${bhagyank} మంచి కలయికేనా?`,
+      faq1ADynamic: `ఇది అధిక వృద్ధి కలిగిన ${base.score}/100 కలయిక. ${mShort} మరియు ${bShort} వేర్వేరు పాఠాలు నేర్పుతాయి కాబట్టి ఓపికతో సమన్వయం చేస్తే గొప్ప ఫలితాలు వస్తాయి.`,
+      faq1ABalanced: `ఈ సంఖ్యాశాస్త్ర వివరణ ప్రకారం ఇది సమతుల్య జంట. సంప్రదాయ సహజ మైత్రి విధానంలో ${mShort} మరియు ${bShort} తటస్థంగా పరిగణింపబడతాయి; కేవలం సంఖ్యలు ఫలితాలను అంచనా వేయలేవు.`,
+      faq1ASupport: `అవును, ఇది ${harmonyLabel} (${base.score}/100) కలయిక; ${mShort} మరియు ${bShort} ఒకదానికొకటి బలాన్నిస్తాయి.`,
+      faq2Q: `${mWord} ${mulank} మరియు ${bWord} ${bhagyank} కు ఏ కెరీర్ బాగా సరిపోతుంది?`,
+      faq2A: `${careerRoles.slice(0, 4).join(", ")} రంగాలలో మీ ${m.gift} మరియు ${b.destinyPull} రెండూ బాగా రాణిస్తాయి.`,
+      faq3Q: `${mWord} ${mulank} మరియు ${bWord} ${bhagyank} కు శుభ రోజులు మరియు రంగులు ఏవి?`,
+      faq3A: `అనుకూల రోజులు ${localDays.join(", ")} మరియు శుభ రంగులు ${localColours.join(", ")}.`,
+    },
+    ta: {
+      headlineWord: "இணைப்பு",
+      summarySame: `உங்கள் அன்றாட இயல்பிலும் வாழ்க்கைப் பாதையிலும் ${mShort} ஆற்றல் இரட்டிப்பாக உள்ளது (${harmonyLabel} · ${base.score}/100). கீழே தொழில், காதல், 9 ஆண்டு கணிப்பு மற்றும் பரிகாரங்கள் உள்ளன.`,
+      summaryDynamic: `இந்த இணை ${mShort} மற்றும் ${bShort} ஆகிய மாறுபட்ட ஆற்றல்களை இணைக்கிறது (${harmonyLabel} · ${base.score}/100). ஆரம்பத்தில் சவால் இருந்தாலும் காலப்போக்கில் சிறந்த வளர்ச்சி தரும். கீழே தொழில், காதல் மற்றும் சமநிலை பரிகாரங்களை அறிக.`,
+      summarySupport: `${mWord} ${mulank} (${mShort}) மற்றும் ${bWord} ${bhagyank} (${bShort}) ஒன்றையொன்று ஆதரிக்கின்றன (${harmonyLabel} · ${base.score}/100). கீழே முழு வழிகாட்டி உள்ளது.`,
+      innerSame: [
+        `${mDates} ஆகிய தேதிகளில் பிறந்ததால் உங்களிடம் தொடர்ச்சியான ${mShort} ஆற்றல் உள்ளது; ${m.innerDrive} உங்கள் இயல்பின் அடிப்படை.`,
+        `உங்கள் முக்கிய பலம் ${m.gift}. மன அழுத்தத்தின்போது ${m.blindSpot} ஏற்படாமல் இருக்க நம்பகமானவர்களின் கருத்தைக் கேளுங்கள்.`,
+      ],
+      innerPair: [
+        `உங்கள் ${mWord} ${mulank} (பிறந்த தேதிகள் ${mDates}, ${mShort}) அன்றாட முடிவுகளில் ${m.innerDrive} என்பதைக் காட்டுகிறது.`,
+        `${bWord} ${bhagyank} (${bShort}) என்பது ${b.destinyPull} சார்ந்த பரந்த திசையைக் குறிக்கிறது. இது குறிப்பிட்ட வயதில் தொடங்குவதில்லை; உங்கள் தேர்வுகள், சூழ்நிலைகள் மற்றும் அனுபவமே இந்தப் பண்புகள் எவ்வாறு வளர்கின்றன என்பதைத் தீர்மானிக்கின்றன.`,
+      ],
+      careerSame: [
+        `உங்கள் இயல்பும் வாய்ப்புகளும் ஒரே பலத்தை ஆதரிப்பதால் தொழில் திசை விரைவில் தெளிவாகும்.`,
+        `ஒரே பழக்கத்தில் சோர்வடையாமல் தேவைப்படும்போது புதிய கூட்டணிகளை ஏற்றுக்கொள்ளுங்கள்.`,
+      ],
+      careerLead: `${mShort} இன் ${m.gift} மற்றும் ${bShort} இன் ${b.destinyPull} இணையும் பணிகளில் நீங்கள் சிறப்பாகச் செயல்படுவீர்கள்.`,
+      careerDynamic: `ஆரம்பத்தில் ${mWord} ${mulank} க்கு மட்டுமே பொருந்தும் பணியைத் தேர்ந்தெடுத்தால் முரண்பாடு எழும். கீழுள்ள இரு பட்டியல்களையும் இணைக்கும் கலப்புப் பொறுப்புகள் இந்த வேறுபாட்டை உங்கள் பலமாக மாற்றும்.`,
+      careerSupport: `ஒழுக்கமான செயல்பாடு கற்றல் மற்றும் வளர்ச்சிக்குத் துணையாக இருக்கும்போது இரு அம்சங்களும் ஒன்றையொன்று நிரப்பும். ஒரு கிழமையை உத்தரவாதமாகக் கருதாமல் நடைமுறை காரணங்களுக்காக முக்கிய தேதிகளைத் தேர்ந்தெடுங்கள்.`,
+      lovePair: [
+        `உறவுகளில் உங்கள் ${mWord} ${mulank} எதிர்பார்ப்பது ${m.loveNeed}; நீண்டகாலத்தில் ${bWord} ${bhagyank} வளர்ப்பது ${b.loveNeed}.`,
+        `பரஸ்பர மரியாதையும் தெளிவான இலக்குகளும் இருந்தால் இந்த இணை அமைதியான, நிலையான வாழ்வை அமைக்கும்.`,
+      ],
+      loveDynamic: `வேலை நேரத்தின் ${mShort} வேகத்திற்கும் வீட்டின் ${bShort} அமைதித் தேவைக்கும் இடையேயான மாற்றத்தைத் துணை கவனிக்கலாம். எதிர்பார்ப்புகளை முன்கூட்டியே பேசுவது தவறான புரிதல்களைத் தடுக்கும்.`,
+      moneyPair: [
+        `நிதி முன்னேற்றம் எந்தவொரு உத்தரவாதமான வயதுடனோ எண் கணித சுழற்சியுடனோ இணைக்கப்படவில்லை. அவசர முடிவுகளை விட நடைமுறை பட்ஜெட், நிலையான சேமிப்பு மற்றும் தகவலறிந்த முடிவுகளே முக்கியம்.`,
+        `முக்கிய ஒப்பந்தங்கள் அல்லது தொடக்கங்களை ${mPrimaryDay} மற்றும் ${bPrimaryDay} நாட்களில் திட்டமிடுங்கள்.`,
+      ],
+      remedyDynamic: `வாரந்தோறும் எது உள்ளுணர்வால் (${mulank}) நடந்தது, எது உங்கள் பெரிய இலக்கை (${bhagyank}) முன்னேற்றியது என எழுதி ${mShort}, ${bShort} ஆற்றலைச் சமநிலைப்படுத்துங்கள்.`,
+      remedySupport: `${mPrimaryDay} மற்றும் ${bPrimaryDay} நாட்களை அமைதியான திட்டமிடலுக்குப் பயன்படுத்துங்கள்.`,
+      tarotSame: `${mCard} இந்த அட்டவணையில் இருமுறை வருவது உங்கள் முக்கியத் திறனில் ஒருமுகமாகக் கவனம் செலுத்தச் சொல்கிறது.`,
+      tarotPair: `${mCard} (${mWord} ${mulank}) உங்கள் உடனடி வாயிலையும், ${bCard} (${bWord} ${bhagyank}) நீண்டகால வாழ்க்கைப் பாடத்தையும் காட்டுகிறது.`,
+      faq1Q: `${mWord} ${mulank} மற்றும் ${bWord} ${bhagyank} நல்ல இணையா?`,
+      faq1ADynamic: `இது உயர் வளர்ச்சி தரும் ${base.score}/100 இணை. ${mShort} மற்றும் ${bShort} வேறுபட்ட பாடங்களைக் கொண்டதால் பொறுமையுடன் இணைத்தால் சிறந்த வெற்றி கிடைக்கும்.`,
+      faq1ABalanced: `இந்த எண் கணித விளக்கத்தின்படி இது சமநிலையான இணை. வழக்கமான இயற்கை நட்பு கட்டமைப்பில் ${mShort} மற்றும் ${bShort} நடுநிலையாகக் கருதப்படுகின்றன; எண்கள் மட்டுமே முடிவுகளைக் கணிக்க முடியாது.`,
+      faq1ASupport: `ஆம், இது ${harmonyLabel} (${base.score}/100) இணை; ${mShort} மற்றும் ${bShort} ஒன்றுக்கொன்று துணையாக இருக்கின்றன.`,
+      faq2Q: `${mWord} ${mulank} மற்றும் ${bWord} ${bhagyank} க்கு ஏற்ற தொழில் எது?`,
+      faq2A: `${careerRoles.slice(0, 4).join(", ")} ஆகிய துறைகளில் உங்கள் ${m.gift} மற்றும் ${b.destinyPull} சிறப்பாகப் பொருந்தும்.`,
+      faq3Q: `${mWord} ${mulank} மற்றும் ${bWord} ${bhagyank} க்கு அதிர்ஷ்ட நாட்கள் மற்றும் நிறங்கள் எவை?`,
+      faq3A: `சாதகமான நாட்கள் ${localDays.join(", ")}, மற்றும் அதிர்ஷ்ட நிறங்கள் ${localColours.join(", ")}.`,
+    },
+    gu: {
+      headlineWord: "સંયોગ",
+      summarySame: `તમારા દૈનિક સ્વભાવ અને જીવનમાર્ગ બંનેમાં બમણી ${mShort} ઊર્જા છે (${harmonyLabel} · ${base.score}/100). નીચે કારકિર્દી, પ્રેમ, 9 વર્ષની આગાહી અને સરળ ઉપાયો છે.`,
+      summaryDynamic: `આ જોડી ${mShort} અને ${bShort} ની વિરોધાભાસી ઊર્જાને જોડે છે (${harmonyLabel} · ${base.score}/100). શરૂઆતમાં ઘર્ષણ લાગી શકે, પણ સમય જતાં મોટી પ્રગતિ આપે છે. નીચે કારકિર્દી, સંબંધો અને ઉપાય વાંચો.`,
+      summarySupport: `${mWord} ${mulank} (${mShort}) અને ${bWord} ${bhagyank} (${bShort}) એકબીજાને સહયોગ આપે છે (${harmonyLabel} · ${base.score}/100). નીચે સંપૂર્ણ માર્ગદર્શન છે.`,
+      innerSame: [
+        `${mDates} તારીખે જન્મ હોવાથી તમારામાં અખંડ ${mShort} પ્રવાહ છે; ${m.innerDrive} તમારી મૂળ ઓળખ છે.`,
+        `તમારી મુખ્ય શક્તિ ${m.gift} છે. તણાવમાં ${m.blindSpot} ટાળવા વિશ્વાસુ મિત્રોની સલાહ લો.`,
+      ],
+      innerPair: [
+        `તમારો ${mWord} ${mulank} (જન્મતારીખ ${mDates}, ${mShort}) રોજિંદા વ્યવહારમાં ${m.innerDrive} દર્શાવે છે.`,
+        `${bWord} ${bhagyank} (${bShort}) એ ${b.destinyPull} દ્વારા ઘડાતી વ્યાપક દિશા દર્શાવે છે. તે કોઈ નિશ્ચિત ઉંમરે સક્રિય થતો નથી; તમારા નિર્ણયો, સંજોગો અને અનુભવ નક્કી કરે છે કે આ ગુણો કેવી રીતે વિકસે છે.`,
+      ],
+      careerSame: [
+        `તમારી પ્રવૃત્તિ અને તકો એક જ શક્તિને પુરસ્કૃત કરતી હોવાથી કારકિર્દીની દિશા વહેલી સ્પષ્ટ થાય છે.`,
+        `એક જ પદ્ધતિમાં અટવાયા વિના જરૂર પડે ત્યારે નવા સહયોગને સ્વીકારો.`,
+      ],
+      careerLead: `જ્યાં ${mShort} ની ${m.gift} અને ${bShort} નો ${b.destinyPull} સાથે કામ કરે ત્યાં તમે સૌથી વધુ સફળ થાઓ છો.`,
+      careerDynamic: `શરૂઆતમાં માત્ર ${mWord} ${mulank} ને અનુરૂપ કામ પસંદ કરવાથી ઘર્ષણ થાય છે. નીચેની બંને યાદીઓ જોડતી હાઇબ્રિડ ભૂમિકાઓ આ તફાવતને તમારી તાકાત બનાવે છે.`,
+      careerSupport: `શિસ્તબદ્ધ અમલીકરણ જ્યારે શિક્ષણ અને વિકાસને સાથ આપે ત્યારે આ બંને પાસાં એકબીજાને પૂરક બની શકે છે. કોઈ વારને ખાતરી માનવાને બદલે વ્યવહારુ કારણોથી મહત્વની તારીખો પસંદ કરો.`,
+      lovePair: [
+        `સંબંધોમાં તમારો ${mWord} ${mulank} ${m.loveNeed} ઇચ્છે છે, અને લાંબા ગાળે ${bWord} ${bhagyank} ${b.loveNeed} ને મહત્વ આપે છે.`,
+        `પરસ્પર આદર અને સ્પષ્ટ ધ્યેયો સાથે આ જોડી સુખી અને સ્થિર સંબંધ બનાવે છે.`,
+      ],
+      loveDynamic: `કામના સમયે ${mShort} ની ઝડપ અને ઘરે ${bShort} ની શાંત જરૂર વચ્ચેનો ફેર જીવનસાથી અનુભવી શકે છે. અપેક્ષાઓ પહેલેથી સ્પષ્ટ કહેવાથી ગેરસમજ ટળે છે.`,
+      moneyPair: [
+        `આર્થિક પ્રગતિ કોઈ નિશ્ચિત ઉંમર કે અંકશાસ્ત્ર ચક્ર સાથે જોડાયેલી નથી. ઉતાવળિયા જોખમો કરતાં વાસ્તવિક બજેટ, નિયમિત બચત અને સમજદાર નિર્ણયો વધુ મહત્વના છે.`,
+        `મહત્વના સોદા કે નવી શરૂઆત ${mPrimaryDay} અને ${bPrimaryDay} એ ગોઠવો.`,
+      ],
+      remedyDynamic: `દર અઠવાડિયે નોંધો કે કયું પગલું સહજ પ્રવૃત્તિ (${mulank}) થી લેવાયું અને કયું મોટા ધ્યેય (${bhagyank}) તરફ ગયું—તેનાથી ${mShort} અને ${bShort} વચ્ચે સંતુલન રહે છે.`,
+      remedySupport: `${mPrimaryDay} અને ${bPrimaryDay} શાંત આયોજન માટે રાખો.`,
+      tarotSame: `${mCard} અહીં બે વાર છે—તમારી મુખ્ય કુશળતા પર એકાગ્રતાથી ધ્યાન આપવાનો સંકેત.`,
+      tarotPair: `${mCard} (${mWord} ${mulank}) તમારો તાત્કાલિક પ્રવેશદ્વાર છે, અને ${bCard} (${bWord} ${bhagyank}) જીવનનો લાંબા ગાળાનો પાઠ છે.`,
+      faq1Q: `શું ${mWord} ${mulank} અને ${bWord} ${bhagyank} સારો સંયોગ છે?`,
+      faq1ADynamic: `આ ઉચ્ચ વિકાસનો ${base.score}/100 સંયોગ છે. ${mShort} અને ${bShort} અલગ પાઠ શીખવે છે, તેથી ધૈર્યથી સંતુલન રાખતા મોટી સફળતા મળે છે.`,
+      faq1ABalanced: `અંકશાસ્ત્રની આ સમજ મુજબ આ એક સંતુલિત જોડી છે. પરંપરાગત મૈત્રી માળખામાં ${mShort} અને ${bShort} તટસ્થ ગણાય છે; ફક્ત અંકો પરિણામોની આગાહી કરી શકતા નથી.`,
+      faq1ASupport: `હા, આ ${harmonyLabel} (${base.score}/100) સંયોગ છે; ${mShort} અને ${bShort} એકબીજાને મજબૂત બનાવે છે.`,
+      faq2Q: `${mWord} ${mulank} અને ${bWord} ${bhagyank} માટે શ્રેષ્ઠ કારકિર્દી કઈ છે?`,
+      faq2A: `${careerRoles.slice(0, 4).join(", ")} જેવા ક્ષેત્રોમાં તમારી ${m.gift} અને ${b.destinyPull} ઉત્તમ ખીલે છે.`,
+      faq3Q: `${mWord} ${mulank} અને ${bWord} ${bhagyank} ના શુભ દિવસો અને રંગો કયા છે?`,
+      faq3A: `શુભ દિવસો ${localDays.join(", ")} અને અનુકૂળ રંગો ${localColours.join(", ")} છે.`,
+    },
+    kn: {
+      headlineWord: "ಸಂಯೋಗ",
+      summarySame: `ನಿಮ್ಮ ದೈನಂದಿನ ಸ್ವಭಾವ ಮತ್ತು ಜೀವನ ಪಥ ಎರಡರಲ್ಲೂ ${mShort} ಶಕ್ತಿ ದ್ವಿಗುಣವಾಗಿದೆ (${harmonyLabel} · ${base.score}/100). ಕೆಳಗೆ ವೃತ್ತಿ, ಪ್ರೀತಿ, 9 ವರ್ಷಗಳ ಭವಿಷ್ಯ ಮತ್ತು ಪರಿಹಾರಗಳಿವೆ.`,
+      summaryDynamic: `ಈ ಜೋಡಿಯು ${mShort} ಮತ್ತು ${bShort} ಎಂಬ ವಿಭಿನ್ನ ಶಕ್ತಿಗಳನ್ನು ಒಂದೆಡೆ ತರುತ್ತದೆ (${harmonyLabel} · ${base.score}/100). ಆರಂಭದಲ್ಲಿ ಸ್ವಲ್ಪ ಘರ್ಷಣೆ ಇದ್ದರೂ ಕಾಲಾನಂತರದಲ್ಲಿ ಉತ್ತಮ ಪ್ರಗತಿ ನೀಡುತ್ತದೆ.`,
+      summarySupport: `${mWord} ${mulank} (${mShort}) ಮತ್ತು ${bWord} ${bhagyank} (${bShort}) ಪರಸ್ಪರ ಸಹಕರಿಸುತ್ತವೆ (${harmonyLabel} · ${base.score}/100). ಕೆಳಗೆ ಸಂಪೂರ್ಣ ಮಾರ್ಗದರ್ಶನವಿದೆ.`,
+      innerSame: [
+        `${mDates} ದಿನಾಂಕಗಳಂದು ಜನಿಸಿರುವುದರಿಂದ ನಿಮ್ಮಲ್ಲಿ ನಿರಂತರ ${mShort} ಶಕ್ತಿಯಿದೆ; ${m.innerDrive} ನಿಮ್ಮ ಸಹಜ ಗುಣ.`,
+        `ನಿಮ್ಮ ಪ್ರಮುಖ ಶಕ್ತಿ ${m.gift}. ಒತ್ತಡದಲ್ಲಿ ${m.blindSpot} ತಪ್ಪಿಸಲು ನಂಬಿಗಸ್ತರ ಸಲಹೆ ಪಡೆಯಿರಿ.`,
+      ],
+      innerPair: [
+        `ನಿಮ್ಮ ${mWord} ${mulank} (ಜನ್ಮ ದಿನಾಂಕಗಳು ${mDates}, ${mShort}) ದೈನಂದಿನ ನಡವಳಿಕೆಯಲ್ಲಿ ${m.innerDrive} ತೋರಿಸುತ್ತದೆ.`,
+        `${bWord} ${bhagyank} (${bShort}) ಎಂಬುದು ${b.destinyPull} ಇಂದ ರೂಪುಗೊಳ್ಳುವ ವಿಶಾಲ ದಿಕ್ಕನ್ನು ವಿವರಿಸುತ್ತದೆ. ಇದು ಯಾವುದೇ ನಿಗದಿತ ವಯಸ್ಸಿನಲ್ಲಿ ಸಕ್ರಿಯವಾಗುವುದಿಲ್ಲ; ನಿಮ್ಮ ಆಯ್ಕೆಗಳು, ಸಂದರ್ಭಗಳು ಮತ್ತು ಅನುಭವವು ಈ ಗುಣಗಳು ಹೇಗೆ ಬೆಳೆಯುತ್ತವೆ ಎಂಬುದನ್ನು ನಿರ್ಧರಿಸುತ್ತವೆ.`,
+      ],
+      careerSame: [
+        `ನಿಮ್ಮ ಸ್ವಭಾವ ಮತ್ತು ಅವಕಾಶಗಳು ಒಂದೇ ಬಲವನ್ನು ಬೆಂಬಲಿಸುವುದರಿಂದ ವೃತ್ತಿ ದಿಕ್ಕು ಬೇಗನೆ ಸ್ಪಷ್ಟವಾಗುತ್ತದೆ.`,
+        `ಒಂದೇ ರೀತಿ ಮುಂದುವರಿಯುವುದಕ್ಕಿಂತ ಅಗತ್ಯವಿದ್ದಾಗ ಹೊಸ ಸಹಭಾಗಿತ್ವವನ್ನು ಒಪ್ಪಿಕೊಳ್ಳಿ.`,
+      ],
+      careerLead: `${mShort} ನ ${m.gift} ಮತ್ತು ${bShort} ನ ${b.destinyPull} ಒಟ್ಟಾಗಿ ಕೆಲಸ ಮಾಡುವ ಪಾತ್ರಗಳಲ್ಲಿ ನೀವು ಹೆಚ್ಚು ಯಶಸ್ವಿಯಾಗುತ್ತೀರಿ.`,
+      careerDynamic: `ಆರಂಭದಲ್ಲಿ ಕೇವಲ ${mWord} ${mulank} ಗೆ ಹೊಂದುವ ಕೆಲಸವನ್ನು ಆಯ್ದುಕೊಂಡರೆ ಘರ್ಷಣೆ ಉಂಟಾಗುತ್ತದೆ. ಕೆಳಗಿನ ಎರಡು ಪಟ್ಟಿಗಳನ್ನು ಬೆಸೆಯುವ ಹೈಬ್ರಿಡ್ ಪಾತ್ರಗಳು ಈ ವ್ಯತ್ಯಾಸವನ್ನು ನಿಮ್ಮ ಶಕ್ತಿಯಾಗಿ ಪರಿವರ್ತಿಸುತ್ತವೆ.`,
+      careerSupport: `ಶಿಸ್ತುಬದ್ಧ ಅನುಷ್ಠಾನವು ಕಲಿಕೆ ಮತ್ತು ಬೆಳವಣಿಗೆಗೆ ಬೆಂಬಲ ನೀಡಿದಾಗ ಈ ಎರಡು ವಿಷಯಗಳು ಪರಸ್ಪರ ಪೂರಕವಾಗುತ್ತವೆ. ವಾರದ ದಿನವನ್ನು ಖಾತರಿಯಾಗಿ ಪರಿಗಣಿಸದೆ ಪ್ರಾಯೋಗಿಕ ಕಾರಣಗಳಿಗಾಗಿ ಪ್ರಮುಖ ದಿನಾಂಕಗಳನ್ನು ಆರಿಸಿ.`,
+      lovePair: [
+        `ಸಂಬಂಧಗಳಲ್ಲಿ ನಿಮ್ಮ ${mWord} ${mulank} ಬಯಸುವುದು ${m.loveNeed}, ದೀರ್ಘಾವಧಿಯಲ್ಲಿ ${bWord} ${bhagyank} ಗೌರವಿಸುವುದು ${b.loveNeed}.`,
+        `ಪರಸ್ಪರ ಗೌರವ ಮತ್ತು ಸ್ಪಷ್ಟ ಗುರಿಗಳೊಂದಿಗೆ ಈ ಜೋಡಿಯು ಶಾಂತ, ಸ್ಥಿರ ಬಂಧವನ್ನು ರೂಪಿಸುತ್ತದೆ.`,
+      ],
+      loveDynamic: `ಕೆಲಸದ ಸಮಯದಲ್ಲಿ ${mShort} ವೇಗ ಮತ್ತು ಮನೆಯಲ್ಲಿ ${bShort} ಶಾಂತ ಅಗತ್ಯದ ನಡುವಿನ ವ್ಯತ್ಯಾಸವನ್ನು ಸಂಗಾತಿ ಗಮನಿಸಬಹುದು. ನಿರೀಕ್ಷೆಗಳನ್ನು ಮುಂಚೆಯೇ ಸ್ಪಷ್ಟವಾಗಿ ಹೇಳಿ.`,
+      moneyPair: [
+        `ಆರ್ಥಿಕ ಪ್ರಗತಿಯು ಯಾವುದೇ ಖಚಿತ ವಯಸ್ಸು ಅಥವಾ ಸಂಖ್ಯಾಶಾಸ್ತ್ರ ಚಕ್ರಕ್ಕೆ ಸಂಬಂಧಿಸಿಲ್ಲ. ಆತುರದ ನಿರ್ಧಾರಗಳಿಗಿಂತ ವಾಸ್ತವಿಕ ಬಜೆಟ್, ನಿರಂತರ ಉಳಿತಾಯ ಮತ್ತು ತಿಳಿದುಕೊಂಡು ತೆಗೆದುಕೊಳ್ಳುವ ನಿರ್ಧಾರಗಳು ಮುಖ್ಯ.`,
+        `ಪ್ರಮುಖ ಒಪ್ಪಂದ ಅಥವಾ ಹೊಸ ಆರಂಭಗಳನ್ನು ${mPrimaryDay} ಮತ್ತು ${bPrimaryDay} ರಂದು ಯೋಜಿಸಿ.`,
+      ],
+      remedyDynamic: `ಪ್ರತಿ ವಾರ ಯಾವ ನಿರ್ಧಾರ ಸಹಜ ಪ್ರವೃತ್ತಿಯಿಂದ (${mulank}) ಬಂದಿತು ಮತ್ತು ಯಾವುದು ದೊಡ್ಡ ಗುರಿಯನ್ನು (${bhagyank}) ಮುಂದಿಟ್ಟಿತು ಎಂದು ಬರೆದಿಟ್ಟು ${mShort}, ${bShort} ಸಮತೋಲನ ಸಾಧಿಸಿ.`,
+      remedySupport: `${mPrimaryDay} ಮತ್ತು ${bPrimaryDay} ದಿನಗಳನ್ನು ಶಾಂತ ಯೋಜನೆಗೆ ಮೀಸಲಿಡಿ.`,
+      tarotSame: `${mCard} ಈ ಚಾರ್ಟ್‌ನಲ್ಲಿ ಎರಡು ಬಾರಿ ಬಂದಿದ್ದು ಒಂದೇ ಕೌಶಲ್ಯದ ಮೇಲೆ ಏಕಾಗ್ರತೆ ವಹಿಸಲು ಸೂಚಿಸುತ್ತದೆ.`,
+      tarotPair: `${mCard} (${mWord} ${mulank}) ನಿಮ್ಮ ತಕ್ಷಣದ ಬಾಗಿಲು, ಮತ್ತು ${bCard} (${bWord} ${bhagyank}) ಜೀವನದ ದೀರ್ಘಕಾಲೀನ ಪಾಠ.`,
+      faq1Q: `${mWord} ${mulank} ಮತ್ತು ${bWord} ${bhagyank} ಉತ್ತಮ ಸಂಯೋಗವೇ?`,
+      faq1ADynamic: `ಇದು ಹೆಚ್ಚಿನ ಬೆಳವಣಿಗೆಯ ${base.score}/100 ಸಂಯೋಗ. ${mShort} ಮತ್ತು ${bShort} ವಿಭಿನ್ನ ಪಾಠಗಳನ್ನು ನೀಡುವುದರಿಂದ ತಾಳ್ಮೆಯಿಂದ ಹೊಂದಿಸಿದರೆ ಉತ್ತಮ ಯಶಸ್ಸು ಸಿಗುತ್ತದೆ.`,
+      faq1ABalanced: `ಈ ಸಂಖ್ಯಾಶಾಸ್ತ್ರ ವಿವರಣೆಯ ಪ್ರಕಾರ ಇದು ಸಮತೋಲಿತ ಜೋಡಿ. ಸಾಂಪ್ರದಾಯಿಕ ಮೈತ್ರಿ ಚೌಕಟ್ಟಿನಲ್ಲಿ ${mShort} ಮತ್ತು ${bShort} ತಟಸ್ಥವಾಗಿ ಪರಿಗಣಿಸಲ್ಪಡುತ್ತವೆ; ಕೇವಲ ಸಂಖ್ಯೆಗಳು ಫಲಿತಾಂಶಗಳನ್ನು ಊಹಿಸಲಾರವು.`,
+      faq1ASupport: `ಹೌದು, ಇದು ${harmonyLabel} (${base.score}/100) ಸಂಯೋಗ; ${mShort} ಮತ್ತು ${bShort} ಪರಸ್ಪರ ಬೆಂಬಲಿಸುತ್ತವೆ.`,
+      faq2Q: `${mWord} ${mulank} ಮತ್ತು ${bWord} ${bhagyank} ಗೆ ಯಾವ ವೃತ್ತಿ ಸೂಕ್ತ?`,
+      faq2A: `${careerRoles.slice(0, 4).join(", ")} ಕ್ಷೇತ್ರಗಳಲ್ಲಿ ನಿಮ್ಮ ${m.gift} ಮತ್ತು ${b.destinyPull} ಉತ್ತಮವಾಗಿ ಬೆಳಗುತ್ತವೆ.`,
+      faq3Q: `${mWord} ${mulank} ಮತ್ತು ${bWord} ${bhagyank} ಶುಭ ದಿನಗಳು ಮತ್ತು ಬಣ್ಣಗಳು ಯಾವುವು?`,
+      faq3A: `ಶುಭ ದಿನಗಳು ${localDays.join(", ")} ಮತ್ತು ಅನುಕೂಲ ಬಣ್ಣಗಳು ${localColours.join(", ")}.`,
+    },
+    ml: {
+      headlineWord: "സംയോഗം",
+      summarySame: `നിങ്ങളുടെ ദൈനംദിന സ്വഭാവത്തിലും ജീവിതപാതയിലും ഇരട്ടി ${mShort} ഊർജ്ജമുണ്ട് (${harmonyLabel} · ${base.score}/100). താഴെ കരിയർ, പ്രണയം, 9 വർഷ പ്രവചനം, പരിഹാരങ്ങൾ എന്നിവ വായിക്കാം.`,
+      summaryDynamic: `ഈ ജോടി ${mShort}, ${bShort} എന്നീ വ്യത്യസ്ത ഊർജ്ജങ്ങളെ ഒരുമിപ്പിക്കുന്നു (${harmonyLabel} · ${base.score}/100). തുടക്കത്തിൽ ഘർഷണമുണ്ടെങ്കിലും കാലക്രമേണ മികച്ച വളർച്ച നൽകുന്നു.`,
+      summarySupport: `${mWord} ${mulank} (${mShort}), ${bWord} ${bhagyank} (${bShort}) എന്നിവ പരസ്പരം പിന്തുണയ്ക്കുന്നു (${harmonyLabel} · ${base.score}/100). പൂർണ്ണ മാർഗ്ഗനിർദ്ദേശം താഴെ കാണാം.`,
+      innerSame: [
+        `${mDates} തീയതികളിൽ ജനിച്ചതിനാൽ തുടർച്ചയായ ${mShort} പ്രവാഹമുണ്ട്; ${m.innerDrive} നിങ്ങളുടെ സ്വാഭാവികതയാണ്.`,
+        `നിങ്ങളുടെ പ്രധാന ശക്തി ${m.gift}. സമ്മർദ്ദത്തിൽ ${m.blindSpot} ഒഴിവാക്കാൻ വിശ്വസ്തരുടെ ഉപദേശം തേടുക.`,
+      ],
+      innerPair: [
+        `നിങ്ങളുടെ ${mWord} ${mulank} (ജനന തീയതികൾ ${mDates}, ${mShort}) ദൈനംദിന തീരുമാനങ്ങളിൽ ${m.innerDrive} കാണിക്കുന്നു.`,
+        `${bWord} ${bhagyank} (${bShort}) എന്നത് ${b.destinyPull} രൂപപ്പെടുത്തുന്ന വിശാലമായ ദിശയെയാണ് കാണിക്കുന്നത്. ഇത് ഒരു നിശ്ചിത പ്രായത്തിൽ സജീവമാകുന്നില്ല; നിങ്ങളുടെ തിരഞ്ഞെടുപ്പുകളും സാഹചര്യങ്ങളും അനുഭവങ്ങളുമാണ് ഈ ഗുണങ്ങളുടെ വളർച്ച നിശ്ചയിക്കുന്നത്.`,
+      ],
+      careerSame: [
+        `സ്വഭാവവും അവസരങ്ങളും ഒരേ ശക്തിയെ പിന്തുണയ്ക്കുന്നതിനാൽ കരിയർ ദിശ വേഗം വ്യക്തമാകും.`,
+        `ഒരേ രീതിയിൽ തുടരാതെ ആവശ്യമുള്ളപ്പോൾ പുതിയ കൂട്ടുകെട്ടുകൾ സ്വീകരിക്കുക.`,
+      ],
+      careerLead: `${mShort}-ന്റെ ${m.gift}, ${bShort}-ന്റെ ${b.destinyPull} എന്നിവ ഒരുമിച്ച് പ്രവർത്തിക്കുന്ന മേഖലകളിലാണ് നിങ്ങൾ തിളങ്ങുക.`,
+      careerDynamic: `തുടക്കത്തിൽ ${mWord} ${mulank}-ന് മാത്രം ചേരുന്ന ജോലി തിരഞ്ഞെടുത്താൽ ഘർഷണം ഉണ്ടാകാം. താഴെയുള്ള രണ്ട് പട്ടികകളും ചേർന്ന ഹൈബ്രിഡ് റോളുകൾ ഈ വ്യത്യാസത്തെ നിങ്ങളുടെ ശക്തിയാക്കും.`,
+      careerSupport: `അച്ചടക്കമുള്ള പ്രവർത്തനം പഠനത്തിനും വളർച്ചയ്ക്കും പിന്തുണ നൽകുമ്പോൾ ഈ രണ്ട് ഘടകങ്ങളും പരസ്പരം പൂരകമാകും. ഒരു ആഴ്ചദിവസത്തെ ഉറപ്പായി കാണാതെ പ്രായോഗിക കാരണങ്ങളാൽ പ്രധാന തീയതികൾ തിരഞ്ഞെടുക്കുക.`,
+      lovePair: [
+        `ബന്ധങ്ങളിൽ നിങ്ങളുടെ ${mWord} ${mulank} ആഗ്രഹിക്കുന്നത് ${m.loveNeed}; ദീർഘകാലത്തിൽ ${bWord} ${bhagyank} വിലമതിക്കുന്നത് ${b.loveNeed}.`,
+        `പരസ്പര ബഹുമാനവും വ്യക്തമായ ലക്ഷ്യങ്ങളും ഉണ്ടെങ്കിൽ ഊഷ്മളമായ ബന്ധം നിലനിൽക്കും.`,
+      ],
+      loveDynamic: `ജോലിസമയത്തെ ${mShort} വേഗതയും വീട്ടിലെ ${bShort} ശാന്തതയും തമ്മിലുള്ള വ്യത്യാസം പങ്കാളി ശ്രദ്ധിക്കാനിടയുണ്ട്. പ്രതീക്ഷകൾ നേരത്തെ തുറന്നു പറയുക.`,
+      moneyPair: [
+        `സാമ്പത്തിക പുരോഗതി ഒരു നിശ്ചിത പ്രായവുമായോ സംഖ്യാശാസ്ത്ര ചക്രവുമായോ ബന്ധപ്പെട്ടതല്ല. തിടുക്കമുള്ള നീക്കങ്ങളേക്കാൾ യാഥാർത്ഥ്യബോധമുള്ള ബജറ്റ്, സ്ഥിരമായ സമ്പാദ്യം, വിവേകപൂർണ്ണമായ തീരുമാനങ്ങൾ എന്നിവയാണ് പ്രധാനം.`,
+        `പ്രധാന ഇടപാടുകൾ ${mPrimaryDay}, ${bPrimaryDay} ദിവസങ്ങളിൽ ആസൂത്രണം ചെയ്യുക.`,
+      ],
+      remedyDynamic: `ഓരോ ആഴ്ചയും ഏത് തീരുമാനം സഹജവാസനയാലും (${mulank}) ഏത് വലിയ ലക്ഷ്യത്തിനായും (${bhagyank}) ആയിരുന്നു എന്ന് കുറിച്ച് ${mShort}, ${bShort} സന്തുലിതമാക്കുക.`,
+      remedySupport: `${mPrimaryDay}, ${bPrimaryDay} ദിവസങ്ങൾ ശാന്തമായ ആസൂത്രണത്തിനായി ഉപയോഗിക്കുക.`,
+      tarotSame: `${mCard} ഈ ചാർട്ടിൽ രണ്ടുതവണ വരുന്നത് ഒരേ കഴിവിൽ ഏകാഗ്രത പുലർത്താനുള്ള സൂചനയാണ്.`,
+      tarotPair: `${mCard} (${mWord} ${mulank}) നിങ്ങളുടെ തൽക്ഷണ വാതിലും, ${bCard} (${bWord} ${bhagyank}) ജീവിതത്തിന്റെ ദീർഘകാല പാഠവുമാണ്.`,
+      faq1Q: `${mWord} ${mulank}, ${bWord} ${bhagyank} എന്നിവ നല്ല സംയോഗമാണോ?`,
+      faq1ADynamic: `ഇത് ഉയർന്ന വളർച്ചയുള്ള ${base.score}/100 സംയോഗമാണ്. ${mShort}, ${bShort} വ്യത്യസ്ത പാഠങ്ങൾ നൽകുന്നതിനാൽ ക്ഷമയോടെ സന്തുലിതമാക്കിയാൽ വലിയ വിജയം നേടാം.`,
+      faq1ABalanced: `ഈ സംഖ്യാശാസ്ത്ര വ്യാഖ്യാനമനുസരിച്ച് ഇത് ഒരു സന്തുലിത ജോടിയാണ്. പരമ്പരാഗത സൗഹൃദ ഘടനയിൽ ${mShort}, ${bShort} നിഷ്പക്ഷമായി കണക്കാക്കപ്പെടുന്നു; സംഖ്യകൾക്കുമാത്രം ഫലങ്ങൾ പ്രവചിക്കാൻ കഴിയില്ല.`,
+      faq1ASupport: `അതെ, ഇത് ${harmonyLabel} (${base.score}/100) സംയോഗമാണ്; ${mShort}, ${bShort} പരസ്പരം ശക്തിപ്പെടുത്തുന്നു.`,
+      faq2Q: `${mWord} ${mulank}, ${bWord} ${bhagyank} എന്നിവയ്ക്ക് ഏത് കരിയറാണ് ഉത്തമം?`,
+      faq2A: `${careerRoles.slice(0, 4).join(", ")} മേഖലകളിൽ നിങ്ങളുടെ ${m.gift}, ${b.destinyPull} എന്നിവ നന്നായി യോജിക്കുന്നു.`,
+      faq3Q: `${mWord} ${mulank}, ${bWord} ${bhagyank} ഭാഗ്യദിനങ്ങളും നിറങ്ങളും ഏവ?`,
+      faq3A: `അനുകൂല ദിവസങ്ങൾ ${localDays.join(", ")}, ഭാഗ്യനിറങ്ങൾ ${localColours.join(", ")}.`,
+    },
+    pa: {
+      headlineWord: "ਸੰਯੋਗ",
+      summarySame: `ਤੁਹਾਡੇ ਰੋਜ਼ਾਨਾ ਸੁਭਾਅ ਅਤੇ ਜੀਵਨ ਰਾਹ ਦੋਵਾਂ ਵਿੱਚ ਦੁੱਗਣੀ ${mShort} ਊਰਜਾ ਹੈ (${harmonyLabel} · ${base.score}/100)। ਹੇਠਾਂ ਕਰੀਅਰ, ਪਿਆਰ, 9 ਸਾਲਾਂ ਦਾ ਅਨੁਮਾਨ ਅਤੇ ਉਪਾਅ ਦਿੱਤੇ ਹਨ।`,
+      summaryDynamic: `ਇਹ ਜੋੜੀ ${mShort} ਅਤੇ ${bShort} ਦੀਆਂ ਵੱਖਰੀਆਂ ਊਰਜਾਵਾਂ ਨੂੰ ਮਿਲਾਉਂਦੀ ਹੈ (${harmonyLabel} · ${base.score}/100)। ਸ਼ੁਰੂ ਵਿੱਚ ਟਕਰਾਅ ਲੱਗ ਸਕਦਾ ਹੈ ਪਰ ਸਮੇਂ ਨਾਲ ਇਹ ਵੱਡੀ ਤਰੱਕੀ ਦਿੰਦੀ ਹੈ।`,
+      summarySupport: `${mWord} ${mulank} (${mShort}) ਅਤੇ ${bWord} ${bhagyank} (${bShort}) ਇੱਕ-ਦੂਜੇ ਦਾ ਸਾਥ ਦਿੰਦੇ ਹਨ (${harmonyLabel} · ${base.score}/100)। ਹੇਠਾਂ ਪੂਰੀ ਗਾਈਡ ਹੈ।`,
+      innerSame: [
+        `${mDates} ਤਾਰੀਖ਼ ਨੂੰ ਜਨਮ ਹੋਣ ਕਰਕੇ ਲਗਾਤਾਰ ${mShort} ਪ੍ਰਭਾਵ ਹੈ; ${m.innerDrive} ਤੁਹਾਡੀ ਮੂਲ ਪਛਾਣ ਹੈ।`,
+        `ਤੁਹਾਡੀ ਵੱਡੀ ਤਾਕਤ ${m.gift} ਹੈ। ਦਬਾਅ ਵਿੱਚ ${m.blindSpot} ਤੋਂ ਬਚਣ ਲਈ ਭਰੋਸੇਯੋਗ ਸਲਾਹ ਲਓ।`,
+      ],
+      innerPair: [
+        `ਤੁਹਾਡਾ ${mWord} ${mulank} (ਜਨਮ ਮਿਤੀ ${mDates}, ${mShort}) ਰੋਜ਼ਾਨਾ ਫ਼ੈਸਲਿਆਂ ਵਿੱਚ ${m.innerDrive} ਦਿਖਾਉਂਦਾ ਹੈ।`,
+        `${bWord} ${bhagyank} (${bShort}) ਇੱਕ ਵਿਸ਼ਾਲ ਦਿਸ਼ਾ ਦੱਸਦਾ ਹੈ ਜੋ ${b.destinyPull} ਨਾਲ ਜੁੜੀ ਹੈ। ਇਹ ਕਿਸੇ ਪੱਕੀ ਉਮਰ ਵਿੱਚ ਸਰਗਰਮ ਨਹੀਂ ਹੁੰਦਾ; ਤੁਹਾਡੀਆਂ ਚੋਣਾਂ, ਹਾਲਾਤ ਅਤੇ ਤਜਰਬਾ ਤੈਅ ਕਰਦੇ ਹਨ ਕਿ ਇਹ ਗੁਣ ਕਿਵੇਂ ਵਿਕਸਿਤ ਹੁੰਦੇ ਹਨ।`,
+      ],
+      careerSame: [
+        `ਤੁਹਾਡਾ ਸੁਭਾਅ ਅਤੇ ਮੌਕੇ ਇੱਕੋ ਤਾਕਤ ਨੂੰ ਇਨਾਮ ਦਿੰਦੇ ਹਨ, ਇਸ ਲਈ ਕਰੀਅਰ ਦੀ ਦਿਸ਼ਾ ਜਲਦੀ ਸਾਫ਼ ਹੁੰਦੀ ਹੈ।`,
+        `ਇੱਕੋ ਆਦਤ ਦੁਹਰਾਉਣ ਦੀ ਬਜਾਏ ਲੋੜ ਵੇਲੇ ਨਵਾਂ ਸਹਿਯੋਗ ਅਪਣਾਓ।`,
+      ],
+      careerLead: `ਜਿੱਥੇ ${mShort} ਦੀ ${m.gift} ਅਤੇ ${bShort} ਦਾ ${b.destinyPull} ਮਿਲਦੇ ਹਨ, ਉੱਥੇ ਤੁਸੀਂ ਸਭ ਤੋਂ ਵੱਧ ਤਰੱਕੀ ਕਰਦੇ ਹੋ।`,
+      careerDynamic: `ਸ਼ੁਰੂ ਵਿੱਚ ਸਿਰਫ਼ ${mWord} ${mulank} ਵਾਲਾ ਕੰਮ ਚੁਣਨ ਨਾਲ ਟਕਰਾਅ ਆਉਂਦਾ ਹੈ। ਹੇਠਲੀਆਂ ਦੋਵੇਂ ਸੂਚੀਆਂ ਮਿਲਾ ਕੇ ਹਾਈਬ੍ਰਿਡ ਭੂਮਿਕਾ ਚੁਣੋ।`,
+      careerSupport: `ਜਦੋਂ ਅਨੁਸ਼ਾਸਿਤ ਕੰਮ ਸਿੱਖਣ ਅਤੇ ਤਰੱਕੀ ਦਾ ਸਾਥ ਦਿੰਦਾ ਹੈ ਤਾਂ ਇਹ ਦੋਵੇਂ ਪਹਿਲੂ ਇੱਕ-ਦੂਜੇ ਦੇ ਪੂਰਕ ਬਣ ਸਕਦੇ ਹਨ। ਕਿਸੇ ਦਿਨ ਨੂੰ ਗਾਰੰਟੀ ਮੰਨਣ ਦੀ ਬਜਾਏ ਅਮਲੀ ਕਾਰਨਾਂ ਕਰਕੇ ਮੁੱਖ ਤਾਰੀਖ਼ਾਂ ਚੁਣੋ।`,
+      lovePair: [
+        `ਰਿਸ਼ਤਿਆਂ ਵਿੱਚ ਤੁਹਾਡਾ ${mWord} ${mulank} ${m.loveNeed} ਚਾਹੁੰਦਾ ਹੈ ਅਤੇ ${bWord} ${bhagyank} ${b.loveNeed} ਬਣਾਉਂਦਾ ਹੈ।`,
+        `ਆਪਸੀ ਇੱਜ਼ਤ ਅਤੇ ਸਾਫ਼ ਟੀਚਿਆਂ ਨਾਲ ਇਹ ਜੋੜੀ ਸਥਿਰ ਤੇ ਖੁਸ਼ਹਾਲ ਰਿਸ਼ਤਾ ਬਣਾਉਂਦੀ ਹੈ।`,
+      ],
+      loveDynamic: `ਕੰਮ ਸਮੇਂ ${mShort} ਦੀ ਤੇਜ਼ ਰਫ਼ਤਾਰ ਅਤੇ ਘਰ ਵਿੱਚ ${bShort} ਦੀ ਸ਼ਾਂਤ ਲੋੜ ਦਾ ਫ਼ਰਕ ਸਾਥੀ ਨੂੰ ਮਹਿਸੂਸ ਹੋ ਸਕਦਾ ਹੈ। ਉਮੀਦਾਂ ਪਹਿਲਾਂ ਹੀ ਸਾਫ਼ ਦੱਸੋ।`,
+      moneyPair: [
+        `ਆਰਥਿਕ ਤਰੱਕੀ ਕਿਸੇ ਪੱਕੀ ਉਮਰ ਜਾਂ ਅੰਕ ਵਿਗਿਆਨ ਚੱਕਰ ਨਾਲ ਨਹੀਂ ਜੁੜੀ। ਕਾਹਲੀ ਵਾਲੇ ਜੋਖ਼ਮਾਂ ਨਾਲੋਂ ਅਸਲ ਬਜਟ, ਲਗਾਤਾਰ ਬੱਚਤ ਅਤੇ ਸੋਚੇ-ਸਮਝੇ ਫ਼ੈਸਲੇ ਵੱਧ ਮਾਇਨੇ ਰੱਖਦੇ ਹਨ।`,
+        `ਮੁੱਖ ਸੌਦੇ ਜਾਂ ਨਵੀਆਂ ਸ਼ੁਰੂਆਤਾਂ ${mPrimaryDay} ਅਤੇ ${bPrimaryDay} ਨੂੰ ਰੱਖੋ।`,
+      ],
+      remedyDynamic: `ਹਰ ਹਫ਼ਤੇ ਲਿਖੋ ਕਿ ਕਿਹੜਾ ਕਦਮ ਸੁਭਾਅ (${mulank}) ਤੋਂ ਆਇਆ ਅਤੇ ਕਿਹੜਾ ਵੱਡੇ ਟੀਚੇ (${bhagyank}) ਲਈ ਸੀ—ਇਸ ਨਾਲ ${mShort} ਤੇ ${bShort} ਵਿੱਚ ਸੰਤੁਲਨ ਰਹੇਗਾ।`,
+      remedySupport: `${mPrimaryDay} ਅਤੇ ${bPrimaryDay} ਨੂੰ ਸ਼ਾਂਤ ਯੋਜਨਾ ਲਈ ਰੱਖੋ।`,
+      tarotSame: `${mCard} ਦੋ ਵਾਰ ਆਉਣਾ ਆਪਣੀ ਮੁੱਖ ਕਲਾ 'ਤੇ ਪੂਰਾ ਧਿਆਨ ਲਾਉਣ ਦਾ ਇਸ਼ਾਰਾ ਹੈ।`,
+      tarotPair: `${mCard} (${mWord} ${mulank}) ਤੁਹਾਡਾ ਤੁਰੰਤ ਰਾਹ ਹੈ ਅਤੇ ${bCard} (${bWord} ${bhagyank}) ਜੀਵਨ ਦਾ ਲੰਮਾ ਸਬਕ ਹੈ।`,
+      faq1Q: `ਕੀ ${mWord} ${mulank} ਅਤੇ ${bWord} ${bhagyank} ਵਧੀਆ ਸੰਯੋਗ ਹੈ?`,
+      faq1ADynamic: `ਇਹ ਉੱਚ ਵਿਕਾਸ ਵਾਲਾ ${base.score}/100 ਸੰਯੋਗ ਹੈ। ${mShort} ਤੇ ${bShort} ਵੱਖਰੇ ਸਬਕ ਦਿੰਦੇ ਹਨ, ਇਸ ਲਈ ਸਬਰ ਨਾਲ ਦੋਵੇਂ ਮਿਲਾਉਣ 'ਤੇ ਵੱਡੀ ਸਫਲਤਾ ਮਿਲਦੀ ਹੈ।`,
+      faq1ABalanced: `ਇਸ ਅੰਕ ਵਿਗਿਆਨ ਵਿਆਖਿਆ ਅਨੁਸਾਰ ਇਹ ਇੱਕ ਸੰਤੁਲਿਤ ਜੋੜੀ ਹੈ। ਰਵਾਇਤੀ ਮਿੱਤਰਤਾ ਢਾਂਚੇ ਵਿੱਚ ${mShort} ਤੇ ${bShort} ਨਿਰਪੱਖ ਮੰਨੇ ਜਾਂਦੇ ਹਨ; ਇਕੱਲੇ ਅੰਕ ਨਤੀਜਿਆਂ ਦੀ ਭਵਿੱਖਬਾਣੀ ਨਹੀਂ ਕਰ ਸਕਦੇ।`,
+      faq1ASupport: `ਹਾਂ, ਇਹ ${harmonyLabel} (${base.score}/100) ਸੰਯੋਗ ਹੈ; ${mShort} ਤੇ ${bShort} ਇੱਕ-ਦੂਜੇ ਨੂੰ ਮਜ਼ਬੂਤ ਕਰਦੇ ਹਨ।`,
+      faq2Q: `${mWord} ${mulank} ਅਤੇ ${bWord} ${bhagyank} ਲਈ ਕਿਹੜਾ ਕਰੀਅਰ ਉੱਤਮ ਹੈ?`,
+      faq2A: `${careerRoles.slice(0, 4).join(", ")} ਖੇਤਰਾਂ ਵਿੱਚ ਤੁਹਾਡੀ ${m.gift} ਅਤੇ ${b.destinyPull} ਖ਼ੂਬ ਚਲਦੀ ਹੈ।`,
+      faq3Q: `${mWord} ${mulank} ਅਤੇ ${bWord} ${bhagyank} ਦੇ ਸ਼ੁਭ ਦਿਨ ਤੇ ਰੰਗ ਕਿਹੜੇ ਹਨ?`,
+      faq3A: `ਸ਼ੁਭ ਦਿਨ ${localDays.join(", ")} ਅਤੇ ਅਨੁਕੂਲ ਰੰਗ ${localColours.join(", ")} ਹਨ।`,
+    },
+    or: {
+      headlineWord: "ସଂଯୋଗ",
+      summarySame: `ଆପଣଙ୍କ ଦୈନନ୍ଦିନ ସ୍ୱଭାବ ଓ ଜୀବନ ପଥ ଉଭୟରେ ଦ୍ୱିଗୁଣ ${mShort} ଶକ୍ତି ଅଛି (${harmonyLabel} · ${base.score}/100)। ତଳେ କ୍ୟାରିଅର, ପ୍ରେମ, ୯ ବର୍ଷର ପୂର୍ବାନୁମାନ ଓ ଉପାୟ ଦିଆଯାଇଛି।`,
+      summaryDynamic: `ଏହି ଯୋଡ଼ି ${mShort} ଓ ${bShort} ର ବିରୋଧାଭାସୀ ଶକ୍ତିକୁ ଯୋଡ଼େ (${harmonyLabel} · ${base.score}/100)। ଆରମ୍ଭରେ ଘର୍ଷଣ ଥିଲେ ମଧ୍ୟ ସମୟ ସହିତ ଏହା ବଡ଼ ଉନ୍ନତି ଆଣେ।`,
+      summarySupport: `${mWord} ${mulank} (${mShort}) ଓ ${bWord} ${bhagyank} (${bShort}) ପରସ୍ପରକୁ ସାହାଯ୍ୟ କରନ୍ତି (${harmonyLabel} · ${base.score}/100)। ତଳେ ସମ୍ପୂର୍ଣ୍ଣ ମାର୍ଗଦର୍ଶିକା ଅଛି।`,
+      innerSame: [
+        `${mDates} ତାରିଖରେ ଜନ୍ମ ହୋଇଥିବାରୁ ଆପଣଙ୍କଠାରେ ଅବିଚ୍ଛିନ୍ନ ${mShort} ପ୍ରବାହ ରହିଛି; ${m.innerDrive} ଆପଣଙ୍କ ମୂଳ ପରିଚୟ।`,
+        `ଆପଣଙ୍କ ମୁଖ୍ୟ ଶକ୍ତି ${m.gift}। ଚାପରେ ${m.blindSpot} ଏଡ଼ାଇବାକୁ ବିଶ୍ୱସ୍ତଙ୍କ ପରାମର୍ଶ ନିଅନ୍ତୁ।`,
+      ],
+      innerPair: [
+        `ଆପଣଙ୍କ ${mWord} ${mulank} (ଜନ୍ମ ତାରିଖ ${mDates}, ${mShort}) ଦୈନନ୍ଦିନ ବ୍ୟବହାରରେ ${m.innerDrive} ଦର୍ଶାଏ।`,
+        `${bWord} ${bhagyank} (${bShort}) ${b.destinyPull} ଦ୍ୱାରା ଗଢ଼ା ଏକ ବ୍ୟାପକ ଦିଗ ଦର୍ଶାଏ। ଏହା କୌଣସି ନିର୍ଦ୍ଦିଷ୍ଟ ବୟସରେ ସକ୍ରିୟ ହୁଏ ନାହିଁ; ଆପଣଙ୍କ ନିଷ୍ପତ୍ତି, ପରିସ୍ଥିତି ଓ ଅଭିଜ୍ଞତା ଏହି ଗୁଣଗୁଡ଼ିକର ବିକାଶ ନିର୍ଣ୍ଣୟ କରେ।`,
+      ],
+      careerSame: [
+        `ଆପଣଙ୍କ ପ୍ରବୃତ୍ତି ଓ ସୁଯୋଗ ଏକା ଶକ୍ତିକୁ ସମର୍ଥନ କରୁଥିବାରୁ କ୍ୟାରିଅର ଦିଗ ଶୀଘ୍ର ସ୍ପଷ୍ଟ ହୁଏ।`,
+        `ଗୋଟିଏ ଅଭ୍ୟାସରେ ଅଟକି ନ ରହି ଆବଶ୍ୟକ ହେଲେ ନୂଆ ସହଯୋଗ ଗ୍ରହଣ କରନ୍ତୁ।`,
+      ],
+      careerLead: `ଯେଉଁଠାରେ ${mShort} ର ${m.gift} ଓ ${bShort} ର ${b.destinyPull} ମିଳିତ ହୁଏ, ସେଠାରେ ଆପଣ ସବୁଠୁ ସଫଳ ହୁଅନ୍ତି।`,
+      careerDynamic: `ଆରମ୍ଭରେ କେବଳ ${mWord} ${mulank} ଅନୁଯାୟୀ କାମ ବାଛିଲେ ଘର୍ଷଣ ଆସେ। ତଳର ଦୁଇ ତାଲିକାକୁ ମିଶାଇ ହାଇବ୍ରିଡ୍ ଭୂମିକା ବାଛନ୍ତୁ।`,
+      careerSupport: `ଶୃଙ୍ଖଳାବଦ୍ଧ କାର୍ଯ୍ୟ ଶିକ୍ଷା ଓ ବିକାଶକୁ ସମର୍ଥନ କଲେ ଏହି ଦୁଇ ଦିଗ ପରସ୍ପରର ପରିପୂରକ ହୋଇପାରେ। କୌଣସି ବାରକୁ ଗ୍ୟାରେଣ୍ଟି ନ ଭାବି ବ୍ୟବହାରିକ କାରଣରୁ ମୁଖ୍ୟ ତାରିଖ ବାଛନ୍ତୁ।`,
+      lovePair: [
+        `ସମ୍ପର୍କରେ ଆପଣଙ୍କ ${mWord} ${mulank} ଚାହେଁ ${m.loveNeed}, ଏବଂ ${bWord} ${bhagyank} ଚାହେଁ ${b.loveNeed}।`,
+        `ପରସ୍ପର ସମ୍ମାନ ଓ ସ୍ପଷ୍ଟ ଲକ୍ଷ୍ୟ ଥିଲେ ଏହି ଯୋଡ଼ି ସୁଖୀ ଓ ସ୍ଥିର ସମ୍ପର୍କ ଗଢ଼େ।`,
+      ],
+      loveDynamic: `କାମ ସମୟରେ ${mShort} ର ଗତି ଓ ଘରେ ${bShort} ର ଶାନ୍ତ ଆବଶ୍ୟକତା ମଧ୍ୟରେ ପାର୍ଥକ୍ୟ ସାଥୀ ଅନୁଭବ କରିପାରନ୍ତି। ଆଶାକୁ ଆଗୁଆ ସ୍ପଷ୍ଟ କରନ୍ତୁ।`,
+      moneyPair: [
+        `ଆର୍ଥିକ ଉନ୍ନତି କୌଣସି ନିର୍ଦ୍ଦିଷ୍ଟ ବୟସ ବା ଅଙ୍କଶାସ୍ତ୍ର ଚକ୍ର ସହିତ ବନ୍ଧା ନୁହେଁ। ତରବର ଅପେକ୍ଷା ବାସ୍ତବବାଦୀ ବଜେଟ୍, ନିୟମିତ ସଞ୍ଚୟ ଓ ସଚେତନ ନିଷ୍ପତ୍ତି ବେଶୀ ଗୁରୁତ୍ୱପୂର୍ଣ୍ଣ।`,
+        `ମୁଖ୍ୟ ଚୁକ୍ତି ବା ନୂଆ ଆରମ୍ଭ ${mPrimaryDay} ଓ ${bPrimaryDay} ରେ କରନ୍ତୁ।`,
+      ],
+      remedyDynamic: `ପ୍ରତି ସପ୍ତାହରେ ଲେଖନ୍ତୁ କେଉଁ ପଦକ୍ଷେପ ପ୍ରବୃତ୍ତି (${mulank}) ରୁ ଆସିଲା ଓ କେଉଁଟି ବଡ଼ ଲକ୍ଷ୍ୟ (${bhagyank}) ଆଗେଇଲା—ଏଥିରେ ${mShort} ଓ ${bShort} ସନ୍ତୁଳିତ ରହେ।`,
+      remedySupport: `${mPrimaryDay} ଓ ${bPrimaryDay} କୁ ଶାନ୍ତ ଯୋଜନା ପାଇଁ ରଖନ୍ତୁ।`,
+      tarotSame: `${mCard} ଦୁଇଥର ଥିବାରୁ ଗୋଟିଏ ଦକ୍ଷତା ଉପରେ ଏକାଗ୍ର ରହିବାକୁ ସଙ୍କେତ ଦିଏ।`,
+      tarotPair: `${mCard} (${mWord} ${mulank}) ଆପଣଙ୍କ ତୁରନ୍ତ ଦ୍ୱାର ଓ ${bCard} (${bWord} ${bhagyank}) ଜୀବନର ଦୀର୍ଘକାଳୀନ ଶିକ୍ଷା।`,
+      faq1Q: `${mWord} ${mulank} ଓ ${bWord} ${bhagyank} କ’ଣ ଭଲ ସଂଯୋଗ?`,
+      faq1ADynamic: `ଏହା ଉଚ୍ଚ ବିକାଶର ${base.score}/100 ସଂଯୋଗ। ${mShort} ଓ ${bShort} ଭିନ୍ନ ଶିକ୍ଷା ଦେଉଥିବାରୁ ଧୈର୍ଯ୍ୟ ସହ ମିଶାଇଲେ ବଡ଼ ସଫଳତା ମିଳେ।`,
+      faq1ABalanced: `ଏହି ଅଙ୍କଶାସ୍ତ୍ର ବ୍ୟାଖ୍ୟା ଅନୁଯାୟୀ ଏହା ଏକ ସନ୍ତୁଳିତ ଯୋଡ଼ି। ପାରମ୍ପରିକ ମିତ୍ରତା ଢାଞ୍ଚାରେ ${mShort} ଓ ${bShort} ନିରପେକ୍ଷ ଭାବରେ ଧରାଯାଏ; କେବଳ ସଂଖ୍ୟା ଫଳାଫଳର ଭବିଷ୍ୟବାଣୀ କରିପାରିବ ନାହିଁ।`,
+      faq1ASupport: `ହଁ, ଏହା ${harmonyLabel} (${base.score}/100) ସଂଯୋଗ; ${mShort} ଓ ${bShort} ପରସ୍ପରକୁ ଶକ୍ତି ଦିଅନ୍ତି।`,
+      faq2Q: `${mWord} ${mulank} ଓ ${bWord} ${bhagyank} ପାଇଁ କେଉଁ କ୍ୟାରିଅର ଶ୍ରେଷ୍ଠ?`,
+      faq2A: `${careerRoles.slice(0, 4).join(", ")} କ୍ଷେତ୍ରରେ ଆପଣଙ୍କ ${m.gift} ଓ ${b.destinyPull} ଭଲ କାମ କରେ।`,
+      faq3Q: `${mWord} ${mulank} ଓ ${bWord} ${bhagyank} ର ଶୁଭ ଦିନ ଓ ରଙ୍ଗ କ’ଣ?`,
+      faq3A: `ଶୁଭ ଦିନ ${localDays.join(", ")} ଏବଂ ଅନୁକୂଳ ରଙ୍ଗ ${localColours.join(", ")}।`,
+    },
+    as: {
+      headlineWord: "সংযোগ",
+      summarySame: `আপোনাৰ দৈনিক স্বভাৱ ও জীৱনপথ দুয়োটাতে দুগুণ ${mShort} শক্তি আছে (${harmonyLabel} · ${base.score}/100)। তলত কেৰিয়াৰ, প্ৰেম, ৯ বছৰৰ পূৰ্বানুমান ও প্ৰতিকাৰ দিয়া হৈছে।`,
+      summaryDynamic: `এই যুটিয়ে ${mShort} ও ${bShort} ৰ বিপৰীতমুখী শক্তিক একত্ৰ কৰে (${harmonyLabel} · ${base.score}/100)। আৰম্ভণিতে সংঘাত থাকিলেও সময়ৰ লগে লগে ডাঙৰ অগ্ৰগতি আনে।`,
+      summarySupport: `${mWord} ${mulank} (${mShort}) ও ${bWord} ${bhagyank} (${bShort}) পৰস্পৰক সহায় কৰে (${harmonyLabel} · ${base.score}/100)। তলত সম্পূৰ্ণ নিৰ্দেশনা আছে।`,
+      innerSame: [
+        `${mDates} তাৰিখত জন্ম হোৱাৰ বাবে আপোনাৰ মাজত অবিচ্ছিন্ন ${mShort} প্ৰৱাহ আছে; ${m.innerDrive} আপোনাৰ মূল পৰিচয়।`,
+        `আপোনাৰ মুখ্য শক্তি ${m.gift}। চাপত ${m.blindSpot} এৰাই চলিবলৈ বিশ্বাসীজনৰ পৰামৰ্শ লওক।`,
+      ],
+      innerPair: [
+        `আপোনাৰ ${mWord} ${mulank} (জন্ম তাৰিখ ${mDates}, ${mShort}) দৈনিক ব্যৱহাৰত ${m.innerDrive} প্ৰকাশ কৰে।`,
+        `${bWord} ${bhagyank} (${bShort}) এ ${b.destinyPull} দ্বাৰা গঠিত এক বহল দিশ সূচায়। ই কোনো নিৰ্দিষ্ট বয়সত সক্ৰিয় নহয়; আপোনাৰ সিদ্ধান্ত, পৰিস্থিতি আৰু অভিজ্ঞতাই এই গুণবোৰৰ বিকাশ নিৰ্ধাৰণ কৰে।`,
+      ],
+      careerSame: [
+        `আপোনাৰ প্ৰৱণতা ও সুযোগ একে শক্তিক সমৰ্থন কৰাৰ বাবে কেৰিয়াৰৰ দিশ সোনকালে স্পষ্ট হয়।`,
+        `একে অভ্যাসত আবদ্ধ নাথাকি প্ৰয়োজন হ'লে নতুন সহযোগিতা গ্ৰহণ কৰক।`,
+      ],
+      careerLead: `য'ত ${mShort} ৰ ${m.gift} ও ${bShort} ৰ ${b.destinyPull} একেলগে কাম কৰে, তাত আপুনি আটাইতকৈ সফল হয়।`,
+      careerDynamic: `আৰম্ভণিতে কেৱল ${mWord} ${mulank} অনুসাৰে কাম বাছিলে সংঘাত আহে। তলৰ দুয়োখন তালিকা মিলাই হাইব্ৰিড ভূমিকা বাছক।`,
+      careerSupport: `শৃংখলাবদ্ধ কাৰ্যই শিক্ষা আৰু বিকাশক সহায় কৰিলে এই দুয়োটা দিশ পৰস্পৰৰ পৰিপূৰক হ'ব পাৰে। কোনো বাৰক নিশ্চয়তা বুলি নধৰি ব্যৱহাৰিক কাৰণত গুৰুত্বপূৰ্ণ তাৰিখ বাছক।`,
+      lovePair: [
+        `সম্পৰ্কত আপোনাৰ ${mWord} ${mulank} এ বিচাৰে ${m.loveNeed}, আৰু ${bWord} ${bhagyank} এ বিচাৰে ${b.loveNeed}।`,
+        `পাৰস্পৰিক সন্মান ও স্পষ্ট লক্ষ্য থাকিলে এই যুটিয়ে সুখী ও স্থিৰ সম্পৰ্ক গঢ়ে।`,
+      ],
+      loveDynamic: `কামৰ সময়ত ${mShort} ৰ গতি ও ঘৰত ${bShort} ৰ শান্ত প্ৰয়োজনৰ মাজত পাৰ্থক্য সংগীয়ে লক্ষ্য কৰিব পাৰে। আশা আগতীয়াকৈ স্পষ্ট কৰক।`,
+      moneyPair: [
+        `আৰ্থিক অগ্ৰগতি কোনো নিৰ্দিষ্ট বয়স বা সংখ্যাশাস্ত্ৰ চক্ৰৰ সৈতে বান্ধ খাই নাথাকে। খৰখেদাতকৈ বাস্তৱসন্মত বাজেট, নিয়মীয়া সঞ্চয় আৰু সচেতন সিদ্ধান্তই বেছি গুৰুত্বপূৰ্ণ।`,
+        `মুখ্য চুক্তি বা নতুন আৰম্ভণি ${mPrimaryDay} ও ${bPrimaryDay} ত কৰক।`,
+      ],
+      remedyDynamic: `প্ৰতি সপ্তাহত লিখক কোনটো পদক্ষেপ প্ৰৱণতা (${mulank}) ৰ পৰা আহিল ও কোনটোৱে ডাঙৰ লক্ষ্য (${bhagyank}) আগুৱালে—ইয়াৰে ${mShort} ও ${bShort} ভাৰসাম্যত থাকে।`,
+      remedySupport: `${mPrimaryDay} ও ${bPrimaryDay} শান্ত পৰিকল্পনাৰ বাবে ৰাখক।`,
+      tarotSame: `${mCard} দুবাৰ অহাৰ অৰ্থ হ'ল এটা মূল দক্ষতাত একাগ্ৰভাৱে মনোনিৱেশ কৰা।`,
+      tarotPair: `${mCard} (${mWord} ${mulank}) আপোনাৰ তৎকালীন দুৱাৰ ও ${bCard} (${bWord} ${bhagyank}) জীৱনৰ দীৰ্ঘম্যাদী শিক্ষা।`,
+      faq1Q: `${mWord} ${mulank} ও ${bWord} ${bhagyank} ভাল সংযোগ নেকি?`,
+      faq1ADynamic: `ই উচ্চ বিকাশৰ ${base.score}/100 সংযোগ। ${mShort} ও ${bShort} এ ভিন্ন শিক্ষা দিয়ে, সেয়ে ধৈৰ্যৰে মিলালে ডাঙৰ সফলতা পোৱা যায়।`,
+      faq1ABalanced: `সংখ্যাশাস্ত্ৰৰ এই ব্যাখ্যা অনুসৰি ই এক ভাৰসাম্যপূৰ্ণ যুটি। পৰম্পৰাগত মিত্ৰতা গাঁথনিত ${mShort} ও ${bShort} নিৰপেক্ষ হিচাপে ধৰা হয়; কেৱল সংখ্যাই ফলাফলৰ ভৱিষ্যদ্বাণী কৰিব নোৱাৰে।`,
+      faq1ASupport: `হয়, ই ${harmonyLabel} (${base.score}/100) সংযোগ; ${mShort} ও ${bShort} এ পৰস্পৰক শক্তি দিয়ে।`,
+      faq2Q: `${mWord} ${mulank} ও ${bWord} ${bhagyank} ৰ বাবে কোনটো কেৰিয়াৰ শ্ৰেষ্ঠ?`,
+      faq2A: `${careerRoles.slice(0, 4).join(", ")} ক্ষেত্ৰত আপোনাৰ ${m.gift} ও ${b.destinyPull} ভালদৰে প্ৰতিফলিত হয়।`,
+      faq3Q: `${mWord} ${mulank} ও ${bWord} ${bhagyank} ৰ শুভ দিন ও ৰং কি?`,
+      faq3A: `শুভ দিন ${localDays.join(", ")} আৰু অনুকূল ৰং ${localColours.join(", ")}।`,
+    },
+  };
+
+  const rc = regionalCopy[lang] ?? regionalCopy.bn;
+  const summary = isSame
+    ? rc.summarySame
+    : base.harmony === "dynamic"
+      ? rc.summaryDynamic
+      : rc.summarySupport;
+  const innerVsOuter = isSame ? rc.innerSame : rc.innerPair;
+  const careerAlignment = isSame
+    ? rc.careerSame
+    : [rc.careerLead, base.harmony === "dynamic" ? rc.careerDynamic : rc.careerSupport];
+  const loveDynamics = isSame
+    ? rc.lovePair
+    : [rc.lovePair[0], base.harmony === "dynamic" ? rc.loveDynamic : rc.lovePair[1]];
+  const moneyAndTiming = rc.moneyPair;
+  const remedies = Array.from(
+    new Set([
+      m.remedy,
+      ...(isSame ? [] : [b.remedy]),
+      base.harmony === "dynamic" ? rc.remedyDynamic : rc.remedySupport,
+    ]),
+  );
+  const synthesis = isSame ? rc.tarotSame : rc.tarotPair;
   const faqs = [
     {
-      question: `${mWord} ${mulank} × ${bWord} ${bhagyank} (${base.score}/100)?`,
-      answer: `${harmonyLabel} (${base.score}/100). ${mPlanet}: ${m.innerDrive}. ${bPlanet}: ${b.destinyPull}.`,
+      question: rc.faq1Q,
+      answer:
+        base.harmony === "dynamic"
+          ? rc.faq1ADynamic
+          : base.harmony === "balanced"
+            ? rc.faq1ABalanced
+            : rc.faq1ASupport,
     },
     {
-      question: `${mWord} ${mulank} × ${bWord} ${bhagyank} — ${careerRoles.slice(0, 2).join(", ")}?`,
-      answer: `${careerRoles.join(", ")}.`,
+      question: rc.faq2Q,
+      answer: rc.faq2A,
     },
     {
-      question: `${localDays.join(", ")} · ${localColours.join(", ")}`,
-      answer: `${localDays.join(", ")} — ${localColours.join(", ")}.`,
+      question: rc.faq3Q,
+      answer: rc.faq3A,
     },
   ];
 
@@ -2548,17 +3018,7 @@ export function getLocalizedMulankBhagyankPair(
     title,
     description,
     keywords: regionalKeywordsMap[lang] ?? regionalKeywordsMap.bn,
-    headline: `${mWord} ${mulank} ${bWord} ${bhagyank} ${({
-      bn: "সংযোগ",
-      te: "కలయిక",
-      ta: "இணைப்பு",
-      gu: "સંયોગ",
-      kn: "ಸಂಯೋಗ",
-      ml: "സംയോഗം",
-      pa: "ਸੰਯੋਗ",
-      or: "ସଂଯୋଗ",
-      as: "সংযোগ",
-    } as Record<string, string>)[lang] ?? "Combination"}`,
+    headline: `${mWord} ${mulank} ${bWord} ${bhagyank} ${rc.headlineWord}`,
     archetypeTitle,
     mulankPlanet: mPlanet,
     bhagyankPlanet: bPlanet,
