@@ -245,7 +245,26 @@ export function TarotCardScreen() {
 
           <div className="mt-5 border-t border-white/10 pt-5">
             <h2 className="font-display text-lg text-foreground sm:text-xl">
-              {language === "en" ? page.cardOfTheDayTitle : `${locName} — ${language === "ta" ? t("tarotUi.todaysEnergy") : t("tarotUi.drawDaily")}`}
+              {language === "en"
+                ? page.cardOfTheDayTitle
+                : `${locName} — ${
+                    (
+                      {
+                        hi: "आज का कार्ड (Card of the Day)",
+                        hinglish: "Card of the Day (Aaj ka Card)",
+                        bn: "আজকের কার্ড (Card of the Day)",
+                        te: "నేటి కార్డ్ (Card of the Day)",
+                        mr: "आजचे कार्ड (Card of the Day)",
+                        ta: "இன்றைய அட்டை (Card of the Day)",
+                        gu: "આજનું કાર્ડ (Card of the Day)",
+                        kn: "ಇಂದಿನ ಕಾರ್ಡ್ (Card of the Day)",
+                        ml: "ഇന്നത്തെ കാർഡ് (Card of the Day)",
+                        pa: "ਅੱਜ ਦਾ ਕਾਰਡ (Card of the Day)",
+                        or: "ଆଜିର କାର୍ଡ (Card of the Day)",
+                        as: "আজিৰ কাৰ্ড (Card of the Day)",
+                      } as Record<string, string>
+                    )[language] ?? t("tarotUi.drawDaily")
+                  }`}
             </h2>
             <dl className="mt-3 grid gap-4 text-sm sm:grid-cols-3">
               <div>
@@ -273,6 +292,30 @@ export function TarotCardScreen() {
                 </dd>
               </div>
             </dl>
+            {(love[0] || career[0]) && (
+              <dl className="mt-4 grid gap-4 border-t border-white/10 pt-4 text-sm sm:grid-cols-2">
+                {love[0] && (
+                  <div>
+                    <dt className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[color:var(--gold)]">
+                      {t("tarotUi.loveHeading")}
+                    </dt>
+                    <dd className="mt-1 leading-relaxed text-muted-foreground">
+                      {firstSentence(love[0])}
+                    </dd>
+                  </div>
+                )}
+                {career[0] && (
+                  <div>
+                    <dt className="text-[11px] font-semibold uppercase tracking-[0.18em] text-foreground/90">
+                      {t("tarotUi.careerHeading")}
+                    </dt>
+                    <dd className="mt-1 leading-relaxed text-muted-foreground">
+                      {firstSentence(career[0])}
+                    </dd>
+                  </div>
+                )}
+              </dl>
+            )}
           </div>
 
           {symbols.length > 0 && (

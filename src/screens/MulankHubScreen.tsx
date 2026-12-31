@@ -54,6 +54,18 @@ const BN_SUMMARIES: Record<NumKey, string> = {
   9: "মঙ্গলের সঙ্গে যুক্ত মূলাঙ্ক ৯ সাহস, উচ্চ কর্মশক্তি, দৃঢ় সংকল্প ও অন্যায়ের বিরুদ্ধে দাঁড়ানোর মানসিকতা বোঝায়। বড় উদ্দেশ্যে কাজ করতে এরা অনুপ্রাণিত হন। তাৎক্ষণিক রাগ বা অস্থির প্রতিক্রিয়া নিয়ন্ত্রণ করতে পারলে এদের শক্তি ইতিবাচক পরিবর্তন আনে।",
 };
 
+const BN_LOVE_SUMMARY: Record<NumKey, string> = {
+  1: "সম্পর্কে সম্মান, স্পষ্টতা ও পারস্পরিক স্বাধীনতা পছন্দ করেন; সঙ্গীর মতামত শুনলে সম্পর্ক আরও মজবুত হয়।",
+  2: "আবেগপ্রবণ ও যত্নশীল সঙ্গী; নীরব অভিমানের বদলে খোলাখুলি কথা বললে দাম্পত্য শান্তিপূর্ণ থাকে।",
+  3: "আনন্দময় ও শিক্ষাপ্রিয় ভালোবাসা খোঁজেন; প্রতিশ্রুতি ও মনোযোগে ধারাবাহিকতা রাখলে বন্ধন গভীর হয়।",
+  4: "বিশ্বাসযোগ্য ও দীর্ঘমেয়াদী সম্পর্কে আগ্রহী; অতিরিক্ত সন্দেহ বা একগুঁয়েমি এড়িয়ে চললে শান্তি বজায় থাকে।",
+  5: "বন্ধুত্ব, খোলামেলা আলাপ ও ব্যক্তিগত স্বাধীনতা চান; অস্থিরতা কমিয়ে নিয়মিত সময় দিলে প্রেম জীবন প্রাণবন্ত ও স্থির থাকে।",
+  6: "স্নেহময়, যত্নশীল ও পারিবারিক সম্পর্কে সুখী হন; নিজের চাহিদাও স্পষ্টভাবে বললে ভারসাম্য বজায় থাকে।",
+  7: "গভীর মানসিক বোঝাপড়া ও শান্ত নীরবতা ভালোবাসেন; অনুভূতি মাঝে মাঝে মুখে প্রকাশ করলে দূরত্ব ও ভুল বোঝাবুঝি দূর হয়।",
+  8: "কাজের মাধ্যমে ও বিশ্বস্ততায় ভালোবাসা দেখান; কঠিন সময়ের পাশাপাশি কোমল কথা ও একসঙ্গে সময় কাটানো সম্পর্ককে উষ্ণ রাখে।",
+  9: "গভীর আবেগ ও সুরক্ষামূলক মানসিকতা নিয়ে ভালোবাসেন; রাগের মুহূর্তে একটু থেমে কথা বললে দীর্ঘমেয়াদী সৌহার্দ্য টিকে থাকে।",
+};
+
 const EN_SUMMARIES: Record<NumKey, string> = {
   1: "Linked symbolically with the Sun, Mulank 1 reflects initiative, independence, and a natural push to lead. People under 1 prefer owning their direction rather than waiting for permission. Its strength shines brightest when confidence stays balanced with openness to others' input.",
   2: "Associated with the Moon, Mulank 2 highlights empathy, diplomacy, and strong interpersonal awareness. These individuals tend to notice subtle shifts in mood and mediate well in groups. Setting clear emotional boundaries keeps sensitivity from turning into chronic hesitation.",
@@ -110,37 +122,49 @@ export function MulankHubScreen() {
         </GlassCard>
       }
       afterHeader={
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/15 bg-white/[0.03] px-5 py-3.5 text-xs">
-          <span className="text-muted-foreground">
-            {isBn
-              ? "৮১টি মূলাঙ্ক × ভাগ্যাঙ্ক সমন্বয় অথবা সরাসরি জন্মসংখ্যা ক্যালকুলেটর দেখুন:"
-              : isEn
-                ? t("mulankHub.bannerText")
-                : t("numHub.rel1Body")}
-          </span>
-          <div className="flex flex-wrap items-center gap-4">
-            {isEn && (
+        <div className="space-y-3">
+          {isBn && (
+            <div className="rounded-2xl border border-[color:var(--gold)]/35 bg-white/[0.03] px-5 py-4">
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[color:var(--gold)]">
+                মূলাঙ্ক কি? (সংক্ষিপ্ত উত্তর)
+              </p>
+              <p className="mt-1.5 text-sm leading-relaxed text-foreground/90">
+                কেবল আপনার জন্মদিনের তারিখ (১–৩১) যোগ করে ১ থেকে ৯-এর একটি একক সংখ্যায় নামালে যে সংখ্যা পাওয়া যায়, সেটিই <strong>মূলাঙ্ক</strong> (যেমন ২৮ তারিখ → ২ + ৮ = ১০ → ১ + ০ = ১)। মূলাঙ্ক আপনার সহজাত স্বভাব ও প্রেমের ধরন বোঝাতে সাহায্য করে, আর পূর্ণ জন্মতারিখ থেকে পাওয়া ভাগ্যাঙ্ক দীর্ঘমেয়াদী জীবনের দিক নির্দেশ করে।
+              </p>
+            </div>
+          )}
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/15 bg-white/[0.03] px-5 py-3.5 text-xs">
+            <span className="text-muted-foreground">
+              {isBn
+                ? "৮১টি মূলাঙ্ক × ভাগ্যাঙ্ক সমন্বয় অথবা সরাসরি জন্মসংখ্যা ক্যালকুলেটর দেখুন:"
+                : isEn
+                  ? t("mulankHub.bannerText")
+                  : t("numHub.rel1Body")}
+            </span>
+            <div className="flex flex-wrap items-center gap-4">
+              {isEn && (
+                <Link
+                  to="/hi/numerology/mulank"
+                  onClick={() => setLanguage("hi")}
+                  className="inline-flex items-center gap-1.5 font-semibold text-[var(--gold)] hover:underline"
+                >
+                  <Globe className="h-3.5 w-3.5" aria-hidden />
+                  {t("lnav.hindiHub")} (/hi)
+                </Link>
+              )}
               <Link
-                to="/hi/numerology/mulank"
-                onClick={() => setLanguage("hi")}
+                to={numerologyPath as any}
                 className="inline-flex items-center gap-1.5 font-semibold text-[var(--gold)] hover:underline"
               >
-                <Globe className="h-3.5 w-3.5" aria-hidden />
-                {t("lnav.hindiHub")} (/hi)
+                {t("mulankHub.autoCalcLink")} →
               </Link>
-            )}
-            <Link
-              to={numerologyPath as any}
-              className="inline-flex items-center gap-1.5 font-semibold text-[var(--gold)] hover:underline"
-            >
-              {t("mulankHub.autoCalcLink")} →
-            </Link>
-            <Link
-              to="/numerology/compatibility"
-              className="inline-flex items-center gap-1.5 font-semibold text-foreground hover:text-[var(--gold)] hover:underline"
-            >
-              {t("mulankHub.bannerMatrix")} →
-            </Link>
+              <Link
+                to="/numerology/compatibility"
+                className="inline-flex items-center gap-1.5 font-semibold text-foreground hover:text-[var(--gold)] hover:underline"
+              >
+                {t("mulankHub.bannerMatrix")} →
+              </Link>
+            </div>
           </div>
         </div>
       }
@@ -278,6 +302,12 @@ export function MulankHubScreen() {
                     <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
                       {summary}
                     </p>
+                    {isBn && (
+                      <p className="mt-2.5 border-t border-white/10 pt-2.5 text-xs leading-relaxed text-muted-foreground">
+                        <span className="font-semibold text-[var(--gold)]">প্রেম জীবন:</span>{" "}
+                        {BN_LOVE_SUMMARY[n]}
+                      </p>
+                    )}
                   </div>
                   <Link
                     to="/numerology/$slug"

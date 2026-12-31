@@ -15,6 +15,8 @@ import {
   type PairHarmony,
 } from "@/data/mulank-bhagyank-pairs";
 import { useLanguage, useTranslate } from "@/lib/i18n";
+import { calculateBhagyank, parseDob } from "@/lib/numerology/bhagyank";
+import { reduceToSingleDigit } from "@/lib/numerology/engine";
 import { SITE_URL } from "@/lib/site";
 import { getLocalizedPlanet } from "@/locales/card-terms";
 import { getNumerologyNumUi } from "@/locales/guides-num-i18n";
@@ -68,6 +70,31 @@ export function MulankCompatibilityHubScreen() {
   const ui = getNumerologyNumUi(language);
   const [selectedMulank, setSelectedMulank] = useState<number>(1);
   const [selectedBhagyank, setSelectedBhagyank] = useState<number>(5);
+  const [dobInput, setDobInput] = useState<string>("");
+  const [dobNote, setDobNote] = useState<string>("");
+
+  function handleDobChange(value: string) {
+    setDobInput(value);
+    if (!value) {
+      setDobNote("");
+      return;
+    }
+    try {
+      const parsed = parseDob(value);
+      const m = reduceToSingleDigit(parsed.day);
+      const bRes = calculateBhagyank(parsed.day, parsed.month, parsed.year);
+      const b = reduceToSingleDigit(bRes.value);
+      setSelectedMulank(m);
+      setSelectedBhagyank(b);
+      setDobNote(
+        bRes.isMasterNumber
+          ? `${BREADCRUMB_LABELS.mulank[language]} ${m} · ${BREADCRUMB_LABELS.bhagyank[language]} ${bRes.value} → ${b}`
+          : `${BREADCRUMB_LABELS.mulank[language]} ${m} · ${BREADCRUMB_LABELS.bhagyank[language]} ${b}`,
+      );
+    } catch {
+      setDobNote("");
+    }
+  }
 
   const livePair = useMemo(
     () => getLocalizedMulankBhagyankPair(selectedMulank, selectedBhagyank, language),
@@ -130,7 +157,29 @@ export function MulankCompatibilityHubScreen() {
             {t("calcUi.compatHeading")}
           </h2>
 
-          <div className="mt-5 grid gap-4 sm:grid-cols-2">
+          <div className="mt-5 rounded-xl border border-white/10 bg-white/[0.02] p-4">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+              <div className="flex-1">
+                <label htmlFor="compat-dob" className="block text-xs uppercase tracking-[0.18em] text-[color:var(--gold)]">
+                  {t("numerology.dobLabel")}
+                </label>
+                <input
+                  id="compat-dob"
+                  type="date"
+                  value={dobInput}
+                  onChange={(e) => handleDobChange(e.target.value)}
+                  className="mt-2 h-11 w-full rounded-xl border border-white/15 bg-[#1b060d] px-3.5 text-sm text-foreground [color-scheme:dark] focus:outline-none focus:ring-2 focus:ring-[color:var(--gold)]"
+                />
+              </div>
+              {dobNote && (
+                <p className="text-xs font-semibold text-[color:var(--gold)] sm:pb-3">
+                  {dobNote}
+                </p>
+              )}
+            </div>
+          </div>
+
+          <div className="mt-4 grid gap-4 sm:grid-cols-2">
             <div>
               <label htmlFor="select-mulank" className="block text-xs uppercase tracking-[0.18em] text-muted-foreground">
                 {ui.compatSelectMulank}
