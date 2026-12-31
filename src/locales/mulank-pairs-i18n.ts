@@ -1770,6 +1770,7 @@ export function getLocalizedCompatHubContent(lang: LocaleCode): CompatHubLocaliz
 }
 
 interface PairEditorialOverride {
+  title?: string;
   summary: string;
   innerVsOuter: string[];
   careerAlignment: string[];
@@ -1780,6 +1781,7 @@ interface PairEditorialOverride {
 
 const PRIORITY_PAIR_OVERRIDES: Record<string, PairEditorialOverride> = {
   "hi:7-6": {
+    title: "मूलांक 7 भाग्यांक 6 वाले लोग कैसे होते हैं? | Mulank 7 Bhagyank 6",
     summary:
       "मूलांक 7 (केतु) और भाग्यांक 6 (शुक्र) वाला व्यक्ति बाहर से शालीन, कलात्मक और आकर्षक दिखता है, पर भीतर से बेहद चिंतनशील, एकांतप्रिय और आध्यात्मिक होता है। केतु वैराग्य व शोध देता है, जबकि शुक्र प्रेम, सुविधा और परिवार की जिम्मेदारी सिखाता है।",
     innerVsOuter: [
@@ -1916,6 +1918,7 @@ const PRIORITY_PAIR_OVERRIDES: Record<string, PairEditorialOverride> = {
     ],
   },
   "hi:9-5": {
+    title: "मूलांक 9 भाग्यांक 5 वाले लोग कैसे होते हैं? | Mulank 9 Bhagyank 5",
     summary:
       "मूलांक 9 (मंगल) और भाग्यांक 5 (बुध) तेज ऊर्जा, साहस और तेज़ दिमाग का गतिशील संयोग है। मंगल आपको तुरंत कदम उठाने का जज़्बा देता है, जबकि भाग्यांक 5 (बुध) उस जोश को संवाद, व्यापार, तकनीक और लचीली रणनीति में बदल देता है।",
     innerVsOuter: [
@@ -2018,6 +2021,7 @@ const PRIORITY_PAIR_OVERRIDES: Record<string, PairEditorialOverride> = {
     ],
   },
   "hi:8-4": {
+    title: "मूलांक 8 भाग्यांक 4 वाले लोग कैसे होते हैं? | Mulank 8 Bhagyank 4",
     summary:
       "मूलांक 8 (शनि) और भाग्यांक 4 (राहु) उच्च ग्रह मैत्री (92/100) का बेहद ठोस, व्यावहारिक और व्यवस्था-निर्माण करने वाला संयोग है। शनि आपको धैर्य, जवाबदेही और लंबा दृष्टिकोण देता है, जबकि भाग्यांक 4 (राहु) उसमें तकनीकी समझ, पैना विश्लेषण और अलग हटकर समाधान खोजने की क्षमता जोड़ता है।",
     innerVsOuter: [
@@ -2120,6 +2124,7 @@ const PRIORITY_PAIR_OVERRIDES: Record<string, PairEditorialOverride> = {
     ],
   },
   "mr:2-8": {
+    title: "मूलांक 2 भाग्यांक 8 कसे असतात? करिअर व प्रेम | Mulank 2 Bhagyank 8",
     summary:
       "मूलांक 2 (चंद्र) आणि भाग्यांक 8 (शनी) ही जोडी हळुवार भावना आणि कठोर वास्तव यांचा खोल संगम आहे. चंद्र तुम्हाला संवेदनशीलता, मुत्सद्देगिरी आणि लोकांची नाडी ओळखण्याची कला देतो, तर भाग्यांक 8 (शनी) संयम, मोठ्या जबाबदाऱ्या आणि वयाच्या 32 नंतर स्थिर यश घडवतो.",
     innerVsOuter: [
@@ -2316,7 +2321,7 @@ export function getLocalizedMulankBhagyankPair(
     const mrOverride = PRIORITY_PAIR_OVERRIDES[`mr:${mulank}-${bhagyank}`];
     return {
       ...base,
-      title,
+      title: mrOverride?.title ?? title,
       description,
       keywords: mrKeywords,
       headline: `${mWord} ${mulank} आणि ${bWord} ${bhagyank} जोडी`,
@@ -2424,7 +2429,7 @@ export function getLocalizedMulankBhagyankPair(
     const hiOverride = PRIORITY_PAIR_OVERRIDES[`hi:${mulank}-${bhagyank}`];
     return {
       ...base,
-      title,
+      title: hiOverride?.title ?? title,
       description,
       keywords: hiKeywords,
       headline,
