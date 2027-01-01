@@ -58,8 +58,8 @@ export function Footer() {
               { label: getLoShuLocale(language).ui.crumb, to: localizePath("/loshu-grid-calculator", language) },
               { label: t("lfooter.n6"), to: localizePath("/guide/mulank-vs-bhagyank", language) },
               { label: t("guideHub.g3Title"), to: localizePath("/guide/numerology", language) },
-              ...(language === "en" || language === "hi" || language === "hinglish"
-                ? [{ label: t("lfooter.n7"), to: "/hi", hrefLang: "hi", localize: false, onClick: () => setLanguage("hi") }]
+              ...(language === "en"
+                ? [{ label: "Personal Year Calculator", to: "/personal-year-calculator", localize: false }]
                 : []),
             ]}
           />
@@ -117,10 +117,10 @@ export function Footer() {
             © {t("lfooter.copyright")}
           </div>
           <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-4">
-            {(language === "en" || language === "hi" || language === "hinglish") && (
+            {language === "en" && (
               <>
-                <Link to="/hi" hrefLang="hi" localize={false} onClick={() => setLanguage("hi")} className="inline-flex min-h-12 min-w-12 sm:min-h-0 sm:min-w-0 items-center justify-center px-2 hover:text-[#fffaf0] transition-colors">
-                  {t("lnav.hindiHub")}
+                <Link to="/personal-year-calculator" localize={false} className="inline-flex min-h-12 min-w-12 sm:min-h-0 sm:min-w-0 items-center justify-center px-2 hover:text-[#fffaf0] transition-colors">
+                  Personal Year
                 </Link>
                 <span aria-hidden="true">·</span>
               </>
