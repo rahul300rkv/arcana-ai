@@ -15,7 +15,6 @@ import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as ProfileRouteImport } from './routes/profile'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as NamankCalculatorRouteImport } from './routes/namank-calculator'
-import { Route as LoShuGridCalculatorRouteImport } from './routes/loshu-grid-calculator'
 import { Route as JournalRouteImport } from './routes/journal'
 import { Route as EditorialPolicyRouteImport } from './routes/editorial-policy'
 import { Route as DisclaimerRouteImport } from './routes/disclaimer'
@@ -23,10 +22,6 @@ import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as CookiePolicyRouteImport } from './routes/cookie-policy'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as BhagyankCalculatorRouteImport } from './routes/bhagyank-calculator'
-import { Route as CareerTarotReadingRouteImport } from './routes/career-tarot-reading'
-import { Route as MajorArcanaTarotCardsMeaningsRouteImport } from './routes/major-arcana-tarot-cards-meanings'
-import { Route as YesNoTarotRouteImport } from './routes/yes-no-tarot'
-import { Route as WhatDoReversedTarotCardsMeanRouteImport } from './routes/what-do-reversed-tarot-cards-mean'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as TarotIndexRouteImport } from './routes/tarot.index'
@@ -56,20 +51,6 @@ import { Route as GuideNumerologyRouteImport } from './routes/guide.numerology'
 import { Route as GuideMulankVsBhagyankRouteImport } from './routes/guide.mulank-vs-bhagyank'
 import { Route as GuideMajorArcanaMeaningsRouteImport } from './routes/guide.major-arcana-meanings'
 import { Route as GuideCelticCrossGuideRouteImport } from './routes/guide.celtic-cross-guide'
-import { Route as HiIndexRouteImport } from './routes/hi.index'
-import { Route as HiNumerologyMulankRouteImport } from './routes/hi.numerology.mulank'
-import { Route as HiNumerologySlugRouteImport } from './routes/hi.numerology.$slug'
-import { Route as NumerologyCompatibilityRouteImport } from './routes/numerology.compatibility'
-import { Route as TarotCombinationsIndexRouteImport } from './routes/tarot.combinations.index'
-import { Route as TarotCombinationsSlugRouteImport } from './routes/tarot.combinations.$slug'
-import { Route as LangSplatRouteImport } from './routes/$lang.$'
-import { Route as LangIndexRouteImport } from './routes/$lang.index'
-import { Route as LangAboutRouteImport } from './routes/$lang.about'
-import { Route as LangTarotIndexRouteImport } from './routes/$lang.tarot.index'
-import { Route as LangReadingIndexRouteImport } from './routes/$lang.reading.index'
-import { Route as LangNumerologyIndexRouteImport } from './routes/$lang.numerology.index'
-import { Route as LangNumerologyMulankRouteImport } from './routes/$lang.numerology.mulank'
-import { Route as LangGuideIndexRouteImport } from './routes/$lang.guide.index'
 
 const TermsRoute = TermsRouteImport.update({
   id: '/terms',
@@ -99,11 +80,6 @@ const PrivacyRoute = PrivacyRouteImport.update({
 const NamankCalculatorRoute = NamankCalculatorRouteImport.update({
   id: '/namank-calculator',
   path: '/namank-calculator',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LoShuGridCalculatorRoute = LoShuGridCalculatorRouteImport.update({
-  id: '/loshu-grid-calculator',
-  path: '/loshu-grid-calculator',
   getParentRoute: () => rootRouteImport,
 } as any)
 const JournalRoute = JournalRouteImport.update({
@@ -141,28 +117,6 @@ const BhagyankCalculatorRoute = BhagyankCalculatorRouteImport.update({
   path: '/bhagyank-calculator',
   getParentRoute: () => rootRouteImport,
 } as any)
-const CareerTarotReadingRoute = CareerTarotReadingRouteImport.update({
-  id: '/career-tarot-reading',
-  path: '/career-tarot-reading',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const MajorArcanaTarotCardsMeaningsRoute =
-  MajorArcanaTarotCardsMeaningsRouteImport.update({
-    id: '/major-arcana-tarot-cards-meanings',
-    path: '/major-arcana-tarot-cards-meanings',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const YesNoTarotRoute = YesNoTarotRouteImport.update({
-  id: '/yes-no-tarot',
-  path: '/yes-no-tarot',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const WhatDoReversedTarotCardsMeanRoute =
-  WhatDoReversedTarotCardsMeanRouteImport.update({
-    id: '/what-do-reversed-tarot-cards-mean',
-    path: '/what-do-reversed-tarot-cards-mean',
-    getParentRoute: () => rootRouteImport,
-  } as any)
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
@@ -309,98 +263,23 @@ const GuideCelticCrossGuideRoute = GuideCelticCrossGuideRouteImport.update({
   path: '/guide/celtic-cross-guide',
   getParentRoute: () => rootRouteImport,
 } as any)
-const HiIndexRoute = HiIndexRouteImport.update({
-  id: '/hi/',
-  path: '/hi/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const HiNumerologyMulankRoute = HiNumerologyMulankRouteImport.update({
-  id: '/hi/numerology/mulank',
-  path: '/hi/numerology/mulank',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const HiNumerologySlugRoute = HiNumerologySlugRouteImport.update({
-  id: '/hi/numerology/$slug',
-  path: '/hi/numerology/$slug',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const NumerologyCompatibilityRoute = NumerologyCompatibilityRouteImport.update({
-  id: '/numerology/compatibility',
-  path: '/numerology/compatibility',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const TarotCombinationsIndexRoute = TarotCombinationsIndexRouteImport.update({
-  id: '/tarot/combinations/',
-  path: '/tarot/combinations/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const TarotCombinationsSlugRoute = TarotCombinationsSlugRouteImport.update({
-  id: '/tarot/combinations/$slug',
-  path: '/tarot/combinations/$slug',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LangSplatRoute = LangSplatRouteImport.update({
-  id: '/$lang/$',
-  path: '/$lang/$',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LangIndexRoute = LangIndexRouteImport.update({
-  id: '/$lang/',
-  path: '/$lang/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LangAboutRoute = LangAboutRouteImport.update({
-  id: '/$lang/about',
-  path: '/$lang/about',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LangTarotIndexRoute = LangTarotIndexRouteImport.update({
-  id: '/$lang/tarot/',
-  path: '/$lang/tarot/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LangReadingIndexRoute = LangReadingIndexRouteImport.update({
-  id: '/$lang/reading/',
-  path: '/$lang/reading/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LangNumerologyIndexRoute = LangNumerologyIndexRouteImport.update({
-  id: '/$lang/numerology/',
-  path: '/$lang/numerology/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LangNumerologyMulankRoute = LangNumerologyMulankRouteImport.update({
-  id: '/$lang/numerology/mulank',
-  path: '/$lang/numerology/mulank',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LangGuideIndexRoute = LangGuideIndexRouteImport.update({
-  id: '/$lang/guide/',
-  path: '/$lang/guide/',
-  getParentRoute: () => rootRouteImport,
-} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/bhagyank-calculator': typeof BhagyankCalculatorRoute
-  '/career-tarot-reading': typeof CareerTarotReadingRoute
   '/contact': typeof ContactRoute
   '/cookie-policy': typeof CookiePolicyRoute
   '/dashboard': typeof DashboardRoute
   '/disclaimer': typeof DisclaimerRoute
   '/editorial-policy': typeof EditorialPolicyRoute
   '/journal': typeof JournalRoute
-  '/loshu-grid-calculator': typeof LoShuGridCalculatorRoute
-  '/major-arcana-tarot-cards-meanings': typeof MajorArcanaTarotCardsMeaningsRoute
   '/namank-calculator': typeof NamankCalculatorRoute
   '/privacy': typeof PrivacyRoute
   '/profile': typeof ProfileRoute
   '/settings': typeof SettingsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
-  '/what-do-reversed-tarot-cards-mean': typeof WhatDoReversedTarotCardsMeanRoute
-  '/yes-no-tarot': typeof YesNoTarotRoute
   '/guide/celtic-cross-guide': typeof GuideCelticCrossGuideRoute
   '/guide/major-arcana-meanings': typeof GuideMajorArcanaMeaningsRoute
   '/guide/mulank-vs-bhagyank': typeof GuideMulankVsBhagyankRoute
@@ -425,45 +304,26 @@ export interface FileRoutesByFullPath {
   '/tarot/three-card': typeof TarotThreeCardRoute
   '/tarot/yes-no': typeof TarotYesNoRoute
   '/guide/': typeof GuideIndexRoute
-  '/hi/': typeof HiIndexRoute
-  '/hi/numerology/$slug': typeof HiNumerologySlugRoute
-  '/hi/numerology/mulank': typeof HiNumerologyMulankRoute
-  '/numerology/compatibility': typeof NumerologyCompatibilityRoute
   '/numerology/': typeof NumerologyIndexRoute
   '/reading/': typeof ReadingIndexRoute
   '/tarot/': typeof TarotIndexRoute
-  '/tarot/combinations/': typeof TarotCombinationsIndexRoute
-  '/tarot/combinations/$slug': typeof TarotCombinationsSlugRoute
-  '/$lang/$': typeof LangSplatRoute
-  '/$lang/': typeof LangIndexRoute
-  '/$lang/about': typeof LangAboutRoute
-  '/$lang/tarot/': typeof LangTarotIndexRoute
-  '/$lang/reading/': typeof LangReadingIndexRoute
-  '/$lang/numerology/': typeof LangNumerologyIndexRoute
-  '/$lang/numerology/mulank': typeof LangNumerologyMulankRoute
-  '/$lang/guide/': typeof LangGuideIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/bhagyank-calculator': typeof BhagyankCalculatorRoute
-  '/career-tarot-reading': typeof CareerTarotReadingRoute
   '/contact': typeof ContactRoute
   '/cookie-policy': typeof CookiePolicyRoute
   '/dashboard': typeof DashboardRoute
   '/disclaimer': typeof DisclaimerRoute
   '/editorial-policy': typeof EditorialPolicyRoute
   '/journal': typeof JournalRoute
-  '/loshu-grid-calculator': typeof LoShuGridCalculatorRoute
-  '/major-arcana-tarot-cards-meanings': typeof MajorArcanaTarotCardsMeaningsRoute
   '/namank-calculator': typeof NamankCalculatorRoute
   '/privacy': typeof PrivacyRoute
   '/profile': typeof ProfileRoute
   '/settings': typeof SettingsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
-  '/what-do-reversed-tarot-cards-mean': typeof WhatDoReversedTarotCardsMeanRoute
-  '/yes-no-tarot': typeof YesNoTarotRoute
   '/guide/celtic-cross-guide': typeof GuideCelticCrossGuideRoute
   '/guide/major-arcana-meanings': typeof GuideMajorArcanaMeaningsRoute
   '/guide/mulank-vs-bhagyank': typeof GuideMulankVsBhagyankRoute
@@ -488,46 +348,27 @@ export interface FileRoutesByTo {
   '/tarot/three-card': typeof TarotThreeCardRoute
   '/tarot/yes-no': typeof TarotYesNoRoute
   '/guide': typeof GuideIndexRoute
-  '/hi': typeof HiIndexRoute
-  '/hi/numerology/$slug': typeof HiNumerologySlugRoute
-  '/hi/numerology/mulank': typeof HiNumerologyMulankRoute
-  '/numerology/compatibility': typeof NumerologyCompatibilityRoute
   '/numerology': typeof NumerologyIndexRoute
   '/reading': typeof ReadingIndexRoute
   '/tarot': typeof TarotIndexRoute
-  '/tarot/combinations': typeof TarotCombinationsIndexRoute
-  '/tarot/combinations/$slug': typeof TarotCombinationsSlugRoute
-  '/$lang/$': typeof LangSplatRoute
-  '/$lang': typeof LangIndexRoute
-  '/$lang/about': typeof LangAboutRoute
-  '/$lang/tarot': typeof LangTarotIndexRoute
-  '/$lang/reading': typeof LangReadingIndexRoute
-  '/$lang/numerology': typeof LangNumerologyIndexRoute
-  '/$lang/numerology/mulank': typeof LangNumerologyMulankRoute
-  '/$lang/guide': typeof LangGuideIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/bhagyank-calculator': typeof BhagyankCalculatorRoute
-  '/career-tarot-reading': typeof CareerTarotReadingRoute
   '/contact': typeof ContactRoute
   '/cookie-policy': typeof CookiePolicyRoute
   '/dashboard': typeof DashboardRoute
   '/disclaimer': typeof DisclaimerRoute
   '/editorial-policy': typeof EditorialPolicyRoute
   '/journal': typeof JournalRoute
-  '/loshu-grid-calculator': typeof LoShuGridCalculatorRoute
-  '/major-arcana-tarot-cards-meanings': typeof MajorArcanaTarotCardsMeaningsRoute
   '/namank-calculator': typeof NamankCalculatorRoute
   '/privacy': typeof PrivacyRoute
   '/profile': typeof ProfileRoute
   '/settings': typeof SettingsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
-  '/what-do-reversed-tarot-cards-mean': typeof WhatDoReversedTarotCardsMeanRoute
-  '/yes-no-tarot': typeof YesNoTarotRoute
   '/guide/celtic-cross-guide': typeof GuideCelticCrossGuideRoute
   '/guide/major-arcana-meanings': typeof GuideMajorArcanaMeaningsRoute
   '/guide/mulank-vs-bhagyank': typeof GuideMulankVsBhagyankRoute
@@ -552,23 +393,9 @@ export interface FileRoutesById {
   '/tarot/three-card': typeof TarotThreeCardRoute
   '/tarot/yes-no': typeof TarotYesNoRoute
   '/guide/': typeof GuideIndexRoute
-  '/hi/': typeof HiIndexRoute
-  '/hi/numerology/$slug': typeof HiNumerologySlugRoute
-  '/hi/numerology/mulank': typeof HiNumerologyMulankRoute
-  '/numerology/compatibility': typeof NumerologyCompatibilityRoute
   '/numerology/': typeof NumerologyIndexRoute
   '/reading/': typeof ReadingIndexRoute
   '/tarot/': typeof TarotIndexRoute
-  '/tarot/combinations/': typeof TarotCombinationsIndexRoute
-  '/tarot/combinations/$slug': typeof TarotCombinationsSlugRoute
-  '/$lang/$': typeof LangSplatRoute
-  '/$lang/': typeof LangIndexRoute
-  '/$lang/about': typeof LangAboutRoute
-  '/$lang/tarot/': typeof LangTarotIndexRoute
-  '/$lang/reading/': typeof LangReadingIndexRoute
-  '/$lang/numerology/': typeof LangNumerologyIndexRoute
-  '/$lang/numerology/mulank': typeof LangNumerologyMulankRoute
-  '/$lang/guide/': typeof LangGuideIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -576,23 +403,18 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/bhagyank-calculator'
-    | '/career-tarot-reading'
     | '/contact'
     | '/cookie-policy'
     | '/dashboard'
     | '/disclaimer'
     | '/editorial-policy'
     | '/journal'
-    | '/loshu-grid-calculator'
-    | '/major-arcana-tarot-cards-meanings'
     | '/namank-calculator'
     | '/privacy'
     | '/profile'
     | '/settings'
     | '/sitemap.xml'
     | '/terms'
-    | '/what-do-reversed-tarot-cards-mean'
-    | '/yes-no-tarot'
     | '/guide/celtic-cross-guide'
     | '/guide/major-arcana-meanings'
     | '/guide/mulank-vs-bhagyank'
@@ -617,45 +439,26 @@ export interface FileRouteTypes {
     | '/tarot/three-card'
     | '/tarot/yes-no'
     | '/guide/'
-    | '/hi/'
-    | '/hi/numerology/$slug'
-    | '/hi/numerology/mulank'
-    | '/numerology/compatibility'
     | '/numerology/'
     | '/reading/'
     | '/tarot/'
-    | '/tarot/combinations/'
-    | '/tarot/combinations/$slug'
-    | '/$lang/$'
-    | '/$lang/'
-    | '/$lang/about'
-    | '/$lang/tarot/'
-    | '/$lang/reading/'
-    | '/$lang/numerology/'
-    | '/$lang/numerology/mulank'
-    | '/$lang/guide/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/about'
     | '/bhagyank-calculator'
-    | '/career-tarot-reading'
     | '/contact'
     | '/cookie-policy'
     | '/dashboard'
     | '/disclaimer'
     | '/editorial-policy'
     | '/journal'
-    | '/loshu-grid-calculator'
-    | '/major-arcana-tarot-cards-meanings'
     | '/namank-calculator'
     | '/privacy'
     | '/profile'
     | '/settings'
     | '/sitemap.xml'
     | '/terms'
-    | '/what-do-reversed-tarot-cards-mean'
-    | '/yes-no-tarot'
     | '/guide/celtic-cross-guide'
     | '/guide/major-arcana-meanings'
     | '/guide/mulank-vs-bhagyank'
@@ -680,45 +483,26 @@ export interface FileRouteTypes {
     | '/tarot/three-card'
     | '/tarot/yes-no'
     | '/guide'
-    | '/hi'
-    | '/hi/numerology/$slug'
-    | '/hi/numerology/mulank'
-    | '/numerology/compatibility'
     | '/numerology'
     | '/reading'
     | '/tarot'
-    | '/tarot/combinations'
-    | '/tarot/combinations/$slug'
-    | '/$lang/$'
-    | '/$lang'
-    | '/$lang/about'
-    | '/$lang/tarot'
-    | '/$lang/reading'
-    | '/$lang/numerology'
-    | '/$lang/numerology/mulank'
-    | '/$lang/guide'
   id:
     | '__root__'
     | '/'
     | '/about'
     | '/bhagyank-calculator'
-    | '/career-tarot-reading'
     | '/contact'
     | '/cookie-policy'
     | '/dashboard'
     | '/disclaimer'
     | '/editorial-policy'
     | '/journal'
-    | '/loshu-grid-calculator'
-    | '/major-arcana-tarot-cards-meanings'
     | '/namank-calculator'
     | '/privacy'
     | '/profile'
     | '/settings'
     | '/sitemap.xml'
     | '/terms'
-    | '/what-do-reversed-tarot-cards-mean'
-    | '/yes-no-tarot'
     | '/guide/celtic-cross-guide'
     | '/guide/major-arcana-meanings'
     | '/guide/mulank-vs-bhagyank'
@@ -743,45 +527,27 @@ export interface FileRouteTypes {
     | '/tarot/three-card'
     | '/tarot/yes-no'
     | '/guide/'
-    | '/hi/'
-    | '/hi/numerology/$slug'
-    | '/hi/numerology/mulank'
-    | '/numerology/compatibility'
     | '/numerology/'
     | '/reading/'
     | '/tarot/'
-    | '/tarot/combinations/'
-    | '/tarot/combinations/$slug'
-    | '/$lang/$'
-    | '/$lang/'
-    | '/$lang/about'
-    | '/$lang/tarot/'
-    | '/$lang/reading/'
-    | '/$lang/numerology/'
-    | '/$lang/numerology/mulank'
-    | '/$lang/guide/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   BhagyankCalculatorRoute: typeof BhagyankCalculatorRoute
-  CareerTarotReadingRoute: typeof CareerTarotReadingRoute
   ContactRoute: typeof ContactRoute
   CookiePolicyRoute: typeof CookiePolicyRoute
   DashboardRoute: typeof DashboardRoute
   DisclaimerRoute: typeof DisclaimerRoute
   EditorialPolicyRoute: typeof EditorialPolicyRoute
   JournalRoute: typeof JournalRoute
-  MajorArcanaTarotCardsMeaningsRoute: typeof MajorArcanaTarotCardsMeaningsRoute
   NamankCalculatorRoute: typeof NamankCalculatorRoute
   PrivacyRoute: typeof PrivacyRoute
   ProfileRoute: typeof ProfileRoute
   SettingsRoute: typeof SettingsRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TermsRoute: typeof TermsRoute
-  WhatDoReversedTarotCardsMeanRoute: typeof WhatDoReversedTarotCardsMeanRoute
-  YesNoTarotRoute: typeof YesNoTarotRoute
   GuideCelticCrossGuideRoute: typeof GuideCelticCrossGuideRoute
   GuideMajorArcanaMeaningsRoute: typeof GuideMajorArcanaMeaningsRoute
   GuideMulankVsBhagyankRoute: typeof GuideMulankVsBhagyankRoute
@@ -806,23 +572,9 @@ export interface RootRouteChildren {
   TarotThreeCardRoute: typeof TarotThreeCardRoute
   TarotYesNoRoute: typeof TarotYesNoRoute
   GuideIndexRoute: typeof GuideIndexRoute
-  HiIndexRoute: typeof HiIndexRoute
-  HiNumerologyMulankRoute: typeof HiNumerologyMulankRoute
-  HiNumerologySlugRoute: typeof HiNumerologySlugRoute
-  NumerologyCompatibilityRoute: typeof NumerologyCompatibilityRoute
   NumerologyIndexRoute: typeof NumerologyIndexRoute
   ReadingIndexRoute: typeof ReadingIndexRoute
   TarotIndexRoute: typeof TarotIndexRoute
-  TarotCombinationsIndexRoute: typeof TarotCombinationsIndexRoute
-  TarotCombinationsSlugRoute: typeof TarotCombinationsSlugRoute
-  LangSplatRoute: typeof LangSplatRoute
-  LangIndexRoute: typeof LangIndexRoute
-  LangAboutRoute: typeof LangAboutRoute
-  LangTarotIndexRoute: typeof LangTarotIndexRoute
-  LangReadingIndexRoute: typeof LangReadingIndexRoute
-  LangNumerologyIndexRoute: typeof LangNumerologyIndexRoute
-  LangNumerologyMulankRoute: typeof LangNumerologyMulankRoute
-  LangGuideIndexRoute: typeof LangGuideIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -867,13 +619,6 @@ declare module '@tanstack/react-router' {
       path: '/namank-calculator'
       fullPath: '/namank-calculator'
       preLoaderRoute: typeof NamankCalculatorRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/loshu-grid-calculator': {
-      id: '/loshu-grid-calculator'
-      path: '/loshu-grid-calculator'
-      fullPath: '/loshu-grid-calculator'
-      preLoaderRoute: typeof LoShuGridCalculatorRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/journal': {
@@ -923,34 +668,6 @@ declare module '@tanstack/react-router' {
       path: '/bhagyank-calculator'
       fullPath: '/bhagyank-calculator'
       preLoaderRoute: typeof BhagyankCalculatorRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/career-tarot-reading': {
-      id: '/career-tarot-reading'
-      path: '/career-tarot-reading'
-      fullPath: '/career-tarot-reading'
-      preLoaderRoute: typeof CareerTarotReadingRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/major-arcana-tarot-cards-meanings': {
-      id: '/major-arcana-tarot-cards-meanings'
-      path: '/major-arcana-tarot-cards-meanings'
-      fullPath: '/major-arcana-tarot-cards-meanings'
-      preLoaderRoute: typeof MajorArcanaTarotCardsMeaningsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/what-do-reversed-tarot-cards-mean': {
-      id: '/what-do-reversed-tarot-cards-mean'
-      path: '/what-do-reversed-tarot-cards-mean'
-      fullPath: '/what-do-reversed-tarot-cards-mean'
-      preLoaderRoute: typeof WhatDoReversedTarotCardsMeanRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/yes-no-tarot': {
-      id: '/yes-no-tarot'
-      path: '/yes-no-tarot'
-      fullPath: '/yes-no-tarot'
-      preLoaderRoute: typeof YesNoTarotRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/about': {
@@ -1156,104 +873,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GuideCelticCrossGuideRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/hi/': {
-      id: '/hi/'
-      path: '/hi'
-      fullPath: '/hi/'
-      preLoaderRoute: typeof HiIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/hi/numerology/mulank': {
-      id: '/hi/numerology/mulank'
-      path: '/hi/numerology/mulank'
-      fullPath: '/hi/numerology/mulank'
-      preLoaderRoute: typeof HiNumerologyMulankRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/hi/numerology/$slug': {
-      id: '/hi/numerology/$slug'
-      path: '/hi/numerology/$slug'
-      fullPath: '/hi/numerology/$slug'
-      preLoaderRoute: typeof HiNumerologySlugRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/numerology/compatibility': {
-      id: '/numerology/compatibility'
-      path: '/numerology/compatibility'
-      fullPath: '/numerology/compatibility'
-      preLoaderRoute: typeof NumerologyCompatibilityRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/tarot/combinations/': {
-      id: '/tarot/combinations/'
-      path: '/tarot/combinations'
-      fullPath: '/tarot/combinations/'
-      preLoaderRoute: typeof TarotCombinationsIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/tarot/combinations/$slug': {
-      id: '/tarot/combinations/$slug'
-      path: '/tarot/combinations/$slug'
-      fullPath: '/tarot/combinations/$slug'
-      preLoaderRoute: typeof TarotCombinationsSlugRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/$lang/$': {
-      id: '/$lang/$'
-      path: '/$lang/$'
-      fullPath: '/$lang/$'
-      preLoaderRoute: typeof LangSplatRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/$lang/': {
-      id: '/$lang/'
-      path: '/$lang'
-      fullPath: '/$lang/'
-      preLoaderRoute: typeof LangIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/$lang/about': {
-      id: '/$lang/about'
-      path: '/$lang/about'
-      fullPath: '/$lang/about'
-      preLoaderRoute: typeof LangAboutRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/$lang/tarot/': {
-      id: '/$lang/tarot/'
-      path: '/$lang/tarot'
-      fullPath: '/$lang/tarot/'
-      preLoaderRoute: typeof LangTarotIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/$lang/reading/': {
-      id: '/$lang/reading/'
-      path: '/$lang/reading'
-      fullPath: '/$lang/reading/'
-      preLoaderRoute: typeof LangReadingIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/$lang/numerology/': {
-      id: '/$lang/numerology/'
-      path: '/$lang/numerology'
-      fullPath: '/$lang/numerology/'
-      preLoaderRoute: typeof LangNumerologyIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/$lang/numerology/mulank': {
-      id: '/$lang/numerology/mulank'
-      path: '/$lang/numerology/mulank'
-      fullPath: '/$lang/numerology/mulank'
-      preLoaderRoute: typeof LangNumerologyMulankRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/$lang/guide/': {
-      id: '/$lang/guide/'
-      path: '/$lang/guide'
-      fullPath: '/$lang/guide/'
-      preLoaderRoute: typeof LangGuideIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
   }
 }
 
@@ -1261,23 +880,18 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   BhagyankCalculatorRoute: BhagyankCalculatorRoute,
-  CareerTarotReadingRoute: CareerTarotReadingRoute,
   ContactRoute: ContactRoute,
   CookiePolicyRoute: CookiePolicyRoute,
   DashboardRoute: DashboardRoute,
   DisclaimerRoute: DisclaimerRoute,
   EditorialPolicyRoute: EditorialPolicyRoute,
   JournalRoute: JournalRoute,
-  MajorArcanaTarotCardsMeaningsRoute: MajorArcanaTarotCardsMeaningsRoute,
-  LoShuGridCalculatorRoute: LoShuGridCalculatorRoute,
   NamankCalculatorRoute: NamankCalculatorRoute,
   PrivacyRoute: PrivacyRoute,
   ProfileRoute: ProfileRoute,
   SettingsRoute: SettingsRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   TermsRoute: TermsRoute,
-  WhatDoReversedTarotCardsMeanRoute: WhatDoReversedTarotCardsMeanRoute,
-  YesNoTarotRoute: YesNoTarotRoute,
   GuideCelticCrossGuideRoute: GuideCelticCrossGuideRoute,
   GuideMajorArcanaMeaningsRoute: GuideMajorArcanaMeaningsRoute,
   GuideMulankVsBhagyankRoute: GuideMulankVsBhagyankRoute,
@@ -1302,31 +916,20 @@ const rootRouteChildren: RootRouteChildren = {
   TarotThreeCardRoute: TarotThreeCardRoute,
   TarotYesNoRoute: TarotYesNoRoute,
   GuideIndexRoute: GuideIndexRoute,
-  HiIndexRoute: HiIndexRoute,
-  HiNumerologyMulankRoute: HiNumerologyMulankRoute,
-  HiNumerologySlugRoute: HiNumerologySlugRoute,
-  NumerologyCompatibilityRoute: NumerologyCompatibilityRoute,
   NumerologyIndexRoute: NumerologyIndexRoute,
   ReadingIndexRoute: ReadingIndexRoute,
   TarotIndexRoute: TarotIndexRoute,
-  TarotCombinationsIndexRoute: TarotCombinationsIndexRoute,
-  TarotCombinationsSlugRoute: TarotCombinationsSlugRoute,
-  LangSplatRoute: LangSplatRoute,
-  LangIndexRoute: LangIndexRoute,
-  LangAboutRoute: LangAboutRoute,
-  LangTarotIndexRoute: LangTarotIndexRoute,
-  LangReadingIndexRoute: LangReadingIndexRoute,
-  LangNumerologyIndexRoute: LangNumerologyIndexRoute,
-  LangNumerologyMulankRoute: LangNumerologyMulankRoute,
-  LangGuideIndexRoute: LangGuideIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
 
 import type { getRouter } from './router.tsx'
-declare module '@tanstack/react-router' {
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
   interface Register {
+    ssr: true
     router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
   }
 }
