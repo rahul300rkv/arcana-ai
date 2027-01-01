@@ -817,6 +817,11 @@ export const MAJOR_DEEP_DIVES: Record<string, TarotDeepDive> = {
           meaning:
             "There IS a real road forward through uncertainty—it simply rewards slow, alert steps instead of sprinting blind.",
         },
+        {
+          detail: "15 falling yods beneath the combined moon face",
+          meaning:
+            "The golden droplets shaped like the Hebrew letter yod symbolize subtle insight, intuition, and emotional inspiration drifting quietly through an uncertain night.",
+        },
       ],
     },
     compareCards: [
@@ -831,6 +836,18 @@ export const MAJOR_DEEP_DIVES: Record<string, TarotDeepDive> = {
         name: "Seven of Cups",
         difference:
           "Seven of Cups tempts with shiny distracting options. The Moon shrouds the actual terrain in mist and projection.",
+      },
+      {
+        slug: "the-sun",
+        name: "The Sun",
+        difference:
+          "The Sun brings direct daylight clarity, warmth, and plain truth. The Moon sits right before it—dimmer lighting where facts still need checking.",
+      },
+      {
+        slug: "the-star",
+        name: "The Star",
+        difference:
+          "The Star radiates calm recovery and steady hope after a hard turn. The Moon introduces doubt and emotional fog before dawn breaks.",
       },
     ],
     spreadScenarios: [

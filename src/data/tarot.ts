@@ -60,10 +60,17 @@ export interface TarotPage {
   upright: string[];
   reversed: string[];
   love: string[];
+  loveDetail?: { upright: string[]; reversed: string[] };
   career: string[];
+  careerDetail?: { upright: string[]; reversed: string[] };
   finance: string[];
+  financeDetail?: { upright: string[]; reversed: string[] };
+  asFeelings?: { upright: string[]; reversed: string[] };
+  asActions?: { upright: string[]; reversed: string[] };
+  intuitionVsAnxiety?: string[];
   health: string[];
   spiritual: string[];
+  directAnswer?: string;
   yesNo: YesNo;
   yesNoText: string;
   yesNoReversed: YesNo;
@@ -133,6 +140,10 @@ const KEYWORD_OVERRIDES: Record<string, { upright: string[]; reversed: string[] 
   "major-17": {
     upright: ["Hope", "Renewal", "Quiet faith", "Inspiration", "Serenity"],
     reversed: ["Self-doubt", "Discouragement", "Creative fatigue", "Blocked optimism", "Disconnection"],
+  },
+  "major-18": {
+    upright: ["Illusion", "Intuition", "Uncertainty", "Confusion", "Fear", "Subconscious"],
+    reversed: ["Release of fear", "Clarity returning", "Secrets revealed", "Repressed emotion", "Understanding"],
   },
   "swords-nine": {
     upright: ["Overthinking", "Nighttime worry", "Anxiety", "Guilt", "Mental strain"],
@@ -345,12 +356,14 @@ function buildPage(card: TarotCard, all: TarotCard[]): TarotPage {
   const outcomeUpright = buildOutcomeUpright(card, unique.timeline[2], uprightKeywords);
   const outcomeReversed = buildOutcomeReversed(card, reversedKeywords);
 
-  const yesNoReversedText = getYesNoExplanation(card, true, yesNoRevValue);
+  const yesNoReversedText =
+    unique.yesNoReversedText ?? getYesNoExplanation(card, true, yesNoRevValue);
   const displayPair = altName ? `${card.name} (${altName})` : card.name;
   const pickCardTitle = (candidates: string[]) =>
     candidates.find((c) => c.length <= 52) ?? candidates[candidates.length - 1];
   const title =
-    slug === "wheel-of-fortune"
+    unique.seoTitle ??
+    (slug === "wheel-of-fortune"
       ? "Wheel of Fortune: Meaning, Card of the Day & Yes/No"
       : slug === "strength"
         ? "Strength (8) Reversed Keywords, Meaning & Yes/No"
@@ -367,24 +380,27 @@ function buildPage(card: TarotCard, all: TarotCard[]): TarotPage {
               `${card.name}: Reversed Keywords & Yes/No`,
               `${card.name} Meaning: Keywords & Yes/No`,
               `${card.name} Meaning: Reversed & Yes/No`,
-            ]);
+            ]));
   const candidate1 = `${displayPair} tarot meaning & Card of the Day: upright (${card.uprightMeaning.toLowerCase()}) & reversed (${card.reversedMeaning.toLowerCase()}), love & Yes/No.`;
   const candidate2 = `${displayPair} tarot meaning, Card of the Day, upright & reversed keywords (${card.reversedMeaning.toLowerCase()}), love & Yes/No.`;
   const candidate3 = `${displayPair} tarot meaning, Card of the Day, love, career, upright & reversed keywords & Yes/No.`;
   let description =
-    slug === "strength"
+    unique.seoDescription ??
+    (slug === "strength"
       ? "Strength (8) tarot card meaning & reversed keywords: self-doubt, inner weakness, insecurity, low energy, raw emotion, impatience. Love, career & Yes/No."
       : candidate1.length <= 158
         ? candidate1
         : candidate2.length <= 158
           ? candidate2
-          : candidate3;
-  if (description.length > 158) {
-    const cut = description.slice(0, 157);
-    const sp = cut.lastIndexOf(" ");
-    description = `${(sp > 110 ? cut.slice(0, sp) : cut).replace(/[,;:\-—\s]+$/, "")}.`;
-  } else if (description.length < 115) {
-    description = `${description} Free Rider–Waite–Smith guide.`;
+          : candidate3);
+  if (!unique.seoDescription) {
+    if (description.length > 158) {
+      const cut = description.slice(0, 157);
+      const sp = cut.lastIndexOf(" ");
+      description = `${(sp > 110 ? cut.slice(0, sp) : cut).replace(/[,;:\-—\s]+$/, "")}.`;
+    } else if (description.length < 115) {
+      description = `${description} Free Rider–Waite–Smith guide.`;
+    }
   }
   const intro = altName
     ? `${altName} (also known as ${card.name}) brings themes of ${card.keywords.join(", ").toLowerCase()} through Rider–Waite–Smith symbolism, ${a.element} energy, and ${a.planet} in ${a.zodiac}.`
@@ -459,10 +475,17 @@ function buildPage(card: TarotCard, all: TarotCard[]): TarotPage {
     upright: [...unique.upright],
     reversed: [...unique.reversed],
     love: [...unique.love],
+    ...(unique.loveDetail ? { loveDetail: unique.loveDetail } : {}),
     career: [...unique.career],
+    ...(unique.careerDetail ? { careerDetail: unique.careerDetail } : {}),
     finance: [...unique.finance],
+    ...(unique.financeDetail ? { financeDetail: unique.financeDetail } : {}),
+    ...(unique.asFeelings ? { asFeelings: unique.asFeelings } : {}),
+    ...(unique.asActions ? { asActions: unique.asActions } : {}),
+    ...(unique.intuitionVsAnxiety ? { intuitionVsAnxiety: unique.intuitionVsAnxiety } : {}),
     health: [...unique.health],
     spiritual: [...unique.spiritual],
+    ...(unique.directAnswer ? { directAnswer: unique.directAnswer } : {}),
     yesNo: yesNoValue,
     yesNoText: unique.yesNoText,
     yesNoReversed: yesNoRevValue,
@@ -485,12 +508,22 @@ function buildPage(card: TarotCard, all: TarotCard[]): TarotPage {
     updated: TAROT_UPDATED,
   };
 
+  const extraText = [
+    cardOfTheDay.energy,
+    cardOfTheDay.leanInto,
+    cardOfTheDay.watchOutFor,
+    unique.directAnswer ?? "",
+    ...(unique.loveDetail ? [...unique.loveDetail.upright, ...unique.loveDetail.reversed] : []),
+    ...(unique.careerDetail ? [...unique.careerDetail.upright, ...unique.careerDetail.reversed] : []),
+    ...(unique.financeDetail ? [...unique.financeDetail.upright, ...unique.financeDetail.reversed] : []),
+    ...(unique.asFeelings ? [...unique.asFeelings.upright, ...unique.asFeelings.reversed] : []),
+    ...(unique.asActions ? [...unique.asActions.upright, ...unique.asActions.reversed] : []),
+    ...(unique.intuitionVsAnxiety ?? []),
+  ].join(" ");
   const wordCount =
     countWords(base) +
     countDeepDiveWords(deepDive) +
-    `${cardOfTheDay.energy} ${cardOfTheDay.leanInto} ${cardOfTheDay.watchOutFor}`
-      .split(/\s+/)
-      .filter(Boolean).length;
+    extraText.split(/\s+/).filter(Boolean).length;
   return { ...base, wordCount, readingMinutes: Math.max(4, Math.round(wordCount / 200)) };
 }
 
