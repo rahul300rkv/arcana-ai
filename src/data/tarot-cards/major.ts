@@ -53,7 +53,8 @@ export const MAJOR_UNIQUE: Record<string, UniqueCardCopy> = {
     ],
     meditation:
       "Picture standing on sunlit mountain turf with a gentle breeze clearing mental clutter. Breathe in fresh air like a first morning abroad, letting go of heavy scripts as you exhale, until curiosity feels lighter than certainty.",
-    affirmation: "I step toward unfamiliar horizons with clear eyes, an open heart, and steady ground beneath my feet.",
+    affirmation:
+      "I step toward unfamiliar horizons with clear eyes, an open heart, and steady ground beneath my feet.",
     faqs: [
       {
         question: "Why is The Fool numbered 0 instead of 1?",
@@ -826,7 +827,8 @@ export const MAJOR_UNIQUE: Record<string, UniqueCardCopy> = {
     ],
     meditation:
       "Observe thoughts and external events turning smoothly like constellations around a calm fixed polar star inside your chest.",
-    affirmation: "I stay centered at the quiet hub, welcoming timely change with courage and grace.",
+    affirmation:
+      "I stay centered at the quiet hub, welcoming timely change with courage and grace.",
     faqs: [
       {
         question: "What are the winged creatures in the four corners of Wheel of Fortune?",
@@ -1383,40 +1385,109 @@ export const MAJOR_UNIQUE: Record<string, UniqueCardCopy> = {
     ],
   },
   "major-18": {
+    seoTitle: "The Moon Tarot Card Meaning: Upright, Reversed & Yes/No",
+    seoDescription:
+      "What does The Moon tarot card mean? Upright & reversed meanings, love, career, money, feelings, actions, yods symbolism, and Yes/No.",
+    directAnswer:
+      "The Moon tarot card (XVIII) represents uncertainty, intuition, vivid dreams, and the subconscious mind—a reminder that not everything is as clear as it looks right now. Upright, it highlights foggy facts, hidden currents, or fears distorting judgment, inviting you to slow down and verify details. Reversed, it reflects the mist lifting: confusion clears, buried truths surface, and lingering worry begins to ease. Treat tarot as reflection and entertainment, not a guarantee of outcomes.",
     overview: [
-      "The Moon (XVIII) illuminates a mysterious winding path emerging straight out of dark primordial waters (crawled by a cautious crayfish) passing between a domestic dog and an untamed wolf barking toward twin distant stone towers into shadowy mountain valleys. High overhead a somber face shines inside crescent light surrounded by falling dewdrops of mystery.",
-      "Governed by Pisces and Water, Key 18 governs twilight zones where logic dims: deep intuition, vivid dreams, unhealed anxieties, optical illusions, and half-truths hiding along foggy bends.",
+      "The Moon (XVIII) shows a winding dirt path emerging straight from a dark pool of the subconscious, where a lone crayfish crawls toward dry land. Flanked by a tame domestic dog and a wild howling wolf, the narrow road slips between twin stone towers and winds toward two distant mountains. Overhead, a luminous combined full-and-crescent moon gazes somberly downward as 15 golden yods (droplets shaped like the Hebrew letter yod) drift down through the night air.",
+      "Traditionally associated with Pisces and the element of Water, Key 18 governs twilight seasons when plain logic runs thin. It brings dreams, unspoken feelings, optical illusions, and half-truths into focus—not to frighten you, but to show how much clearer life looks once you pause, observe, and let the mist clear.",
     ],
     upright: [
-      "Upright signals foggy uncertainty, misleading impressions, heightened emotional sensitivity, and hidden background currents requiring cautious footing rather than blind leaps.",
-      "Notice the narrow sunlit trail keeps winding safely past wolves and towers alike: walk steadily one calm step at a time while checking facts cleanly in daylight.",
+      "Upright, The Moon points to a phase where key facts feel incomplete, signals seem mixed, or imagination fills in the blanks with worst-case stories. You may sense something shifting beneath the surface without yet having concrete proof. Rather than forcing fast answers, this card encourages patience, quiet observation, and checking assumptions in daylight.",
+      "Look closely at the narrow golden path winding past the dog, wolf, and twin towers: there is still a safe road forward through uncertainty. Walk it one thoughtful step at a time, listening to calm intuition while resisting the urge to leap blindly or freeze in panic.",
     ],
     reversed: [
-      "Reversed shines sharp morning sun across lingering fog: buried truths surface, creeping paranoia lifts cleanly, confusing lies unravel, or long-denied feelings finally break free.",
-      "Alternatively, avoid stuffing unsettling intuition back under carpets just to stay comfortable.",
+      "Reversed, The Moon suggests daylight finally breaking across lingering fog. Misunderstandings clear up, missing details arrive, or buried feelings you kept pushing aside come gently into the open. When deception or self-doubt has shaped a situation, this turn often marks the moment reality becomes easier to see.",
+      "On a quieter level, The Moon reversed can also highlight keeping anxieties bottled up or dismissing genuine unease simply because you want to stay comfortable. Naming a worry plainly—either on paper or in a calm conversation—takes away much of its power.",
     ],
     love: [
-      "In love, Key 18 evokes overwhelming romantic mystique alongside projections, mixed signals, lingering past triggers, or unspoken insecurities clouding real perception.",
-      "Reversed helps clear illusions quickly so true honest footing appears.",
+      "In love, The Moon upright evokes strong emotional pull alongside mixed signals, assumptions, and unspoken fears. For singles, take new connections slowly until actions consistently match words; for couples, gentle honesty clears projections faster than guessing.",
+      "Reversed, the fog begins to lift: hidden feelings, misunderstandings, or past relationship triggers surface so both people can respond to what is actually true.",
     ],
+    loveDetail: {
+      upright: [
+        "Upright, The Moon in love highlights confusion, heightened sensitivity, or things left unsaid. If you are in a relationship, past insecurities or unspoken doubts can easily turn a minor delay in communication into a full worst-case story. Ask directly rather than reading between the lines.",
+        "If you are single, this card reflects strong mystique and romantic daydreaming alongside unclear motives. Enjoy getting to know someone gradually, and give yourself time to watch whether steady behavior matches early charm.",
+      ],
+      reversed: [
+        "Reversed, The Moon in love signals confusion clearing and honest truth coming into focus. Lingering misunderstandings between partners can finally be unpacked, and quiet fears lose their grip once both people speak plainly.",
+        "If someone was giving mixed signals or holding back their real intentions, reversed Moon suggests reality becomes harder to hide—helping you move forward with clearer eyes, whether that means deeper trust or a clean boundary.",
+      ],
+    },
     career: [
-      "At work, unconfirmed rumors, vague project scopes, shifting leadership signals, or imposter nerves require pinning ambiguous assumptions down in clear email.",
-      "Reversed exposes messy hidden details right on time to adjust smoothly.",
+      "At work, The Moon upright flags unclear project scopes, office rumors, or missing facts before major commitments. Put key agreements in writing and pause big leaps until details are confirmed.",
+      "Reversed, obscured workplace dynamics and delayed updates finally come to light so you can plan with realistic information.",
     ],
+    careerDetail: {
+      upright: [
+        "In a career reading, The Moon upright points to ambiguity—vague job descriptions, shifting priorities, office gossip, or incomplete data behind a big decision. It is rarely the moment to rely on verbal promises alone; confirm timelines, responsibilities, and numbers in writing.",
+        "This card can also mirror imposter nerves or creative uncertainty before a project clicks. Break foggy goals into small verifiable tasks instead of assuming you are falling behind.",
+      ],
+      reversed: [
+        "Reversed at work, missing updates arrive and confusing politics become much easier to read. If you have felt unsure whether a role, client, or project is headed in the right direction, clearer feedback now helps you make a grounded call.",
+        "It also supports stepping past quiet self-doubt: once you see what is actually expected—rather than what anxiety guessed—confidence returns naturally.",
+      ],
+    },
     finance: [
-      "Financially, steer cleanly clear of murky deals, incomplete figures, verbal promises, and panic-driven reactions until morning clarity verifies hard audits.",
-      "Reversed catches unnoticed leaks or misleading terms quickly.",
+      "For money, The Moon upright urges caution around unclear offers, incomplete figures, or spending driven by worry. Verify every detail before committing (tarot is for reflection, not financial advice).",
+      "Reversed, financial fog eases as you spot overlooked expenses or gain a realistic picture of where things stand.",
+    ],
+    financeDetail: {
+      upright: [
+        "Upright, The Moon warns against making major financial moves while important terms remain fuzzy. Avoid rushing into deals that feel flattering yet light on clear documentation, and double-check fine print on subscriptions or agreements. (Tarot is for reflection only—not financial advice.)",
+        "This card can also reflect money-related worry blowing things out of proportion. Reviewing plain numbers on a calm afternoon almost always feels less intimidating than guessing at night.",
+      ],
+      reversed: [
+        "Reversed, financial clarity begins returning. Overlooked bills, hidden fees, or confusing budget gaps come to the surface where you can handle them practically.",
+        "Facing real figures honestly replaces vague stress with a clearer plan, helping you decide what actually needs adjustment.",
+      ],
+    },
+    asFeelings: {
+      upright: [
+        "As feelings upright, The Moon reflects deep emotional pull tangled up with confusion, vulnerability, or fear of getting hurt. Someone may genuinely feel drawn to you yet hesitate to express it clearly because they are unsure how you feel—or wrestling with memories from past experiences.",
+        "Rather than cold indifference, this card usually captures emotional fog: strong intuition mixed with fluctuating moods, overthinking, and self-protective mystery. Direct, low-pressure communication helps clear the air faster than trying to decode silence.",
+      ],
+      reversed: [
+        "Reversed as feelings, The Moon suggests emotional haze slowly lifting. Someone who felt conflicted, guarded, or overwhelmed by self-doubt may be starting to understand what they actually want—and becoming more willing to face it honestly.",
+        "In some pulls, it can also point to unspoken feelings or repressed fears finally pressing to the surface. Keep conversations grounded in what is said and shown in real life rather than guessing intentions from a card alone.",
+      ],
+    },
+    asActions: {
+      upright: [
+        "As actions upright, The Moon invites you to slow down before committing. Verify troubling assumptions with one calm question, write down swirling worries so you can examine them objectively, and put major agreements on hold until key facts feel transparent.",
+        "It also favors quiet reflective work—journaling, tracking recurring dreams, sketching, or creative writing—so subtle feelings have a healthy outlet rather than building into tension.",
+      ],
+      reversed: [
+        "As actions reversed, The Moon asks you to step out of avoidance and bring lingering doubts into daylight. Have the honest check-in you have been postponing, look squarely at the numbers or facts in front of you, and stop rehearsing worst-case scenarios.",
+        "Simple grounding habits—a brisk walk outdoors, talking with a trusted friend, or turning vague anxieties into a short checklist—help turn clearing fog into practical momentum.",
+      ],
+    },
+    intuitionVsAnxiety: [
+      "Because The Moon covers both calm intuition and swirling fear, readers often ask how to tell them apart. In everyday reflection, genuine intuition tends to feel quiet, steady, and plain—a simple nudge to check one fact or slow down—even when the message is inconvenient.",
+      "Anxiety, by contrast, is usually loud, repetitive, and urgent, spinning elaborate disaster scripts at 2 a.m. without concrete proof. When The Moon appears, treat intense feelings as a cue to pause and gather calm daylight facts before making any lasting decision.",
     ],
     health: [
-      "Pisces emphasizes sleep rhythms, dream therapy, subtle anxiety/immune signals, and distinguishing grounded symptoms from spiraling dread.",
-      "Reversed lifts sluggish mental fog cleanly.",
+      "For general wellbeing, The Moon highlights sleep quality, vivid dreams, emotional fatigue, and the close link between late-night stress and physical tension. Simple wind-down habits—dim lights, less scrolling, and writing racing thoughts on paper—often help settle restless nights. (Tarot is for reflection only—always consult a qualified healthcare professional for medical concerns.)",
+      "Reversed, mental fog and lingering dread start easing, making it a supportive moment to talk openly about stress or build steadier rest routines.",
     ],
     spiritual: [
-      "Spiritually, twilight deepens intuitive artistry and symbolic sight: respect both wild instinct (wolf) and loyal steadiness (dog) without surrendering panic control.",
-      "Night mists always lift gently toward golden morning.",
+      "Reflectively, The Moon mirrors what many traditions call a 'Dark Night of the Soul'—a quiet inward stretch where familiar answers fall away so deeper self-awareness can form. Dreams, creative symbols, and solitude tend to feel richer during this phase.",
+      "Let the tame dog and wild wolf remind you to balance grounded common sense with instinct, trusting that twilight passes gradually into morning.",
     ],
     yesNoText:
-      "The Moon leans Conditional / Wait: key illusions, vague info, or fearful guesswork cloud reliable verdicts until facts sharpen cleanly.",
+      "The Moon upright leans No for now. Because key facts remain foggy, hidden, or clouded by anxiety, it suggests waiting for clearer information before committing to a firm yes.",
+    yesNoReversedText:
+      "The Moon reversed still leans No for rushing ahead, even though confusion is lifting. Wait until the emerging truth fully settles on paper or in conversation before locking in your decision.",
+    cardOfTheDay: {
+      energy:
+        "Today feels a little foggy or intuitive—best navigated calmly rather than by forcing fast answers.",
+      leanInto:
+        "Check one unclear assumption with a plain, factual question instead of guessing what someone means.",
+      watchOutFor:
+        "Avoid spiraling over vague messages or making big commitments while details are still incomplete.",
+    },
     timeline: [
       "Subtle dreams, anxieties, or half-hidden variables shaped unspoken undercurrents.",
       "Walking gently through foggy ambiguity demands honest checks over rushed leaps.",
@@ -1437,9 +1508,14 @@ export const MAJOR_UNIQUE: Record<string, UniqueCardCopy> = {
     affirmation: "I move calmly through uncertainty, sorting quiet truth cleanly from passing fear.",
     faqs: [
       {
+        question: "What does The Moon tarot card mean?",
+        answer:
+          "The Moon (XVIII) symbolizes uncertainty, illusion, intuition, and the subconscious. Upright, it warns that facts may be incomplete or clouded by worry, urging patience and careful verification. Reversed, it reflects confusion clearing, secrets coming to light, and lingering fear easing.",
+      },
+      {
         question: "Why do a dog and a wolf both howl under The Moon?",
         answer:
-          "They represent the tamed rational mind and untamed primal instinct reacting together to deep subconscious mystery.",
+          "They represent the tamed rational mind and untamed primal instinct reacting together to uncertainty and the deep subconscious.",
       },
       {
         question: "Does The Moon mean someone is lying to me?",
@@ -1449,12 +1525,12 @@ export const MAJOR_UNIQUE: Record<string, UniqueCardCopy> = {
       {
         question: "Why is a crayfish climbing out of the water?",
         answer:
-          "It symbolizes primal subconscious fears and ancient memories surfacing slowly onto conscious shores.",
+          "It symbolizes primal subconscious fears, vivid dreams, and older memories surfacing slowly from the pool of the unconscious onto conscious ground.",
       },
       {
         question: "Is The Moon reversed positive?",
         answer:
-          "Frequently yes: fog lifts, buried truths emerge cleanly, and clarity replaces haunting anxiety.",
+          "Frequently yes: fog lifts, buried truths emerge into the open, and clarity replaces lingering anxiety—even if the truth takes a moment to absorb.",
       },
     ],
   },
