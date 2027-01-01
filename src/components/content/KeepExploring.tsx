@@ -23,6 +23,7 @@ type Hub =
   | "/bhagyank-calculator"
   | "/namank-calculator"
   | "/loshu-grid-calculator"
+  | "/personal-year-calculator"
   | "/guide"
   | "/guide/tarot-card-meanings"
   | "/guide/tarot-spreads"
