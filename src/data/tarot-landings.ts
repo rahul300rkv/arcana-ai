@@ -12,25 +12,25 @@ export const ONE_CARD_CONFIG: ReadingLandingConfig = {
   path: "/tarot/one-card",
   spreadId: "single",
   eyebrow: "One Card Reading",
-  h1: "Free 1 Card Tarot Reading (One Card Pull)",
+  h1: "Free One Card Tarot Reading",
   intro:
-    "A 1 card tarot reading (one-card pull) is the simplest, fastest way to draw on tarot for clarity: a single card drawn against one question or daily intention, interpreted upright or reversed. It's the spread most people reach for as a daily ritual, and the one we'd suggest if you're new to reading cards.",
+    "Get a free one card tarot reading online when you want focused guidance without a larger spread. Ask one clear question or set an intention, draw a single tarot card, and explore its upright or reversed meaning through an AI-guided interpretation. This simple single-card tarot pull is useful for daily reflection, a quick perspective on a situation, or a starting point if you are new to reading tarot.",
   published: "2026-08-16",
   updated: "2026-12-10",
   readingTime: "6 min read",
   sections: [
     {
       id: "how-it-works",
-      title: "How a one card tarot reading works",
+      title: "How to do a one card tarot reading",
       paragraphs: [
-        'You focus on a question or simply hold a general intention ("what do I need to know today?" is a common one) then draw a single card from the full 78-card deck. AstroFree shuffles the deck, deals the card upright or reversed, and generates a reflective interpretation that connects the card\'s traditional meaning to your question.',
+        'To do a one card tarot reading, focus on one question or hold a general intention ("what do I need to know today?" is a common one), then draw a single card from the full 78-card deck. AstroFree shuffles the deck, deals the card upright or reversed, and generates a reflective interpretation that connects the card\'s traditional meaning to your question. Read the card in the context of your question rather than treating its meaning as a fixed prediction.',
         "Because there's only one position to read, there's no layout to memorise and no competing card meanings to reconcile. The card's symbolism is the entire message, which makes this spread easy to interpret even on your very first reading. Yet simplicity does not mean shallowness: focusing all your attention on one archetype often uncovers nuances that get lost inside larger ten-card layouts.",
         "Each of the 78 cards in a traditional Rider-Waite-Smith deck carries multiple layers of meaning: elemental energy (Fire, Water, Air, Earth), numerological momentum (from Aces of raw potential to Tens of culmination), and visual symbolism. With a single card pull, you have room to sit with those details rather than rushing past them to the next card.",
       ],
     },
     {
       id: "when-to-use",
-      title: "When to use a single card tarot reading",
+      title: "When to use a single card tarot pull",
       paragraphs: [
         "Reach for a single card pull when you want a quick check-in rather than a deep dive: a daily card ritual, a simple yes/no lean, or a fast read on how to approach the next few hours. It's also the right choice when your question is narrow and specific rather than sprawling across a relationship, career, or long time span: for those, a Three Card or Celtic Cross spread will usually serve you better.",
         "Many experienced readers actually prefer single-card draws for emotionally charged moments. When your mind is spinning on a single dilemma, pulling five or ten cards can multiply your anxiety instead of settling it. Drawing one clear card acts like a focal point, giving you one concrete lens through which to examine your reaction and your next small step.",
@@ -38,7 +38,7 @@ export const ONE_CARD_CONFIG: ReadingLandingConfig = {
     },
     {
       id: "upright-vs-reversed",
-      title: "Reading upright vs. reversed cards in a one card pull",
+      title: "How to read upright and reversed cards in a one card tarot reading",
       paragraphs: [
         "When you draw only one card, orientation carries immediate weight. An upright card typically expresses its theme openly and externally: energy flows forward, obstacles are visible, and the card's qualities are readily available to you right now. For example, drawing The Sun upright highlights clarity, warmth, and visible progress.",
         "A reversed card in a single-card reading does not automatically mean 'bad news.' More often, it signals inward energy, a temporary delay, resistance, or an aspect of the card's lesson that needs quiet attention before it can move forward externally. A reversed Eight of Swords might point to realizing you are ready to release a self-imposed limit; a reversed Ace of Pentacles might ask you to check the practical foundations of a new plan before investing further.",
@@ -62,7 +62,7 @@ export const ONE_CARD_CONFIG: ReadingLandingConfig = {
     },
     {
       id: "sample-questions",
-      title: "Best questions for a one card tarot reading",
+      title: "Best questions to ask in a one card tarot reading",
       paragraphs: [
         "Open, grounded questions consistently yield richer single-card insights than anxious, predictive ones. Instead of asking 'Will everything go wrong this week?', try asking 'What mindset will serve me best in today's meeting?', 'What am I overlooking in this conversation?', or 'Where should I direct my energy before the day ends?'",
         "If you want to explore a yes-or-no dilemma, frame it clearly without hedging ('Should I send this message today?'), and pay attention not just to the lean of the card, but to the reasoning behind it. Even a single Minor Arcana card can point directly to timing, communication, or boundaries.",
@@ -83,6 +83,11 @@ export const ONE_CARD_CONFIG: ReadingLandingConfig = {
       "Lead with empathy, not urgency: pause two seconds before replying in today's discussion, validate what you actually hear, and state your boundary gently in one clear sentence.",
   },
   faqs: [
+    {
+      question: "How do I do a one card tarot reading?",
+      answer:
+        "Choose one focused, open-ended question or intention, draw a single card, and consider its imagery, suit, number, and upright or reversed position. Then connect those details to the situation you asked about. You can use AstroFree to draw a card and receive an AI-guided interpretation.",
+    },
     {
       question: "How is a one card tarot reading different from a daily card?",
       answer:
