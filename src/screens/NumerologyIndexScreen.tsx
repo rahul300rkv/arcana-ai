@@ -1974,6 +1974,15 @@ export function NumerologyIndexScreen() {
                 title: getLoShuLocale(language).ui.crumb,
                 body: getLoShuLocale(language).ui.intro,
               },
+              ...(language === "en"
+                ? [
+                    {
+                      to: "/personal-year-calculator" as const,
+                      title: "Personal Year Calculator",
+                      body: "Find your 2027 Personal Year number, 12 Personal Months, and full 9-year cycle.",
+                    },
+                  ]
+                : []),
               {
                 to: "/guide/mulank-vs-bhagyank" as const,
                 title: t("numHub.rel4Title"),

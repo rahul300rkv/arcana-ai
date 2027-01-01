@@ -211,6 +211,15 @@ export function BhagyankCalculatorScreen() {
             label: getLoShuLocale(language).ui.crumb,
             blurb: getLoShuLocale(language).ui.intro,
           },
+          ...(language === "en"
+            ? [
+                {
+                  to: "/personal-year-calculator" as const,
+                  label: "Personal Year Calculator (2027)",
+                  blurb: "See your 2027 cycle number, 12 Personal Months, and 9-year timeline.",
+                },
+              ]
+            : []),
           {
             to: "/tarot",
             label: t("tarotUi.all78Cards"),

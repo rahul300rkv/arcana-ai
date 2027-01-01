@@ -172,6 +172,59 @@ export function TarotCardScreen() {
           <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[color:var(--gold)]">
             {t("tarotUi.quickSummary")}
           </p>
+          {language === "en" && page.directAnswer && (
+            <p className="mt-2.5 text-sm leading-relaxed text-foreground/95 sm:text-[15px]">
+              {page.directAnswer}
+            </p>
+          )}
+          {language === "en" && (page.asFeelings || page.asActions) && (
+            <nav
+              aria-label="Jump to section"
+              className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs"
+            >
+              <span className="uppercase tracking-[0.14em] text-muted-foreground">Jump to:</span>
+              <a
+                href="#upright-meaning"
+                className="font-semibold text-[color:var(--gold)] underline underline-offset-4 hover:opacity-85"
+              >
+                Upright
+              </a>
+              <a
+                href="#reversed-meaning"
+                className="font-semibold text-[color:var(--aurora-1)] underline underline-offset-4 hover:opacity-85"
+              >
+                Reversed
+              </a>
+              <a
+                href="#love"
+                className="text-foreground/85 underline underline-offset-4 hover:text-[color:var(--gold)]"
+              >
+                Love
+              </a>
+              {page.asFeelings && (
+                <a
+                  href="#as-feelings"
+                  className="text-foreground/85 underline underline-offset-4 hover:text-[color:var(--gold)]"
+                >
+                  As Feelings
+                </a>
+              )}
+              {page.asActions && (
+                <a
+                  href="#as-actions"
+                  className="text-foreground/85 underline underline-offset-4 hover:text-[color:var(--gold)]"
+                >
+                  As Actions
+                </a>
+              )}
+              <a
+                href="#yes-no"
+                className="text-foreground/85 underline underline-offset-4 hover:text-[color:var(--gold)]"
+              >
+                Yes / No
+              </a>
+            </nav>
+          )}
 
           <div className="mt-4 overflow-x-auto rounded-xl border border-white/10">
             <table className="w-full border-collapse text-left text-sm">
@@ -398,7 +451,7 @@ export function TarotCardScreen() {
 
       <ContentSection id="meaning" title={`${headingName} — ${extra.meaningHeadingSuffix}`} icon={Sparkles}>
         <div className="grid gap-6 md:grid-cols-2">
-          <GlassCard className="p-6">
+          <GlassCard id="upright-meaning" className="scroll-mt-24 p-6">
             <h3 className="font-display text-lg text-[var(--gold)]">{t("tarotUi.uprightMeaning")}</h3>
             <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
               <span className="font-semibold uppercase tracking-[0.14em] text-[color:var(--gold)]">
@@ -412,7 +465,7 @@ export function TarotCardScreen() {
               ))}
             </div>
           </GlassCard>
-          <GlassCard className="p-6">
+          <GlassCard id="reversed-meaning" className="scroll-mt-24 p-6">
             <h3 className="flex items-center gap-2 font-display text-lg text-[color:var(--aurora-1)]">
               <RefreshCw className="h-4 w-4" aria-hidden />
               {t("tarotUi.reversedMeaning")}
@@ -620,11 +673,36 @@ export function TarotCardScreen() {
         title={`${headingName} — ${extra.loveHeadingSuffix}`}
         icon={HeartHandshake}
       >
-        <div className="space-y-4 text-base sm:text-[15px] leading-relaxed text-muted-foreground">
-          {love.map((p, i) => (
-            <p key={i}>{p}</p>
-          ))}
-        </div>
+        {language === "en" && page.loveDetail ? (
+          <div className="grid gap-6 md:grid-cols-2">
+            <GlassCard className="p-6">
+              <h3 className="font-display text-lg text-[var(--gold)]">
+                {page.name} Upright in Love
+              </h3>
+              <div className="mt-3 space-y-3 text-base sm:text-[15px] leading-relaxed text-muted-foreground">
+                {page.loveDetail.upright.map((p, i) => (
+                  <p key={i}>{p}</p>
+                ))}
+              </div>
+            </GlassCard>
+            <GlassCard className="p-6">
+              <h3 className="font-display text-lg text-[color:var(--aurora-1)]">
+                {page.name} Reversed in Love
+              </h3>
+              <div className="mt-3 space-y-3 text-base sm:text-[15px] leading-relaxed text-muted-foreground">
+                {page.loveDetail.reversed.map((p, i) => (
+                  <p key={i}>{p}</p>
+                ))}
+              </div>
+            </GlassCard>
+          </div>
+        ) : (
+          <div className="space-y-4 text-base sm:text-[15px] leading-relaxed text-muted-foreground">
+            {love.map((p, i) => (
+              <p key={i}>{p}</p>
+            ))}
+          </div>
+        )}
         <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-xs">
           <Link to="/tarot/love" className="font-semibold text-[var(--gold)] hover:underline">
             {t("lfooter.s3")} →
@@ -635,29 +713,109 @@ export function TarotCardScreen() {
         </div>
       </ContentSection>
 
+      {language === "en" && page.asFeelings && (
+        <ContentSection
+          id="as-feelings"
+          title={`${headingName} as Feelings`}
+          icon={HeartHandshake}
+        >
+          <div className="grid gap-6 md:grid-cols-2">
+            <GlassCard className="p-6">
+              <h3 className="font-display text-lg text-[var(--gold)]">Upright as Feelings</h3>
+              <div className="mt-3 space-y-3 text-base sm:text-[15px] leading-relaxed text-muted-foreground">
+                {page.asFeelings.upright.map((p, i) => (
+                  <p key={i}>{p}</p>
+                ))}
+              </div>
+            </GlassCard>
+            <GlassCard className="p-6">
+              <h3 className="font-display text-lg text-[color:var(--aurora-1)]">Reversed as Feelings</h3>
+              <div className="mt-3 space-y-3 text-base sm:text-[15px] leading-relaxed text-muted-foreground">
+                {page.asFeelings.reversed.map((p, i) => (
+                  <p key={i}>{p}</p>
+                ))}
+              </div>
+            </GlassCard>
+          </div>
+        </ContentSection>
+      )}
+
       <ContentSection
         id="career-finances"
         title={`${headingName} — ${extra.careerFinHeadingSuffix}`}
         icon={Briefcase}
       >
-        <div className="grid gap-6 md:grid-cols-2">
-          <GlassCard className="p-6">
-            <h3 className="font-display text-lg text-[var(--gold)]">{t("tarotUi.careerHeading")}</h3>
-            <div className="mt-3 space-y-3 text-base sm:text-[15px] leading-relaxed text-muted-foreground">
-              {career.map((p, i) => (
-                <p key={i}>{p}</p>
-              ))}
-            </div>
-          </GlassCard>
-          <GlassCard className="p-6">
-            <h3 className="font-display text-lg text-[var(--gold)]">{t("tarotUi.moneyHeading")}</h3>
-            <div className="mt-3 space-y-3 text-base sm:text-[15px] leading-relaxed text-muted-foreground">
-              {finance.map((p, i) => (
-                <p key={i}>{p}</p>
-              ))}
-            </div>
-          </GlassCard>
-        </div>
+        {language === "en" && (page.careerDetail || page.financeDetail) ? (
+          <div className="space-y-6">
+            {page.careerDetail && (
+              <div className="grid gap-6 md:grid-cols-2">
+                <GlassCard className="p-6">
+                  <h3 className="font-display text-lg text-[var(--gold)]">
+                    Career Meaning — Upright
+                  </h3>
+                  <div className="mt-3 space-y-3 text-base sm:text-[15px] leading-relaxed text-muted-foreground">
+                    {page.careerDetail.upright.map((p, i) => (
+                      <p key={i}>{p}</p>
+                    ))}
+                  </div>
+                </GlassCard>
+                <GlassCard className="p-6">
+                  <h3 className="font-display text-lg text-[color:var(--aurora-1)]">
+                    Career Meaning — Reversed
+                  </h3>
+                  <div className="mt-3 space-y-3 text-base sm:text-[15px] leading-relaxed text-muted-foreground">
+                    {page.careerDetail.reversed.map((p, i) => (
+                      <p key={i}>{p}</p>
+                    ))}
+                  </div>
+                </GlassCard>
+              </div>
+            )}
+            {page.financeDetail && (
+              <div className="grid gap-6 md:grid-cols-2">
+                <GlassCard className="p-6">
+                  <h3 className="font-display text-lg text-[var(--gold)]">
+                    Finances Meaning — Upright
+                  </h3>
+                  <div className="mt-3 space-y-3 text-base sm:text-[15px] leading-relaxed text-muted-foreground">
+                    {page.financeDetail.upright.map((p, i) => (
+                      <p key={i}>{p}</p>
+                    ))}
+                  </div>
+                </GlassCard>
+                <GlassCard className="p-6">
+                  <h3 className="font-display text-lg text-[color:var(--aurora-1)]">
+                    Finances Meaning — Reversed
+                  </h3>
+                  <div className="mt-3 space-y-3 text-base sm:text-[15px] leading-relaxed text-muted-foreground">
+                    {page.financeDetail.reversed.map((p, i) => (
+                      <p key={i}>{p}</p>
+                    ))}
+                  </div>
+                </GlassCard>
+              </div>
+            )}
+          </div>
+        ) : (
+          <div className="grid gap-6 md:grid-cols-2">
+            <GlassCard className="p-6">
+              <h3 className="font-display text-lg text-[var(--gold)]">{t("tarotUi.careerHeading")}</h3>
+              <div className="mt-3 space-y-3 text-base sm:text-[15px] leading-relaxed text-muted-foreground">
+                {career.map((p, i) => (
+                  <p key={i}>{p}</p>
+                ))}
+              </div>
+            </GlassCard>
+            <GlassCard className="p-6">
+              <h3 className="font-display text-lg text-[var(--gold)]">{t("tarotUi.moneyHeading")}</h3>
+              <div className="mt-3 space-y-3 text-base sm:text-[15px] leading-relaxed text-muted-foreground">
+                {finance.map((p, i) => (
+                  <p key={i}>{p}</p>
+                ))}
+              </div>
+            </GlassCard>
+          </div>
+        )}
         <p className="mt-4 text-sm text-muted-foreground">
           {extra.careerNotePrefix}{" "}
           <Link to="/career-tarot-reading" className="text-[color:var(--gold)] hover:underline">
@@ -666,6 +824,42 @@ export function TarotCardScreen() {
           .
         </p>
       </ContentSection>
+
+      {language === "en" && page.asActions && (
+        <ContentSection
+          id="as-actions"
+          title={`${headingName} as Actions`}
+          icon={Compass}
+        >
+          <div className="grid gap-6 md:grid-cols-2">
+            <GlassCard className="p-6">
+              <h3 className="font-display text-lg text-[var(--gold)]">Upright as Actions</h3>
+              <div className="mt-3 space-y-3 text-base sm:text-[15px] leading-relaxed text-muted-foreground">
+                {page.asActions.upright.map((p, i) => (
+                  <p key={i}>{p}</p>
+                ))}
+              </div>
+            </GlassCard>
+            <GlassCard className="p-6">
+              <h3 className="font-display text-lg text-[color:var(--aurora-1)]">Reversed as Actions</h3>
+              <div className="mt-3 space-y-3 text-base sm:text-[15px] leading-relaxed text-muted-foreground">
+                {page.asActions.reversed.map((p, i) => (
+                  <p key={i}>{p}</p>
+                ))}
+              </div>
+            </GlassCard>
+          </div>
+        </ContentSection>
+      )}
+
+      {language === "en" && page.intuitionVsAnxiety && page.intuitionVsAnxiety.length > 0 && (
+        <ContentSection
+          id="intuition-vs-anxiety"
+          title={`${headingName}: Intuition vs. Fear & Anxiety`}
+          icon={Eye}
+          paragraphs={page.intuitionVsAnxiety}
+        />
+      )}
 
       <ContentSection
         id="health"
